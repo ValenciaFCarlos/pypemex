@@ -43,3 +43,55 @@ def coverage_report(registry: pd.DataFrame) -> pd.DataFrame:
     )
     report = flags.groupby("document", as_index=False)[list(COVERAGE_COLUMNS[1:])].sum()
     return report[list(COVERAGE_COLUMNS)]
+
+
+EDGAR_COVERAGE_COLUMNS = (
+    "source",
+    "raw_facts",
+    "mapped_facts",
+    "catalog_concepts",
+    "concepts_without_data",
+    "concepts_without_data_names",
+    "latest_annual_fiscal_year",
+    "note",
+)
+
+EDGAR_ANNUAL_2025_NOTE = (
+    "The annual 2025 closing is NOT in companyfacts: the latest 20-F with financial "
+    "statement data is for fiscal year 2024. A 20-F filed for 2025 may appear, but "
+    "only with a few supplementary facts (oil and gas disclosures), not the statements. "
+    "Quarterly 6-K data for 2025 is present."
+)
+
+
+def edgar_coverage(raw: pd.DataFrame) -> pd.DataFrame:
+    """One-row coverage report for the SEC EDGAR raw facts.
+
+    Counts the raw facts, how many map to a catalog concept, and which catalog
+    concepts have no data at all. ``latest_annual_fiscal_year`` is the latest
+    year-end of a catalog concept reported in a 20-F (not any 20-F fact).
+    """
+    from pypemex.catalog.concepts import CONCEPTS, SOURCE_EDGAR, SOURCE_TAXONOMY
+
+    labels = {c.source_label: c.canonical_name for c in CONCEPTS if c.source == SOURCE_EDGAR}
+    in_taxonomy = raw["taxonomy"] == SOURCE_TAXONOMY
+    mapped = raw[in_taxonomy & raw["tag"].isin(labels)]
+    present = set(mapped["tag"])
+    missing = sorted(name for label, name in labels.items() if label not in present)
+    annual = mapped[(mapped["form"] == "20-F") & (mapped["fp"] == "FY")]
+    last_year = int(annual["end"].str[:4].astype(int).max()) if not annual.empty else None
+    return pd.DataFrame(
+        [
+            {
+                "source": "SEC EDGAR companyfacts",
+                "raw_facts": len(raw),
+                "mapped_facts": len(mapped),
+                "catalog_concepts": len(labels),
+                "concepts_without_data": len(missing),
+                "concepts_without_data_names": ", ".join(missing),
+                "latest_annual_fiscal_year": last_year,
+                "note": EDGAR_ANNUAL_2025_NOTE,
+            }
+        ],
+        columns=list(EDGAR_COVERAGE_COLUMNS),
+    )

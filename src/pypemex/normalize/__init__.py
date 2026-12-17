@@ -1,1 +1,1 @@
-"""Harmonization of units, currencies, periods and concepts. Empty in phase 1."""
+"""Harmonization of units, currencies, periods and concepts into the unified format."""

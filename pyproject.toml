@@ -30,3 +30,4 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["network: real download from the SEC; runs only with PYPEMEX_RUN_NETWORK=1"]

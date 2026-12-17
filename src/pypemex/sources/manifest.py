@@ -5,7 +5,8 @@ Without a manifest there is no reproducibility.
 from __future__ import annotations
 
 import hashlib
-from dataclasses import astuple, dataclass, fields
+import json
+from dataclasses import asdict, astuple, dataclass, fields
 from pathlib import Path
 
 _CHUNK_SIZE = 1024 * 1024
@@ -34,3 +35,20 @@ def sha256_file(path: str | Path) -> str:
         while chunk := handle.read(_CHUNK_SIZE):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def append_manifest(path: str | Path, entry: ManifestEntry) -> None:
+    """Append one entry to the manifest file (JSON Lines, one entry per line)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a", encoding="utf-8") as handle:
+        handle.write(json.dumps(asdict(entry), ensure_ascii=False) + "\n")
+
+
+def read_manifest(path: str | Path) -> list[ManifestEntry]:
+    """Read every entry of a manifest file; a missing file is an empty manifest."""
+    path = Path(path)
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as handle:
+        return [ManifestEntry(**json.loads(line)) for line in handle if line.strip()]

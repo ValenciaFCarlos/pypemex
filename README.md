@@ -2,7 +2,7 @@
 
 Open-source Python library that extracts the public financial, operating and fiscal data of Pemex into one unified, traceable format.
 
-> **Status: alpha (0.0.1).** Phase 1 only: package skeleton, unified format and tests. No data extraction yet. The interface will change.
+> **Status: alpha (0.0.1).** Phase 2: the first adapter, SEC EDGAR (XBRL `companyfacts` of Pemex, CIK 932782), works end to end: download, raw layer, unified format, validation. Other sources are not built yet. The interface will change.
 
 ## Disclaimer
 
@@ -32,7 +32,35 @@ import pypemex as pm
 
 One row per datum, with these columns:
 
-`date`, `period`, `period_type` (`quarter` or `cumulative`), `concept`, `original_label`, `unit`, `currency`, `value`, `source`, `document`, `page_or_table`, `version`, `derived`, `attribution`.
+`date`, `period`, `period_type` (`quarter`, `cumulative`, `annual` or `instant` for a balance at a closing date), `concept`, `original_label`, `unit`, `currency`, `value`, `source`, `document`, `page_or_table`, `version`, `derived`, `attribution`.
+
+## SEC EDGAR (first adapter)
+
+```python
+import pypemex as pm
+
+pm.sources()                                   # every source, its status, and whether it needs setup
+df = pm.financials(sources=["sec"], from_year=2019, to_year=2024)
+raw = pm.edgar_raw_facts()                     # every fact, every taxonomy, nothing filtered
+print(pm.edgar_coverage_report())              # raw facts, mapped facts, concepts without data
+```
+
+Importing pypemex prints and asks nothing. The SEC is optional, per call:
+
+- **In a terminal**, the first time you ask for the SEC, pypemex explains what the SEC is and why it asks who you are, then asks `Include data from the SEC? [y/N]`. On `y` it asks for `<your name or organization>` and `<an email where the SEC could reach you>`, separately. On `N` (and with no other source available yet) you get an empty table and the message "Other sources are coming in later versions".
+- **In automated processes** nothing is asked: pass `name=` and `email=`, or set the `PYPEMEX_NAME` and `PYPEMEX_EMAIL` environment variables. If they are missing you get a clear error. Only the basic format of the email is checked.
+- **Privacy:** no account or password is needed. pypemex does not save, log or send the name or the email anywhere except the `User-Agent` header (`<name> <email>`) of its request to the SEC. They live in memory for the session. No telemetry, no server, no client id.
+
+How it works:
+
+- Downloads once, keeps the raw JSON in a cache folder (`PYPEMEX_CACHE_DIR` or the `cache_dir=` argument; default `~/.cache/pypemex`) and registers url, date, SHA256 and version in `manifest.jsonl`. It never downloads again unless `refresh=True`.
+- Follows the SEC rules: declared User-Agent, gzip, at most 1 request per second (the SEC allows 10).
+- `version_policy="latest"` (default) keeps, per concept, period and currency, the presentation filed most recently; `"all"` keeps every presentation. `document` is the SEC accession number and `version` the filing date. The policy is always your choice, never silent.
+- `period_type` comes from the duration: about a year is `annual`, about three months `quarter`, six or nine months `cumulative`, no start date `instant` (a balance at the closing date).
+- Values are in whole units of the original currency (MXN or USD), as the SEC publishes them.
+- Borrowings are published as separate concepts (`short_term_borrowings`, `long_term_borrowings`, `current_portion_of_long_term_borrowings`, `borrowings`). pypemex defines no debt total.
+
+**Known gap:** the annual 2025 closing is **not** in `companyfacts`. The latest annual report (20-F) with financial statements in the API is for fiscal year 2024. A 20-F filed in 2026 for 2025 exists there but carries only a few supplementary oil-and-gas facts; 2025 statements appear only as quarterly 6-K data. The coverage report states this.
 
 ## Install (development)
 
@@ -41,6 +69,8 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
 .venv\Scripts\python -m pytest
 ```
+
+Tests run without network. The real-download test runs only with `PYPEMEX_RUN_NETWORK=1` (and `PYPEMEX_NAME` and `PYPEMEX_EMAIL` set).
 
 ## License
 

@@ -1,1 +1,1 @@
-"""Readers for PDF, Excel and XBRL. Empty in phase 1."""
+"""Raw layers: everything a source publishes, before any interpretation."""

@@ -11,16 +11,22 @@ dist/
 data/
 downloads/
 raw_data/
+.cache/
 *.pdf
 *.xlsx
 *.xls
 
-# Secrets and credentials
+# Test fixtures are small public data and must be committed
+!tests/fixtures/
+!tests/fixtures/**
+
+# Secrets and credentials (specific names, so legitimate code such as a tokenizer is never hidden)
 .env
 .env.*
-*token*
-*credential*
-*secret*
+credentials.*
+secrets.*
+*.token
+*.secret
 *.pem
 *.key
 

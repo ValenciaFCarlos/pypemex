@@ -3,6 +3,7 @@
 Not official and not affiliated with Petróleos Mexicanos.
 The core never imports pypemex.calculations (optional, user-replaceable).
 """
+from pypemex.api import edgar_coverage_report, edgar_raw_facts, financials, sources
 from pypemex.schema import (
     ATTRIBUTION_PEMEX,
     COLUMNS,
@@ -22,8 +23,12 @@ __all__ = [
     "RAW_COLUMNS",
     "SchemaError",
     "__version__",
+    "edgar_coverage_report",
+    "financials",
+    "edgar_raw_facts",
     "make_frame",
     "make_raw_frame",
     "validate_frame",
+    "sources",
     "validate_raw_frame",
 ]
