@@ -246,9 +246,9 @@ def test_year_filters(tmp_path, opener, no_wait):
     frame = pm.financials(["sec"], 2019, 2020, name=NAME, email=EMAIL, cache_dir=tmp_path)
     assert set(frame["date"].dt.year) <= {2019, 2020}
     assert {2019, 2020} <= set(frame["date"].dt.year)
-    only_2024 = pm.financials(from_year=2024, name=NAME, email=EMAIL, cache_dir=tmp_path)
+    only_2024 = pm.financials(["sec"], from_year=2024, name=NAME, email=EMAIL, cache_dir=tmp_path)
     assert (only_2024["date"].dt.year >= 2024).all()
-    all_versions = pm.financials(version_policy="all", name=NAME, email=EMAIL, cache_dir=tmp_path)
+    all_versions = pm.financials(["sec"], version_policy="all", name=NAME, email=EMAIL, cache_dir=tmp_path)
     assert len(all_versions) > len(pm.financials(sources=["sec"], name=NAME, email=EMAIL, cache_dir=tmp_path))
 
 

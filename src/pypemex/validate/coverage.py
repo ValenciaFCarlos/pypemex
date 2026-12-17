@@ -6,6 +6,8 @@ the registry with ``extracted=False`` and a ``pending_reason``.
 """
 from __future__ import annotations
 
+import re
+
 import pandas as pd
 
 TABLE_REGISTRY_COLUMNS = (
@@ -43,6 +45,55 @@ def coverage_report(registry: pd.DataFrame) -> pd.DataFrame:
     )
     report = flags.groupby("document", as_index=False)[list(COVERAGE_COLUMNS[1:])].sum()
     return report[list(COVERAGE_COLUMNS)]
+
+
+ANNEX_COVERAGE_COLUMNS = (
+    "document",
+    "sheets_total",
+    "sheets_read",
+    "tables_detected",
+    "tables_mapped",
+    "tables_unmapped",
+    "unmapped_titles",
+    "unreadable_reason",
+)
+
+_SHEET_REFERENCE = re.compile(r"^sheet (\d+):")
+
+
+def annexes_coverage(sheets: pd.DataFrame, tables: pd.DataFrame, mapped: pd.DataFrame) -> pd.DataFrame:
+    """Per workbook: sheets read, tables detected, mapped to the catalog, not mapped.
+
+    ``mapped`` must be the unified frame built with ``version_policy="all"``
+    (with ``"latest"`` an older annex would look unmapped only because a newer
+    one replaced its rows). Index sheets are not counted as tables. A workbook
+    that could not be read keeps its reason.
+    """
+    mapped_sheets: set[tuple[str, int]] = set()
+    for document, reference in zip(mapped["document"], mapped["page_or_table"]):
+        match = _SHEET_REFERENCE.match(reference)
+        if match:
+            mapped_sheets.add((document, int(match.group(1))))
+    rows = []
+    data_tables = tables[tables["kind"] == "table"]
+    for document, book in sheets.groupby("document", sort=True):
+        own = data_tables[data_tables["document"] == document]
+        flags = [(document, int(n)) in mapped_sheets for n in own["sheet_number"]]
+        unmapped = [t for t, f in zip(own["title"], flags) if not f]
+        reasons = sorted({r for r in book["reason"].dropna() if r})
+        rows.append(
+            {
+                "document": document,
+                "sheets_total": int(book["sheet_number"].notna().sum()),
+                "sheets_read": int(book["read"].sum()),
+                "tables_detected": len(own),
+                "tables_mapped": sum(flags),
+                "tables_unmapped": len(unmapped),
+                "unmapped_titles": "; ".join(dict.fromkeys(unmapped)),
+                "unreadable_reason": " | ".join(reasons),
+            }
+        )
+    return pd.DataFrame(rows, columns=list(ANNEX_COVERAGE_COLUMNS))
 
 
 EDGAR_COVERAGE_COLUMNS = (

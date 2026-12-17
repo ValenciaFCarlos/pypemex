@@ -6,12 +6,27 @@ from pathlib import Path
 import pandas as pd
 
 from pypemex.extract.edgar import extract_facts
+from pypemex.extract.pemex_annexes import extract_annexes
 from pypemex.identity import OTHER_SOURCES_MESSAGE, sec_identity
 from pypemex.normalize.edgar import normalize_facts
+from pypemex.normalize.pemex_annexes import normalize_annexes
 from pypemex.schema import make_frame
 from pypemex.sources.edgar import fetch_companyfacts, load_companyfacts
+from pypemex.sources.manifest import read_manifest
+from pypemex.sources.pemex_annexes import (
+    MANIFEST_NAME,
+    AnnexLink,
+    fetch_annex,
+    list_annexes,
+    resolve_cache,
+)
 from pypemex.sources.registry import AVAILABLE_KEYS, KNOWN_KEYS, list_sources
-from pypemex.validate.coverage import edgar_coverage
+from pypemex.validate.coverage import annexes_coverage, edgar_coverage
+
+# Default annex selection, the same coverage as the Power BI project this
+# library comes from: audited annual annexes from 2019 and quarterly ones from 2025.
+DEFAULT_ANNUAL_FROM = 2019
+DEFAULT_QUARTERLY_FROM = 2025
 
 
 def sources() -> pd.DataFrame:
@@ -52,6 +67,73 @@ def edgar_raw_facts(
     return extract_facts(load_companyfacts(path))
 
 
+def _select_annexes(links: list[AnnexLink], names: list[str] | None) -> list[AnnexLink]:
+    if names is not None:
+        by_name = {link.filename: link for link in links}
+        missing = [n for n in names if n not in by_name]
+        if missing:
+            raise ValueError(f"annex(es) {missing} are not listed on pemex.com")
+        return [by_name[n] for n in names]
+    return [
+        link for link in links
+        if link.year is not None and link.suffix in (".xls", ".xlsx")
+        and ((link.kind == "annual" and link.year >= DEFAULT_ANNUAL_FROM)
+             or (link.kind == "quarterly" and link.year >= DEFAULT_QUARTERLY_FROM))
+    ]
+
+
+def _annex_files(annexes, cache_dir, refresh) -> tuple[list[Path], dict[str, str]]:
+    """Download (or take from the cache) the chosen annexes: paths and manifest versions."""
+    chosen = _select_annexes(list_annexes(cache_dir, refresh=refresh), annexes)
+    paths = [fetch_annex(link, cache_dir, refresh=refresh) for link in chosen]
+    cache = resolve_cache(cache_dir)
+    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
+    versions = {link.filename: by_url[link.url] for link in chosen if link.url in by_url}
+    return paths, versions
+
+
+def pemex_annexes_raw_cells(
+    annexes: list[str] | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """Every cell with a value of the chosen Pemex annexes, every sheet, nothing filtered.
+
+    ``annexes``: file names as listed on pemex.com (see ``pemex_annexes_tables``);
+    default is the audited annual annexes from 2019 and the quarterly ones from 2025.
+    No setup or identity is needed.
+    """
+    paths, _ = _annex_files(annexes, cache_dir, refresh)
+    return extract_annexes(paths)[0]
+
+
+def pemex_annexes_tables(
+    annexes: list[str] | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """Per workbook, the tables found by their title: sheet, range and detected title."""
+    paths, _ = _annex_files(annexes, cache_dir, refresh)
+    return extract_annexes(paths)[2]
+
+
+def pemex_annexes_coverage_report(
+    annexes: list[str] | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """Per workbook: sheets read, tables detected, mapped to the catalog, not mapped."""
+    paths, versions = _annex_files(annexes, cache_dir, refresh)
+    cells, sheets, tables = extract_annexes(paths)
+    return annexes_coverage(sheets, tables, normalize_annexes(cells, "all", versions))
+
+
+def _annexes_financials(annexes, version_policy, cache_dir, refresh) -> pd.DataFrame:
+    paths, versions = _annex_files(annexes, cache_dir, refresh)
+    cells = extract_annexes(paths)[0]
+    return normalize_annexes(cells, version_policy, versions)
+
+
 def financials(
     sources: list[str] | None = None,
     from_year: int | None = None,
@@ -61,32 +143,40 @@ def financials(
     email: str | None = None,
     cache_dir: str | Path | None = None,
     refresh: bool = False,
+    annexes: list[str] | None = None,
 ) -> pd.DataFrame:
     """Pemex financial data in the unified long format.
 
-    ``sources``: which sources to use, e.g. ``["sec"]``; default is every
-    available source. The SEC is optional: in a terminal the first use asks
-    "Include data from the SEC? [y/N]". If the answer is no and no other source
-    is available yet, an empty table is returned.
+    ``sources``: which sources to use, e.g. ``["pemex_annexes"]`` or
+    ``["sec", "pemex_annexes"]``; default is every available source. The Pemex
+    annexes need no setup. The SEC is optional: in a terminal the first use asks
+    "Include data from the SEC? [y/N]"; if the answer is no, the other chosen
+    sources are still returned (if there are none, an empty table).
 
     ``from_year`` / ``to_year`` keep rows whose ``date`` falls in those years
     (both included). ``version_policy``: ``"latest"`` (default) keeps the
     presentation filed most recently per concept, period and currency;
-    ``"all"`` keeps every presentation. ``version`` is the filing date and
-    ``document`` the SEC accession number.
+    ``"all"`` keeps every presentation. For the SEC ``version`` is the filing
+    date and ``document`` the accession number; for the annexes ``document`` is
+    the workbook and ``version`` its manifest version. ``annexes`` limits the
+    annex workbooks, by file name.
     """
     chosen = _check_sources(sources)
-    if "sec" not in chosen:
+    parts = []
+    if "sec" in chosen:
+        identity = sec_identity(name, email)
+        if identity is not None:
+            raw = edgar_raw_facts(
+                name=identity.name, email=identity.email, cache_dir=cache_dir, refresh=refresh
+            )
+            parts.append(normalize_facts(raw, version_policy=version_policy))
+    if "pemex_annexes" in chosen:
+        parts.append(_annexes_financials(annexes, version_policy, cache_dir, refresh))
+    if not parts:
         print(OTHER_SOURCES_MESSAGE)
         return make_frame()
-    identity = sec_identity(name, email)
-    if identity is None:
-        print(OTHER_SOURCES_MESSAGE)
-        return make_frame()
-    raw = edgar_raw_facts(
-        name=identity.name, email=identity.email, cache_dir=cache_dir, refresh=refresh
-    )
-    frame = normalize_facts(raw, version_policy=version_policy)
+    frame = parts[0] if len(parts) == 1 else pd.concat(parts, ignore_index=True)
+    frame = frame.astype(make_frame().dtypes.to_dict())
     years = frame["date"].dt.year
     if from_year is not None:
         frame = frame[years >= from_year]

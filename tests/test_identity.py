@@ -55,14 +55,15 @@ def test_importing_pypemex_prints_nothing_and_asks_nothing():
     assert result.stdout == "" and result.stderr == ""
 
 
-def test_sources_lists_sec_available_and_the_rest_coming_soon():
+def test_sources_lists_sec_and_annexes_available_and_the_rest_coming_soon():
     table = pm.sources()
     status = dict(zip(table["key"], table["status"]))
-    assert status["sec"] == "available"
-    assert {status[k] for k in ("pemex_annexes", "bdi", "shcp", "banxico", "inegi", "eia")} == {
-        "coming soon"
-    }
-    assert bool(table.set_index("key").loc["sec", "requires_setup"]) is True
+    assert status["sec"] == "available" and status["pemex_annexes"] == "available"
+    assert {status[k] for k in ("bdi", "shcp", "banxico", "inegi", "eia")} == {"coming soon"}
+    by_key = table.set_index("key")
+    assert bool(by_key.loc["sec", "requires_setup"]) is True
+    assert bool(by_key.loc["pemex_annexes", "requires_setup"]) is False
+    assert by_key.loc["pemex_annexes", "setup"] == "no setup needed"
 
 
 def test_automatic_mode_without_name_or_email_is_a_clear_error(monkeypatch, tmp_path):

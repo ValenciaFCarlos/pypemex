@@ -2,7 +2,7 @@
 
 Open-source Python library that extracts the public financial, operating and fiscal data of Pemex into one unified, traceable format.
 
-> **Status: alpha (0.0.1).** Phase 2: the first adapter, SEC EDGAR (XBRL `companyfacts` of Pemex, CIK 932782), works end to end: download, raw layer, unified format, validation. Other sources are not built yet. The interface will change.
+> **Status: alpha (0.0.1).** Two adapters work end to end (download, raw layer, unified format, validation): SEC EDGAR (XBRL `companyfacts` of Pemex, CIK 932782) and the Pemex quarterly and annual annexes (Excel, pemex.com). Other sources are not built yet. The interface will change.
 
 ## Disclaimer
 
@@ -61,6 +61,24 @@ How it works:
 - Borrowings are published as separate concepts (`short_term_borrowings`, `long_term_borrowings`, `current_portion_of_long_term_borrowings`, `borrowings`). pypemex defines no debt total.
 
 **Known gap:** the annual 2025 closing is **not** in `companyfacts`. The latest annual report (20-F) with financial statements in the API is for fiscal year 2024. A 20-F filed in 2026 for 2025 exists there but carries only a few supplementary oil-and-gas facts; 2025 statements appear only as quarterly 6-K data. The coverage report states this.
+
+## Pemex annexes (second adapter)
+
+```python
+import pypemex as pm
+
+df = pm.financials(sources=["pemex_annexes"])   # no setup, no question, no identity
+df = pm.financials()                            # every available source: the SEC (asked once) + the annexes
+raw = pm.pemex_annexes_raw_cells()              # every cell of every sheet, nothing dropped
+print(pm.pemex_annexes_tables())                # tables found by title: sheet, range, title
+print(pm.pemex_annexes_coverage_report())       # sheets read, tables mapped / not mapped
+```
+
+- The annexes are the Excel files of the quarterly and annual reports on [pemex.com](https://www.pemex.com/ri/finanzas/Paginas/resultados.aspx). Their names are not uniform, so pypemex **reads the links from the page**. Default: audited annual annexes from 2019 and quarterly ones from 2025; choose with `annexes=["Anexos 4T25D.xls", ...]`.
+- Polite download: `User-Agent` `pypemex/<version>` (no name, no email), at most 1 request per second, a `HEAD` before every `GET`, cache and `manifest.jsonl` (url, date, SHA256, version) as with the SEC.
+- Tables are found **by title, never by sheet number**. Values stay as published (MXN or USD millions); `period_type` is as the annex prints it (`quarter`, `cumulative`, `annual`, `instant`). Concepts: EBITDA as reported, sales, costs, impairment, other income and expenses, government contributions, loans and principal payments, financial debt (total, short and long term) and segment sales and operating income.
+- **Known gap:** `.xlsx` annexes (only `Anexos 4T23_D.xlsx`) are downloaded and registered but not read; that needs `openpyxl`, which is not a dependency yet. The coverage report says so.
+- Guide: [docs/phase3_guide.md](docs/phase3_guide.md).
 
 ## Install (development)
 

@@ -8,7 +8,8 @@ SOURCES_COLUMNS = ("key", "source", "status", "requires_setup", "setup")
 _SOURCES = (
     ("sec", "SEC EDGAR (Pemex 20-F and 6-K XBRL data)", "available", True,
      "asks for a name and an email the first time it is used"),
-    ("pemex_annexes", "Pemex quarterly report annexes", "coming soon", False, ""),
+    ("pemex_annexes", "Pemex quarterly and annual report annexes (pemex.com, Excel)", "available", False,
+     "no setup needed"),
     ("bdi", "Pemex Base de Datos Institucional (BDI)", "coming soon", False, ""),
     ("shcp", "SHCP public finance statistics", "coming soon", False, ""),
     ("banxico", "Banxico economic data", "coming soon", False, ""),

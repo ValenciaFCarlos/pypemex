@@ -1,0 +1,563 @@
+"""Pemex annexes adapter. No network: workbooks are generated from small JSON specs
+whose labels and numbers were copied from the real annexes (see xls_builder.py)."""
+import hashlib
+import json
+import re
+import socket
+import sys
+import urllib.error
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+import pypemex as pm
+from pypemex.catalog import ANNEX_CONCEPTS, get_annex_concept, load_annex_catalog
+from pypemex.extract.pemex_annexes import (
+    ANNEX_RAW_COLUMNS,
+    extract_annexes,
+    find_tables,
+    normalize_text,
+    read_workbook,
+)
+from pypemex.normalize.pemex_annexes import (
+    classify_span,
+    document_rank,
+    normalize_annexes,
+    parse_span,
+)
+from pypemex.schema import ATTRIBUTION_PEMEX, validate_frame
+from pypemex.sources.edgar import RateLimiter
+from pypemex.sources.manifest import read_manifest, sha256_file
+from pypemex.sources.pemex_annexes import (
+    AnnexDownloadError,
+    fetch_annex,
+    fetch_page,
+    list_annexes,
+    parse_annex_links,
+    user_agent,
+)
+from xls_builder import build_xls
+
+FIXTURES = Path(__file__).parent / "fixtures"
+BOOK_4T25 = "Anexos 4T25D.xls"
+BOOK_3T26 = "Anexos 3T26.xls"
+XLS_TYPE = "application/vnd.ms-excel"
+
+PAGE = """
+<html><script>
+var RESULTS_ARRAY = new Array();
+RESULTS_ARRAY.push({type:'anexo_pdf', year:2026, quarter:3,url:'/ri/finanzas/Reporte de Resultados no Dictaminados/Anexos 3T26.pdf' });
+RESULTS_ARRAY.push({type:'anexo_xls', year:2026, quarter:3,url:'/ri/finanzas/Reporte de Resultados no Dictaminados/Anexos 3T26.xls' });
+RESULTS_ARRAY.push({type:'anexo_xls', year:2025, quarter:3,url:'/ri/finanzas/Reporte de Resultados no Dictaminados/Anexos_3T25.xls' });
+</script>
+<ul><li><a href="/ri/finanzas/Resultados anuales/Anexos 4T25D.xls" target="_blank">Tablas Anexas (XLS)</a></li>
+<li><a href="/ri/finanzas/Resultados anuales/Anexos 4T23_D.xlsx">Tablas Anexas (XLS)</a></li>
+<li><a href="/ri/finanzas/Resultados anuales/Anexos 4T22D.xls">Tablas Anexas (XLS)</a></li>
+<li><a href="/ri/finanzas/Resultados anuales/161231_tablas_e.xls">Tablas Anexas (XLS)</a></li>
+<li><a href="/ri/finanzas/Resultados anuales/Reporte_4T25D.pdf">Reporte</a></li></ul></html>
+"""
+
+
+# ---- helpers -----------------------------------------------------------------
+
+def _sample():
+    return json.loads((FIXTURES / "annexes_sample.json").read_text(encoding="utf-8"))
+
+
+def book_bytes(name, renumber=False):
+    """A workbook from the JSON spec. ``renumber`` shifts every sheet number and renames sheets."""
+    sheets = [(sheet, rows) for sheet, rows in _sample()[name]]
+    if renumber:
+        extra = ("Portada", [["PEMEX"], ["Nota", "esta hoja no existía antes"]])
+        sheets = [extra] + [(f"T{i}", rows) for i, (_, rows) in enumerate(reversed(sheets), 90)]
+    return build_xls(sheets)
+
+
+@pytest.fixture
+def books(tmp_path):
+    folder = tmp_path / "books"
+    folder.mkdir()
+    for name in (BOOK_4T25, BOOK_3T26):
+        (folder / name).write_bytes(book_bytes(name))
+    return folder
+
+
+@pytest.fixture
+def cells(books):
+    return extract_annexes([books / BOOK_4T25, books / BOOK_3T26])[0]
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """A test that reaches for the network fails instead of downloading."""
+    def refuse(self, *args, **kwargs):
+        raise AssertionError("network access attempted in an offline test")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+
+
+class FakeResponse:
+    def __init__(self, body=b"", headers=None):
+        self._body = body
+        self.headers = headers or {}
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+class FakeSite:
+    """Stands in for urlopen: serves the page and the annex files, records every request."""
+
+    def __init__(self, files, content_type=XLS_TYPE):
+        self.files = files  # url -> bytes
+        self.content_type = content_type
+        self.requests = []
+
+    def __call__(self, request, timeout=None):
+        self.requests.append((request.get_method(), request.full_url, request.get_header("User-agent")))
+        body = self.files.get(request.full_url)
+        if body is None:
+            raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
+        headers = {"Content-Type": self.content_type, "Content-Length": str(len(body)),
+                   "Last-Modified": "Mon, 27 Apr 2026 12:00:00 GMT"}
+        return FakeResponse(b"" if request.get_method() == "HEAD" else body, headers)
+
+
+@pytest.fixture
+def no_wait():
+    return RateLimiter(clock=lambda: 0.0, sleep=lambda s: None)
+
+
+URL_4T25 = "https://www.pemex.com/ri/finanzas/Resultados%20anuales/Anexos%204T25D.xls"
+
+
+def value(frame, concept, period, period_type, currency="MXN", document=None):
+    rows = frame[(frame["concept"] == concept) & (frame["period"] == period)
+                 & (frame["period_type"] == period_type) & (frame["currency"] == currency)]
+    if document:
+        rows = rows[rows["document"] == document]
+    return list(rows["value"])
+
+
+def billions(x):
+    """Control figures are in thousands of millions of pesos, rounded to 0.1."""
+    return round(x / 1000, 1)
+
+
+# ---- links are read from the page ---------------------------------------------
+
+def test_links_are_read_from_the_page_not_built_from_a_pattern():
+    links = {link.filename: link for link in parse_annex_links(PAGE)}
+    assert set(links) == {
+        "Anexos 3T26.xls", "Anexos_3T25.xls", "Anexos 4T25D.xls", "Anexos 4T23_D.xlsx",
+        "Anexos 4T22D.xls", "161231_tablas_e.xls",
+    }  # PDFs are not annexes
+    assert links["Anexos 4T25D.xls"].url == URL_4T25  # spaces percent-encoded
+    assert links["Anexos 4T25D.xls"].kind == "annual" and links["Anexos 4T25D.xls"].year == 2025
+    assert links["Anexos 3T26.xls"].kind == "quarterly"
+    assert (links["Anexos 3T26.xls"].year, links["Anexos 3T26.xls"].quarter) == (2026, 3)
+    assert links["Anexos 4T23_D.xlsx"].suffix == ".xlsx"
+    assert links["161231_tablas_e.xls"].year == 2016  # older naming pattern
+
+
+# ---- download: HEAD first, generic User-Agent, cache, manifest --------------------
+
+def test_user_agent_is_generic_and_has_no_email():
+    assert user_agent() == f"pypemex/{pm.__version__}"
+    assert "@" not in user_agent()
+
+
+def test_head_comes_before_get_and_the_agent_has_no_email(tmp_path, no_wait):
+    site = FakeSite({URL_4T25: book_bytes(BOOK_4T25)})
+    link = next(l for l in parse_annex_links(PAGE) if l.filename == BOOK_4T25)
+    path = fetch_annex(link, tmp_path, opener=site, limiter=no_wait)
+    assert [m for m, _, _ in site.requests] == ["HEAD", "GET"]
+    assert all(agent == user_agent() and "@" not in agent for _, _, agent in site.requests)
+    assert path.read_bytes() == book_bytes(BOOK_4T25)
+
+
+def test_manifest_records_url_date_sha256_and_version(tmp_path, no_wait):
+    site = FakeSite({URL_4T25: book_bytes(BOOK_4T25)})
+    link = next(l for l in parse_annex_links(PAGE) if l.filename == BOOK_4T25)
+    path = fetch_annex(link, tmp_path, opener=site, limiter=no_wait)
+    (entry,) = read_manifest(tmp_path / "manifest.jsonl")
+    assert entry.url == URL_4T25
+    assert entry.sha256 == sha256_file(path) == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert entry.download_date and entry.version == "Anexos 4T25D-2026-04-27"
+
+
+def test_cache_prevents_a_second_download_and_refresh_forces_one(tmp_path, no_wait):
+    site = FakeSite({URL_4T25: book_bytes(BOOK_4T25)})
+    link = next(l for l in parse_annex_links(PAGE) if l.filename == BOOK_4T25)
+    fetch_annex(link, tmp_path, opener=site, limiter=no_wait)
+    fetch_annex(link, tmp_path, opener=site, limiter=no_wait)
+    assert len(site.requests) == 2  # one HEAD + one GET, nothing more
+    fetch_annex(link, tmp_path, refresh=True, opener=site, limiter=no_wait)
+    assert len(site.requests) == 4
+    assert len(read_manifest(tmp_path / "manifest.jsonl")) == 2
+
+
+def test_every_request_goes_through_the_one_per_second_limiter(tmp_path):
+    waits = []
+
+    class Spy:
+        def wait(self):
+            waits.append(1)
+
+    site = FakeSite({URL_4T25: book_bytes(BOOK_4T25)})
+    link = next(l for l in parse_annex_links(PAGE) if l.filename == BOOK_4T25)
+    fetch_annex(link, tmp_path, opener=site, limiter=Spy())
+    assert waits == [1, 1]  # HEAD and GET
+
+
+def test_wrong_type_or_a_file_that_is_not_a_workbook_is_refused(tmp_path, no_wait):
+    link = next(l for l in parse_annex_links(PAGE) if l.filename == BOOK_4T25)
+    html_site = FakeSite({URL_4T25: b"<html>no</html>"}, content_type="text/html")
+    with pytest.raises(AnnexDownloadError, match="Content-Type"):
+        fetch_annex(link, tmp_path, opener=html_site, limiter=no_wait)
+    fake_site = FakeSite({URL_4T25: b"<html>not a workbook</html>"})
+    with pytest.raises(AnnexDownloadError, match="signature"):
+        fetch_annex(link, tmp_path, opener=fake_site, limiter=no_wait)
+    assert not list(tmp_path.rglob("*.xls"))
+
+
+def test_page_is_cached_and_listed(tmp_path, no_wait):
+    page_url = "https://www.pemex.com/ri/finanzas/Paginas/resultados.aspx"
+    site = FakeSite({page_url: PAGE.encode("utf-8")})
+    first = list_annexes(tmp_path, opener=site, limiter=no_wait)
+    second = list_annexes(tmp_path, opener=site, limiter=no_wait)
+    assert first == second and len(first) == 6
+    assert len(site.requests) == 1
+    assert fetch_page(tmp_path, opener=site, limiter=no_wait).exists()
+
+
+# ---- raw layer: every sheet, every cell ---------------------------------------------
+
+def test_every_sheet_and_every_cell_with_a_value_is_read(books):
+    cells, sheets = read_workbook(books / BOOK_4T25)
+    spec = _sample()[BOOK_4T25]
+    assert len(sheets) == len(spec) and sheets["read"].all()
+    expected = sum(1 for _, rows in spec for row in rows for v in row if v not in (None, ""))
+    assert len(cells) == expected == sheets["cells_with_value"].sum()
+    assert list(cells.columns) == list(ANNEX_RAW_COLUMNS)
+    assert set(cells["document"]) == {BOOK_4T25}
+
+
+def test_each_cell_keeps_book_sheet_row_column_and_the_raw_value(books):
+    cells, _ = read_workbook(books / BOOK_4T25)
+    debt = cells[(cells["sheet_name"] == "28") & (cells["row"] == 9) & (cells["column"] == 4)]
+    assert len(debt) == 1
+    row = debt.iloc[0]
+    assert (row["cell"], row["cell_type"], row["sheet_number"]) == ("D9", "number", 4)
+    assert float(row["raw_value"]) == pytest.approx(1531298.09)
+    label = cells[(cells["sheet_name"] == "28") & (cells["cell"] == "B9")].iloc[0]
+    assert label["cell_type"] == "text" and label["raw_value"] == "Deuda financiera total"
+
+
+def test_what_cannot_be_read_is_registered_with_its_reason(tmp_path):
+    xlsx = tmp_path / "Anexos 4T23_D.xlsx"
+    xlsx.write_bytes(b"PK\x03\x04 not really read")
+    broken = tmp_path / "Anexos broken.xls"
+    broken.write_bytes(b"this is not a workbook")
+    cells, sheets = extract_annexes([xlsx, broken])[:2]
+    assert cells.empty
+    reasons = dict(zip(sheets["document"], sheets["reason"]))
+    assert "openpyxl" in reasons["Anexos 4T23_D.xlsx"]
+    assert "could not open" in reasons["Anexos broken.xls"]
+    assert not sheets["read"].any()
+
+
+# ---- tables are found by content, never by sheet number ------------------------------
+
+def test_tables_are_found_by_title_with_sheet_range_and_title(cells):
+    tables = find_tables(cells)
+    debt = tables[(tables["document"] == BOOK_4T25) & (tables["title"] == "Deuda financiera consolidada total")]
+    assert len(debt) == 1
+    assert debt.iloc[0]["sheet_name"] == "28" and debt.iloc[0]["range"] == "A1:G14"
+
+
+def test_the_same_table_is_found_when_sheet_numbers_change(tmp_path):
+    plain, shifted = tmp_path / "plain.xls", tmp_path / "shifted.xls"
+    plain.write_bytes(book_bytes(BOOK_4T25))
+    shifted.write_bytes(book_bytes(BOOK_4T25, renumber=True))
+    a = find_tables(read_workbook(plain)[0]).set_index("title")
+    b = find_tables(read_workbook(shifted)[0]).set_index("title")
+    title = "Estados consolidados de flujo de efectivo"
+    assert a.loc[title, "sheet_number"] != b.loc[title, "sheet_number"]
+    assert a.loc[title, "range"] == b.loc[title, "range"]
+    for title in ("Deuda financiera consolidada total", "Estado de resultados consolidado"):
+        assert a.loc[title, "range"] == b.loc[title, "range"]
+
+
+def test_mapping_does_not_depend_on_sheet_numbers(tmp_path):
+    (tmp_path / "plain").mkdir()
+    (tmp_path / "shifted").mkdir()
+    plain, shifted = tmp_path / "plain" / BOOK_4T25, tmp_path / "shifted" / BOOK_4T25
+    plain.write_bytes(book_bytes(BOOK_4T25))
+    shifted.write_bytes(book_bytes(BOOK_4T25, renumber=True))
+    a = normalize_annexes(read_workbook(plain)[0], "all")
+    b = normalize_annexes(read_workbook(shifted)[0], "all")
+    keys = ["concept", "period", "period_type", "currency", "value", "original_label"]
+    pd.testing.assert_frame_equal(
+        a[keys].sort_values(keys).reset_index(drop=True), b[keys].sort_values(keys).reset_index(drop=True))
+    assert not (a["page_or_table"] == b["page_or_table"]).all()  # only the traceability differs
+
+
+# ---- periods ------------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "label, year, kind, expected",
+    [
+        ("Del 1 de enero al 31 de diciembre de", 2025, "flow", ("annual", "2025")),
+        ("Del 1 de octubre al 31 de diciembre de", 2025, "flow", ("quarter", "2025Q4")),
+        ("Del 1 de julio al 30 de septiembre de", 2026, "flow", ("quarter", "2026Q3")),
+        ("Del 1 de enero al 30 de septiembre de", 2026, "flow", ("cumulative", "2026-9M")),
+        ("Del 1 de enero al 30 de junio de", 2026, "flow", ("cumulative", "2026-6M")),
+        ("Del 1 de enero al 31 de marzo de", 2026, "flow", ("quarter", "2026Q1")),
+        ("Al 31 de diciembre de", 2025, "balance", ("instant", "2025")),
+        ("Al 30 de septiembre de", 2026, "balance", ("instant", "2026Q3")),
+        ("Al 30 de septiembre de", 2026, "flow", ("cumulative", "2026-9M")),   # cash flow, year to date
+        ("Al 31 de diciembre de", 2025, "flow", ("annual", "2025")),
+    ],
+)
+def test_period_type_follows_the_header_as_published(label, year, kind, expected):
+    result = classify_span(parse_span(label), year, kind)
+    assert result[:2] == expected
+
+
+def test_odd_durations_are_not_guessed():
+    assert classify_span(parse_span("Del 1 de febrero al 28 de febrero de"), 2025, "flow") is None
+    assert parse_span("Variación") is None
+
+
+def test_document_rank_orders_by_period_then_audited():
+    assert document_rank("Anexos 4T25D.xls") > document_rank("Anexo 4T25.xls") > document_rank("Anexos 3T25.xls")
+    assert document_rank("Anexos 1T26.xls") > document_rank("Anexos 4T25D.xls")
+    assert document_rank("Anexos 4T24_D.xls") == 2024 * 100 + 41
+
+
+# ---- unified format: control figures ---------------------------------------------------
+
+def test_frame_follows_the_unified_format(cells):
+    frame = normalize_annexes(cells, "all")
+    validate_frame(frame)
+    assert not frame["derived"].any()
+    assert (frame["attribution"] == ATTRIBUTION_PEMEX).all()
+    assert (frame["unit"] == "millions").all() and set(frame["currency"]) == {"MXN", "USD"}
+    assert {"quarter", "cumulative", "annual", "instant"} == set(frame["period_type"])
+    assert frame.attrs["unclassified_columns"] == 0
+
+
+def test_control_figures_debt_2025(cells):
+    frame = normalize_annexes(cells, "all")
+    (total,) = value(frame, "total_financial_debt", "2025", "instant", document=BOOK_4T25)
+    (short,) = value(frame, "short_term_debt", "2025", "instant", document=BOOK_4T25)
+    (long_,) = value(frame, "long_term_debt", "2025", "instant", document=BOOK_4T25)
+    assert (billions(total), billions(short)) == (1531.3, 345.2)
+    assert short + long_ == pytest.approx(total)
+    assert value(frame, "total_financial_debt", "2025", "instant", "USD", BOOK_4T25) == [pytest.approx(85229.791)]
+
+
+def test_control_figures_government_contributions(cells):
+    frame = normalize_annexes(cells, "all")
+    assert [billions(v) for v in value(frame, "federal_government_contributions", "2025", "annual")] == [395.3]
+    assert [billions(v) for v in value(frame, "federal_government_contributions", "2024", "annual")] == [156.5]
+
+
+def test_every_reported_concept_is_mapped_with_the_label_the_annex_prints(cells):
+    frame = normalize_annexes(cells, "all")
+    labels = dict(zip(frame["concept"], frame["original_label"]))
+    for concept in ANNEX_CONCEPTS:
+        assert concept.canonical_name in labels, concept.canonical_name
+    assert labels["federal_government_contributions"] == "Incremento a las aportaciones del Gobierno Federal"
+    assert labels["ebitda"].endswith("(EBITDA)") or labels["ebitda"].startswith("Ingresos antes de intereses")
+    assert (value(frame, "ebitda", "2025", "annual", document=BOOK_4T25)
+            == [pytest.approx(284103.964281)])
+
+
+def test_income_statement_rows_and_a_row_that_shares_a_name_with_another_table(cells):
+    frame = normalize_annexes(cells, "all")
+    assert value(frame, "domestic_sales", "2025", "annual") == [pytest.approx(987969.196)]
+    assert value(frame, "export_sales", "2025", "annual") == [pytest.approx(537845.526)]
+    assert value(frame, "services_income", "2025", "annual") == [pytest.approx(2700.973)]
+    assert value(frame, "direct_cost_of_sales", "2025", "annual") == [pytest.approx(1260520.966)]
+    assert value(frame, "distribution_costs", "2025", "annual") == [pytest.approx(15798.218)]
+    assert value(frame, "other_income", "2025Q4", "quarter") == [pytest.approx(7560.934)]
+
+
+def test_quarterly_annex_keeps_quarter_and_cumulative_as_published(cells):
+    frame = normalize_annexes(cells, "all")
+    both = frame[(frame["document"] == BOOK_3T26) & (frame["concept"] == "ebitda") & (frame["currency"] == "MXN")]
+    published = {(r.period, r.period_type): r.value for r in both.itertuples()}
+    assert published[("2026Q3", "quarter")] == pytest.approx(123822.861)
+    assert published[("2025Q3", "quarter")] == pytest.approx(58359.120)
+    assert published[("2026-9M", "cumulative")] == pytest.approx(385842.065)
+    flows = frame[(frame["document"] == BOOK_3T26) & (frame["concept"] == "federal_government_contributions")
+                  & (frame["currency"] == "MXN")]
+    assert set(flows["period_type"]) == {"cumulative"}  # the cash-flow table says "Al 30 de septiembre"
+    assert sorted(flows["date"].dt.strftime("%Y-%m-%d")) == ["2025-09-30", "2026-09-30"]
+
+
+def test_segments_are_mapped_per_segment(cells):
+    frame = normalize_annexes(cells, "all")
+    assert value(frame, "segment_sales|exploration_and_production", "2025", "annual") == [pytest.approx(334876.904)]
+    assert value(frame, "segment_sales|total", "2025", "annual") == [pytest.approx(1528515.726)]
+    assert value(frame, "segment_operating_income|industrial_transformation", "2024", "annual") == [
+        pytest.approx(-280117.794)]
+    assert value(frame, "segment_sales|deer_park", "2025", "annual") == [pytest.approx(168028.304)]
+
+
+def test_version_policies(cells):
+    everything = normalize_annexes(cells, "all")
+    latest = normalize_annexes(cells, "latest")
+    debt_all = value(everything, "total_financial_debt", "2025", "instant")
+    debt_latest = latest[(latest["concept"] == "total_financial_debt") & (latest["period"] == "2025")
+                         & (latest["currency"] == "MXN")]
+    assert len(debt_all) == 2          # 4T25D and 3T26 (as comparative) both carry it
+    assert list(debt_latest["document"]) == [BOOK_3T26]  # the most recently published annex wins
+    assert len(latest) < len(everything)
+    keys = ["concept", "period_type", "period", "date", "currency", "unit"]
+    assert not latest.duplicated(subset=keys).any()
+    with pytest.raises(ValueError, match="version_policy"):
+        normalize_annexes(cells, "newest")
+
+
+def test_versions_come_from_the_manifest_when_given(cells):
+    frame = normalize_annexes(cells, "all", {BOOK_4T25: "Anexos 4T25D-2026-04-27"})
+    assert set(frame[frame["document"] == BOOK_4T25]["version"]) == {"Anexos 4T25D-2026-04-27"}
+    assert set(frame[frame["document"] == BOOK_3T26]["version"]) == {"Anexos 3T26"}
+
+
+# ---- coverage ----------------------------------------------------------------------------
+
+def test_coverage_counts_sheets_tables_mapped_and_unmapped(books, tmp_path):
+    xlsx = books / "Anexos 4T23_D.xlsx"
+    xlsx.write_bytes(b"PK\x03\x04")
+    cells, sheets, tables = extract_annexes([books / BOOK_4T25, books / BOOK_3T26, xlsx])
+    from pypemex.validate.coverage import annexes_coverage
+
+    report = annexes_coverage(sheets, tables, normalize_annexes(cells, "all")).set_index("document")
+    row = report.loc[BOOK_4T25]
+    assert (row["sheets_total"], row["sheets_read"], row["tables_detected"]) == (7, 7, 7)
+    assert row["tables_mapped"] == 5 and row["tables_unmapped"] == 2
+    assert "Principales estadísticas de producción" in row["unmapped_titles"]
+    assert report.loc[BOOK_3T26, "tables_mapped"] == 3 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
+    book = report.loc["Anexos 4T23_D.xlsx"]
+    assert (book["sheets_read"], book["tables_detected"]) == (0, 0)
+    assert "openpyxl" in book["unreadable_reason"]
+    assert (report["tables_mapped"] + report["tables_unmapped"] == report["tables_detected"]).all()
+
+
+# ---- catalog --------------------------------------------------------------------------------
+
+def test_annex_catalog_uses_english_names_and_keeps_the_inventory_name():
+    catalog = load_annex_catalog()
+    assert len(catalog) == len(ANNEX_CONCEPTS) == 15
+    names = [c.canonical_name for c in ANNEX_CONCEPTS]
+    assert len(names) == len(set(names))
+    assert all(n.isascii() and n == n.lower() and " " not in n for n in names)
+    assert get_annex_concept("federal_government_contributions").inventory_name == "AportacionesGF"
+    assert get_annex_concept("ebitda").note.startswith("the EBITDA reported by Pemex")
+    with pytest.raises(KeyError):
+        get_annex_concept("nope")
+
+
+def test_normalize_text_removes_accents_case_and_footnote_marks():
+    assert normalize_text("  Información  por Segmentos (1) ") == "informacion por segmentos"
+
+
+# ---- public API: no setup, from the cache -----------------------------------------------------
+
+@pytest.fixture
+def cache(tmp_path):
+    """A cache that already holds the page and two annexes, as after a first download."""
+    folder = tmp_path / "cache" / "pemex_annexes"
+    folder.mkdir(parents=True)
+    (folder / "resultados_page.html").write_text(PAGE, encoding="utf-8")
+    (folder / BOOK_4T25).write_bytes(book_bytes(BOOK_4T25))
+    (folder / BOOK_3T26).write_bytes(book_bytes(BOOK_3T26))
+    return tmp_path / "cache"
+
+
+def test_pemex_annexes_is_available_with_no_setup():
+    table = pm.sources().set_index("key")
+    assert table.loc["pemex_annexes", "status"] == "available"
+    assert bool(table.loc["pemex_annexes", "requires_setup"]) is False
+
+
+def test_financials_from_the_annexes_asks_nothing(monkeypatch, cache):
+    monkeypatch.setattr(sys, "stdin", None)  # nobody to ask
+    monkeypatch.setattr("builtins.input", lambda *a: pytest.fail("a question was asked"))
+    frame = pm.financials(sources=["pemex_annexes"], cache_dir=cache,
+                          annexes=[BOOK_4T25, BOOK_3T26], from_year=2025, to_year=2025)
+    validate_frame(frame)
+    assert set(frame["document"]) <= {BOOK_4T25, BOOK_3T26}
+    assert (frame["date"].dt.year == 2025).all()
+    assert [billions(v) for v in value(frame, "total_financial_debt", "2025", "instant")] == [1531.3]
+
+
+def test_default_sources_combine_the_sec_and_the_annexes(cache, companyfacts_path):
+    from pypemex.sources.edgar import companyfacts_path as cached_json
+
+    target = cached_json(cache)
+    target.parent.mkdir(parents=True)
+    target.write_bytes(companyfacts_path.read_bytes())
+    both = pm.financials(name="Test Organization", email="someone-unique-7431" + "@" + "example.org",
+                         cache_dir=cache, annexes=[BOOK_4T25])
+    validate_frame(both)
+    assert {"SEC EDGAR XBRL companyfacts (CIK 932782)", "Pemex annexes (pemex.com, Excel)"} == set(both["source"])
+
+
+def test_declining_the_sec_still_returns_the_annexes(monkeypatch, cache, capsys):
+    class Terminal:
+        def isatty(self):
+            return True
+
+    answers = iter(["N"])
+    monkeypatch.setattr(sys, "stdin", Terminal())
+    monkeypatch.setattr("builtins.input", lambda *a: next(answers))
+    frame = pm.financials(cache_dir=cache, annexes=[BOOK_4T25])
+    assert set(frame["source"]) == {"Pemex annexes (pemex.com, Excel)"}
+    assert "coming in later versions" not in capsys.readouterr().out
+
+
+def test_unknown_annex_name_is_an_error(cache):
+    with pytest.raises(ValueError, match="not listed"):
+        pm.financials(sources=["pemex_annexes"], cache_dir=cache, annexes=["Anexos 9T99.xls"])
+
+
+def test_raw_cells_tables_and_coverage_functions(cache):
+    raw = pm.pemex_annexes_raw_cells(annexes=[BOOK_4T25], cache_dir=cache)
+    assert list(raw.columns) == list(ANNEX_RAW_COLUMNS) and not raw.empty
+    tables = pm.pemex_annexes_tables(annexes=[BOOK_4T25], cache_dir=cache)
+    assert "Deuda financiera consolidada total" in set(tables["title"])
+    report = pm.pemex_annexes_coverage_report(annexes=[BOOK_4T25], cache_dir=cache)
+    assert report.iloc[0]["sheets_read"] == 7
+
+
+# ---- real download (only with PYPEMEX_RUN_NETWORK=1) ------------------------------------------------
+
+@pytest.fixture
+def real_network(monkeypatch):
+    monkeypatch.undo()  # undo the offline guard of this module
+
+
+@pytest.mark.network
+def test_real_download_reproduces_control_figures(tmp_path, real_network):
+    names = ["Anexos 4T25D.xls", "Anexos 4T24_D.xls", "Anexos 4T22D.xls", "Anexos 4T21D.xls", "Anexos 4T20_D.xls"]
+    frame = pm.financials(sources=["pemex_annexes"], cache_dir=tmp_path, annexes=names)
+    assert [billions(v) for v in value(frame, "total_financial_debt", "2025", "instant")] == [1531.3]
+    assert [billions(v) for v in value(frame, "short_term_debt", "2025", "instant")] == [345.2]
+    contributions = {y: [billions(v) for v in value(frame, "federal_government_contributions", str(y), "annual")]
+                     for y in range(2019, 2026)}
+    assert contributions == {2019: [122.1], 2020: [46.3], 2021: [316.4], 2022: [188.3],
+                             2023: [166.6], 2024: [156.5], 2025: [395.3]}
+    manifest = read_manifest(tmp_path / "manifest.jsonl")
+    assert all(len(e.sha256) == 64 for e in manifest)
