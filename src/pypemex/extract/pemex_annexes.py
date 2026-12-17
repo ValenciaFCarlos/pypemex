@@ -88,35 +88,44 @@ def _sheet_row(document, number, name, visibility, nrows, ncols, cells, read, re
     }
 
 
+def _unreadable(document: str, reason: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    return _frame([], ANNEX_RAW_COLUMN_DTYPES), _frame(
+        [_sheet_row(document, None, None, None, None, None, 0, False, reason)],
+        ANNEX_SHEET_COLUMN_DTYPES,
+    )
+
+
 def read_workbook(path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Read EVERY sheet of a workbook: ``(cells, sheets)``.
 
-    ``cells`` has one row per cell with a value (book, sheet name and number,
-    row, column, raw value). ``sheets`` has one row per sheet with what was
-    read, or the reason it could not be. A workbook that cannot be opened gives
-    no cells and a single ``sheets`` row with the reason.
+    The reader is chosen by extension: ``.xls`` with xlrd, ``.xlsx`` with
+    openpyxl. ``cells`` has one row per cell with a value (book, sheet name and
+    number, row, column, raw value). ``sheets`` has one row per sheet with what
+    was read, or the reason it could not be. A workbook that cannot be opened
+    gives no cells and a single ``sheets`` row with the reason.
     """
+    path = Path(path)
+    if path.suffix.lower() == ".xlsx":
+        return _read_xlsx(path)
+    return _read_xls(path)
+
+
+def _cell_row(document, number, name, r, c, cell_type, raw) -> dict:
+    return {
+        "document": document, "sheet_number": number, "sheet_name": name,
+        "row": r, "column": c, "cell": cell_name(r, c),
+        "cell_type": cell_type, "raw_value": raw,
+    }
+
+
+def _read_xls(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     import xlrd
 
-    path = Path(path)
     document = path.name
-    if path.suffix.lower() == ".xlsx":
-        reason = (
-            "xlsx is not supported: reading it needs openpyxl, which is not an approved "
-            "dependency; the workbook is registered but its cells are not read"
-        )
-        return _frame([], ANNEX_RAW_COLUMN_DTYPES), _frame(
-            [_sheet_row(document, None, None, None, None, None, 0, False, reason)],
-            ANNEX_SHEET_COLUMN_DTYPES,
-        )
     try:
         book = xlrd.open_workbook(str(path))
     except Exception as error:  # xlrd raises XLRDError, struct.error, OSError...
-        return _frame([], ANNEX_RAW_COLUMN_DTYPES), _frame(
-            [_sheet_row(document, None, None, None, None, None, 0, False,
-                        f"could not open the workbook: {type(error).__name__}: {error}")],
-            ANNEX_SHEET_COLUMN_DTYPES,
-        )
+        return _unreadable(document, f"could not open the workbook: {type(error).__name__}: {error}")
 
     cells: list[dict] = []
     sheets: list[dict] = []
@@ -139,11 +148,8 @@ def read_workbook(path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame]:
                         raw = str(bool(value))
                     else:
                         raw = repr(float(value))
-                    cells.append({
-                        "document": document, "sheet_number": number, "sheet_name": sheet.name,
-                        "row": r + 1, "column": c + 1, "cell": cell_name(r + 1, c + 1),
-                        "cell_type": _CELL_TYPES[ctype], "raw_value": raw,
-                    })
+                    cells.append(_cell_row(document, number, sheet.name, r + 1, c + 1,
+                                           _CELL_TYPES[ctype], raw))
                     count += 1
             sheets.append(_sheet_row(document, number, sheet.name, sheet.visibility,
                                      sheet.nrows, sheet.ncols, count, True, ""))
@@ -151,6 +157,60 @@ def read_workbook(path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame]:
             sheets.append(_sheet_row(document, number, sheet.name, sheet.visibility,
                                      sheet.nrows, sheet.ncols, count, False,
                                      f"{type(error).__name__}: {error}"))
+    return _frame(cells, ANNEX_RAW_COLUMN_DTYPES), _frame(sheets, ANNEX_SHEET_COLUMN_DTYPES)
+
+
+_XLSX_VISIBILITY = {"visible": 0, "hidden": 1, "veryHidden": 2}
+
+
+def _read_xlsx(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Same output as ``_read_xls``; cached values of formulas are read, not the formulas."""
+    import datetime
+
+    import openpyxl
+    from openpyxl.utils.datetime import to_excel
+
+    document = path.name
+    try:
+        book = openpyxl.load_workbook(str(path), data_only=True)
+    except Exception as error:  # BadZipFile, InvalidFileException, OSError...
+        return _unreadable(document, f"could not open the workbook: {type(error).__name__}: {error}")
+
+    cells: list[dict] = []
+    sheets: list[dict] = []
+    try:
+        for number, sheet in enumerate(book.worksheets, start=1):
+            count = 0
+            visibility = _XLSX_VISIBILITY.get(sheet.sheet_state, 0)
+            try:
+                for row in sheet.iter_rows():
+                    for cell in row:
+                        value = cell.value
+                        if value is None:
+                            continue
+                        if cell.data_type == "e":
+                            ctype, raw = "error", str(value)
+                        elif isinstance(value, bool):
+                            ctype, raw = "boolean", str(value)
+                        elif isinstance(value, (int, float)):
+                            ctype, raw = "number", repr(float(value))
+                        elif isinstance(value, (datetime.datetime, datetime.date, datetime.time)):
+                            ctype, raw = "date", repr(float(to_excel(value)))
+                        else:
+                            ctype, raw = "text", str(value)
+                            if raw == "":
+                                continue
+                        cells.append(_cell_row(document, number, sheet.title,
+                                               cell.row, cell.column, ctype, raw))
+                        count += 1
+                sheets.append(_sheet_row(document, number, sheet.title, visibility,
+                                         sheet.max_row, sheet.max_column, count, True, ""))
+            except Exception as error:
+                sheets.append(_sheet_row(document, number, sheet.title, visibility,
+                                         sheet.max_row, sheet.max_column, count, False,
+                                         f"{type(error).__name__}: {error}"))
+    finally:
+        book.close()
     return _frame(cells, ANNEX_RAW_COLUMN_DTYPES), _frame(sheets, ANNEX_SHEET_COLUMN_DTYPES)
 
 

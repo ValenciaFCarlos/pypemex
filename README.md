@@ -2,7 +2,34 @@
 
 Open-source Python library that extracts the public financial, operating and fiscal data of Pemex into one unified, traceable format.
 
-> **Status: alpha (0.0.1).** Two adapters work end to end (download, raw layer, unified format, validation): SEC EDGAR (XBRL `companyfacts` of Pemex, CIK 932782) and the Pemex quarterly and annual annexes (Excel, pemex.com). Other sources are not built yet. The interface will change.
+> **Status: alpha (0.1 in preparation).** Two adapters work end to end (download, raw layer, unified format, validation): SEC EDGAR (XBRL `companyfacts` of Pemex, CIK 932782) and the Pemex quarterly and annual annexes (Excel, pemex.com). Other sources are not built yet. The interface will change.
+
+## Quick start
+
+Requires Python 3.11 or newer.
+
+```bash
+pip install pypemex
+```
+
+```python
+import pypemex as pm
+
+pm.sources()                 # every source, its status, and whether it needs setup
+df = pm.financials()         # Pemex annexes from pemex.com: no account, no setup, no questions
+print(df.head())
+```
+
+`pm.financials()` downloads the Pemex quarterly and annual annexes once (kept in a local cache) and returns them in one long, traceable table.
+
+The SEC (EDGAR) source is **optional** and needs a name and an email, because the SEC asks every program to say who is asking. Without them, `pm.financials()` skips the SEC with a warning and returns the annexes:
+
+```python
+df = pm.financials(sources=["sec", "pemex_annexes"], name="Your Name", email="<your email>")
+# or set the PYPEMEX_NAME and PYPEMEX_EMAIL environment variables
+```
+
+Pemex data: **Información proporcionada por PEMEX / Information provided by PEMEX**. pypemex is **not official** and not affiliated with Petróleos Mexicanos; it redistributes no data. Licensed under MIT.
 
 ## Disclaimer
 
@@ -48,7 +75,7 @@ print(pm.edgar_coverage_report())              # raw facts, mapped facts, concep
 Importing pypemex prints and asks nothing. The SEC is optional, per call:
 
 - **In a terminal**, the first time you ask for the SEC, pypemex explains what the SEC is and why it asks who you are, then asks `Include data from the SEC? [y/N]`. On `y` it asks for `<your name or organization>` and `<an email where the SEC could reach you>`, separately. On `N` (and with no other source available yet) you get an empty table and the message "Other sources are coming in later versions".
-- **In automated processes** nothing is asked: pass `name=` and `email=`, or set the `PYPEMEX_NAME` and `PYPEMEX_EMAIL` environment variables. If they are missing you get a clear error. Only the basic format of the email is checked.
+- **In automated processes** nothing is asked. With the default `pm.financials()` and no identity, the SEC is skipped with a warning and the annexes are still returned; with `sources=["sec"]` and no identity you get an error. To include the SEC: pass `name=` and `email=`, or set the `PYPEMEX_NAME` and `PYPEMEX_EMAIL` environment variables. Only the basic format of the email is checked.
 - **Privacy:** no account or password is needed. pypemex does not save, log or send the name or the email anywhere except the `User-Agent` header (`<name> <email>`) of its request to the SEC. They live in memory for the session. No telemetry, no server, no client id.
 
 How it works:
@@ -77,7 +104,7 @@ print(pm.pemex_annexes_coverage_report())       # sheets read, tables mapped / n
 - The annexes are the Excel files of the quarterly and annual reports on [pemex.com](https://www.pemex.com/ri/finanzas/Paginas/resultados.aspx). Their names are not uniform, so pypemex **reads the links from the page**. Default: audited annual annexes from 2019 and quarterly ones from 2025; choose with `annexes=["Anexos 4T25D.xls", ...]`.
 - Polite download: `User-Agent` `pypemex/<version>` (no name, no email), at most 1 request per second, a `HEAD` before every `GET`, cache and `manifest.jsonl` (url, date, SHA256, version) as with the SEC.
 - Tables are found **by title, never by sheet number**. Values stay as published (MXN or USD millions); `period_type` is as the annex prints it (`quarter`, `cumulative`, `annual`, `instant`). Concepts: EBITDA as reported, sales, costs, impairment, other income and expenses, government contributions, loans and principal payments, financial debt (total, short and long term) and segment sales and operating income.
-- **Known gap:** `.xlsx` annexes (only `Anexos 4T23_D.xlsx`) are downloaded and registered but not read; that needs `openpyxl`, which is not a dependency yet. The coverage report says so.
+- `.xls` files are read with xlrd and `.xlsx` files (`Anexos 4T23_D.xlsx`) with openpyxl. Comparison of 4T23_D with its neighbours: [docs/annex_4T23_comparison.md](docs/annex_4T23_comparison.md).
 - Guide: [docs/phase3_guide.md](docs/phase3_guide.md).
 
 ## Install (development)

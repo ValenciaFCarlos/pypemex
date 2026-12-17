@@ -71,9 +71,39 @@ def _clean(value: str | None) -> str:
     return (value or "").strip()
 
 
+def _is_windows_nul(stdin) -> bool:
+    """On Windows the NUL device reports isatty() as True; a real console accepts GetConsoleMode."""
+    if sys.platform != "win32" or stdin is not sys.__stdin__:
+        return False
+    try:
+        import ctypes
+        import msvcrt
+
+        handle = msvcrt.get_osfhandle(stdin.fileno())
+        return not ctypes.windll.kernel32.GetConsoleMode(handle, ctypes.byref(ctypes.c_uint32()))
+    except Exception:
+        return False
+
+
 def _interactive() -> bool:
     stdin = sys.stdin
-    return stdin is not None and hasattr(stdin, "isatty") and stdin.isatty()
+    if stdin is None or not hasattr(stdin, "isatty") or not stdin.isatty():
+        return False
+    return not _is_windows_nul(stdin)
+
+
+def has_sec_identity_input(name: str | None = None, email: str | None = None) -> bool:
+    """True if any identity data is at hand: arguments, environment or this session's memory."""
+    return bool(
+        _clean(name) or _clean(email)
+        or _clean(os.environ.get(NAME_ENV)) or _clean(os.environ.get(EMAIL_ENV))
+        or _session["identity"] is not None
+    )
+
+
+def can_ask_user() -> bool:
+    """True when pypemex may ask questions: the process is attached to a terminal."""
+    return _interactive()
 
 
 def _ask(prompt: str, valid) -> str:

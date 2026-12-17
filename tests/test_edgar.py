@@ -293,7 +293,7 @@ def test_downloads_go_through_the_limiter(tmp_path, opener):
 # ---- real download (only with PYPEMEX_RUN_NETWORK=1) -----------------------------
 
 @pytest.mark.network
-def test_real_download_reproduces_control_figures(tmp_path):
+def test_real_download_reproduces_control_figures(tmp_path, real_identity):
     frame = pm.financials(sources=["sec"], cache_dir=tmp_path)  # name and email from PYPEMEX_NAME and PYPEMEX_EMAIL
     assert list(_value(frame, "equity", "2019", "instant")["value"]) == [EQUITY_2019_LATEST]
     assert list(_value(frame, "equity", "2024", "instant")["value"]) == [EQUITY_2024]

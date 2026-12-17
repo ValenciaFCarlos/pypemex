@@ -7,17 +7,19 @@ name = "pypemex"
 version = "0.0.1"
 description = "Open-source Python library that extracts public Pemex data into one unified format. Not official."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Valencia F. Carlos" }]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Intended Audience :: Developers",
     "Topic :: Scientific/Engineering :: Information Analysis",
 ]
-dependencies = ["pandas", "xlrd"]
+dependencies = ["pandas", "xlrd", "openpyxl"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

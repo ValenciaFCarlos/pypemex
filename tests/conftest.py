@@ -4,6 +4,17 @@ from pathlib import Path
 import pytest
 
 FIXTURES = Path(__file__).parent / "fixtures"
+# Identity given by the user for real-network runs, captured before tests clear the environment.
+REAL_IDENTITY = {k: os.environ.get(k) for k in ("PYPEMEX_NAME", "PYPEMEX_EMAIL")}
+
+
+@pytest.fixture
+def real_identity(monkeypatch):
+    """For network tests: restore the identity from the real environment, or skip."""
+    if not all(REAL_IDENTITY.values()):
+        pytest.skip("set PYPEMEX_NAME and PYPEMEX_EMAIL to run the SEC network test")
+    for key, value in REAL_IDENTITY.items():
+        monkeypatch.setenv(key, value)
 
 
 def pytest_collection_modifyitems(config, items):

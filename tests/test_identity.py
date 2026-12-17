@@ -185,3 +185,38 @@ def test_no_email_address_in_any_repository_file():
             if pattern.search(text):
                 hits.append(str(path.relative_to(REPO)))
     assert hits == []
+
+
+# ---- default financials(): the SEC is optional when nobody can be asked ------------------
+
+def _stub_annexes(monkeypatch):
+    """Replace the annex download so these tests need no cache and no network."""
+    import pypemex.api as api
+    from pypemex.schema import make_frame
+
+    monkeypatch.setattr(api, "_annexes_financials", lambda *a, **k: make_frame())
+    return api
+
+
+def test_default_without_identity_non_interactive_skips_the_sec_with_a_warning(monkeypatch, tmp_path):
+    api = _stub_annexes(monkeypatch)
+    monkeypatch.setattr(sys, "stdin", FakeTerminal([], interactive=False))
+    monkeypatch.setattr(api, "edgar_raw_facts", lambda *a, **k: pytest.fail("the SEC was contacted"))
+    with pytest.warns(UserWarning, match="SEC skipped"):
+        frame = pm.financials(cache_dir=tmp_path)
+    validate_frame(frame)
+
+
+def test_explicit_sec_without_identity_non_interactive_is_still_an_error(monkeypatch, tmp_path):
+    _stub_annexes(monkeypatch)
+    monkeypatch.setattr(sys, "stdin", FakeTerminal([], interactive=False))
+    with pytest.raises(IdentityError, match="PYPEMEX_NAME"):
+        pm.financials(sources=["sec", "pemex_annexes"], cache_dir=tmp_path)
+
+
+def test_default_interactive_still_asks_the_question(monkeypatch, tmp_path, capsys, recwarn):
+    _stub_annexes(monkeypatch)
+    monkeypatch.setattr(sys, "stdin", FakeTerminal(["N"]))
+    pm.financials(cache_dir=tmp_path)
+    assert "Include data from the SEC? [y/N]" in capsys.readouterr().out
+    assert not [w for w in recwarn if "SEC skipped" in str(w.message)]

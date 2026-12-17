@@ -1,13 +1,19 @@
 """High-level public functions."""
 from __future__ import annotations
 
+import warnings
 from pathlib import Path
 
 import pandas as pd
 
 from pypemex.extract.edgar import extract_facts
 from pypemex.extract.pemex_annexes import extract_annexes
-from pypemex.identity import OTHER_SOURCES_MESSAGE, sec_identity
+from pypemex.identity import (
+    OTHER_SOURCES_MESSAGE,
+    can_ask_user,
+    has_sec_identity_input,
+    sec_identity,
+)
 from pypemex.normalize.edgar import normalize_facts
 from pypemex.normalize.pemex_annexes import normalize_annexes
 from pypemex.schema import make_frame
@@ -151,7 +157,11 @@ def financials(
     ``["sec", "pemex_annexes"]``; default is every available source. The Pemex
     annexes need no setup. The SEC is optional: in a terminal the first use asks
     "Include data from the SEC? [y/N]"; if the answer is no, the other chosen
-    sources are still returned (if there are none, an empty table).
+    sources are still returned (if there are none, an empty table). With the
+    default ``sources=None`` in a non-interactive process with no identity
+    (no ``name``/``email`` and no environment variables), the SEC is skipped
+    with a ``UserWarning`` and the other sources are returned; asking for
+    ``"sec"`` explicitly without identity is still an error.
 
     ``from_year`` / ``to_year`` keep rows whose ``date`` falls in those years
     (both included). ``version_policy``: ``"latest"`` (default) keeps the
@@ -162,6 +172,16 @@ def financials(
     annex workbooks, by file name.
     """
     chosen = _check_sources(sources)
+    if (sources is None and "sec" in chosen
+            and not has_sec_identity_input(name, email) and not can_ask_user()):
+        warnings.warn(
+            "SEC skipped: no identity is available and this is not an interactive session. "
+            "Pass name= and email=, or set PYPEMEX_NAME and PYPEMEX_EMAIL, to include it; "
+            "or ask for sources=['sec'] explicitly to get an error instead.",
+            UserWarning,
+            stacklevel=2,
+        )
+        chosen.remove("sec")
     parts = []
     if "sec" in chosen:
         identity = sec_identity(name, email)

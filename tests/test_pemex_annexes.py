@@ -269,9 +269,37 @@ def test_what_cannot_be_read_is_registered_with_its_reason(tmp_path):
     cells, sheets = extract_annexes([xlsx, broken])[:2]
     assert cells.empty
     reasons = dict(zip(sheets["document"], sheets["reason"]))
-    assert "openpyxl" in reasons["Anexos 4T23_D.xlsx"]
+    assert "could not open" in reasons["Anexos 4T23_D.xlsx"]
     assert "could not open" in reasons["Anexos broken.xls"]
     assert not sheets["read"].any()
+
+
+def test_xlsx_is_read_with_openpyxl_and_matches_the_xls_reader(books, tmp_path):
+    """The same sheets saved as .xlsx give the same cells as the .xls reader."""
+    import openpyxl
+
+    xlsx = tmp_path / "Anexos 4T25D.xlsx"
+    workbook = openpyxl.Workbook()
+    workbook.remove(workbook.active)
+    for name, rows in _sample()[BOOK_4T25]:
+        sheet = workbook.create_sheet(name)
+        for r, row in enumerate(rows, start=1):
+            for c, cell in enumerate(row, start=1):
+                if cell not in (None, ""):
+                    sheet.cell(row=r, column=c, value=cell)
+    workbook.create_sheet("Hidden").sheet_state = "hidden"
+    workbook.save(xlsx)
+
+    from_xls, sheets_xls = read_workbook(books / BOOK_4T25)
+    from_xlsx, sheets_xlsx = read_workbook(xlsx)
+    columns = ["sheet_number", "sheet_name", "row", "column", "cell", "cell_type"]
+    assert from_xlsx[columns].reset_index(drop=True).equals(from_xls[columns].reset_index(drop=True))
+    numbers = from_xls["cell_type"] == "number"
+    assert (from_xlsx["raw_value"][~numbers].values == from_xls["raw_value"][~numbers].values).all()
+    assert from_xlsx["raw_value"][numbers].astype(float).tolist() == pytest.approx(
+        from_xls["raw_value"][numbers].astype(float).tolist(), rel=1e-12)
+    assert sheets_xlsx["read"].all() and len(sheets_xlsx) == len(sheets_xls) + 1
+    assert sheets_xlsx.iloc[-1]["visibility"] == 1 and sheets_xlsx.iloc[-1]["cells_with_value"] == 0
 
 
 # ---- tables are found by content, never by sheet number ------------------------------
@@ -451,7 +479,7 @@ def test_coverage_counts_sheets_tables_mapped_and_unmapped(books, tmp_path):
     assert report.loc[BOOK_3T26, "tables_mapped"] == 3 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
     book = report.loc["Anexos 4T23_D.xlsx"]
     assert (book["sheets_read"], book["tables_detected"]) == (0, 0)
-    assert "openpyxl" in book["unreadable_reason"]
+    assert "could not open" in book["unreadable_reason"]
     assert (report["tables_mapped"] + report["tables_unmapped"] == report["tables_detected"]).all()
 
 
