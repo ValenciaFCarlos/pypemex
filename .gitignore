@@ -1,0 +1,29 @@
+# Virtual environment and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Downloaded data (users download from the official sources; we do not redistribute)
+data/
+downloads/
+raw_data/
+*.pdf
+*.xlsx
+*.xls
+
+# Secrets and credentials
+.env
+.env.*
+*token*
+*credential*
+*secret*
+*.pem
+*.key
+
+# Local-only working folders (contain the owner's personal email)
+fase0/
+insumos/
