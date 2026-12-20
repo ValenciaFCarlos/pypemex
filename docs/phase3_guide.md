@@ -33,7 +33,7 @@ The audited annual annexes from 2019 and the quarterly annexes from 2025 (the co
 ## Known limits
 
 - **`.xlsx` is read** (`Anexos 4T23_D.xlsx`) with openpyxl, cached values of formulas. Its figures were compared with 4T22D and 4T24_D: see [annex_4T23_comparison.md](annex_4T23_comparison.md).
-- Only the concepts of the catalog are mapped (30 concepts, 98 of 479 tables); every other table stays in the raw layer: see [unmapped_annex_tables.md](unmapped_annex_tables.md). Values that differ between annexes: [known_differences.md](known_differences.md).
+- Only the concepts of the catalog are mapped (41 concepts, 132 of 479 tables); every other table stays in the raw layer: see [unmapped_annex_tables.md](unmapped_annex_tables.md). Values that differ between annexes: [known_differences.md](known_differences.md).
 - Pemex terms ask for attribution; every row carries it in `attribution`. The data is not redistributed by the library.
 
 ## Tests

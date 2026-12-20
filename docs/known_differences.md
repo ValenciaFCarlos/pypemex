@@ -74,3 +74,40 @@ Not value differences, but they matter when reading a series:
 - **Net result** (`net_result`) is the whole-group result, "Rendimiento (pérdida) neta del ejercicio", before the split into controlling and non-controlling.
 - **Total equity** (`total_equity`) includes the non-controlling interest, as the annex prints it.
 - The concepts in this catalog are not asserted to be equal to the SEC EDGAR concepts of similar names (`equity`, `current_assets`...): scope and period can differ, and no cross-source comparison was made.
+
+## 3. Found while adding the F6 concepts
+
+Same method and the same caveat: the cause is not verified. MXN millions, annual (`mark_to_market` and `notional` are closing balances).
+
+### 2019 in 4T19D vs 4T20_D (one reclassification-like gap of 4,751.90)
+
+| Concept | 4T19D | 4T20_D | Difference |
+|---|---:|---:|---:|
+| `interest_income` | 24,483.71 | 29,235.60 | 4,751.90 |
+| `derivative_instruments_result` | -18,512.03 | -23,263.92 | -4,751.89 |
+| `derivatives_cost` | -34,743.46 | -39,495.36 | -4,751.90 |
+| `net_finance_income_cost` | -108,377.63 | -103,625.74 | 4,751.90 |
+
+`interest_expense` is the same in both (-132,861.27). The gap moves the same amount between the interest-income line and the derivatives lines; it is not the 65,799.06 gap of section 2.
+
+### 2021 in 4T21D vs 4T22D (derivatives)
+
+| Concept | 4T21D | 4T22D | Difference |
+|---|---:|---:|---:|
+| `debt_derivatives_mark_to_market` | -704.87 | -701.30 | 3.57 |
+| `debt_derivatives_notional_amount` | 629,254.96 | 641,595.37 | 12,340.41 |
+
+### 2025 in the unaudited Anexo 4T25.xls vs the audited 4T25D
+
+| Concept | Anexo 4T25.xls | Anexos 4T25D.xls | Difference |
+|---|---:|---:|---:|
+| `interest_income` | 22,536.99 | 11,918.62 | -10,618.37 |
+| `interest_expense` | -150,166.94 | -149,980.63 | 186.32 |
+| `net_finance_income_cost` | -127,629.95 | -138,062.01 | -10,432.06 |
+
+The default policy returns the 4T25D figures (audited above unaudited for the same period).
+
+### Anexo 4T25.xls, derivatives table
+
+Sheet 32 prints `0` in the cell where the header "Al 31 de diciembre de" belongs. Its periods cannot be read without guessing, so that table is left unmapped; the audited `Anexos 4T25D.xls` carries the same table with its header and is mapped.
+
