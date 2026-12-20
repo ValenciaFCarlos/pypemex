@@ -111,3 +111,10 @@ The default policy returns the 4T25D figures (audited above unaudited for the sa
 
 Sheet 32 prints `0` in the cell where the header "Al 31 de diciembre de" belongs. Its periods cannot be read without guessing, so that table is left unmapped; the audited `Anexos 4T25D.xls` carries the same table with its header and is mapped.
 
+
+## 3. Found while adding the F7 concepts
+
+- **Income tax label.** The line is "Impuesto sobre la renta y otros" in 4T19D to 4T24_D and "Impuesto sobre la renta" in 4T25D and the 2026 annexes. The 2024 annual figure is the same in 4T24_D and 4T25D (2,338.67), but whether the scope is the same is **not verified**. One concept (`income_tax`), the printed label is kept in `original_label`.
+- **Maturity buckets are not comparable between annexes.** Annual annexes print calendar years ("enero 2026 - diciembre 2026"); the 2026 quarterly annexes print rolling windows ("octubre 2026 - diciembre 2026"). The bucket is part of the concept, so they are never mixed. The bare year row ("2025", "2023", "2020") has no stated meaning in the annex and is kept as `year_<n>` as printed; it is 0 except 988.04 (other currencies) in 4T23_D.
+- **The maturity table has no year in its header** ("Al 31 de diciembre de"). The year comes from the workbook name and the table is read only if the header's date is the end of that quarter. `Anexo 4T25.xls` prints `0` in the header cell and is not mapped.
+- **Debt total, unaudited vs audited 2025:** the maturity table total is 1,531,630.88 in `Anexo 4T25.xls` and 1,531,298.09 in `Anexos 4T25D.xls` (difference 332.79; cause not verified). Only the audited one is mapped.

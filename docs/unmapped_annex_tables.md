@@ -5,6 +5,7 @@ Generated from the real annexes (14 default workbooks: audited annual from 2019,
 - **Before F5:** 479 tables detected, 77 mapped, **402 unmapped**.
 - **After F5:** 479 detected, 98 mapped, **381 unmapped**.
 - **After F6:** 479 detected, 132 mapped, **347 unmapped** (+34 tables: 7 of Impuestos y derechos, 14 of Intereses a cargo e intereses a favor, 13 of Instrumentos financieros derivados).
+- **After F7:** 479 detected, 159 mapped, **320 unmapped** (+27 tables: see the F7 section at the end).
 
 Titles are grouped as printed (accents and case ignored). "Unmapped before" is the group of the 402; "after F5" and "after F6" are what is still unmapped once the concepts of each mission are in. "Sheets" are the sheet numbers where the unmapped tables sit across the annexes: the numbers move between years, which is why tables are found by title.
 
@@ -73,3 +74,31 @@ Notes:
 - The annexes before 2025 and 1T25 print no Derecho petrolero del bienestar row. F6 mapped their taxes table through the Derecho por la utilidad compartida row, so no Impuestos y derechos table is left unmapped.
 - Extraction and exploration duties ("Derechos a la extracción", "Derechos a la exploración") are printed only by `Anexo 4T25.xls` and `Anexos 4T25D.xls` (with 2024 as comparative); the 2026 quarterly annexes print the exploration row but neither the extraction nor the shared-profit row. No older annex has them (4T19D prints English-labelled duty rows, all zero): the inventory's DEXTH / DEXPH 2019-2023 cannot be read from the annexes, and 2024 only as the 4T25D comparative.
 - `Anexo 4T25.xls` (unaudited) sheet 32 prints `0` where the header "Al 31 de diciembre de" should be, so the periods of its derivatives table cannot be read without guessing. It stays unmapped (the audited `Anexos 4T25D.xls` maps).
+
+## F7: maturities by currency, exposure in percent, income tax
+
+Measured the same way as above (14 default annexes, `version_policy="all"`, cache of the repo). Design: [maturities_exposure_design.md](maturities_exposure_design.md).
+
+| Title | Unmapped after F6 | Unmapped after F7 | Note |
+|---|---:|---:|---|
+| Exposición del principal de la deuda financiera | 14 | 0 | Shares delivered in percent (`debt_exposure\|...`). |
+| Perfil de vencimientos de la deuda financiera | 14 | 1 | `debt_maturity\|...`. `Anexo 4T25.xls` (unaudited) prints `0` where the header "Al 31 de diciembre de" should be, so the year is not read from the table and it is not guessed: it stays unmapped (same case as its derivatives table). |
+| Impuestos y derechos | 0 | 0 | Already mapped; F7 adds the `income_tax` row (no new table). |
+
+| Annex | Mapped after F7 | Unmapped after F7 |
+|---|---:|---:|
+| Anexo 4T25.xls | 10 | 25 |
+| Anexos 1T25.xls | 11 | 23 |
+| Anexos 1T26.xls | 12 | 23 |
+| Anexos 2T25.xls | 12 | 23 |
+| Anexos 2T26.xls | 12 | 23 |
+| Anexos 3T26.xls | 12 | 23 |
+| Anexos 4T19D.xls | 11 | 22 |
+| Anexos 4T20_D.xls | 11 | 21 |
+| Anexos 4T21D.xls | 11 | 22 |
+| Anexos 4T22D.xls | 11 | 23 |
+| Anexos 4T23_D.xlsx | 11 | 24 |
+| Anexos 4T24_D.xls | 11 | 23 |
+| Anexos 4T25D.xls | 12 | 23 |
+| Anexos_3T25.xls | 12 | 22 |
+| **Total** | **159** | **320** |

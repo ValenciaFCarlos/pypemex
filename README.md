@@ -107,6 +107,7 @@ print(pm.pemex_annexes_coverage_report())       # sheets read, tables mapped / n
 - `.xls` files are read with xlrd and `.xlsx` files (`Anexos 4T23_D.xlsx`) with openpyxl. Comparison of 4T23_D with its neighbours: [docs/annex_4T23_comparison.md](docs/annex_4T23_comparison.md).
 - Annexes do not always agree with each other (restatements between years, unaudited vs audited). Differences found, with the values as published and no verified cause: [docs/known_differences.md](docs/known_differences.md).
 - Which annex is the control reference and what the library returns by default: [docs/control_figures.md](docs/control_figures.md).
+- Debt maturities by currency, exposure in percent and income tax: [docs/maturities_exposure_design.md](docs/maturities_exposure_design.md).
 - Guide: [docs/phase3_guide.md](docs/phase3_guide.md).
 
 ## Install (development)

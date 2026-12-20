@@ -379,7 +379,9 @@ def test_frame_follows_the_unified_format(cells):
     validate_frame(frame)
     assert not frame["derived"].any()
     assert (frame["attribution"] == ATTRIBUTION_PEMEX).all()
-    assert (frame["unit"] == "millions").all() and set(frame["currency"]) == {"MXN", "USD"}
+    shares = frame["concept"].str.startswith("debt_exposure")  # F7: percentages have no currency
+    assert (frame[~shares]["unit"] == "millions").all() and set(frame[~shares]["currency"]) == {"MXN", "USD"}
+    assert (frame[shares]["unit"] == "percent").all() and frame[shares]["currency"].isna().all()
     assert {"quarter", "cumulative", "annual", "instant"} == set(frame["period_type"])
     assert frame.attrs["unclassified_columns"] == 0
 
@@ -485,10 +487,10 @@ def test_coverage_counts_sheets_tables_mapped_and_unmapped(books, tmp_path):
 
     report = annexes_coverage(sheets, tables, normalize_annexes(cells, "all")).set_index("document")
     row = report.loc[BOOK_4T25]
-    assert (row["sheets_total"], row["sheets_read"], row["tables_detected"]) == (11, 11, 11)
-    assert row["tables_mapped"] == 9 and row["tables_unmapped"] == 2
+    assert (row["sheets_total"], row["sheets_read"], row["tables_detected"]) == (13, 13, 13)
+    assert row["tables_mapped"] == 11 and row["tables_unmapped"] == 2
     assert "Principales estadísticas de producción" in row["unmapped_titles"]
-    assert report.loc[BOOK_3T26, "tables_mapped"] == 5 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
+    assert report.loc[BOOK_3T26, "tables_mapped"] == 7 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
     book = report.loc["Anexos 4T23_D.xlsx"]
     assert (book["sheets_read"], book["tables_detected"]) == (0, 0)
     assert "could not open" in book["unreadable_reason"]
@@ -692,11 +694,163 @@ def test_f6_concepts_are_found_when_sheet_numbers_change(tmp_path):
     assert f6 <= set(a["concept"]) and a[keep].equals(b[keep])
 
 
+# ---- concepts added in F7: income tax, maturities by currency, exposure in percent ------------------
+
+def share(frame, concept, period, document=None):
+    """Exposure rows have no currency: select them by the empty currency."""
+    rows = frame[(frame["concept"] == concept) & (frame["period"] == period) & frame["currency"].isna()]
+    if document:
+        rows = rows[rows["document"] == document]
+    return list(rows["value"])
+
+
+@pytest.fixture
+def frame7(books):
+    (books / BOOK_4T24).write_bytes(book_bytes(BOOK_4T24))
+    cells7 = extract_annexes([books / BOOK_4T25, books / BOOK_3T26, books / BOOK_4T24])[0]
+    return normalize_annexes(cells7, "all")
+
+
+def test_income_tax_keeps_the_label_each_annex_prints(frame7):
+    assert value(frame7, "income_tax", "2025", "annual", document=BOOK_4T25) == [pytest.approx(2194.395049368852)]
+    assert value(frame7, "income_tax", "2024", "annual", document=BOOK_4T25) == [pytest.approx(2338.674831279325)]
+    assert value(frame7, "income_tax", "2024", "annual", document=BOOK_4T24) == [pytest.approx(2338.6748312793256)]
+    labels = frame7[frame7["concept"] == "income_tax"].groupby("document")["original_label"].first()
+    assert labels[BOOK_4T25] == "Impuesto sobre la renta"
+    assert labels[BOOK_4T24] == "Impuesto sobre la renta y otros"
+    assert "2026Q3" in set(frame7[frame7["concept"] == "income_tax"]["period"])
+
+
+def test_maturities_are_one_row_per_cell_by_denomination_bucket_and_currency(frame7):
+    def cell(concept, currency="MXN", document=BOOK_4T25):
+        return value(frame7, concept, "2025", "instant", currency, document)
+
+    assert cell("debt_maturity|pesos|2026-01_2026-12") == [pytest.approx(145993.647164)]
+    assert cell("debt_maturity|pesos|2026-01_2026-12", "USD") == [pytest.approx(8125.790888922284)]
+    assert cell("debt_maturity|other_currencies|2026-01_2026-12") == [pytest.approx(199234.323667)]
+    assert cell("debt_maturity|other_currencies|2030-01_onward") == [pytest.approx(833339.890271)]
+    assert cell("debt_maturity|pesos|year_2025") == [0.0]
+    rows = frame7[(frame7["document"] == BOOK_4T25) & frame7["concept"].str.startswith("debt_maturity")]
+    assert set(rows["period_type"]) == {"instant"} and set(rows["unit"]) == {"millions"}
+    assert set(rows["date"].dt.strftime("%Y-%m-%d")) == {"2025-12-31"}
+    assert set(rows["currency"]) == {"MXN", "USD"}
+    labels = dict(zip(rows["concept"], rows["original_label"]))
+    assert labels["debt_maturity|pesos|2030-01_onward"] == "enero 2030 en adelante"
+    assert labels["debt_maturity|other_currencies|total"] == "En otras monedas"
+    assert not rows["derived"].any()
+
+
+def test_maturity_control_figures_are_the_published_cells_of_the_audited_annex(frame7):
+    def mxn(concept):
+        (v,) = value(frame7, concept, "2025", "instant", "MXN", BOOK_4T25)
+        return v
+
+    # The printed total of the table is the debt of the inventory (1,531.3).
+    assert billions(mxn("debt_maturity|total|total")) == 1531.3
+    assert mxn("debt_maturity|total|total") == pytest.approx(
+        value(frame7, "total_financial_debt", "2025", "instant", document=BOOK_4T25)[0])
+    # V1 of the inventory (345.2): the two cells of the first year. The sum is done HERE, in the test, never in the library.
+    first_year = mxn("debt_maturity|pesos|2026-01_2026-12") + mxn("debt_maturity|other_currencies|2026-01_2026-12")
+    assert billions(first_year) == 345.2
+    # The printed subtotals agree with the printed buckets (checked here, not computed by the library).
+    for block in ("pesos", "other_currencies"):
+        buckets = frame7[(frame7["document"] == BOOK_4T25) & (frame7["currency"] == "MXN")
+                         & frame7["concept"].str.startswith(f"debt_maturity|{block}|")
+                         & ~frame7["concept"].str.endswith("|total")]
+        assert buckets["value"].sum() == pytest.approx(mxn(f"debt_maturity|{block}|total"))
+
+
+def test_maturity_buckets_follow_each_annex_and_are_not_mixed(frame7):
+    concepts = set(frame7[frame7["document"] == BOOK_3T26]["concept"])
+    # 3T26 prints rolling windows closing at the quarter, not calendar years
+    assert "debt_maturity|pesos|2026-10_2026-12" in concepts
+    assert "debt_maturity|pesos|2030-10_onward" in concepts
+    assert "debt_maturity|pesos|2026-01_2026-12" not in concepts
+    assert value(frame7, "debt_maturity|pesos|2026-10_2026-12", "2026Q3", "instant", "MXN", BOOK_3T26) == [
+        pytest.approx(35445.571591)]
+    old = frame7[(frame7["document"] == BOOK_4T24) & frame7["concept"].str.startswith("debt_maturity")]
+    assert set(old["period"]) == {"2024"}
+
+
+def test_a_maturity_table_whose_year_cannot_be_trusted_is_not_mapped_nor_guessed(cells):
+    table = find_tables(cells)
+    sheet = int(table[(table["document"] == BOOK_4T25) & table["title"].str.startswith("Perfil")]["sheet_number"].iloc[0])
+    # the header's date is not the end of the quarter named in the workbook
+    mask = ((cells["document"] == BOOK_4T25) & (cells["sheet_number"] == sheet)
+            & (cells["raw_value"] == "Al 31 de diciembre de"))
+    assert mask.any()
+    changed = normalize_annexes(cells.assign(raw_value=cells["raw_value"].mask(mask, "Al 30 de septiembre de")), "all")
+    maturity = changed[changed["concept"].str.startswith("debt_maturity")]
+    assert BOOK_4T25 not in set(maturity["document"]) and BOOK_3T26 in set(maturity["document"])
+    assert changed.attrs["unclassified_columns"] >= 1
+    # the workbook name carries no period
+    nameless = normalize_annexes(
+        cells.assign(document=cells["document"].mask(cells["document"] == BOOK_4T25, "Tablas anexas.xls")), "all")
+    maturity = nameless[nameless["concept"].str.startswith("debt_maturity")]
+    assert set(maturity["document"]) == {BOOK_3T26}
+    assert nameless.attrs["unclassified_columns"] >= 1
+
+
+def test_exposure_is_delivered_as_percent_without_currency(frame7):
+    (usd,) = share(frame7, "debt_exposure|by_currency|us_dollars", "2025", BOOK_4T25)
+    assert usd == pytest.approx(83.99342021770898)  # the published cell is 0.8399342021770898
+    assert round(usd) == 84  # the inventory's "84 % in USD"
+    rows = frame7[frame7["concept"].str.startswith("debt_exposure")]
+    assert set(rows["unit"]) == {"percent"} and rows["currency"].isna().all()
+    assert set(rows["period_type"]) == {"instant"}
+    assert share(frame7, "debt_exposure|by_currency|us_dollars", "2024", BOOK_4T25) == [pytest.approx(77.85284775158705)]
+    assert share(frame7, "debt_exposure|fixed_rate|total", "2025", BOOK_4T25) == [pytest.approx(82.47409772325976)]
+    assert share(frame7, "debt_exposure|floating_rate|total", "2025", BOOK_4T25) == [pytest.approx(17.525902276740238)]
+    assert share(frame7, "debt_exposure|by_currency|total", "2025", BOOK_4T25) == [pytest.approx(100.0)]
+    label = frame7[(frame7["concept"] == "debt_exposure|by_currency|us_dollars") & (frame7["document"] == BOOK_4T25)]
+    assert label["original_label"].iloc[0] == "Dólares de E.U.A. | Por moneda"
+    assert "Total | A tasa fija" in set(rows["original_label"])
+    assert not rows["derived"].any()
+
+
+def test_exposure_reads_each_column_with_its_own_closing_date(frame7):
+    # 3T26 prints 31 Dec 2025 and 30 Sep 2026 side by side
+    assert share(frame7, "debt_exposure|by_currency|us_dollars", "2025", BOOK_3T26) == [pytest.approx(83.99342021770898)]
+    assert share(frame7, "debt_exposure|by_currency|us_dollars", "2026Q3", BOOK_3T26) == [pytest.approx(84.21949833288606)]
+    quarter = frame7[(frame7["document"] == BOOK_3T26) & (frame7["period"] == "2026Q3")
+                     & frame7["concept"].str.startswith("debt_exposure")]
+    assert set(quarter["date"].dt.strftime("%Y-%m-%d")) == {"2026-09-30"}
+
+
+def test_exposure_without_currency_is_deduplicated_by_the_latest_policy(cells):
+    latest = normalize_annexes(cells, "latest")
+    rows = latest[(latest["concept"] == "debt_exposure|by_currency|us_dollars") & (latest["period"] == "2025")]
+    assert len(rows) == 1  # 4T25D and 3T26 both print 31 Dec 2025: only the later annex stays
+    assert rows["document"].iloc[0] == BOOK_3T26
+    assert rows["value"].iloc[0] == pytest.approx(83.99342021770898)
+    everything = normalize_annexes(cells, "all")
+    assert len(everything[(everything["concept"] == "debt_exposure|by_currency|us_dollars")
+                          & (everything["period"] == "2025")]) == 2
+
+
+def test_f7_rows_follow_the_unified_schema(frame7):
+    validate_frame(frame7)
+    assert not frame7["concept"].str.startswith("calc_").any()
+
+
+def test_f7_tables_are_found_when_sheet_numbers_change(tmp_path):
+    (tmp_path / "plain").mkdir()
+    (tmp_path / "shifted").mkdir()
+    plain, shifted = tmp_path / "plain" / BOOK_4T25, tmp_path / "shifted" / BOOK_4T25
+    plain.write_bytes(book_bytes(BOOK_4T25))
+    shifted.write_bytes(book_bytes(BOOK_4T25, renumber=True))
+    a = normalize_annexes(extract_annexes([plain])[0], "all")
+    b = normalize_annexes(extract_annexes([shifted])[0], "all")
+    keep = ["concept", "period", "period_type", "currency", "value", "original_label"]
+    f7 = a[a["concept"].str.startswith(("debt_maturity", "debt_exposure")) | (a["concept"] == "income_tax")]
+    assert len(f7) == 56 and a[keep].equals(b[keep])
+
+
 # ---- catalog --------------------------------------------------------------------------------
 
 def test_annex_catalog_uses_english_names_and_keeps_the_inventory_name():
     catalog = load_annex_catalog()
-    assert len(catalog) == len(ANNEX_CONCEPTS) == 41
+    assert len(catalog) == len(ANNEX_CONCEPTS) == 42
     names = [c.canonical_name for c in ANNEX_CONCEPTS]
     assert len(names) == len(set(names))
     assert all(n.isascii() and n == n.lower() and " " not in n for n in names)
@@ -776,7 +930,7 @@ def test_raw_cells_tables_and_coverage_functions(cache):
     tables = pm.pemex_annexes_tables(annexes=[BOOK_4T25], cache_dir=cache)
     assert "Deuda financiera consolidada total" in set(tables["title"])
     report = pm.pemex_annexes_coverage_report(annexes=[BOOK_4T25], cache_dir=cache)
-    assert report.iloc[0]["sheets_read"] == 11
+    assert report.iloc[0]["sheets_read"] == 13
 
 
 # ---- real download (only with PYPEMEX_RUN_NETWORK=1) ------------------------------------------------
@@ -815,6 +969,15 @@ def test_real_download_reproduces_control_figures(tmp_path, real_network):
     assert value(frame, "interest_income", "2025", "annual") == [pytest.approx(11918.617325478384)]
     assert value(frame, "derivative_instruments_result", "2025", "annual") == [pytest.approx(21587.902867779987)]
     assert value(frame, "debt_derivatives_mark_to_market", "2025", "instant") == [pytest.approx(-63571.86473217995)]
+    # F7: maturities, exposure and income tax, audited 4T25D as published
+    assert [billions(v) for v in value(frame, "debt_maturity|total|total", "2025", "instant")] == [1531.3]
+    first_year = (value(frame, "debt_maturity|pesos|2026-01_2026-12", "2025", "instant")[0]
+                  + value(frame, "debt_maturity|other_currencies|2026-01_2026-12", "2025", "instant")[0])
+    assert billions(first_year) == 345.2  # V1; the sum is made by the test, not by the library
+    usd = frame[(frame["concept"] == "debt_exposure|by_currency|us_dollars") & (frame["period"] == "2025")]
+    assert [round(v) for v in usd["value"]] == [84]
+    assert value(frame, "income_tax", "2024", "annual") == [pytest.approx(2338.674831279325)]
+    assert value(frame, "income_tax", "2025", "annual") == [pytest.approx(2194.395049368852)]
     (ebitda,) = value(frame, "ebitda", "2025", "annual")
     (debt,) = value(frame, "total_financial_debt", "2025", "instant")
     assert round(debt / ebitda, 2) == 5.39

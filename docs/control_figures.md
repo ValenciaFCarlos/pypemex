@@ -33,3 +33,15 @@ Verified = reproduced from the published cells of the audited annex by a test (`
 | CostoFinanciero, IngresoFinanciero, DerivadosFinancieros, DUC, DEXTH, DEXPH (inventory, from the financial-statement PDFs) | | 4T25D for 2024-2025 | **not verified**: the inventory has no control figure for them and the PDFs are not compared. The annex figures are tested only against the published cells |
 
 The inventory's DEXTH / DEXPH are matched to the annex rows "Derechos a la extracción / exploración" by label; that they are the same measure as in the financial statements is a reading, not a check.
+
+## F7: debt maturities, exposure and income tax
+
+| Inventory figure | Value | Annex | Status |
+|---|---|---|---|
+| Deuda financiera total 2025 | 1,531.3 mmdp | 4T25D, maturity table (`debt_maturity\|total\|total`) | verified: same cell value as the debt table |
+| V1, maturities within one year, 2025 | 345.2 mmdp | 4T25D | verified, **by a test that adds two published cells** (pesos 145,993.65 + other currencies 199,234.32 for 2026). The library delivers the two cells; it does not add them |
+| Deuda en USD 2025 | 84 % | 4T25D, exposure table (`debt_exposure\|by_currency\|us_dollars`, 83.99) | verified as a share (0.8399 printed) |
+| Deuda en USD 2025, 1,261.4 mmdp | 1,261.4 | | **not implemented**: it is 84 % times the principal, a product. The annex prints no USD amount of principal |
+| ISR (causado) | 2024: 2,338.67; 2025: 2,194.40 (MXN millions) | 4T24_D, 4T25D | verified against the published cell only; the inventory takes ISR from the financial-statement PDFs and has no control figure for it |
+
+Exposure is delivered as percent (`unit="percent"`, the printed fraction times 100, no currency). The maturity cells keep both unit columns (MXN and USD), one row per cell.

@@ -16,6 +16,14 @@ import pandas as pd
 
 from pypemex.catalog.annexes import (
     ANNEX_CONCEPTS,
+    EXPOSURE_CONCEPT,
+    EXPOSURE_GROUPS,
+    EXPOSURE_ROWS,
+    EXPOSURE_TABLE_TITLE,
+    MATURITY_CONCEPT,
+    MATURITY_DENOMINATIONS,
+    MATURITY_TABLE_TITLE,
+    MATURITY_TOTAL_LABEL,
     SEGMENT_KEYS,
     SEGMENT_ROWS,
     SEGMENT_TABLE_TITLE,
@@ -37,6 +45,9 @@ _YEAR = re.compile(r"^(\d{4})(?:\.0)?$")
 _UNIT = re.compile(r"^\((mxn|usd) (millones)\)$")
 _DOCUMENT_PERIOD = re.compile(r"(\d)T[_ ]?(\d{2})(_?D)?", re.I)
 _SHEET_REFERENCE = re.compile(r"^sheet (\d+):")
+_BUCKET_YEAR = re.compile(r"^(\d{4})(?:\.0)?$")
+_BUCKET_RANGE = re.compile(rf"^{_MONTH} ?(\d{{4}}) - {_MONTH} ?(\d{{4}})$")
+_BUCKET_OPEN = re.compile(rf"^{_MONTH} ?(\d{{4}}) en adelante$")
 
 _LABEL_COLUMN = 2
 _HEADER_ROWS = 14
@@ -251,6 +262,120 @@ def _segment_rows(document, version, number, title, grid, counter) -> list[dict]
     return rows
 
 
+def maturity_bucket(label: str) -> str | None:
+    """A maturity row label as ISO months: ``2026-01_2026-12``, ``2030-01_onward`` or ``year_2025``."""
+    text = normalize_text(label)
+    match = _BUCKET_YEAR.match(text)
+    if match:
+        return f"year_{match.group(1)}"
+    match = _BUCKET_RANGE.match(text)
+    if match:
+        return (f"{match.group(2)}-{_MONTHS[match.group(1)]:02d}_"
+                f"{match.group(4)}-{_MONTHS[match.group(3)]:02d}")
+    match = _BUCKET_OPEN.match(text)
+    if match:
+        return f"{match.group(2)}-{_MONTHS[match.group(1)]:02d}_onward"
+    return None
+
+
+def _label_text(cell) -> str | None:
+    """A row label; a bare year printed as a number (``2020.0``) counts as text."""
+    if cell is None:
+        return None
+    if cell[0] == "number":
+        return f"{float(cell[1]):.0f}"
+    return cell[1].strip() if cell[0] == "text" and cell[1].strip() else None
+
+
+def _maturity_rows(document, version, number, title, grid, counter) -> list[dict]:
+    """Maturities of the financial debt: one row per published cell and unit column.
+
+    The header gives only "Al 31 de diciembre de": the year is the one in the
+    workbook name, and the table is kept only when the header's day and month
+    are the end of that quarter. Nothing is summed: subtotals are the printed ones.
+    """
+    from pypemex.extract.pemex_annexes import cell_name
+
+    document_period = _DOCUMENT_PERIOD.search(document)
+    span = next((parse_span(v[1]) for (r, c), v in sorted(grid.items())
+                 if r < _HEADER_ROWS and c >= 3 and v[0] == "text" and parse_span(v[1])), None)
+    units = {}
+    unit_row = None
+    for (r, c), v in sorted(grid.items()):
+        match = _UNIT.match(normalize_text(v[1])) if r < _HEADER_ROWS and c >= 3 and v[0] == "text" else None
+        if match:
+            units[c] = match.group(1).upper()
+            unit_row = r if unit_row is None else unit_row
+    if document_period is None or span is None or span.start_month is not None or not units:
+        counter[0] += 1
+        return []
+    quarter, year = int(document_period.group(1)), 2000 + int(document_period.group(2))
+    if span.end_month != 3 * quarter or span.end_day != monthrange(year, span.end_month)[1]:
+        counter[0] += 1
+        return []
+    period_type, period, closing = classify_span(span, year, "balance")
+    rows, block = [], None
+    for row in range(unit_row + 1, max(r for r, _ in grid) + 1):
+        label = _label_text(grid.get((row, _LABEL_COLUMN)))
+        if label is None:
+            continue
+        key = normalize_text(label)
+        if key in MATURITY_DENOMINATIONS:
+            block, part = MATURITY_DENOMINATIONS[key], "total"
+        elif re.match(MATURITY_TOTAL_LABEL, key):
+            block, part = "total", "total"
+        elif block is None or block == "total":
+            continue
+        else:
+            part = maturity_bucket(label)
+            if part is None:
+                counter[0] += 1
+                continue
+        for column, currency in sorted(units.items()):
+            cell = grid.get((row, column))
+            if cell is None or cell[0] != "number":
+                continue
+            rows.append(_frame_row(
+                document, version, number, title, cell_name(row, column),
+                f"{MATURITY_CONCEPT}|{block}|{part}", label, period, closing, period_type,
+                currency, "millions", cell[1]))
+    return rows
+
+
+def _exposure_rows(document, version, number, title, grid, counter) -> list[dict]:
+    """Shares of the principal of the financial debt, delivered in percent (the cell times 100)."""
+    from pypemex.extract.pemex_annexes import cell_name
+
+    columns, header_end = period_columns(grid)
+    if not columns:
+        return []
+    groups = {}
+    for column in columns:
+        printed = _carry(grid, header_end, column.column, lambda text: text.strip())
+        groups[column.column] = (EXPOSURE_GROUPS.get(normalize_text(printed or "")), printed)
+    rows = []
+    for row in range(header_end + 1, max(r for r, _ in grid) + 1):
+        label = _label_text(grid.get((row, _LABEL_COLUMN)))
+        if label is None or label.startswith("("):
+            continue
+        item = EXPOSURE_ROWS.get(normalize_text(label)) or re.sub(r"[^a-z0-9]+", "_", normalize_text(label)).strip("_")
+        for column in columns:
+            group, printed = groups[column.column]
+            cell = grid.get((row, column.column))
+            if cell is None or cell[0] != "number" or group is None or (group != "by_currency" and item != "total"):
+                continue
+            classified = classify_span(column.span, column.year, "balance")
+            if classified is None:
+                counter[0] += 1
+                continue
+            period_type, period, closing = classified
+            concept = f"{EXPOSURE_CONCEPT}|{group}|{item if group == 'by_currency' else 'total'}"
+            rows.append(_frame_row(
+                document, version, number, title, cell_name(row, column.column), concept,
+                f"{label} | {printed}", period, closing, period_type, None, "percent", float(cell[1]) * 100))
+    return rows
+
+
 def normalize_annexes(
     cells: pd.DataFrame,
     version_policy: str = "latest",
@@ -282,6 +407,10 @@ def normalize_annexes(
                 rows += _periodic_rows(document, version, number, title, grid, concept, counter)
         if re.match(SEGMENT_TABLE_TITLE, normalized_title):
             rows += _segment_rows(document, version, number, title, grid, counter)
+        if re.match(MATURITY_TABLE_TITLE, normalized_title):
+            rows += _maturity_rows(document, version, number, title, grid, counter)
+        if re.match(EXPOSURE_TABLE_TITLE, normalized_title):
+            rows += _exposure_rows(document, version, number, title, grid, counter)
     frame = make_frame(rows)
     if not frame.empty:
         frame = frame.drop_duplicates(subset=_GROUP_KEYS + ["document"])

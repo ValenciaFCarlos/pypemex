@@ -96,6 +96,10 @@ ANNEX_CONCEPTS = (
     AnnexConcept("hydrocarbon_exploration_duty", "DEXPH", _DUTIES, r"derechos a la exploracion$", "flow",
                  note="accrued; printed only from the 2025 annexes. That it is the inventory's DEXPH is a "
                       "reading by label, not checked against the financial statements"),
+    # F7: income tax. The printed label lost "y otros" in the 4T25D annex; the 2024 figure is the same in both.
+    AnnexConcept("income_tax", "ISR", _DUTIES, r"impuesto sobre la renta( y otros)?$", "flow",
+                 note="accrued; labelled 'Impuesto sobre la renta y otros' up to 4T24_D and 'Impuesto sobre la renta' "
+                      "from 4T25D. Same 2024 figure in both; that the scope is the same is not verified"),
     # F6: interest table. The same figures also appear in the income statement; each table keeps its own concept.
     AnnexConcept("net_finance_income_cost", "ResultadoFinanciero", _INTEREST, r"ingreso \(costo financiero\)", "flow",
                  note="the line the annex prints first; not calculated here"),
@@ -142,6 +146,30 @@ SEGMENT_KEYS = {
     "otras companias subsidiarias": "other_subsidiaries",
     "eliminaciones": "eliminations",
     "total": "total",
+}
+
+
+# F7: two table shapes that are not "one concept per row" (see docs/maturities_exposure_design.md).
+# Maturities: closing balance, two unit columns, rows in blocks by denomination; the year is not in the table.
+MATURITY_TABLE_TITLE = r"perfil de vencimientos de la deuda financiera"
+MATURITY_CONCEPT = "debt_maturity"
+MATURITY_INVENTORY_NAME = "VencimientosDeuda"
+MATURITY_DENOMINATIONS = {"en pesos mexicanos": "pesos", "en otras monedas": "other_currencies"}
+MATURITY_TOTAL_LABEL = r"deuda financiera total"
+# Exposure: shares per column group (by currency, fixed rate, floating rate), delivered in percent.
+EXPOSURE_TABLE_TITLE = r"exposicion del principal de la deuda financiera"
+EXPOSURE_CONCEPT = "debt_exposure"
+EXPOSURE_INVENTORY_NAME = "ExposicionDeuda"
+EXPOSURE_GROUPS = {"por moneda": "by_currency", "a tasa fija": "fixed_rate", "a tasa flotante": "floating_rate"}
+EXPOSURE_ROWS = {
+    "total": "total",
+    "dolares de e.u.a.": "us_dollars",
+    "pesos mexicanos": "mexican_pesos",
+    "euros": "euros",
+    "francos": "francs",
+    "libras": "pounds",
+    "yenes": "yen",
+    "udis": "udis",
 }
 
 
