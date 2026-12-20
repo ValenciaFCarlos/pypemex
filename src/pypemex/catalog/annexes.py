@@ -19,6 +19,8 @@ _DEBT = r"deuda financiera consolidada total"
 _EBITDA = r"reconciliacion de los ingresos antes de intereses"
 _BALANCE = r"(estado de situacion financiera|balance general consolidado)"
 _DUTIES = r"impuestos y derechos"
+_INTEREST = r"intereses a cargo e intereses a favor"
+_DERIVATIVES = r"instrumentos financieros derivados$"
 
 
 @dataclass(frozen=True)
@@ -85,6 +87,34 @@ ANNEX_CONCEPTS = (
                  note="shared-profit duty plus Derecho petrolero del bienestar"),
     AnnexConcept("petroleum_welfare_duty", "DPB", _DUTIES, r"derecho petrolero del bienestar", "flow",
                  note="accrued; first appears in the 2025 annexes"),
+    # F6: duties table (found by title; the row exists only in the annexes that print it).
+    AnnexConcept("shared_profit_duty", "DUC", _DUTIES, r"derecho por la utilidad compartida", "flow",
+                 note="accrued; printed from 4T19D to 4T25D, absent from the 2026 quarterly annexes"),
+    AnnexConcept("hydrocarbon_extraction_duty", "DEXTH", _DUTIES, r"derechos a la extraccion$", "flow",
+                 note="accrued; printed only from the 2025 annexes. That it is the inventory's DEXTH is a "
+                      "reading by label, not checked against the financial statements; absent from the 2026 quarterly annexes"),
+    AnnexConcept("hydrocarbon_exploration_duty", "DEXPH", _DUTIES, r"derechos a la exploracion$", "flow",
+                 note="accrued; printed only from the 2025 annexes. That it is the inventory's DEXPH is a "
+                      "reading by label, not checked against the financial statements"),
+    # F6: interest table. The same figures also appear in the income statement; each table keeps its own concept.
+    AnnexConcept("net_finance_income_cost", "ResultadoFinanciero", _INTEREST, r"ingreso \(costo financiero\)", "flow",
+                 note="the line the annex prints first; not calculated here"),
+    AnnexConcept("interest_expense", "CostoFinanciero", _INTEREST, r"costo financiero$", "flow",
+                 note="negative as printed; same label as the income-statement line mapped as finance_cost"),
+    AnnexConcept("interest_income", "IngresoFinanciero", _INTEREST, r"ingreso financiero$", "flow"),
+    AnnexConcept("derivative_instruments_result", "DerivadosFinancieros", _INTEREST,
+                 r"rendimiento \(costo\) en instrumentos financieros derivados", "flow"),
+    AnnexConcept("derivatives_cost", "CostoDerivadosFinancieros", _INTEREST,
+                 r"costo por derivados financieros", "flow"),
+    AnnexConcept("derivatives_income", "IngresoDerivadosFinancieros", _INTEREST,
+                 r"ingreso por derivados financieros", "flow"),
+    # F6: derivatives table. Labels repeat per block; the first one is the block associated with debt and assets.
+    AnnexConcept("debt_derivatives_mark_to_market", "ValuacionDerivadosDeuda", _DERIVATIVES,
+                 r"valuacion a mercado \(mxn millones\)", "balance",
+                 note="first block of the table (derivatives associated with debt and assets)"),
+    AnnexConcept("debt_derivatives_notional_amount", "MontoNominalDerivadosDeuda", _DERIVATIVES,
+                 r"monto nominal \(mxn millones\)", "balance",
+                 note="first block of the table (derivatives associated with debt and assets)"),
     AnnexConcept("total_financial_debt", "DeudaFinancieraTotal", _DEBT, r"deuda financiera total", "balance"),
     AnnexConcept("short_term_debt", "DeudaCortoPlazo", _DEBT, r"deuda corto plazo", "balance"),
     AnnexConcept("long_term_debt", "DeudaLargoPlazo", _DEBT, r"largo plazo", "balance"),

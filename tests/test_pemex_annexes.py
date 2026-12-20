@@ -394,6 +394,16 @@ def test_control_figures_debt_2025(cells):
     assert value(frame, "total_financial_debt", "2025", "instant", "USD", BOOK_4T25) == [pytest.approx(85229.791)]
 
 
+def test_control_figures_debt_to_ebitda_and_net_flow_with_the_government_2025(cells):
+    frame = normalize_annexes(cells, "all")
+    (debt,) = value(frame, "total_financial_debt", "2025", "instant", document=BOOK_4T25)
+    (ebitda,) = value(frame, "ebitda", "2025", "annual", document=BOOK_4T25)
+    assert round(debt / ebitda, 2) == 5.39  # inventory: Deuda / EBITDA 2025 (the test divides, the library does not)
+    (contributions,) = value(frame, "federal_government_contributions", "2025", "annual", document=BOOK_4T25)
+    (paid,) = value(frame, "profit_duties_and_welfare_duty_paid", "2025", "annual", document=BOOK_4T25)
+    assert round((contributions + paid) / 1e3, 1) == 215.6  # inventory: Flujo neto con el Gobierno 2025
+
+
 def test_control_figures_government_contributions(cells):
     frame = normalize_annexes(cells, "all")
     assert [billions(v) for v in value(frame, "federal_government_contributions", "2025", "annual")] == [395.3]
@@ -475,10 +485,10 @@ def test_coverage_counts_sheets_tables_mapped_and_unmapped(books, tmp_path):
 
     report = annexes_coverage(sheets, tables, normalize_annexes(cells, "all")).set_index("document")
     row = report.loc[BOOK_4T25]
-    assert (row["sheets_total"], row["sheets_read"], row["tables_detected"]) == (9, 9, 9)
-    assert row["tables_mapped"] == 7 and row["tables_unmapped"] == 2
+    assert (row["sheets_total"], row["sheets_read"], row["tables_detected"]) == (11, 11, 11)
+    assert row["tables_mapped"] == 9 and row["tables_unmapped"] == 2
     assert "Principales estadísticas de producción" in row["unmapped_titles"]
-    assert report.loc[BOOK_3T26, "tables_mapped"] == 3 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
+    assert report.loc[BOOK_3T26, "tables_mapped"] == 5 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
     book = report.loc["Anexos 4T23_D.xlsx"]
     assert (book["sheets_read"], book["tables_detected"]) == (0, 0)
     assert "could not open" in book["unreadable_reason"]
@@ -572,11 +582,121 @@ def test_new_concepts_are_found_when_sheet_numbers_change(tmp_path):
     assert a[keep].equals(b[keep]) and "total_equity" in set(a["concept"])
 
 
+# ---- concepts added in F6: duties, interest table, derivatives --------------------------------
+# Figures are the audited annex 4T25D as published (MXN millions). The inventory (section 8) has no control
+# figure for these concepts, so each test checks the published cell and, where two tables print the same
+# line, that they agree.
+
+def test_duty_concepts_match_the_published_figures(cells):
+    frame = normalize_annexes(cells, "all")
+    for concept, year, figure in (
+        ("shared_profit_duty", "2024", 127499.009374),
+        ("shared_profit_duty", "2025", 0.0),
+        ("hydrocarbon_extraction_duty", "2024", 45279.79719),
+        ("hydrocarbon_extraction_duty", "2025", 0.0),
+        ("hydrocarbon_exploration_duty", "2024", 2549.28555912),
+        ("hydrocarbon_exploration_duty", "2025", 4.818374769999999),
+    ):
+        assert value(frame, concept, year, "annual", document=BOOK_4T25) == [pytest.approx(figure)], (concept, year)
+    labels = dict(zip(frame["concept"], frame["original_label"]))
+    assert labels["shared_profit_duty"] == "Derecho por la utilidad compartida"
+    assert labels["hydrocarbon_extraction_duty"] == "Derechos a la extracción"
+    assert labels["hydrocarbon_exploration_duty"] == "Derechos a la exploración"
+    # the "Impuestos a la ..." rows are other lines and are not taken
+    assert value(frame, "hydrocarbon_extraction_duty", "2024", "annual", document=BOOK_4T25) != [
+        pytest.approx(3622.07704961)]  # "Impuestos a la extracción" 2024
+
+
+def test_older_annexes_print_the_shared_profit_duty_but_not_the_extraction_and_exploration_duties(books):
+    (books / BOOK_4T24).write_bytes(book_bytes(BOOK_4T24))
+    frame = normalize_annexes(extract_annexes([books / BOOK_4T24])[0], "all")
+    assert value(frame, "shared_profit_duty", "2024", "annual") == [pytest.approx(127499.009374)]
+    concepts = set(frame["concept"])
+    assert not {"hydrocarbon_extraction_duty", "hydrocarbon_exploration_duty", "petroleum_welfare_duty"} & concepts
+
+
+def test_the_2026_quarterly_annex_prints_no_shared_profit_or_extraction_duty_row(cells):
+    frame = normalize_annexes(cells, "all")
+    quarterly = frame[frame["document"] == BOOK_3T26]
+    assert "shared_profit_duty" not in set(quarterly["concept"])  # not guessed: the row is not printed
+    assert "hydrocarbon_extraction_duty" not in set(quarterly["concept"])
+    assert "hydrocarbon_exploration_duty" in set(quarterly["concept"])
+
+
+def test_interest_table_concepts_match_the_published_figures(cells):
+    frame = normalize_annexes(cells, "all")
+    published = {
+        "net_finance_income_cost": (-143232.06654344106, -138062.0082095294),
+        "interest_expense": (-158901.94959165866, -149980.62553500777),
+        "interest_income": (15669.883048217602, 11918.617325478384),
+        "derivative_instruments_result": (-27594.229620459984, 21587.902867779987),
+        "derivatives_cost": (-122493.75475475998, -58236.62854731001),
+        "derivatives_income": (94899.5251343, 79824.53141509),
+    }
+    for concept, (y2024, y2025) in published.items():
+        assert value(frame, concept, "2024", "annual", document=BOOK_4T25) == [pytest.approx(y2024)], concept
+        assert value(frame, concept, "2025", "annual", document=BOOK_4T25) == [pytest.approx(y2025)], concept
+    assert value(frame, "interest_expense", "2025", "annual", "USD", BOOK_4T25) == [pytest.approx(-8347.70021957331)]
+    labels = dict(zip(frame["concept"], frame["original_label"]))
+    assert labels["derivative_instruments_result"].startswith("Rendimiento (Costo) en instrumentos financieros derivados")
+    assert labels["net_finance_income_cost"] == "Ingreso (costo financiero)"
+
+
+def test_interest_table_agrees_with_the_income_statement_and_the_exchange_loss_control_figure(cells):
+    frame = normalize_annexes(cells, "all")
+    for year in ("2024", "2025"):  # the same line printed in two tables of the same annex
+        assert value(frame, "interest_expense", year, "annual", document=BOOK_4T25) == [
+            pytest.approx(value(frame, "finance_cost", year, "annual", document=BOOK_4T25)[0])]
+    assert value(frame, "interest_expense", "2025", "annual", document=BOOK_4T25) == [pytest.approx(-149980.626, abs=0.01)]
+    # inventory control figure CambiosNeto 2024 = -304.5 mmdp: the interest table prints it too (-304,452.24)
+    # but carries no concept of its own for it; the income-statement concept already does
+    assert [billions(v) for v in value(frame, "foreign_exchange_result", "2024", "annual", document=BOOK_4T25)] == [-304.5]
+
+
+def test_derivatives_table_is_a_balance_and_takes_the_first_block_only(cells):
+    frame = normalize_annexes(cells, "all")
+    rows = frame[(frame["document"] == BOOK_4T25) & (frame["concept"] == "debt_derivatives_mark_to_market")
+                 & (frame["currency"] == "MXN")]
+    assert set(rows["period_type"]) == {"instant"}
+    assert sorted(rows["date"].dt.strftime("%Y-%m-%d")) == ["2024-12-31", "2025-12-31"]
+    assert value(frame, "debt_derivatives_mark_to_market", "2025", "instant", document=BOOK_4T25) == [
+        pytest.approx(-63571.86473217995)]
+    assert value(frame, "debt_derivatives_mark_to_market", "2024", "instant", document=BOOK_4T25) == [
+        pytest.approx(-99508.62700440058)]
+    assert value(frame, "debt_derivatives_notional_amount", "2025", "instant", document=BOOK_4T25) == [
+        pytest.approx(299944.1202405089)]
+    assert value(frame, "debt_derivatives_notional_amount", "2025", "instant", "USD", BOOK_4T25) == [
+        pytest.approx(16694.44696246439)]
+    # the crude and petroleum-products blocks repeat the label ("Valuación a mercado"): one row per period
+    assert len(rows) == 2
+
+
+def test_derivatives_table_keeps_the_quarterly_closing_of_the_2026_annex(cells):
+    frame = normalize_annexes(cells, "all")
+    quarter = frame[(frame["document"] == BOOK_3T26) & (frame["concept"] == "debt_derivatives_mark_to_market")
+                    & (frame["currency"] == "MXN")]
+    assert set(quarter["period_type"]) == {"instant"}
+    assert "2026Q3" in set(quarter["period"])
+
+
+def test_f6_concepts_are_found_when_sheet_numbers_change(tmp_path):
+    (tmp_path / "plain").mkdir()
+    (tmp_path / "shifted").mkdir()
+    plain, shifted = tmp_path / "plain" / BOOK_4T25, tmp_path / "shifted" / BOOK_4T25
+    plain.write_bytes(book_bytes(BOOK_4T25))
+    shifted.write_bytes(book_bytes(BOOK_4T25, renumber=True))
+    a = normalize_annexes(extract_annexes([plain])[0], "all")
+    b = normalize_annexes(extract_annexes([shifted])[0], "all")
+    keep = ["concept", "period", "period_type", "currency", "value", "original_label"]
+    f6 = {"shared_profit_duty", "interest_income", "debt_derivatives_mark_to_market"}
+    assert f6 <= set(a["concept"]) and a[keep].equals(b[keep])
+
+
 # ---- catalog --------------------------------------------------------------------------------
 
 def test_annex_catalog_uses_english_names_and_keeps_the_inventory_name():
     catalog = load_annex_catalog()
-    assert len(catalog) == len(ANNEX_CONCEPTS) == 30
+    assert len(catalog) == len(ANNEX_CONCEPTS) == 41
     names = [c.canonical_name for c in ANNEX_CONCEPTS]
     assert len(names) == len(set(names))
     assert all(n.isascii() and n == n.lower() and " " not in n for n in names)
@@ -656,7 +776,7 @@ def test_raw_cells_tables_and_coverage_functions(cache):
     tables = pm.pemex_annexes_tables(annexes=[BOOK_4T25], cache_dir=cache)
     assert "Deuda financiera consolidada total" in set(tables["title"])
     report = pm.pemex_annexes_coverage_report(annexes=[BOOK_4T25], cache_dir=cache)
-    assert report.iloc[0]["sheets_read"] == 9
+    assert report.iloc[0]["sheets_read"] == 11
 
 
 # ---- real download (only with PYPEMEX_RUN_NETWORK=1) ------------------------------------------------
@@ -687,5 +807,16 @@ def test_real_download_reproduces_control_figures(tmp_path, real_network):
     assert round(net / revenue * 100, 1) == -46.7
     assert [billions(v) for v in value(frame, "foreign_exchange_result", "2024", "annual")] == [-304.5]
     assert [billions(v) for v in value(frame, "profit_duties_and_welfare_duty_paid", "2025", "annual")] == [-179.7]
+    # F6 concepts, audited 4T25D as published (no inventory control figure exists for them)
+    assert value(frame, "shared_profit_duty", "2024", "annual") == [pytest.approx(127499.009374)]
+    assert value(frame, "hydrocarbon_extraction_duty", "2024", "annual") == [pytest.approx(45279.79719)]
+    assert value(frame, "hydrocarbon_exploration_duty", "2024", "annual") == [pytest.approx(2549.28555912)]
+    assert value(frame, "interest_expense", "2025", "annual") == [pytest.approx(-149980.62553500777)]
+    assert value(frame, "interest_income", "2025", "annual") == [pytest.approx(11918.617325478384)]
+    assert value(frame, "derivative_instruments_result", "2025", "annual") == [pytest.approx(21587.902867779987)]
+    assert value(frame, "debt_derivatives_mark_to_market", "2025", "instant") == [pytest.approx(-63571.86473217995)]
+    (ebitda,) = value(frame, "ebitda", "2025", "annual")
+    (debt,) = value(frame, "total_financial_debt", "2025", "instant")
+    assert round(debt / ebitda, 2) == 5.39
     manifest = read_manifest(tmp_path / "manifest.jsonl")
     assert all(len(e.sha256) == 64 for e in manifest)
