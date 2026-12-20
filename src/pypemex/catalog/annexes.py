@@ -78,6 +78,16 @@ ANNEX_CONCEPTS = (
                  note="includes the non-controlling interest, as the annex prints it"),
     AnnexConcept("operating_cash_flow", "CashFlowsFromUsedInOperatingActivities", _CASH_FLOW,
                  r"flujos netos de efectivo de actividades de operacion", "flow"),
+    AnnexConcept("depreciation_and_amortisation", "DepreciationAndAmortisationExpense", _CASH_FLOW,
+                 r"depreciacion y amortizacion$", "flow",
+                 note="the adjustment row of the cash-flow statement ('Partidas relacionadas con actividades de "
+                      "inversion'). The costs table and the EBITDA reconciliation print other D&A figures "
+                      "(docs/known_differences.md); not mapped"),
+    AnnexConcept("investing_cash_flow", "CashFlowsFromUsedInInvestingActivities", _CASH_FLOW,
+                 r"flujos netos de efectivo de actividades de inversion", "flow",
+                 note="as printed (negative when cash is spent)"),
+    AnnexConcept("financing_cash_flow", "CashFlowsFromUsedInFinancingActivities", _CASH_FLOW,
+                 r"flujos netos de efectivo de actividades de financiamiento", "flow"),
     # The cash-flow line for duties paid changed scope and wording between annexes: two concepts, no merge.
     AnnexConcept("shared_profit_duty_paid", "DerechosImpuestosPagados", _CASH_FLOW,
                  r"derechos por la utilidad compartida pagados?", "flow",

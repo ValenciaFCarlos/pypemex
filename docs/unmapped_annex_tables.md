@@ -102,3 +102,7 @@ Measured the same way as above (14 default annexes, `version_policy="all"`, cach
 | Anexos 4T25D.xls | 12 | 23 |
 | Anexos_3T25.xls | 12 | 22 |
 | **Total** | **159** | **320** |
+
+## After F9
+
+Still 479 detected, 159 mapped, **320 unmapped**. The three new concepts (D&A, investing flow, financing flow) take rows from the cash-flow statement, a table that `operating_cash_flow` already mapped, so no new table counts as mapped. The catalog goes from 42 to 45 concepts; the "Costos y gastos de operación" table (which also prints a D&A row) stays unmapped.

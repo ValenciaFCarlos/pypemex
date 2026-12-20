@@ -45,3 +45,14 @@ The inventory's DEXTH / DEXPH are matched to the annex rows "Derechos a la extra
 | ISR (causado) | 2024: 2,338.67; 2025: 2,194.40 (MXN millions) | 4T24_D, 4T25D | verified against the published cell only; the inventory takes ISR from the financial-statement PDFs and has no control figure for it |
 
 Exposure is delivered as percent (`unit="percent"`, the printed fraction times 100, no currency). The maturity cells keep both unit columns (MXN and USD), one row per cell.
+
+## F9: cash flows, D&A, loans, impairment and other expenses
+
+| Inventory figure | Value | Annex | Status |
+|---|---|---|---|
+| Reducción neta media 2019-2025, con GF | +66.1 mmdp por año | 4T20_D to 4T25D | verified by the network test (it adds: -principal payments - loans obtained, mean of 7 years) |
+| Reducción neta media 2019-2025, sin GF | -132.6 mmdp por año | same, minus the mean of the contributions | verified by the same test |
+| PagosPrincipal, PrestamosObtenidos 2019-2024 | see test | 4T20_D to 4T25D | equal to the 20-F (RepaymentsOf / ProceedsFromBorrowings) to 0.06 million; 2025 equals the published cell |
+| DepreciationAndAmortisationExpense 2019-2024 | see test | 4T20_D to 4T25D, cash-flow row | equal to the 20-F; 2025 (153,518.66) is the published cell, not checked against a 20-F (none exists yet in companyfacts) |
+| Flujos de inversión y de financiamiento 2019-2024 | see test | same | equal to the 20-F to 0.06 million; 2025 (-235,277.39 and +167,434.19) is the published cell. Operating + investing + financing = 87,379.44, the published net change in cash |
+| DeterioroPozos, OtrosGastos 2024-2025 | 53,477.58 and 8,077.45; 15,545.35 and 32,310.24 | 4T25D | verified as published cells; 2025 closes gross profit (revenue - cost of sales - impairment) and operating income (offline test). The inventory has no control figure for them |

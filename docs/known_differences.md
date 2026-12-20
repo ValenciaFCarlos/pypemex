@@ -118,3 +118,40 @@ Sheet 32 prints `0` in the cell where the header "Al 31 de diciembre de" belongs
 - **Maturity buckets are not comparable between annexes.** Annual annexes print calendar years ("enero 2026 - diciembre 2026"); the 2026 quarterly annexes print rolling windows ("octubre 2026 - diciembre 2026"). The bucket is part of the concept, so they are never mixed. The bare year row ("2025", "2023", "2020") has no stated meaning in the annex and is kept as `year_<n>` as printed; it is 0 except 988.04 (other currencies) in 4T23_D.
 - **The maturity table has no year in its header** ("Al 31 de diciembre de"). The year comes from the workbook name and the table is read only if the header's date is the end of that quarter. `Anexo 4T25.xls` prints `0` in the header cell and is not mapped.
 - **Debt total, unaudited vs audited 2025:** the maturity table total is 1,531,630.88 in `Anexo 4T25.xls` and 1,531,298.09 in `Anexos 4T25D.xls` (difference 332.79; cause not verified). Only the audited one is mapped.
+
+## 4. Found while adding the F9 concepts
+
+Same method and the same caveat: the cause is not verified. MXN millions, annual, compared on the 14 default annexes; only differences of 1 million or more.
+
+| Concept | Period | Values by annex | Difference |
+|---|---|---|---:|
+| `wells_and_assets_impairment` | 2019 | 4T19D 97,082.21; 4T20_D 31,283.15 | 65,799.06 |
+| `wells_and_assets_impairment` | 2025 | Anexo 4T25.xls -10,331.84; 4T25D 8,077.45 | 18,409.29 |
+| `investing_cash_flow` | 2020 | 4T20_D -131,610.51; 4T21D -141,139.69 | 9,529.18 |
+| `investing_cash_flow` | 2025 | Anexo 4T25.xls -231,446.09; 4T25D -235,277.39 | 3,831.30 |
+| `investing_cash_flow` | 2019 | 4T19D -111,117.20; 4T20_D -111,298.80 | 181.60 |
+| `financing_cash_flow` | 2025 | Anexo 4T25.xls -18,703.52; 4T25D 167,434.19 | 186,137.71 |
+| `financing_cash_flow` | 2020 | 4T20_D 46,810.36; 4T21D 47,224.71 | 414.35 |
+| `loans_obtained` | 2025 | Anexo 4T25.xls 897,917.72; 4T25D 891,182.70 | 6,735.02 |
+| `loans_obtained` | 2020 | 4T20_D 1,288,621.68; 4T21D 1,288,129.87 | 491.81 |
+| `loan_principal_payments` | 2025 | Anexo 4T25.xls -1,169,210.22; 4T25D -1,169,025.54 | 184.68 |
+| `other_expenses` | 2025 | Anexo 4T25.xls 29,420.61; 4T25D 32,310.24 | 2,889.63 |
+| `other_expenses` | 2019 | 4T19D 7,190.43; 4T20_D 7,211.69 | 21.26 |
+| `depreciation_and_amortisation` | 2025 | Anexo 4T25.xls 153,105.63; 4T25D 153,518.66 | 413.03 |
+
+- The 2019 impairment gap (65,799.06) is **exactly** the constant gap of section 2 (gross profit, operating income, net result and equity of 2019 in 4T19D vs 4T20_D). So that gap sits in the impairment line. Cause: not verified.
+- `"latest"` returns the 4T20_D and 4T21D values above, and those are the ones that equal the 20-F (2020 investing: -141,139.69 vs 20-F -141,139.64; 2020 financing 47,224.71 equal).
+
+### D&A: three figures in the same annex (4T25D, 2025, MXN millions)
+
+| Where the annex prints it | Value |
+|---|---:|
+| Cash-flow statement, row 'Depreciación y amortización' (**mapped**; equals the 20-F 2019-2024) | 153,518.66 |
+| Table 'Costos y gastos de operación', row 'Depreciación y amortización' (not mapped) | 153,503.24 |
+| EBITDA reconciliation, '+ Depreciación' 67,069.71 and '+ Amortización' 94,960.00 (not mapped) | 162,029.71 |
+
+The three are different measures; the library does not choose among them beyond the mapped row and does not add the reconciliation rows.
+
+### Segment sales: 'Ventas totales' is not third-party sales
+
+In the segment table, per column, 'Ventas totales' = 'Clientes externos' + 'Intersegmentos' + 'Ingresos por servicios' (4T25D, 2025, Exploración y Extracción: 334,876.90 = 222,212.03 + 112,646.99 + 17.89; Total column: 1,528,515.73 = 1,525,814.75 + 0 + 2,700.97). `segment_sales` is the row 'Ventas totales'. 'Clientes externos' is not mapped.

@@ -456,6 +456,38 @@ def test_segments_are_mapped_per_segment(cells):
     assert value(frame, "segment_sales|deer_park", "2025", "annual") == [pytest.approx(168028.304)]
 
 
+def test_segment_sales_is_the_row_ventas_totales_not_the_external_customers_row(cells):
+    """I71: 'Ventas totales' is not 'Clientes externos' (third parties): it adds intersegment sales and services.
+
+    The segment table prints, per column, 'Ventas totales', then 'Clientes externos', 'Intersegmentos' and
+    'Ingresos por servicios'. Whether the dashboard's 'ventas a terceros' reads one row or the other is not
+    verified (the extraction script is not in the repository), so the library maps the row it can name.
+    """
+    frame = normalize_annexes(cells, "all")
+    doc = cells[cells["document"] == BOOK_4T25]
+    wanted = {"ventas totales", "clientes externos", "intersegmentos", "ingresos por servicios"}
+    labelled = doc[(doc["column"] == 2) & doc["raw_value"].map(lambda v: normalize_text(v) in wanted)]
+    sheet = labelled[labelled["raw_value"].map(normalize_text) == "clientes externos"]["sheet_number"].iloc[0]
+    doc = doc[doc["sheet_number"] == sheet]
+    first_block = {}  # the first block of the sheet is the year 2025
+    for r in labelled[labelled["sheet_number"] == sheet].sort_values("row").itertuples():
+        first_block.setdefault(normalize_text(r.raw_value), r.row)
+    rows = first_block
+    assert set(rows) == wanted
+
+    def printed(label, column):  # column 3 = Exploración y Extracción, column 11 = Total
+        (cell,) = doc[(doc["row"] == rows[label]) & (doc["column"] == column)]["raw_value"]
+        return float(cell)
+
+    for column in (3, 4, 11):
+        # the test adds: total = external + intersegment + services, in every column it checks
+        assert (printed("clientes externos", column) + printed("intersegmentos", column)
+                + printed("ingresos por servicios", column)) == pytest.approx(printed("ventas totales", column), abs=0.01)
+    (library,) = value(frame, "segment_sales|exploration_and_production", "2025", "annual", document=BOOK_4T25)
+    assert library == pytest.approx(printed("ventas totales", 3))
+    assert library != pytest.approx(printed("clientes externos", 3))  # 334,876.9 vs 222,212.0
+
+
 def test_version_policies(cells):
     everything = normalize_annexes(cells, "all")
     latest = normalize_annexes(cells, "latest")
@@ -561,6 +593,84 @@ def test_operating_cash_flow_and_welfare_duty_lines(cells):
     paid = value(frame, "profit_duties_and_welfare_duty_paid", "2025", "annual", document=BOOK_4T25)
     assert [billions(v) for v in paid] == [-179.7]
     assert value(frame, "petroleum_welfare_duty", "2025", "annual", document=BOOK_4T25) == [pytest.approx(194573.038)]
+
+
+# ---- F9: D&A, investing and financing flows; verification of four mapped concepts -----------------
+# Figures are the cells printed by Anexos 4T25D (MXN millions). 2024 values coincide with the
+# 20-F of accession 0000932782-25-000008 (SEC companyfacts), which is an independent publication.
+
+def test_depreciation_and_cash_flow_investing_and_financing_match_the_published_cells(cells):
+    frame = normalize_annexes(cells, "all")
+    published = {
+        ("depreciation_and_amortisation", "2025"): 153518.664,
+        ("depreciation_and_amortisation", "2024"): 146850.208,  # 20-F: 146,850,208,000
+        ("investing_cash_flow", "2025"): -235277.388737,
+        ("investing_cash_flow", "2024"): -272318.906896,        # 20-F: -272,318,907,000
+        ("financing_cash_flow", "2025"): 167434.188689,
+        ("financing_cash_flow", "2024"): -59733.237,            # 20-F: -59,733,235,000
+    }
+    for (concept, year), figure in published.items():
+        assert value(frame, concept, year, "annual", document=BOOK_4T25) == [pytest.approx(figure)], (concept, year)
+    labels = dict(zip(frame["concept"], frame["original_label"]))
+    assert labels["depreciation_and_amortisation"] == "Depreciación y amortización"
+    assert labels["investing_cash_flow"] == "Flujos netos de efectivo de actividades de inversión"
+    assert labels["financing_cash_flow"] == "Flujos netos de efectivo de actividades de financiamiento"
+
+
+def test_the_three_flows_add_up_to_the_published_net_change_in_cash_2025(cells):
+    frame = normalize_annexes(cells, "all")
+    (operating,) = value(frame, "operating_cash_flow", "2025", "annual", document=BOOK_4T25)
+    (investing,) = value(frame, "investing_cash_flow", "2025", "annual", document=BOOK_4T25)
+    (financing,) = value(frame, "financing_cash_flow", "2025", "annual", document=BOOK_4T25)
+    # the test adds; the library does not. 87,379.441 is the row 'Incremento (decremento) neto de efectivo'
+    assert operating + investing + financing == pytest.approx(87379.440921)
+
+
+def test_the_new_cash_flow_rows_keep_period_type_and_unit_in_the_quarterly_annex(cells):
+    frame = normalize_annexes(cells, "all")
+    for concept, figure in (("depreciation_and_amortisation", 135635.43),
+                            ("investing_cash_flow", -107511.390311),
+                            ("financing_cash_flow", -26153.005)):
+        assert value(frame, concept, "2026-9M", "cumulative", document=BOOK_3T26) == [pytest.approx(figure)], concept
+    (usd,) = value(frame, "investing_cash_flow", "2026-9M", "cumulative", currency="USD", document=BOOK_3T26)
+    assert usd == pytest.approx(-6025.984111)
+
+
+def test_loan_principal_payments_and_loans_obtained_match_the_published_cells(cells):
+    frame = normalize_annexes(cells, "all")
+    published = {
+        ("loan_principal_payments", "2025"): -1169025.539,
+        ("loan_principal_payments", "2024"): -1148872.172,  # 20-F RepaymentsOfBorrowings: 1,148,872,172,000
+        ("loans_obtained", "2025"): 891182.703,
+        ("loans_obtained", "2024"): 1056523.887,            # 20-F ProceedsFromBorrowings: 1,056,523,887,000
+    }
+    for (concept, year), figure in published.items():
+        assert value(frame, concept, year, "annual", document=BOOK_4T25) == [pytest.approx(figure)], (concept, year)
+    labels = dict(zip(frame["concept"], frame["original_label"]))
+    assert labels["loan_principal_payments"] == "Pagos de principal de préstamos"
+    assert labels["loans_obtained"].strip() == "Préstamos obtenidos a través de instituciones financieras"
+    # the row 'Pagos de principal por arrendamientos financieros' (leases) is a different row and is not picked
+    assert value(frame, "loan_principal_payments", "2025", "annual", document=BOOK_4T25) != [pytest.approx(-6851.282)]
+
+
+def test_impairment_and_other_expenses_close_the_published_income_statement_2025(cells):
+    frame = normalize_annexes(cells, "all")
+
+    def annual(concept):
+        (x,) = value(frame, concept, "2025", "annual", document=BOOK_4T25)
+        return x
+
+    assert annual("wells_and_assets_impairment") == pytest.approx(8077.449078)
+    assert annual("other_expenses") == pytest.approx(32310.240091)
+    # sums made by the test, against figures the annex prints: gross profit and operating result
+    assert (annual("total_sales_and_services_income") - annual("direct_cost_of_sales")
+            - annual("wells_and_assets_impairment")) == pytest.approx(annual("gross_profit"))
+    assert (annual("gross_profit") + annual("other_income") - annual("other_expenses")
+            - annual("distribution_costs") - 12931.977890 - annual("administrative_expenses")
+            ) == pytest.approx(annual("operating_income"), abs=0.05)
+    # the same impairment is printed in the cash-flow statement and the EBITDA reconciliation (8,077.449)
+    assert value(frame, "wells_and_assets_impairment", "2024", "annual", document=BOOK_4T25) == [pytest.approx(53477.580456)]
+    assert value(frame, "other_expenses", "2024", "annual", document=BOOK_4T25) == [pytest.approx(15545.351576)]
 
 
 def test_the_shared_profit_duty_line_of_older_annexes_is_its_own_concept(books):
@@ -850,7 +960,7 @@ def test_f7_tables_are_found_when_sheet_numbers_change(tmp_path):
 
 def test_annex_catalog_uses_english_names_and_keeps_the_inventory_name():
     catalog = load_annex_catalog()
-    assert len(catalog) == len(ANNEX_CONCEPTS) == 42
+    assert len(catalog) == len(ANNEX_CONCEPTS) == 45
     names = [c.canonical_name for c in ANNEX_CONCEPTS]
     assert len(names) == len(set(names))
     assert all(n.isascii() and n == n.lower() and " " not in n for n in names)
@@ -950,6 +1060,32 @@ def test_real_download_reproduces_control_figures(tmp_path, real_network):
                      for y in range(2019, 2026)}
     assert contributions == {2019: [122.1], 2020: [46.3], 2021: [316.4], 2022: [188.3],
                              2023: [166.6], 2024: [156.5], 2025: [395.3]}
+    # F9: loan flows. The inventory's mean net reduction 2019-2025 (section 8) is reproduced by this test's own
+    # arithmetic: -principal payments (printed negative) - loans obtained, mean over 7 years, with and without GF.
+    def annual(concept):
+        return {y: value(frame, concept, str(y), "annual")[0] for y in range(2019, 2026)}
+
+    payments, loans, gf = annual("loan_principal_payments"), annual("loans_obtained"), annual("federal_government_contributions")
+    net_reduction = {y: -payments[y] - loans[y] for y in payments}
+    assert round(sum(net_reduction.values()) / 7 / 1000, 1) == 66.1
+    assert round((sum(net_reduction.values()) - sum(gf.values())) / 7 / 1000, 1) == -132.6
+    # F9: D&A and the three cash flows against the 20-F (SEC companyfacts, MXN thousands / 1e3 = millions)
+    twenty_f = {  # year: (D&A, investing, financing, repayments, proceeds); 2019 from 4T20_D, 2020 from 4T21D
+        2019: (137187.010, -111298.803, 4973.922, 1185042.283, 1167834.946),
+        2020: (129631.820, -141139.643, 47224.710, 1151962.147, 1288129.868),
+        2021: (133431.365, -262235.558, 99379.591, 1707581.580, 1636216.843),
+        2022: (139771.815, -372934.876, 11189.055, 1107159.280, 1064179.416),
+        2023: (137555.276, -266971.657, -28762.404, 978854.627, 881401.059),
+        2024: (146850.208, -272318.907, -59733.235, 1148872.172, 1056523.887),
+    }
+    # the annex and the 20-F agree to within 0.06 million (the widest gap: investing 2020, 0.05 million)
+    for year, (dna, investing, financing, repayments, proceeds) in twenty_f.items():
+        y = str(year)
+        assert value(frame, "depreciation_and_amortisation", y, "annual") == [pytest.approx(dna, abs=0.06)], y
+        assert value(frame, "investing_cash_flow", y, "annual") == [pytest.approx(investing, abs=0.06)], y
+        assert value(frame, "financing_cash_flow", y, "annual") == [pytest.approx(financing, abs=0.06)], y
+        assert value(frame, "loan_principal_payments", y, "annual") == [pytest.approx(-repayments, abs=0.06)], y
+        assert value(frame, "loans_obtained", y, "annual") == [pytest.approx(proceeds, abs=0.06)], y
     # F5 concepts, audited 4T25D as published (inventory section 8)
     for concept, year, expected in (("total_equity", "2024", -1.98), ("total_equity", "2025", -1.91)):
         assert round(value(frame, concept, year, "instant")[0] / 1e6, 2) == expected
