@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import warnings
+from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
 
 from pypemex.extract.edgar import extract_facts
 from pypemex.extract.pemex_annexes import extract_annexes
+from pypemex.extract.pemex_statements import StatementFormatError, find_debt_maturity_horizon
 from pypemex.identity import (
     OTHER_SOURCES_MESSAGE,
     can_ask_user,
@@ -16,6 +18,7 @@ from pypemex.identity import (
 )
 from pypemex.normalize.edgar import normalize_facts
 from pypemex.normalize.pemex_annexes import normalize_annexes
+from pypemex.normalize.pemex_statements import normalize_horizon
 from pypemex.schema import make_frame
 from pypemex.sources.edgar import fetch_companyfacts, load_companyfacts
 from pypemex.sources.manifest import read_manifest
@@ -26,6 +29,7 @@ from pypemex.sources.pemex_annexes import (
     list_annexes,
     resolve_cache,
 )
+from pypemex.sources.pemex_statements import fetch_statement, list_statements
 from pypemex.sources.registry import AVAILABLE_KEYS, KNOWN_KEYS, list_sources
 from pypemex.validate.coverage import annexes_coverage, edgar_coverage
 
@@ -47,7 +51,7 @@ def _check_sources(requested: list[str] | None) -> list[str]:
         raise ValueError(f"unknown source(s) {unknown}; see pypemex.sources() for the list")
     not_ready = [key for key in chosen if key not in AVAILABLE_KEYS]
     if not_ready:
-        raise ValueError(f"source(s) {not_ready} are coming soon and cannot be used yet")
+        raise ValueError(f"source(s) {not_ready} are coming soon or a pilot and cannot be used in financials() yet")
     return chosen
 
 
@@ -216,3 +220,39 @@ def edgar_coverage_report(
     return edgar_coverage(
         edgar_raw_facts(name=name, email=email, cache_dir=cache_dir, refresh=refresh)
     )
+
+
+def pemex_debt_maturity_horizon(
+    years: list[int] | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """Pilot: the debt maturity horizon of the audited financial statements (PDF), as printed.
+
+    One row per published cell (five years, the last "en adelante" column and the
+    total), in thousands of pesos, unified long format. ``years`` are fiscal years
+    (default: every year listed on pemex.com that can be read). The PDFs are read
+    with ``pdfplumber``; the table is located by its row label. A year whose PDF
+    does not follow the recognised format is skipped with a ``UserWarning`` and
+    returns no rows (no value is guessed). No setup or identity is needed.
+    """
+    links = {link.year: link for link in list_statements(cache_dir, refresh=refresh)}
+    wanted = sorted(links) if years is None else list(years)
+    missing = [y for y in wanted if y not in links]
+    if missing:
+        raise ValueError(f"no audited statements listed on pemex.com for {missing}")
+    cache = resolve_cache(cache_dir)
+    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
+    tables, versions = [], {}
+    for year in wanted:
+        link = links[year]
+        path = fetch_statement(link, cache_dir, refresh=refresh)
+        try:
+            table = replace(find_debt_maturity_horizon(path), document=link.filename)  # the name as published
+        except StatementFormatError as error:
+            warnings.warn(f"{year}: {error}", UserWarning, stacklevel=2)
+            continue
+        tables.append(table)
+        if link.url in by_url:
+            versions[table.document] = by_url[link.url]
+    return normalize_horizon(tables, versions)

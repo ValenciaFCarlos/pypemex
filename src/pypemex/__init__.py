@@ -10,6 +10,7 @@ from pypemex.api import (
     pemex_annexes_coverage_report,
     pemex_annexes_raw_cells,
     pemex_annexes_tables,
+    pemex_debt_maturity_horizon,
     sources,
 )
 from pypemex.schema import (
@@ -39,6 +40,7 @@ __all__ = [
     "pemex_annexes_coverage_report",
     "pemex_annexes_raw_cells",
     "pemex_annexes_tables",
+    "pemex_debt_maturity_horizon",
     "validate_frame",
     "sources",
     "validate_raw_frame",

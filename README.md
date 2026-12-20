@@ -99,6 +99,7 @@ df = pm.financials()                            # every available source: the SE
 raw = pm.pemex_annexes_raw_cells()              # every cell of every sheet, nothing dropped
 print(pm.pemex_annexes_tables())                # tables found by title: sheet, range, title
 print(pm.pemex_annexes_coverage_report())       # sheets read, tables mapped / not mapped
+df = pm.pemex_debt_maturity_horizon(years=[2024, 2025])   # pilot: one table of the audited PDF statements (docs/statements_pdf_pilot.md)
 ```
 
 - The annexes are the Excel files of the quarterly and annual reports on [pemex.com](https://www.pemex.com/ri/finanzas/Paginas/resultados.aspx). Their names are not uniform, so pypemex **reads the links from the page**. Default: audited annual annexes from 2019 and quarterly ones from 2025; choose with `annexes=["Anexos 4T25D.xls", ...]`.

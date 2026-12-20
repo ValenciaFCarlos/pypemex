@@ -19,7 +19,7 @@ classifiers = [
     "Intended Audience :: Developers",
     "Topic :: Scientific/Engineering :: Information Analysis",
 ]
-dependencies = ["pandas", "xlrd", "openpyxl"]
+dependencies = ["pandas", "xlrd", "openpyxl", "pdfplumber"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
