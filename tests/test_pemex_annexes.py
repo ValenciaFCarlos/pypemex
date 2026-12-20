@@ -42,6 +42,7 @@ from xls_builder import build_xls
 FIXTURES = Path(__file__).parent / "fixtures"
 BOOK_4T25 = "Anexos 4T25D.xls"
 BOOK_3T26 = "Anexos 3T26.xls"
+BOOK_4T24 = "Anexos 4T24_D.xls"  # fixture holds only its cash-flow sheet
 XLS_TYPE = "application/vnd.ms-excel"
 
 PAGE = """
@@ -399,8 +400,9 @@ def test_control_figures_government_contributions(cells):
     assert [billions(v) for v in value(frame, "federal_government_contributions", "2024", "annual")] == [156.5]
 
 
-def test_every_reported_concept_is_mapped_with_the_label_the_annex_prints(cells):
-    frame = normalize_annexes(cells, "all")
+def test_every_reported_concept_is_mapped_with_the_label_the_annex_prints(cells, books):
+    (books / BOOK_4T24).write_bytes(book_bytes(BOOK_4T24))
+    frame = normalize_annexes(extract_annexes([books / BOOK_4T25, books / BOOK_3T26, books / BOOK_4T24])[0], "all")
     labels = dict(zip(frame["concept"], frame["original_label"]))
     for concept in ANNEX_CONCEPTS:
         assert concept.canonical_name in labels, concept.canonical_name
@@ -473,8 +475,8 @@ def test_coverage_counts_sheets_tables_mapped_and_unmapped(books, tmp_path):
 
     report = annexes_coverage(sheets, tables, normalize_annexes(cells, "all")).set_index("document")
     row = report.loc[BOOK_4T25]
-    assert (row["sheets_total"], row["sheets_read"], row["tables_detected"]) == (7, 7, 7)
-    assert row["tables_mapped"] == 5 and row["tables_unmapped"] == 2
+    assert (row["sheets_total"], row["sheets_read"], row["tables_detected"]) == (9, 9, 9)
+    assert row["tables_mapped"] == 7 and row["tables_unmapped"] == 2
     assert "Principales estadísticas de producción" in row["unmapped_titles"]
     assert report.loc[BOOK_3T26, "tables_mapped"] == 3 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
     book = report.loc["Anexos 4T23_D.xlsx"]
@@ -483,11 +485,98 @@ def test_coverage_counts_sheets_tables_mapped_and_unmapped(books, tmp_path):
     assert (report["tables_mapped"] + report["tables_unmapped"] == report["tables_detected"]).all()
 
 
+# ---- concepts added in F5: each against a figure the annex publishes ----------------------------
+# Control figures come from insumos/pemex_inventario_datos.md section 8.
+
+def test_income_statement_concepts_match_the_published_annex_figures(cells):
+    frame = normalize_annexes(cells, "all")
+    published = {
+        "total_sales_and_services_income": 1528515.694,
+        "gross_profit": 259917.279,
+        "operating_income": 34194.748,
+        "administrative_expenses": 194961.619,
+        "finance_cost": -149980.626,
+        "foreign_exchange_result": 195182.398,
+        "net_result": -81665.463,
+    }
+    for concept, figure in published.items():
+        assert value(frame, concept, "2025", "annual", document=BOOK_4T25) == [pytest.approx(figure)], concept
+    labels = dict(zip(frame["concept"], frame["original_label"]))
+    assert labels["total_sales_and_services_income"] == "Ingresos totales por ventas y servicios"
+    assert labels["net_result"] == "Rendimiento (pérdida) neta del ejercicio"
+
+
+def test_control_figures_net_margin_and_exchange_loss_2024(cells):
+    frame = normalize_annexes(cells, "all")
+    (net,) = value(frame, "net_result", "2024", "annual", document=BOOK_4T25)
+    (revenue,) = value(frame, "total_sales_and_services_income", "2024", "annual", document=BOOK_4T25)
+    assert round(net / revenue * 100, 1) == -46.7  # inventory: Margen neto 2024 = -46.7 %
+    assert [billions(v) for v in value(frame, "foreign_exchange_result", "2024", "annual",
+                                       document=BOOK_4T25)] == [-304.5]  # Perdida cambiaria neta 2024
+
+
+def test_balance_sheet_concepts_are_balances_at_the_closing_date(cells):
+    frame = normalize_annexes(cells, "all")
+    rows = frame[(frame["document"] == BOOK_4T25) & (frame["concept"] == "total_equity")
+                 & (frame["currency"] == "MXN")]
+    assert set(rows["period_type"]) == {"instant"}
+    assert sorted(rows["date"].dt.strftime("%Y-%m-%d")) == ["2024-12-31", "2025-12-31"]
+    assert value(frame, "cash_and_cash_equivalents", "2025", "instant", document=BOOK_4T25) == [
+        pytest.approx(162651.289)]
+    assert value(frame, "current_assets", "2025", "instant", document=BOOK_4T25) == [pytest.approx(502236.041)]
+    assert value(frame, "current_liabilities", "2025", "instant", document=BOOK_4T25) == [
+        pytest.approx(1032777.060)]
+    assert value(frame, "total_equity", "2025", "instant", "USD", BOOK_4T25) == [pytest.approx(-106074.358)]
+
+
+def test_control_figures_equity_and_current_ratio(cells):
+    frame = normalize_annexes(cells, "all")
+
+    def closing(concept, year):
+        return value(frame, concept, year, "instant", document=BOOK_4T25)[0]
+
+    assert round(closing("total_equity", "2024") / 1e6, 2) == -1.98  # Patrimonio 2024, billones
+    assert round(closing("total_equity", "2025") / 1e6, 2) == -1.91  # Patrimonio 2025
+    for year, ratio in (("2024", 0.36), ("2025", 0.49)):  # Razon circulante
+        assert round(closing("current_assets", year) / closing("current_liabilities", year), 2) == ratio
+
+
+def test_operating_cash_flow_and_welfare_duty_lines(cells):
+    frame = normalize_annexes(cells, "all")
+    assert value(frame, "operating_cash_flow", "2025", "annual", document=BOOK_4T25) == [pytest.approx(155222.641)]
+    assert value(frame, "operating_cash_flow", "2024", "annual", document=BOOK_4T25) == [pytest.approx(322908.564)]
+    # control figure: DerechosImpuestosPagados 2025 = 179.7 (the annex prints it negative, as a payment)
+    paid = value(frame, "profit_duties_and_welfare_duty_paid", "2025", "annual", document=BOOK_4T25)
+    assert [billions(v) for v in paid] == [-179.7]
+    assert value(frame, "petroleum_welfare_duty", "2025", "annual", document=BOOK_4T25) == [pytest.approx(194573.038)]
+
+
+def test_the_shared_profit_duty_line_of_older_annexes_is_its_own_concept(books):
+    (books / BOOK_4T24).write_bytes(book_bytes(BOOK_4T24))
+    frame = normalize_annexes(extract_annexes([books / BOOK_4T24])[0], "all")
+    assert value(frame, "shared_profit_duty_paid", "2024", "annual") == [pytest.approx(-109402.970)]
+    assert set(frame["original_label"][frame["concept"] == "shared_profit_duty_paid"]) == {
+        "Derechos por la utilidad compartida pagado"}
+    assert "profit_duties_and_welfare_duty_paid" not in set(frame["concept"])  # not merged, not guessed
+
+
+def test_new_concepts_are_found_when_sheet_numbers_change(tmp_path):
+    (tmp_path / "plain").mkdir()
+    (tmp_path / "shifted").mkdir()
+    plain, shifted = tmp_path / "plain" / BOOK_4T25, tmp_path / "shifted" / BOOK_4T25
+    plain.write_bytes(book_bytes(BOOK_4T25))
+    shifted.write_bytes(book_bytes(BOOK_4T25, renumber=True))
+    a = normalize_annexes(extract_annexes([plain])[0], "all")
+    b = normalize_annexes(extract_annexes([shifted])[0], "all")
+    keep = ["concept", "period", "period_type", "currency", "value", "original_label"]
+    assert a[keep].equals(b[keep]) and "total_equity" in set(a["concept"])
+
+
 # ---- catalog --------------------------------------------------------------------------------
 
 def test_annex_catalog_uses_english_names_and_keeps_the_inventory_name():
     catalog = load_annex_catalog()
-    assert len(catalog) == len(ANNEX_CONCEPTS) == 15
+    assert len(catalog) == len(ANNEX_CONCEPTS) == 30
     names = [c.canonical_name for c in ANNEX_CONCEPTS]
     assert len(names) == len(set(names))
     assert all(n.isascii() and n == n.lower() and " " not in n for n in names)
@@ -567,7 +656,7 @@ def test_raw_cells_tables_and_coverage_functions(cache):
     tables = pm.pemex_annexes_tables(annexes=[BOOK_4T25], cache_dir=cache)
     assert "Deuda financiera consolidada total" in set(tables["title"])
     report = pm.pemex_annexes_coverage_report(annexes=[BOOK_4T25], cache_dir=cache)
-    assert report.iloc[0]["sheets_read"] == 7
+    assert report.iloc[0]["sheets_read"] == 9
 
 
 # ---- real download (only with PYPEMEX_RUN_NETWORK=1) ------------------------------------------------
@@ -587,5 +676,16 @@ def test_real_download_reproduces_control_figures(tmp_path, real_network):
                      for y in range(2019, 2026)}
     assert contributions == {2019: [122.1], 2020: [46.3], 2021: [316.4], 2022: [188.3],
                              2023: [166.6], 2024: [156.5], 2025: [395.3]}
+    # F5 concepts, audited 4T25D as published (inventory section 8)
+    for concept, year, expected in (("total_equity", "2024", -1.98), ("total_equity", "2025", -1.91)):
+        assert round(value(frame, concept, year, "instant")[0] / 1e6, 2) == expected
+    (assets,) = value(frame, "current_assets", "2025", "instant")
+    (liabilities,) = value(frame, "current_liabilities", "2025", "instant")
+    assert round(assets / liabilities, 2) == 0.49
+    (net,) = value(frame, "net_result", "2024", "annual")
+    (revenue,) = value(frame, "total_sales_and_services_income", "2024", "annual")
+    assert round(net / revenue * 100, 1) == -46.7
+    assert [billions(v) for v in value(frame, "foreign_exchange_result", "2024", "annual")] == [-304.5]
+    assert [billions(v) for v in value(frame, "profit_duties_and_welfare_duty_paid", "2025", "annual")] == [-179.7]
     manifest = read_manifest(tmp_path / "manifest.jsonl")
     assert all(len(e.sha256) == 64 for e in manifest)

@@ -17,6 +17,8 @@ _INCOME = r"estado de resultados consolidado"
 _CASH_FLOW = r"estados consolidados de flujo de efectivo"
 _DEBT = r"deuda financiera consolidada total"
 _EBITDA = r"reconciliacion de los ingresos antes de intereses"
+_BALANCE = r"(estado de situacion financiera|balance general consolidado)"
+_DUTIES = r"impuestos y derechos"
 
 
 @dataclass(frozen=True)
@@ -51,6 +53,38 @@ ANNEX_CONCEPTS = (
                  r"pagos de principal de prestamos", "flow"),
     AnnexConcept("loans_obtained", "PrestamosObtenidos", _CASH_FLOW,
                  r"prestamos obtenidos a traves de instituciones financieras", "flow"),
+    # Income statement lines (4T25D prints them in this order; found by label, not by row).
+    AnnexConcept("total_sales_and_services_income", "Revenue", _INCOME,
+                 r"ingresos totales por ventas y servicios", "flow"),
+    AnnexConcept("gross_profit", "GrossProfit", _INCOME, r"rendimiento \(perdida\) bruto", "flow"),
+    AnnexConcept("operating_income", "ProfitLossFromOperatingActivities", _INCOME,
+                 r"rendimiento \(perdida\) de operacion$", "flow",
+                 note="before the Derecho petrolero del bienestar line"),
+    AnnexConcept("administrative_expenses", "AdministrativeExpense", _INCOME,
+                 r"gastos de administracion", "flow"),
+    AnnexConcept("finance_cost", "FinanceCosts", _INCOME, r"costo financiero", "flow"),
+    AnnexConcept("foreign_exchange_result", "CambiosNeto", _INCOME,
+                 r"utilidad \(perdida\) en cambios", "flow"),
+    AnnexConcept("net_result", "ProfitLoss", _INCOME, r"rendimiento \(perdida\) neta del ejercicio", "flow",
+                 note="whole-group result, before the split into controlling and non-controlling"),
+    # Balance sheet: closing balances.
+    AnnexConcept("cash_and_cash_equivalents", "CashAndCashEquivalents", _BALANCE,
+                 r"efectivo y equivalentes de efectivo", "balance"),
+    AnnexConcept("current_assets", "CurrentAssets", _BALANCE, r"activo circulante", "balance"),
+    AnnexConcept("current_liabilities", "CurrentLiabilities", _BALANCE, r"pasivo a corto plazo", "balance"),
+    AnnexConcept("total_equity", "Equity", _BALANCE, r"total patrimonio", "balance",
+                 note="includes the non-controlling interest, as the annex prints it"),
+    AnnexConcept("operating_cash_flow", "CashFlowsFromUsedInOperatingActivities", _CASH_FLOW,
+                 r"flujos netos de efectivo de actividades de operacion", "flow"),
+    # The cash-flow line for duties paid changed scope and wording between annexes: two concepts, no merge.
+    AnnexConcept("shared_profit_duty_paid", "DerechosImpuestosPagados", _CASH_FLOW,
+                 r"derechos por la utilidad compartida pagados?", "flow",
+                 note="shared-profit duty only; later annexes print the line below instead"),
+    AnnexConcept("profit_duties_and_welfare_duty_paid", "DerechosImpuestosPagados", _CASH_FLOW,
+                 r"derechos a la utilidad y derecho del bienestar pagados?", "flow",
+                 note="shared-profit duty plus Derecho petrolero del bienestar"),
+    AnnexConcept("petroleum_welfare_duty", "DPB", _DUTIES, r"derecho petrolero del bienestar", "flow",
+                 note="accrued; first appears in the 2025 annexes"),
     AnnexConcept("total_financial_debt", "DeudaFinancieraTotal", _DEBT, r"deuda financiera total", "balance"),
     AnnexConcept("short_term_debt", "DeudaCortoPlazo", _DEBT, r"deuda corto plazo", "balance"),
     AnnexConcept("long_term_debt", "DeudaLargoPlazo", _DEBT, r"largo plazo", "balance"),
