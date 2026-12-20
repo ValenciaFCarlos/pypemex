@@ -1,0 +1,76 @@
+# Known differences between annexes
+
+The same figure is sometimes published with different values in different annexes. The library keeps what each annex says (`version_policy="all"`) or the most recently published annex (`"latest"`, the default); it does not reconcile them. This page lists the differences found, with the values exactly as published (MXN millions). **The cause of none of them is verified**: a restatement, a reclassification or a correction are possible readings, but no annex states the reason in the data, and none was checked against another source.
+
+Compared on the 14 default annexes, with `version_policy="all"`, same concept, period, period type and currency (MXN), annual and closing-balance figures. Differences under 1 million are not listed, except the EBITDA 2022 one named in the brief.
+
+## 1. The two differences named in the F5 brief
+
+### `distribution_costs`, 2023
+
+| Annex | 2023 annual | 2023Q4 |
+|---|---:|---:|
+| Anexos 4T23_D.xlsx | 15,792.23 | 7,169.42 |
+| Anexos 4T24_D.xls | 12,678.91 | 5,085.04 |
+
+Difference: 3,113.32 (annual) and 2,084.38 (Q4). The later annex shows lower 2023 costs. With `"latest"` the 4T24_D figure is returned. Cause: **not verified**.
+
+Related, same concept: 2024 is 8,079.83 in 4T24_D and 8,184.04 in 4T25D (and in the unaudited Anexo 4T25.xls), a difference of 104.21; 2025 is 11,098.22 in the unaudited Anexo 4T25.xls and 15,798.22 in 4T25D, a difference of 4,700.00.
+
+### `ebitda`, 2022
+
+| Annex | 2022 annual | 2022Q4 |
+|---|---:|---:|
+| Anexos 4T22D.xls | 733,946.55 | 91,682.65 |
+| Anexos 4T23_D.xlsx | 733,946.31 | 91,682.59 |
+
+Difference: -0.24 (annual) and -0.06 (Q4). Tiny, but real (not floating-point noise). Cause: **not verified**. See also [annex_4T23_comparison.md](annex_4T23_comparison.md).
+
+Other EBITDA differences: 2019 is 397,178.62 in 4T19D and 397,180.12 in 4T20_D (1.50); 2025 is 292,591.08 in the unaudited Anexo 4T25.xls and 284,103.96 in 4T25D (8,487.12).
+
+## 2. Found while adding the F5 concepts
+
+Same method, same caveat: the cause is not verified.
+
+### 2019 in 4T19D vs 4T20_D (one constant gap of 65,799.06)
+
+| Concept | 4T19D | 4T20_D | Difference |
+|---|---:|---:|---:|
+| `gross_profit` | 181,955.59 | 247,754.65 | 65,799.06 |
+| `operating_income` | 37,029.62 | 102,828.68 | 65,799.06 |
+| `net_result` | -347,911.04 | -282,111.98 | 65,799.06 |
+| `total_equity` (closing) | -1,997,208.36 | -1,931,409.30 | 65,799.06 |
+
+Four lines move by exactly the same amount. The inventory's control figures (net result 2019-2025 of -1.84 trillion, equity 2019 of -1.93) are the 4T20_D values, which the `"latest"` policy returns.
+
+### Unaudited Anexo 4T25.xls vs audited Anexos 4T25D.xls (2025)
+
+| Concept | Anexo 4T25.xls | Anexos 4T25D.xls | Difference |
+|---|---:|---:|---:|
+| `operating_cash_flow` | 340,343.18 | 155,222.64 | 185,120.54 |
+| `net_result` | -45,201.62 | -81,665.46 | 36,463.84 |
+| `gross_profit` | 281,948.55 | 259,917.28 | 22,031.27 |
+| `operating_income` | 59,869.90 | 34,194.75 | 25,675.15 |
+| `profit_duties_and_welfare_duty_paid` | -194,432.07 | -179,715.07 | 14,716.99 |
+| `current_assets` (closing) | 510,957.90 | 502,236.04 | 8,721.86 |
+| `total_equity` (closing) | -1,869,845.53 | -1,905,806.17 | 35,960.64 |
+| `administrative_expenses` | 197,268.85 | 194,961.62 | 2,307.23 |
+| `current_liabilities` (closing) | 1,031,259.57 | 1,032,777.06 | 1,517.49 |
+
+The quarterly annexes of 2026 (1T26, 2T26, 3T26) carry the 4T25D values for the 2025 closing balances (cash, current assets, current liabilities, equity). The inventory's control figures use the audited ones (equity 2025 of -1.91, current ratio 2025 of 0.49). Smaller gaps (under 250): `finance_cost`, `foreign_exchange_result`, `total_sales_and_services_income`, `cash_and_cash_equivalents`, `petroleum_welfare_duty`.
+
+### Other
+
+- `operating_cash_flow` 2020: 56,119.97 in 4T20_D vs 65,293.67 in 4T21D (9,173.70).
+- `shared_profit_duty_paid` 2020: -153,912.69 in 4T20_D vs -171,210.25 in 4T21D (17,297.57).
+- `current_assets` 2019: 340,552.37 in 4T19D vs 343,035.04 in 4T20_D (2,482.67).
+- `operating_cash_flow` 2024: 322,942.81 in 4T24_D and Anexo 4T25.xls vs 322,908.56 in 4T25D (34.24).
+
+## 3. Lines whose label or scope changes between annexes
+
+Not value differences, but they matter when reading a series:
+
+- **Duties paid (cash-flow statement).** Annexes 4T20_D to 4T24_D and 1T25 print "Derechos por la utilidad compartida pagado" (shared-profit duty only; concept `shared_profit_duty_paid`). From 4T25D and the 2025 quarterly annexes the line reads "Derechos a la utilidad y Derecho del bienestar pagados" (concept `profit_duties_and_welfare_duty_paid`). They are different concepts and are **not merged**. 4T19D prints the line as "Impuestos pagados", which is not mapped.
+- **Net result** (`net_result`) is the whole-group result, "Rendimiento (pérdida) neta del ejercicio", before the split into controlling and non-controlling.
+- **Total equity** (`total_equity`) includes the non-controlling interest, as the annex prints it.
+- The concepts in this catalog are not asserted to be equal to the SEC EDGAR concepts of similar names (`equity`, `current_assets`...): scope and period can differ, and no cross-source comparison was made.
