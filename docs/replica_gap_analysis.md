@@ -1,0 +1,254 @@
+# Replica gap analysis: Pemex dashboard vs pypemex
+
+Goal: replicate the Pemex financial dashboard using only pypemex. This document lists, page by page, each indicator the dashboard uses, whether pypemex delivers it today, which source would deliver it otherwise, and its state. It changes nothing in pypemex or in the dashboard project.
+
+## 1. What was read
+
+- `insumos/pemex_inventario_datos.md`: section 7 (analyst rules), section 8 (control figures), and the rest for sources and methods.
+- The dashboard project, read only (as in F0C): the report definition (pages, visuals and the fields each reads), the semantic model measures (the concept each one reads), and its KPI dictionary and measure list.
+- pypemex: `src/pypemex/catalog/` (SEC and annex concepts), `sources/registry.py` (sources and status), `tests/` (which concepts have a value asserted) and `docs/` (control figures, known differences, unmapped annex tables).
+- Nothing was installed or run. Test coverage was read from the test files, not executed (the environment has no pandas). The inventory does not say how the PDF rows were extracted, so PDF items are treated as manual.
+
+## 2. Reading rules
+
+- **Status.** `PASS`: pypemex delivers the base data today through a catalog concept that a test or control figure checks against a published value. `PENDING`: a source is known but pypemex does not deliver the base data, or no test checks it. `SIN EVIDENCIA`: the link between the dashboard and a source could not be verified.
+- **Layer.** `core` is a figure a source prints. `calc` needs a sum, difference, ratio, share, average or aggregate over years: it belongs to the optional calculations layer (`pypemex.calculations`), never to the core. For `calc` rows, `PASS` means every input is available and checked today. The calculations package holds only a README, so pypemex computes no `calc` row today.
+- **Future source** (for `PENDING`): `Annexes` is a source pypemex already has, where only a row must be mapped or verified (no new adapter). `PDF`, `BDI` and `SHCP` are sources not built yet (`bdi` and `shcp` are 'coming soon' in the registry; no PDF adapter exists).
+- The dashboard shows 2019-2025 plus a preliminary 2026. The SEC `companyfacts` file has no FY2025 annual statements (docs/phase2_guide.md), so FY2025 comes from the annexes. Series 2019-2024 of catalog concepts are checked through the control figures of 2024-2025 and the network test, not year by year.
+- A base figure that a visual reads only inside a ratio or a stack (for example I02, I06, I07) is listed on the page of that visual.
+- An indicator shown on several pages keeps one `Ixx` and is counted once in the totals.
+
+## 3. Indicator table by page
+
+### 01 Resumen Ejecutivo (executive summary)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I01 | Revenue (Ingresos) | Total sales and services income of the year | Revenue | `total_sales_and_services_income` (annexes); `revenue` (SEC) | — | core | PASS |
+| I05 | EBITDA reported by Pemex | EBITDA of the Pemex reconciliation table; never recomputed | EBITDA | `ebitda` | — | core | PASS |
+| I20 | EBITDA margin | I05 / I01 | EBITDA, Revenue | Inputs: I05, I01 | — | calc | PASS |
+| I04 | Net result (Resultado neto) | Net profit or loss of the year | ProfitLoss | `net_result` (annexes); `net_profit_loss` (SEC) | — | core | PASS |
+| I10 | Operating cash flow (Flujo de operación) | Net cash from operating activities | CashFlowsFromUsedInOperatingActivities | `operating_cash_flow` _Note: Audited and unaudited 2025 annexes differ (docs/known_differences.md)._ | — | core | PASS |
+| I17 | Total financial debt (Deuda financiera total) | Closing balance of financial debt | DeudaFinancieraTotal | `total_financial_debt` _Note: Control figure verified for 2025 only. The dashboard takes 2019-2024 from XBRL (sum of two labels); equality with the annex series is not verified._ | — | core | PASS |
+| I25 | Debt / EBITDA | I17 / I05 | DeudaFinancieraTotal, EBITDA | Inputs: I17, I05 _Note: Control figure (2025) reproduced by a test that divides._ | — | calc | PASS |
+| I29 | Cumulative loss 2019-2025 and years with a loss | Sum of I04 over 2019-2025; count of years below zero | ProfitLoss x 7 years | Inputs: I04 _Note: Control figure 'not verified: needs a sum' (docs/control_figures.md)._ | — | calc | PASS |
+| I31 | Executive findings (4 bullets) | Text built from the year-on-year change of I04, I17, I20, I01, I10 | I04, I17, I20, I01, I10 | Inputs: I04, I17, I20, I01, I10 _Note: The text templates are dashboard presentation, not data._ | — | calc | PASS |
+| I06 | Distribution costs (Gastos de distribución) | Distribution, transport and sales costs | DistributionCosts | `distribution_costs` _Note: The same year differs between annexes (docs/known_differences.md); `latest` returns the newest annex._ | — | core | PASS |
+| I07 | Administrative expenses (Gastos de administración) | Administrative expenses of the year | AdministrativeExpense | `administrative_expenses` (annexes); `administrative_expense` (SEC) | — | core | PASS |
+| I32 | Cost structure (cost of sales, distribution, administration) | I22, I06, I07 and each one's share | I22, I06, I07 | Inputs: I22, I06, I07 | — | calc | PASS |
+| I37 | Key-indicators table (EBITDA margin, operating margin, Debt/EBITDA, current ratio) with previous year | Four ratios and their previous-year value | I19, I20, I23, I25 | Inputs: I19, I20, I23, I25 | — | calc | PASS |
+| I30 | Year-on-year change and up / down / n-a labels | (current - previous) / abs(previous) for revenue, operating result, net result, EBITDA, debt, operating cash flow | I01, I03, I04, I05, I17, I10 (two years) | Inputs: I01, I03, I04, I05, I17, I10 _Note: Presentation logic of the cards. The same labels for investing and financing flows depend on I11 and I12._ | — | calc | PASS |
+
+### 02 Estado de Resultados (income statement)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I01 | Revenue (Ingresos) | = I01 | = I01 | `total_sales_and_services_income` (annexes); `revenue` (SEC) | — | core | PASS |
+| I02 | Gross profit (Utilidad bruta) | Gross profit of the year | GrossProfit | `gross_profit` (annexes, SEC) | — | core | PASS |
+| I03 | Operating result (Rendimiento de operación) | Operating profit or loss of the year | ProfitLossFromOperatingActivities | `operating_income` (annexes); `operating_profit_loss` (SEC) | — | core | PASS |
+| I04 | Net result (Resultado neto) | = I04 | = I04 | `net_result` (annexes); `net_profit_loss` (SEC) | — | core | PASS |
+| I18 | Gross margin | I02 / I01 | GrossProfit, Revenue | Inputs: I02, I01 | — | calc | PASS |
+| I19 | Operating margin | I03 / I01 | ProfitLossFromOperatingActivities, Revenue | Inputs: I03, I01 | — | calc | PASS |
+| I20 | EBITDA margin | = I20 | = I20 | Inputs: I05, I01 | — | calc | PASS |
+| I21 | Net margin | I04 / I01 | ProfitLoss, Revenue | Inputs: I04, I01 _Note: Control figure (2024) reproduced by a test that divides._ | — | calc | PASS |
+| I22 | Cost of sales (Costo de ventas) | I01 - I02 (dashboard definition, includes impairment) | Revenue, GrossProfit | Inputs: I01, I02 _Note: Not the annex row `direct_cost_of_sales` (see I63)._ | — | calc | PASS |
+| I32 | Cost structure (cost of sales, distribution, administration) | = I32 | = I32 | Inputs: I22, I06, I07 | — | calc | PASS |
+| I33 | Index 2019 = 100 (revenue, cost of sales, EBITDA) | Value of the year / value of 2019 x 100 | I01, I22, I05 | Inputs: I01, I22, I05 | — | calc | PASS |
+| I34 | Income statement waterfall (8 steps) | Revenue, cost and impairment, distribution, administration, other operating (residual), finance cost, FX loss, duties and other (residual), to net result | I01, I22, I06, I07, I03, I08, FX result, I04 | Inputs: I01, I22, I06, I07, I03, I08, `foreign_exchange_result`, I04 _Note: Two steps are residuals (differences). FX result: annex `foreign_exchange_result`, control figure 2024 verified._ | — | calc | PASS |
+| I35 | EBITDA waterfall (net result + finance cost + D&A + duties and other residual) | I04 + I08 + I09 + residual = I05 | I04, I08, I09, I05 | Inputs: I04, I08, I09, I05 _Note: Blocked by I09._ | Annexes | calc | PENDING |
+
+### 03 Flujo de Efectivo (cash flow)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I10 | Operating cash flow (Flujo de operación) | = I10 | = I10 | `operating_cash_flow` | — | core | PASS |
+| I11 | Investing cash flow (Flujo de inversión) | Net cash from investing activities | CashFlowsFromUsedInInvestingActivities | NO annex concept. SEC `investing_cash_flow` is mapped but untested, and FY2025 is not in companyfacts _Note: The row 'Flujos netos de efectivo de actividades de inversión' is printed in the cash-flow table of the annex test fixture, the same table as `operating_cash_flow`._ | Annexes (row not mapped) | core | PENDING |
+| I12 | Financing cash flow (Flujo de financiamiento) | Net cash from financing activities | CashFlowsFromUsedInFinancingActivities | NO annex concept. SEC `financing_cash_flow` is mapped but untested, and FY2025 is not in companyfacts _Note: The row 'Flujos netos de efectivo de actividades de financiamiento' is printed in the same cash-flow table._ | Annexes (row not mapped) | core | PENDING |
+| I43 | Flow after investment, yearly and cumulative | I10 + I11 and its running sum | I10, I11 | Blocked by I11 _Note: The dashboard itself says it is its own calculation, not a Pemex figure._ | Annexes | calc | PENDING |
+| I28 | EBITDA to cash conversion | I10 / I05 | Operating cash flow, EBITDA | Inputs: I10, I05 | — | calc | PASS |
+| I05 | EBITDA reported by Pemex | = I05 | = I05 | `ebitda` | — | core | PASS |
+
+### 04 Inversión (investment)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I39 | Investment of the year (Inversión del año) | - I11 | CashFlowsFromUsedInInvestingActivities | Blocked by I11 | Annexes | calc | PENDING |
+| I40 | Reinvestment (Reinversión) | abs(I11) / I09 | I11, I09 | Blocked by I11 and I09 | Annexes | calc | PENDING |
+| I41 | Investment as % of revenue | abs(I11) / I01 | I11, I01 | Blocked by I11 | Annexes | calc | PENDING |
+| I42 | Cumulative investment 2019-2025 | Sum of I39 | I11 x 7 years | Blocked by I11 | Annexes | calc | PENDING |
+| I09 | Depreciation and amortisation | D&A of the year | DepreciationAndAmortisationExpense | NO annex concept. SEC `depreciation_and_amortisation_expense` is mapped but no test asserts a value, and FY2025 is not in companyfacts _Note: The label is printed in the annex test fixture, and the inventory (section 5) takes the quarterly figure from the quarterly annexes. In which table: not verified._ | Annexes (row not mapped) | core | PENDING |
+
+### 05 Balance y Liquidez (balance sheet and liquidity)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I13 | Cash (Efectivo) | Cash and equivalents at closing | CashAndCashEquivalents | `cash_and_cash_equivalents` | — | core | PASS |
+| I14 | Current assets (Activo circulante) | Closing balance | CurrentAssets | `current_assets` | — | core | PASS |
+| I15 | Current liabilities (Pasivo circulante) | Closing balance | CurrentLiabilities | `current_liabilities` | — | core | PASS |
+| I23 | Current ratio (Razón circulante) | I14 / I15 | CurrentAssets, CurrentLiabilities | Inputs: I14, I15 _Note: Control figures 2024 and 2025 reproduced by a test that divides._ | — | calc | PASS |
+| I24 | Working capital (Capital de trabajo) | I14 - I15 | CurrentAssets, CurrentLiabilities | Inputs: I14, I15 | — | calc | PASS |
+| I16 | Equity (Patrimonio) | Total equity at closing | Equity | `total_equity` (annexes); `equity` (SEC) | — | core | PASS |
+
+### 06 Deuda y Financiamiento (debt and financing)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I17 | Total financial debt (Deuda financiera total) | = I17 | = I17 | `total_financial_debt` | — | core | PASS |
+| I25 | Debt / EBITDA | = I25 | = I25 | Inputs: I17, I05 | — | calc | PASS |
+| I26 | Interest coverage (Cobertura de intereses) | I05 / I08 | EBITDA, FinanceCosts | Inputs: I05, I08 | — | calc | PASS |
+| I27 | Implied cost of debt (Costo implícito) | I08 / average of I17 at the previous and the current closing | FinanceCosts, DeudaFinancieraTotal (two closings) | Inputs: I08, I17 (t and t-1) _Note: Needs the previous closing; 2019 shows n/a on the dashboard._ | — | calc | PASS |
+| I08 | Finance cost (Costo financiero) | FinanceCosts line of the income statement, shown positive | FinanceCosts | `finance_cost` (annexes); `finance_costs` (SEC) _Note: Sign handling (the annex prints some lines negative) is for the user or the calculations layer._ | — | core | PASS |
+| I12 | Financing cash flow (Flujo de financiamiento) | = I12 | = I12 | NO annex concept. SEC `financing_cash_flow` is mapped but untested, and FY2025 is not in companyfacts | Annexes (row not mapped) | core | PENDING |
+
+### 07 Riesgos Financieros (financial risks)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I23 | Current ratio (Razón circulante) | = I23 | = I23 | Inputs: I14, I15 | — | calc | PASS |
+| I25 | Debt / EBITDA | = I25 | = I25 | Inputs: I17, I05 | — | calc | PASS |
+| I26 | Interest coverage (Cobertura de intereses) | = I26 | = I26 | Inputs: I05, I08 | — | calc | PASS |
+| I16 | Equity (Patrimonio) | = I16 | = I16 | `total_equity` (annexes); `equity` (SEC) | — | core | PASS |
+| I38 | Trend and best / worst year of the four risk cards | Max and min of I23, I25, I26, I16 over 2019-2025 | I23, I25, I26, I16 | Inputs: I23, I25, I26, I16 | — | calc | PASS |
+
+### 08 KPIs Estratégicos (strategic KPIs)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I36 | CAGR 2019-2025 of revenue, EBITDA and debt | (last / first)^(1/6) - 1 | I01, I05, I17 (2019 and 2025) | Inputs: I01, I05, I17 | — | calc | PASS |
+| I44 | Best / worst year table (10 indicators) | Best and worst year of revenue, EBITDA, EBITDA margin, net margin, debt, Debt/EBITDA, interest coverage, current ratio, EBITDA to cash, reinvestment | 10 indicators | Nine of ten inputs are available; Reinversión (I40) is blocked _Note: Becomes PASS when I40 does._ | Annexes | calc | PENDING |
+| I45 | Annual KPI table (10 indicators) | The same 10 indicators by year | 10 indicators | Nine of ten inputs are available; Reinversión (I40) is blocked _Note: Becomes PASS when I40 does._ | Annexes | calc | PENDING |
+
+### 09 Preliminar 2026 (preliminary 2026, not audited)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I46 | Year to date 2026 vs 2025: revenue, operating result, EBITDA, net result, operating cash flow (5 cards) | Cumulative figure to the last 2026 quarter, and the same period of 2025 | Revenue, operating result, EBITDA, ProfitLoss, operating cash flow (cumulative) | Same concepts as I01, I03, I05, I04, I10, with `period_type` `cumulative` (2025-2026 quarterly annexes are in the default set) _Note: A test asserts one 2026 nine-month figure and the period types; a per-concept 2026 value for these five is not asserted. 2026 is preliminary, not audited._ | — | core | PASS |
+| I47 | Year-to-date variation % (5 cards) | (2026 - 2025) / abs(2025) | I46 | Inputs: I46 | — | calc | PASS |
+| I48 | Quarterly revenue, EBITDA and net result, 2025 vs 2026 (3 charts) | One column per quarter | Revenue, EBITDA, ProfitLoss by quarter | Same concepts with `period_type` `quarter` _Note: The quarters of 2025 come from the 2026 annexes (comparatives)._ | — | core | PASS |
+| I49 | Year-to-date table by concept (dim_concepto), 2025 vs 2026, and variation | Cumulative value per concept for both years and the change | Up to 20 quarterly concepts | Includes D&A and the investing and financing flows, which are not mapped _Note: Which of the 20 quarterly concepts the table shows was not read (SIN EVIDENCIA); the quarterly data holds D&A and both flows._ | Annexes | core | PENDING |
+
+### 10 Aportaciones Federales (federal contributions)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I50 | Federal Government contributions (Aportaciones GF), yearly | Cash capital contributions of the Federal Government | AportacionesGF | `federal_government_contributions` _Note: Seven-year series verified by the network test (docs/control_figures.md)._ | — | core | PASS |
+| I51 | Cumulative contributions 2019-2025 and yearly mean | Sum of I50; sum / 7 | AportacionesGF x 7 years | Inputs: I50 | — | calc | PASS |
+| I52 | Year-to-date contributions 2026 (Jan-Sep) | Cumulative contributions to Q3 2026 | AportacionesGF (cumulative) | `federal_government_contributions`, `cumulative` _Note: Preliminary; the 2026 figure itself is not asserted by a test._ | — | core | PASS |
+| I53 | Principal payments on loans (Pagos de principal) | Cash-flow row 'Pagos de principal de préstamos' | PagosPrincipal | `loan_principal_payments` is in the catalog; no test asserts any of its values _Note: The inventory says the exact row is 'SIN EVIDENCIA'. It needs a test against a published figure._ | Annexes (verify) | core | PENDING |
+| I54 | Loans obtained (Préstamos obtenidos) | Cash-flow row on loans obtained through financial institutions | PrestamosObtenidos | `loans_obtained` is in the catalog; no test asserts any of its values _Note: Same note as I53._ | Annexes (verify) | core | PENDING |
+| I55 | Net debt reduction, mean 2019-2025, with and without GF | I53 - I54; mean of 7 years; minus I50 for 'without GF' | I53, I54, I50 | Blocked by I53 and I54 _Note: The control figure for net reduction is not verified (docs/control_figures.md)._ | Annexes (verify) | calc | PENDING |
+| I56 | Contributions / principal payments % (yearly and Jan-Sep 2026) | I50 / I53 | I50, I53 | Blocked by I53 | Annexes (verify) | calc | PENDING |
+| I57 | Years to repay the debt (with and without GF) | I17 / mean net reduction (I55) | I17, I55 | Blocked by I53 and I54 | Annexes (verify) | calc | PENDING |
+| I58 | Conversion efficiency | Cumulative net reduction / cumulative contributions | I55, I50 | Blocked by I53 and I54 _Note: The inventory says it is a proportion, not causality._ | Annexes (verify) | calc | PENDING |
+| I59 | Contribution simulator (simulated contribution and simulated debt) | A user parameter applied 1:1 to the debt (dashboard assumption) | I50 (2025 or 2026 year to date), I17 (2025 or 2026 Q3) | Inputs: I50, I52, I17 _Note: The 1:1 assumption is an analyst rule, not a source fact: calculations layer only._ | — | calc | PASS |
+| I60 | Net flow Government to Pemex, 2025 | Contributions - duties and taxes paid (cash flow) | AportacionesGF, DerechosImpuestosPagados 2025 | Inputs: I50, `profit_duties_and_welfare_duty_paid` _Note: Control figure 2025 verified by a test._ | — | calc | PASS |
+| I61 | Duties and taxes paid (DerechosImpuestosPagados), series 2019-2025 | Cash-flow line of duties and taxes paid, one value per year | DerechosImpuestosPagados | `profit_duties_and_welfare_duty_paid` (2025 verified) and `shared_profit_duty_paid` (earlier annexes) _Note: The annex line changed scope and wording between years; the library keeps two concepts and does not merge them. That the dashboard series (PDF cash-flow statement) equals the annex lines for 2019-2024 is not verified._ | Financial statements (PDF) | core | PENDING |
+
+### Tooltip tt_cascada (waterfall breakdown, pages 01-02)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I62 | Sales in Mexico, export sales, service income | Breakdown of revenue | VentasMexico, VentasExportacion, IngresosServicios | `domestic_sales`, `export_sales`, `services_income` | — | core | PASS |
+| I63 | Direct cost of sales | Row 'costo de ventas' of the income statement | CostoVentasDirecto | `direct_cost_of_sales` | — | core | PASS |
+| I64 | Impairment of wells and assets | Impairment (reversal) of wells, pipelines and property | DeterioroPozos | `wells_and_assets_impairment` is in the catalog; no test asserts its values | Annexes (verify) | core | PENDING |
+| I65 | Other income (Otros ingresos) | Other income of the year | OtrosIngresos | `other_income` | — | core | PASS |
+| I66 | Other expenses (Otros gastos) | Other expenses of the year | OtrosGastos | `other_expenses` is in the catalog; no test asserts its values | Annexes (verify) | core | PENDING |
+| I67 | Financial result detail: finance cost, finance income, derivatives result | Lines of the interest table | CostoFinanciero, IngresoFinanciero, DerivadosFinancieros | `interest_expense`, `interest_income`, `derivative_instruments_result` _Note: The inventory takes these from the PDF; the annex figures are tested only against the published cells, not against the PDF (docs/control_figures.md)._ | — | core | PASS |
+| I68 | FX result (CambiosNeto) and its trend | Gain or loss in exchange | CambiosNeto | `foreign_exchange_result` _Note: Control figure 2024 verified._ | — | core | PASS |
+| I69 | FX result, debt part (CambiosDeuda) | Part of the exchange result attributed to debt | CambiosDeuda | NO. No annex concept; the inventory takes it from a PDF note | Financial statements (PDF) | core | PENDING |
+| I70 | Segment operating result | Operating result by segment (E&P, Industrial Transformation, Logistics, Trading companies, Corporate, Deer Park) | SegRendOper|segment | `segment_operating_income|<segment>` _Note: Per-segment values asserted by a test._ | — | core | PASS |
+| I71 | Segment sales | Sales by segment | SegVentas|segment | `segment_sales|<segment>` maps the annex row 'Ventas totales' _Note: The dashboard measure is named 'ventas a terceros' (third-party sales) and reads SegVentas; the library maps the row 'Ventas totales'. That both are the same row or measure is not verified._ | Annexes (to verify) | core | SIN EVIDENCIA |
+| I72 | Segment: fuel incentive of the Federal Government (2022) | Extra segment printed only in 2022 | SegVentas|, SegRendOper| for the incentive | NO. The segment key list has no entry for it _Note: The inventory (section 1) says the annexes print it; not verified here._ | Annexes (key not mapped) | core | PENDING |
+
+### Tooltip tt_renta (duties and taxes, page 10)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I73 | Shared-profit duty accrued (DUC) | Accrued DUC | DUC | `shared_profit_duty` _Note: Printed from 4T19D to 4T25D; absent from the 2026 quarterly annexes._ | — | core | PASS |
+| I74 | Hydrocarbon extraction duty accrued (DEXTH) | Accrued extraction duty | DEXTH | `hydrocarbon_extraction_duty` exists, but the annexes print it only from the 2025 annexes _Note: The dashboard shows 2019-2024 from the PDF; the annexes give 2024 and 2025 only._ | Financial statements (PDF) | core | PENDING |
+| I75 | Hydrocarbon exploration duty accrued (DEXPH) | Accrued exploration duty | DEXPH | `hydrocarbon_exploration_duty` exists, but the annexes print it only from the 2025 annexes _Note: Same limit as I74._ | Financial statements (PDF) | core | PENDING |
+| I76 | Petroleum welfare duty accrued (DPB) | Accrued DPB, exists from 2025 | DPB | `petroleum_welfare_duty` | — | core | PASS |
+| I77 | Income tax accrued (ISR) | Accrued income tax | ISR | `income_tax` _Note: Verified against the published cell only; the label changed between annexes and equality of scope is not verified._ | — | core | PASS |
+| I61 | Duties and taxes paid (DerechosImpuestosPagados), series 2019-2025 | = I61 | = I61 | `profit_duties_and_welfare_duty_paid` (2025 verified) and `shared_profit_duty_paid` (earlier annexes) | Financial statements (PDF) | core | PENDING |
+| I78 | Petroleum revenue of the public sector (IngresosPetrolerosSP) | Yearly sum of 12 months, paid | IngresosPetrolerosSP | NO. No SHCP adapter | SHCP | core | PENDING |
+| I79 | Public-sector budgetary revenue and the duties-to-revenue % of the tooltip | IngresosSectorPublico and duties as a share of it | IngresosSectorPublico | NO. No SHCP adapter; the % is a division | SHCP | calc | PENDING |
+
+### Tooltip tt_deuda (debt by creditor, page 06)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I80 | Debt by instrument (bonds, notes, credits, project financing, other, accrued interest) | Closing debt by instrument and its share of principal | fact_deuda Instrumento | NO. No annex concept maps it _Note: The inventory says only the PDF note has it; the unmapped annex tables were not rechecked._ | Financial statements (PDF) | core | PENDING |
+| I81 | Debt by currency, amounts (USD, MXN, EUR, JPY, UDI) | Closing principal by currency and its share | fact_deuda Moneda | NO. The annex prints shares in percent, not amounts of principal _Note: The docs say a USD amount would be share x principal, a product, and it is not implemented (docs/control_figures.md)._ | Financial statements (PDF) | core | PENDING |
+| I82 | Debt exposure by currency, in percent | Share of principal in each currency | debt_exposure | `debt_exposure|by_currency|<currency>` _Note: The USD share is verified by a control figure. Delivered in percent, one row per cell._ | — | core | PASS |
+| I83 | Debt maturing within one year (V1) | Sum of the two published cells (pesos plus other currencies) of the first year | Maturity table cells | `debt_maturity|pesos|<bucket>` and `debt_maturity|other_currencies|<bucket>`; V1 needs their sum _Note: Control figure verified by a test that adds the two cells; the library does not add._ | — | calc | PASS |
+| I84 | Debt maturities V2 to V6 | Buckets after the first year | Maturity table cells | Cells exist per bucket; the mapping of the dashboard's V2-V6 to annex buckets (which change between annexes) is not verified | Annexes (verify) | core | PENDING |
+| I85 | Interest paid in the year and accrued interest (debt tooltip) | Interest paid; accrued interest | fact_deuda Intereses | NO. The annex interest table is the accrued result, not payments | Financial statements (PDF) | core | PENDING |
+
+### Tooltips tt_operacion and tt_petroleo (operating context, page 02)
+
+| Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
+|---|---|---|---|---|---|---|---|
+| I86 | Total Pemex production (ProdPemexTotal) | Liquid hydrocarbon production, mbd | fact_operacion: INDI01 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I87 | Production of PEP with partners (ProdPEPConSocios) | mbd | fact_operacion: INDI01 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I88 | Crude export volume, total, by type and by destination (Olmeca, Istmo, Maya, Zapoteco, America, Europe, Far East) | mbd | fact_operacion: INDI07 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I89 | Export value, total (ExpValTotal) | Millions of USD | fact_operacion: INDI08 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I90 | Export price, total and by crude type | USD per barrel | fact_operacion: INDI09 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I91 | Imports by product (total, fuel oil, diesel, LPG, gasoline, other) | mbd | fact_operacion: INDI12 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I92 | Sales value by oil product (9 lines) | Millions of MXN | fact_operacion: INDI06 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I93 | Share of PEP crude exported | I88 total / I87 | ExpVolTotal, ProdPEPConSocios | Inputs: I88, I87 | BDI | calc | PENDING |
+
+### Portada (cover) and Notas y fuentes (notes and sources)
+
+No data indicator: these pages carry text and navigation only; no model field is read. Nothing to cover.
+
+## 4. Totals
+
+The table has 107 rows on 14 page groups (10 pages and 4 tooltip groups; the cover and notes pages have none) and 93 distinct indicators. The totals count each indicator once.
+
+| State | Core | Calc | Total |
+|---|---:|---:|---:|
+| PASS | 28 | 25 | 53 |
+| PENDING | 25 | 14 | 39 |
+| SIN EVIDENCIA | 1 | 0 | 1 |
+| **All** | 54 | 39 | 93 |
+
+- **Available today:** 53 of 93: 28 core figures and 25 calculated indicators whose inputs are all available and checked (their formulas are not implemented yet).
+- **Missing:** 39 PENDING and 1 SIN EVIDENCIA.
+
+### Missing indicators by source
+
+Each PENDING indicator has exactly one gap source, so `blocked only by it` and `depends on it` agree.
+
+| Rank | Source | Indicators unlocked | Which |
+|---:|---|---:|---|
+| 1 | Pemex annexes (source already built: map or verify rows) | 22 | I09, I11, I12, I35, I39, I40, I41, I42, I43, I44, I45, I49, I53, I54, I55, I56, I57, I58, I64, I66, I72, I84 |
+| 2 | BDI | 8 | I86, I87, I88, I89, I90, I91, I92, I93 |
+| 3 | Financial statements (PDF) | 7 | I61, I69, I74, I75, I80, I81, I85 |
+| 4 | SHCP | 2 | I78, I79 |
+| — | No source verified (SIN EVIDENCIA) | 1 | I71 |
+
+Check: 39 indicators across the four sources = 39 PENDING; with 1 SIN EVIDENCIA and 53 PASS the total is 93.
+
+Ranking of the **future** sources (not built yet): BDI (8), Financial statements (PDF) (7), SHCP (2). Finishing the annexes unlocks more than any of them and needs no new adapter.
+
+## 5. Items that need a sum or calculation (calculations layer)
+
+39 indicators: I18, I19, I20, I21, I22, I23, I24, I25, I26, I27, I28, I29, I30, I31, I32, I33, I34, I35, I36, I37, I38, I39, I40, I41, I42, I43, I44, I45, I47, I51, I55, I56, I57, I58, I59, I60, I79, I83, I93.
+
+Related cases that stay out of the core: V1 maturity is the sum of two published cells (I83); a USD debt amount would be a share times the principal, a product (I81, not implemented); the net debt reduction is a difference (I55); the cumulative loss is a sum (I29). None is written into a core table.
+
+## 6. Findings that change the plan
+
+1. **One annex mapping unblocks 12 indicators** (I09, I11, I12, I35, I39, I40, I41, I42, I43, I44, I45, I49): depreciation and amortisation, and the investing and financing cash flows. Their labels appear in the annex test fixture, they are not in the annex catalog, and the SEC copy stops before FY2025.
+2. **Four mapped concepts have no value test**: `loan_principal_payments`, `loans_obtained`, `wells_and_assets_impairment` and `other_expenses`. They block the contributions page (6 indicators: I53, I54, I55, I56, I57, I58) and two tooltip rows (I64, I66) until a published-figure test exists.
+3. **Segment sales (I71) has a naming mismatch**: the library maps the row 'Ventas totales'; the dashboard measure says third-party sales.
+4. **The PDFs are needed for**: DEXTH and DEXPH before 2024, the paid-duties series, the FX result of debt, debt by instrument, debt amounts by currency, and interest paid.
+5. **BDI feeds only tooltip rows.** Seven BDI series groups and one share are read by the dashboard. The model also loads production by type, processing and sales volumes, but no measure reads them, so they are outside the replica.
+6. **SHCP feeds two tooltip rows.** Three more SHCP concepts are loaded in the model and no measure reads them.
+7. **Not compared here**: the annex debt series 2019-2024 against the dashboard's XBRL-based series.
+
+## 7. Limits of this analysis
+
+- The dashboard was read from its source files, not rendered. Which visual triggers a tooltip was taken from the page names and the measures; the dictionary itself leaves one trigger (the contributions tooltip) as SIN EVIDENCIA.
+- No figure was compared with a PDF, BDI or SHCP file. Gap sources come from the inventory and the pypemex docs.
+- Test coverage means a value is asserted somewhere in the test files; it does not mean the test was run for this document.
