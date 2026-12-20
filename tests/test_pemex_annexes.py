@@ -460,8 +460,8 @@ def test_segment_sales_is_the_row_ventas_totales_not_the_external_customers_row(
     """I71: 'Ventas totales' is not 'Clientes externos' (third parties): it adds intersegment sales and services.
 
     The segment table prints, per column, 'Ventas totales', then 'Clientes externos', 'Intersegmentos' and
-    'Ingresos por servicios'. Whether the dashboard's 'ventas a terceros' reads one row or the other is not
-    verified (the extraction script is not in the repository), so the library maps the row it can name.
+    'Ingresos por servicios'. The library maps both rows as separate concepts: F10 added 'Clientes externos'
+    as ``segment_external_sales`` (the next test says which one the dashboard reads).
     """
     frame = normalize_annexes(cells, "all")
     doc = cells[cells["document"] == BOOK_4T25]
@@ -486,6 +486,106 @@ def test_segment_sales_is_the_row_ventas_totales_not_the_external_customers_row(
     (library,) = value(frame, "segment_sales|exploration_and_production", "2025", "annual", document=BOOK_4T25)
     assert library == pytest.approx(printed("ventas totales", 3))
     assert library != pytest.approx(printed("clientes externos", 3))  # 334,876.9 vs 222,212.0
+
+
+def test_segment_external_sales_is_the_row_the_dashboard_reads(cells):
+    """I71: the dashboard's SegVentas is 'Clientes externos', not 'Ventas totales'.
+
+    The dashboard's 2025 Exploración y Producción value is 222,212,028,757 pesos; the annex 4T25D prints
+    222,212.02875704 million in the row 'Clientes externos' (334,876.9 in 'Ventas totales'). The comparison was
+    made in F10 on the dashboard's cleaned table; the same cell is asserted here.
+    """
+    frame = normalize_annexes(cells, "all")
+    (e_and_p,) = value(frame, "segment_external_sales|exploration_and_production", "2025", "annual", document=BOOK_4T25)
+    assert e_and_p == pytest.approx(222212.02875704)
+    assert round(e_and_p * 1e6) == 222_212_028_757  # the dashboard's figure, in pesos
+    assert value(frame, "segment_external_sales|industrial_transformation", "2025", "annual", document=BOOK_4T25) == [
+        pytest.approx(597903.91702988)]
+    assert value(frame, "segment_external_sales|deer_park", "2025", "annual", document=BOOK_4T25) == [
+        pytest.approx(149654.15528379)]
+    assert value(frame, "segment_external_sales|total", "2025", "annual", document=BOOK_4T25) == [
+        pytest.approx(1525814.7529166832)]
+    # the library does not mix the two rows
+    (total_row,) = value(frame, "segment_sales|exploration_and_production", "2025", "annual", document=BOOK_4T25)
+    assert total_row != pytest.approx(e_and_p)
+
+
+BOOK_4T22 = "Anexos 4T22D.xls"
+
+
+def test_fuel_incentive_segment_of_2022_is_mapped_and_absent_in_2025(books, cells):
+    """I72: in 2022 the table prints 'Incentivo a los combustibles automotrices' (Federal Government)."""
+    (books / BOOK_4T22).write_bytes(book_bytes(BOOK_4T22))
+    cells22 = extract_annexes([books / BOOK_4T22])[0]
+    frame = normalize_annexes(cells22, "all")
+    assert value(frame, "segment_fuel_incentive|industrial_transformation", "2022", "annual") == [
+        pytest.approx(111863.95613118928)]
+    assert value(frame, "segment_fuel_incentive|total", "2022", "annual") == [pytest.approx(111863.95613118928)]
+    assert value(frame, "segment_fuel_incentive|exploration_and_production", "2022", "annual") == [0.0]
+    # the dashboard's SegVentas|Incentivo a combustibles (Gobierno Federal) 2022 is 111,863,956,131 pesos
+    assert round(value(frame, "segment_fuel_incentive|total", "2022", "annual")[0] * 1e6) == 111_863_956_131
+    # the test adds: total sales = external + incentive + services (intersegment is zero in the Total column)
+    services = 5385.349678146622  # 'Ingresos por servicios', Total column, printed in the same block
+    parts = (value(frame, "segment_external_sales|total", "2022", "annual")[0]
+             + value(frame, "segment_fuel_incentive|total", "2022", "annual")[0] + services)
+    assert parts == pytest.approx(value(frame, "segment_sales|total", "2022", "annual")[0], abs=0.01)
+    # the 2025 workbook prints no such row: nothing is invented
+    assert not normalize_annexes(cells, "all")["concept"].str.startswith("segment_fuel_incentive").any()
+
+
+def test_the_first_four_maturity_buckets_equal_the_published_horizon(books, cells):
+    """I84: the dashboard's V1..V4 are annex buckets (pesos + other currencies); V5 + V6 is the last annex bucket.
+
+    The audited financial statements print six yearly buckets (V1..V6: 2026 ... 2030, 2031 onward), the annex
+    five (the last one 'enero 2030 en adelante'). The library delivers the cells per currency block; the sums
+    below are made by the test, not by the library. Published figures: thousands of pesos from the note
+    'horizonte de vencimientos' (2025: 345,227,971 / 84,555,621 / 158,916,761 / 99,401,877 / 141,672,702 /
+    701,523,158; 2024: 425,218,517 / 320,150,123 / 153,134,281 / 113,244,101 / 76,325,207 / 890,700,026).
+    """
+    (books / BOOK_4T24).write_bytes(book_bytes(BOOK_4T24))
+    frame = normalize_annexes(pd.concat([cells, extract_annexes([books / BOOK_4T24])[0]], ignore_index=True), "all")
+
+    def bucket(book, year, label):
+        parts = [value(frame, f"debt_maturity|{block}|{label}", year, "instant", document=book)
+                 for block in ("pesos", "other_currencies")]
+        assert all(len(p) == 1 for p in parts), (book, year, label)
+        return parts[0][0] + parts[1][0]
+
+    published_2025 = {"2026-01_2026-12": 345227.971, "2027-01_2027-12": 84555.621, "2028-01_2028-12": 158916.761,
+                      "2029-01_2029-12": 99401.877}
+    for label, expected in published_2025.items():
+        assert bucket(BOOK_4T25, "2025", label) == pytest.approx(expected, abs=0.002), label
+    # the last annex bucket is V5 + V6 of the financial statements; the annex does not split it
+    assert bucket(BOOK_4T25, "2025", "2030-01_onward") == pytest.approx(141672.702 + 701523.158, abs=0.003)
+    labels = {c.split("|", 2)[2] for c in frame[frame["document"] == BOOK_4T25]["concept"]
+              if c.startswith("debt_maturity|pesos|")}
+    assert labels == {"year_2025", "2026-01_2026-12", "2027-01_2027-12", "2028-01_2028-12", "2029-01_2029-12",
+                      "2030-01_onward", "total"}  # five buckets and the already-due row; no 2031 split
+    published_2024 = {"2025-01_2025-12": 425218.517, "2026-01_2026-12": 320150.123, "2027-01_2027-12": 153134.281,
+                      "2028-01_2028-12": 113244.101}
+    for label, expected in published_2024.items():
+        assert bucket(BOOK_4T24, "2024", label) == pytest.approx(expected, abs=0.002), label
+    assert bucket(BOOK_4T24, "2024", "2029-01_onward") == pytest.approx(76325.207 + 890700.026, abs=0.003)
+
+
+def test_year_to_date_table_concepts_equal_the_3t26_annex(cells):
+    """I49: the dashboard's year-to-date table reads five concepts, 2025 against 2026 January-September (3T26).
+
+    Published figures of the 3T26 annex, MXN million (unaudited). The variation is a calculation, not delivered here.
+    """
+    frame = normalize_annexes(cells, "all")
+    published = {  # concept: (2025 Jan-Sep, 2026 Jan-Sep)
+        "total_sales_and_services_income": (1166091.081, 1362917.604),
+        "operating_income": (39603.410, 222580.146),
+        "ebitda": (258701.606, 385842.065),
+        "net_result": (-45054.993, -38763.657),
+        "operating_cash_flow": (155651.901, 171325.368),
+    }
+    for concept, (y2025, y2026) in published.items():
+        assert value(frame, concept, "2025-9M", "cumulative", document=BOOK_3T26) == [
+            pytest.approx(y2025, abs=0.001)], concept
+        assert value(frame, concept, "2026-9M", "cumulative", document=BOOK_3T26) == [
+            pytest.approx(y2026, abs=0.001)], concept
 
 
 def test_version_policies(cells):
@@ -522,7 +622,7 @@ def test_coverage_counts_sheets_tables_mapped_and_unmapped(books, tmp_path):
     assert (row["sheets_total"], row["sheets_read"], row["tables_detected"]) == (13, 13, 13)
     assert row["tables_mapped"] == 11 and row["tables_unmapped"] == 2
     assert "Principales estadísticas de producción" in row["unmapped_titles"]
-    assert report.loc[BOOK_3T26, "tables_mapped"] == 7 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
+    assert report.loc[BOOK_3T26, "tables_mapped"] == 8 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
     book = report.loc["Anexos 4T23_D.xlsx"]
     assert (book["sheets_read"], book["tables_detected"]) == (0, 0)
     assert "could not open" in book["unreadable_reason"]
@@ -1119,3 +1219,48 @@ def test_real_download_reproduces_control_figures(tmp_path, real_network):
     assert round(debt / ebitda, 2) == 5.39
     manifest = read_manifest(tmp_path / "manifest.jsonl")
     assert all(len(e.sha256) == 64 for e in manifest)
+
+
+@pytest.mark.network
+def test_real_download_reproduces_the_f10_annex_gaps(tmp_path, real_network):
+    """I71, I72, I84 and I49 against the real annexes (audited 4T22D, 4T24_D, 4T25D; unaudited 3T26)."""
+    names = ["Anexos 4T25D.xls", "Anexos 4T24_D.xls", "Anexos 4T23_D.xlsx", "Anexos 4T22D.xls", "Anexos 3T26.xls"]
+    # "all": each year is read from its own annex, as the dashboard does (the default keeps the newest one)
+    frame = pm.financials(sources=["pemex_annexes"], cache_dir=tmp_path, annexes=names, version_policy="all")
+
+    def of(book, concept, period, period_type):
+        (v,) = value(frame, concept, period, period_type, document=book)
+        return v
+
+    # I71: 'Clientes externos' of the year's own annex (the dashboard takes each year from its own 4T annex)
+    assert of("Anexos 4T25D.xls", "segment_external_sales|exploration_and_production", "2025", "annual") == pytest.approx(222212.02875704)
+    assert round(of("Anexos 4T24_D.xls", "segment_external_sales|exploration_and_production", "2024", "annual") * 1e6) == 347_550_311_888
+    assert round(of("Anexos 4T22D.xls", "segment_external_sales|exploration_and_production", "2022", "annual") * 1e6) == 580_722_598_546
+    # I72: the 2022 fuel incentive, only in Transformación Industrial and in the Total column
+    assert round(of("Anexos 4T22D.xls", "segment_fuel_incentive|total", "2022", "annual") * 1e6) == 111_863_956_131
+    assert of("Anexos 4T22D.xls", "segment_fuel_incentive|industrial_transformation", "2022", "annual") == pytest.approx(111863.95613118928)
+    # I84: V1..V4 (annex buckets, pesos + other currencies, summed by the test) against the financial statements
+    def bucket(book, year, label):
+        return sum(of(book, f"debt_maturity|{block}|{label}", year, "instant") for block in ("pesos", "other_currencies"))
+
+    for label, expected in (("2026-01_2026-12", 345227.971), ("2027-01_2027-12", 84555.621),
+                            ("2028-01_2028-12", 158916.761), ("2029-01_2029-12", 99401.877)):
+        assert bucket("Anexos 4T25D.xls", "2025", label) == pytest.approx(expected, abs=0.002), label
+    for label, expected in (("2025-01_2025-12", 425218.517), ("2026-01_2026-12", 320150.123),
+                            ("2027-01_2027-12", 153134.281), ("2028-01_2028-12", 113244.101)):
+        assert bucket("Anexos 4T24_D.xls", "2024", label) == pytest.approx(expected, abs=0.002), label
+    assert bucket("Anexos 4T25D.xls", "2025", "2030-01_onward") == pytest.approx(141672.702 + 701523.158, abs=0.003)
+    # 2023 (notes of the 2024 financial statements): V1 also holds the already-due row 'year_2023'
+    past_due = of("Anexos 4T23_D.xlsx", "debt_maturity|other_currencies|year_2023", "2023", "instant")
+    assert bucket("Anexos 4T23_D.xlsx", "2023", "2024-01_2024-12") + past_due == pytest.approx(477221.594, abs=0.002)
+    for label, expected in (("2025-01_2025-12", 115915.343), ("2026-01_2026-12", 177380.059),
+                            ("2027-01_2027-12", 128553.270)):
+        assert bucket("Anexos 4T23_D.xlsx", "2023", label) == pytest.approx(expected, abs=0.002), label
+    assert bucket("Anexos 4T23_D.xlsx", "2023", "2028-01_onward") == pytest.approx(85575.793 + 809824.298, abs=0.003)
+    # I49: the five concepts of the year-to-date table, 3T26
+    for concept, (y2025, y2026) in {
+            "total_sales_and_services_income": (1166091.081, 1362917.604), "operating_income": (39603.410, 222580.146),
+            "ebitda": (258701.606, 385842.065), "net_result": (-45054.993, -38763.657),
+            "operating_cash_flow": (155651.901, 171325.368)}.items():
+        assert of("Anexos 3T26.xls", concept, "2025-9M", "cumulative") == pytest.approx(y2025, abs=0.001), concept
+        assert of("Anexos 3T26.xls", concept, "2026-9M", "cumulative") == pytest.approx(y2026, abs=0.001), concept

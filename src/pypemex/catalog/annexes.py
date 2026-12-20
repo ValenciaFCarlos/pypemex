@@ -138,8 +138,15 @@ ANNEX_CONCEPTS = (
 # rows has a header such as "Del 1 de enero al 31 de diciembre de 2025".
 # (4T24_D prints this title in English.)
 SEGMENT_TABLE_TITLE = r"(informacion por segmentos|business segment information)"
+# The dashboard's "SegVentas" is the row 'Clientes externos' (third parties), checked in F10 against the dashboard's
+# 2025 E&P value (222,212.0 million). 'Ventas totales' adds intersegment sales and services; the dashboard does not read it.
+# In 2022 only, the table prints one more row between 'Clientes externos' and 'Intersegmentos': the fuel incentive
+# of the Federal Government (the dashboard's "SegVentas|Incentivo a combustibles (Gobierno Federal)").
 SEGMENT_ROWS = (
-    ("segment_sales", "SegVentas", r"ventas totales$"),
+    ("segment_sales", "", r"ventas totales$"),
+    ("segment_external_sales", "SegVentas", r"clientes externos$"),
+    ("segment_fuel_incentive", "SegVentas|Incentivo a combustibles (Gobierno Federal)",
+     r"incentivo a los combustibles automotrices$"),
     ("segment_operating_income", "SegRendOper", r"rendimiento \(perdida\) de operacion$"),
 )
 # Segment names as printed (normalized) -> English key.

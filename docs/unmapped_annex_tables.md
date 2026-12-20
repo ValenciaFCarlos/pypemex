@@ -106,3 +106,7 @@ Measured the same way as above (14 default annexes, `version_policy="all"`, cach
 ## After F9
 
 Still 479 detected, 159 mapped, **320 unmapped**. The three new concepts (D&A, investing flow, financing flow) take rows from the cash-flow statement, a table that `operating_cash_flow` already mapped, so no new table counts as mapped. The catalog goes from 42 to 45 concepts; the "Costos y gastos de operación" table (which also prints a D&A row) stays unmapped.
+
+## After F10
+
+Still 479 detected, 159 mapped, **320 unmapped** (recomputed with the 14 default workbooks). The new rows (`segment_external_sales`, `segment_fuel_incentive`) come from the segment table, which `segment_sales` already mapped, so no new table counts as mapped. The catalog stays at 45 concepts: the segment rows are listed apart in `SEGMENT_ROWS` (now four rows: total sales, external sales, fuel incentive, operating income).

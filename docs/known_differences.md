@@ -154,4 +154,9 @@ The three are different measures; the library does not choose among them beyond 
 
 ### Segment sales: 'Ventas totales' is not third-party sales
 
-In the segment table, per column, 'Ventas totales' = 'Clientes externos' + 'Intersegmentos' + 'Ingresos por servicios' (4T25D, 2025, Exploración y Extracción: 334,876.90 = 222,212.03 + 112,646.99 + 17.89; Total column: 1,528,515.73 = 1,525,814.75 + 0 + 2,700.97). `segment_sales` is the row 'Ventas totales'. 'Clientes externos' is not mapped.
+In the segment table, per column, 'Ventas totales' = 'Clientes externos' + 'Intersegmentos' + 'Ingresos por servicios' (4T25D, 2025, Exploración y Extracción: 334,876.90 = 222,212.03 + 112,646.99 + 17.89; Total column: 1,528,515.73 = 1,525,814.75 + 0 + 2,700.97). `segment_sales` is the row 'Ventas totales'. Since F10 'Clientes externos' is mapped too, as `segment_external_sales`: it is the row the Power BI dashboard reads (its 2025 Exploración y Producción value, 222,212,028,757 pesos, is that cell).
+
+Two more facts of the same table, found in F10:
+
+- The row 'Incentivo a los combustibles automotrices' (Federal Government) sits between 'Clientes externos' and 'Intersegmentos' in 2022 (111,863.96 million, only Transformación Industrial and Total) and is `segment_fuel_incentive`. The 4T23D annex prints a small 2023 figure for it (23.42 million), and the 2025 annex has no such row.
+- Each year's value depends on the annex: Transformación Industrial 2024 'Clientes externos' is 628,919.01 in 4T24_D and 628,918.72 as the comparative of 4T25D. `version_policy="latest"` returns the newest (4T25D); `"all"` keeps each year in its own annex, as the dashboard does.
