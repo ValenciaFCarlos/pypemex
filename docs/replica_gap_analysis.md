@@ -7,7 +7,8 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 - `insumos/pemex_inventario_datos.md`: section 7 (analyst rules), section 8 (control figures), and the rest for sources and methods.
 - The dashboard project, read only (as in F0C): the report definition (pages, visuals and the fields each reads), the semantic model measures (the concept each one reads), and its KPI dictionary and measure list.
 - pypemex: `src/pypemex/catalog/` (SEC and annex concepts), `sources/registry.py` (sources and status), `tests/` (which concepts have a value asserted) and `docs/` (control figures, known differences, unmapped annex tables).
-- Revision F13 (this one): the PDF adapter reads the debt note by instrument and by currency (every printed row of two years per PDF, with the printed totals) and moves I80 and I81 to PASS (docs/statements_pdf_pilot.md). The dashboard project was not read again.
+- Revision F16 (this one): the SHCP open-data file was downloaded once (140.5 MB, SHA256 in docs/shcp_discovery.md) and read in blocks; I78 and I79 move to PASS with published control figures (Cuenta Pública 2023-2025). The dashboard project was read only for `extraer_shcp.py` and its cleaned table.
+- Revision F13: the PDF adapter reads the debt note by instrument and by currency (every printed row of two years per PDF, with the printed totals) and moves I80 and I81 to PASS (docs/statements_pdf_pilot.md). The dashboard project was not read again.
 - Revision F12: the PDF adapter reads each PDF once (text kept in the cache) and five more tables or note sentences of the audited statements: duties paid, interest paid (cash flow and debt note), the exchange result of the debt, DEXTH and DEXPH. It moves I61, I69, I74 and I85 to PASS and I75 to SIN EVIDENCIA (docs/statements_pdf_pilot.md). The dashboard project was not read again.
 - Revision F11: a pilot PDF adapter reads one table of the audited financial statements, the debt maturity horizon, and closes I84 (docs/statements_pdf_pilot.md). The dashboard project was not read again.
 - Revision F10: the dashboard project was read again, read only (report definition of the year-to-date table, the cleaned tables, the script behind the segment tooltip, the debt table and its source PDFs) to close I49, I71, I72 and I84; the statuses below reflect that. The revision before it was F9: the annex rows for D&A, the investing and financing flows were mapped, and four mapped concepts got published-figure tests; the statuses below reflect that. The test suite was run (the project's own virtual environment; nothing new installed). The inventory does not say how the PDF rows were extracted, so PDF items are treated as manual.
@@ -16,7 +17,7 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 
 - **Status.** `PASS`: pypemex delivers the base data today through a catalog concept that a test or control figure checks against a published value. `PENDING`: a source is known but pypemex does not deliver the base data, or no test checks it. `SIN EVIDENCIA`: the link between the dashboard and a source could not be verified.
 - **Layer.** `core` is a figure a source prints. `calc` needs a sum, difference, ratio, share, average or aggregate over years: it belongs to the optional calculations layer (`pypemex.calculations`), never to the core. For `calc` rows, `PASS` means every input is available and checked today. The calculations package holds only a README, so pypemex computes no `calc` row today.
-- **Future source** (for `PENDING`): `Annexes` is a source pypemex already has, where only a row must be mapped or verified (no new adapter). `PDF`, `BDI` and `SHCP` are sources not built yet (since F11 a pilot PDF adapter exists; since F12 it reads the debt maturity horizon, duties and interest paid, the exchange result of the debt, DEXTH and DEXPH; debt by instrument and by currency are still not read) (`shcp` is 'coming soon' in the registry; since F14 `bdi` is a pilot, see docs/bdi_discovery.md).
+- **Future source** (for `PENDING`): `Annexes` is a source pypemex already has, where only a row must be mapped or verified (no new adapter). `PDF`, `BDI` and `SHCP` are sources that were not built when the PENDING rows were written (since F11 a pilot PDF adapter exists; since F12 it reads the debt maturity horizon, duties and interest paid, the exchange result of the debt, DEXTH and DEXPH; debt by instrument and by currency are still not read) (since F14 `bdi` is a pilot, see docs/bdi_discovery.md; since F16 `shcp` is a pilot, see docs/shcp_discovery.md).
 - The dashboard shows 2019-2025 plus a preliminary 2026. The SEC `companyfacts` file has no FY2025 annual statements (docs/phase2_guide.md), so FY2025 comes from the annexes. Series 2019-2024 of catalog concepts are checked through the control figures of 2024-2025 and the network test, not year by year.
 - A base figure that a visual reads only inside a ratio or a stack (for example I02, I06, I07) is listed on the page of that visual.
 - An indicator shown on several pages keeps one `Ixx` and is counted once in the totals.
@@ -173,8 +174,8 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 | I76 | Petroleum welfare duty accrued (DPB) | Accrued DPB, exists from 2025 | DPB | `petroleum_welfare_duty` | — | core | PASS |
 | I77 | Income tax accrued (ISR) | Accrued income tax | ISR | `income_tax` _Note: Verified against the published cell only; the label changed between annexes and equality of scope is not verified._ | — | core | PASS |
 | I61 | Duties and taxes paid (DerechosImpuestosPagados), series 2019-2025 | = I61 | = I61 | `profit_duties_and_welfare_duty_paid` (2025 verified) and `shared_profit_duty_paid` (earlier annexes) | — | core | PASS |
-| I78 | Petroleum revenue of the public sector (IngresosPetrolerosSP) | Yearly sum of 12 months, paid | IngresosPetrolerosSP | NO. No SHCP adapter | SHCP | core | PENDING |
-| I79 | Public-sector budgetary revenue and the duties-to-revenue % of the tooltip | IngresosSectorPublico and duties as a share of it | IngresosSectorPublico | NO. No SHCP adapter; the % is a division | SHCP | calc | PENDING |
+| I78 | Petroleum revenue of the public sector (IngresosPetrolerosSP) | Yearly sum of 12 months, paid | IngresosPetrolerosSP | `pm.shcp_table(['XAB21'])`, concept `shcp\|XAB21` ('Ingresos Petroleros del Sector Público', monthly, thousands of pesos); the year is the sum of its twelve rows, made by the user _Note: F16: 2023, 2024 and 2025 added by the test equal the Cuenta Pública 2024 and 2025 table (1,078,964.2; 958,914.7; 1,221,937.8 million); 2019-2022 equal the old project's table only (labelled 'equal to the dashboard's file'; same file, same SHA256). `XAB21` is sector-wide, not Pemex's own revenue (docs/shcp_discovery.md). Moved from core to calc: the source prints months, the sum is not in the core._ | — | calc | PASS |
+| I79 | Public-sector budgetary revenue and the duties-to-revenue % of the tooltip | IngresosSectorPublico and duties as a share of it | IngresosSectorPublico | Inputs: `pm.shcp_table(['XAB'])`, concept `shcp\|XAB` ('Ingresos del Sector Público'), and the duties of I61 _Note: F16: the twelve months of 2023, 2024 and 2025 added by the test equal the Cuenta Pública total (7,039,359.8; 7,492,928.9; 8,228,666.3 million); 2019-2022 equal the old project's table only. The sum and the division are the user's; which duties the dashboard divides was not read again._ | — | calc | PASS |
 
 ### Tooltip tt_deuda (debt by creditor, page 06)
 
@@ -206,16 +207,16 @@ No data indicator: these pages carry text and navigation only; no model field is
 
 ## 4. Totals
 
-The table has 107 rows on 14 page groups (10 pages and 4 tooltip groups; the cover and notes pages have none) and 93 distinct indicators. The totals count each indicator once. Before F9: 53 PASS (see git history, commit 447ac50); before F10: 72 PASS (commit 47a7953); before F11: 75 PASS (commit 8a109c3); before F12: 76 PASS (commit 7ab444d); before F13: 80 PASS (commit 44da5cb); before F14: 82 PASS (commit fa85a43); before F15: 83 PASS (commit a0f7e17).
+The table has 107 rows on 14 page groups (10 pages and 4 tooltip groups; the cover and notes pages have none) and 93 distinct indicators. The totals count each indicator once. Before F9: 53 PASS (see git history, commit 447ac50); before F10: 72 PASS (commit 47a7953); before F11: 75 PASS (commit 8a109c3); before F12: 76 PASS (commit 7ab444d); before F13: 80 PASS (commit 44da5cb); before F14: 82 PASS (commit fa85a43); before F15: 83 PASS (commit a0f7e17); before F16: 86 PASS (commit 6281b45).
 
 | State | Core | Calc | Total |
 |---|---:|---:|---:|
-| PASS | 47 | 39 | 86 |
-| PENDING | 5 | 1 | 6 |
+| PASS | 47 | 41 | 88 |
+| PENDING | 4 | 0 | 4 |
 | SIN EVIDENCIA | 1 | 0 | 1 |
-| **All** | 53 | 40 | 93 |
+| **All** | 52 | 41 | 93 |
 
-- **Available today:** 86 of 93 (was 83 before F15, 82 before F14, 80 before F13, 76 before F12, 75 before F11, 72 before F10, 53 before F9): 47 core figures and 39 calculated indicators whose inputs are all available and checked (their formulas are not implemented yet).
+- **Available today:** 88 of 93 (was 86 before F16, 83 before F15, 82 before F14, 80 before F13, 76 before F12, 75 before F11, 72 before F10, 53 before F9): 47 core figures and 41 calculated indicators whose inputs are all available and checked (their formulas are not implemented yet).
 - **Moved from PENDING to PASS in F9: 19** (7 core: I09, I11, I12, I53, I54, I64, I66; 12 calc: I35, I39, I40, I41, I42, I43, I44, I45, I55, I56, I57, I58).
 - **Moved to PASS in F10: 3** (core: I49, I71, I72). I84 stayed PENDING and changed layer (core to calc): V2-V4 were delivered, V5 and V6 were not.
 - **Moved to PASS in F11: 1** (calc: I84). V5 and V6 come from the PDF pilot and V2-V4 are verified against the annexes.
@@ -223,7 +224,8 @@ The table has 107 rows on 14 page groups (10 pages and 4 tooltip groups; the cov
 - **Moved to PASS in F13: 2** (core: I80, I81).
 - **Moved to PASS in F14: 1** (core: I88). The other six BDI series (I86, I87, I89-I92) are readable by the pilot but have no published control figure; I93 is a calculation.
 - **Moved to PASS in F15: 3** (core: I87, I90; calc: I93). I87 equals the annex 'Hidrocarburos líquidos (Mbd)' in 2024 and 2025; I90 total equals the annex 'Mezcla mexicana (USD/b)' (the four crude types have no published figure); I93 has both inputs (I88, I87) checked. I86, I89, I91 and I92 stay PENDING: the old project's file is the only control (I86 is PEP + PTRI, and the annex prints PEP only; I89 and I92 have no annex row; I91 gasolines and diesel differ from the annex).
-- **Missing:** 6 PENDING and 1 SIN EVIDENCIA.
+- **Moved to PASS in F16: 2** (calc: I78, I79). The SHCP file gives the monthly series `XAB21` and `XAB`; their yearly sums for 2023, 2024 and 2025 equal the Cuenta Pública tables (millions of pesos, one decimal), and 2019-2022 equal the old project's table. I78 moved from core to calc because the source prints months and the yearly figure is a sum (the same rule as I83). Totals by layer: core 53 to 52, calc 40 to 41.
+- **Missing:** 4 PENDING and 1 SIN EVIDENCIA.
 
 ### Missing indicators by source
 
@@ -232,15 +234,14 @@ Each PENDING indicator has exactly one gap source, so `blocked only by it` and `
 | Rank | Source | Indicators unlocked | Which |
 |---:|---|---:|---|
 | 1 | BDI | 4 | I86, I89, I91, I92 |
-| 2 | SHCP | 2 | I78, I79 |
 
-Check: 6 PENDING = 4 + 2; with 1 SIN EVIDENCIA (I75) and 86 PASS the total is 93. No PENDING indicator waits on the financial-statement PDF any more. No indicator is waiting on a row of the annexes any more.
+Check: 4 PENDING = 4 (BDI); with 1 SIN EVIDENCIA (I75) and 88 PASS the total is 93. No PENDING indicator waits on the financial-statement PDF any more. No indicator is waiting on a row of the annexes any more.
 
 What is left in the annexes: nothing as a row to map. I49, I71 and I72 closed in F10; I84 closed in F11: V5 and V6, which the annex merges into one bucket, come from the financial-statement PDF.
 
 ## 5. Items that need a sum or calculation (calculations layer)
 
-40 indicators: I18, I19, I20, I21, I22, I23, I24, I25, I26, I27, I28, I29, I30, I31, I32, I33, I34, I35, I36, I37, I38, I39, I40, I41, I42, I43, I44, I45, I47, I51, I55, I56, I57, I58, I59, I60, I79, I83, I84, I93.
+41 indicators: I18, I19, I20, I21, I22, I23, I24, I25, I26, I27, I28, I29, I30, I31, I32, I33, I34, I35, I36, I37, I38, I39, I40, I41, I42, I43, I44, I45, I47, I51, I55, I56, I57, I58, I59, I60, I78, I79, I83, I84, I93.
 
 Related cases that stay out of the core: V1 maturity is the sum of two published cells (I83), and so is each of V2-V4 (I84); a USD debt amount is no longer a share times the principal: since F13 the PDF prints it (I81); the net debt reduction is a difference (I55); the cumulative loss is a sum (I29). None is written into a core table.
 
@@ -251,7 +252,7 @@ Related cases that stay out of the core: V1 maturity is the sum of two published
 3. **Done in F10: segment sales (I71) is the row 'Clientes externos'.** The dashboard's 2025 Exploración y Producción value (222,212,028,757 pesos) equals that annex cell, not 'Ventas totales' (334,876.9). Now mapped as `segment_external_sales`; `segment_sales` keeps 'Ventas totales'. The earlier question to the owner is closed.
 4. **The PDFs were needed for** DEXTH and DEXPH before 2024, the paid-duties series, the FX result of debt, debt by instrument, debt amounts by currency, and interest paid. Since F13 all of them are read (items 11 and 12).
 5. **BDI feeds only tooltip rows.** Seven BDI series groups and one share are read by the dashboard. The model also loads production by type, processing and sales volumes, but no measure reads them, so they are outside the replica.
-6. **SHCP feeds two tooltip rows.** Three more SHCP concepts are loaded in the model and no measure reads them.
+6. **SHCP feeds two tooltip rows (closed in F16).** Three more SHCP concepts are loaded in the model and no measure reads them; the pilot reads them too (`XAB2120`, `XNA0101`, `XAC`) and `XKC0104` (own income of Pemex), all checked.
 7. **Not compared here**: the annex debt series 2019-2024 against the dashboard's XBRL-based series.
 8. **Done in F11: the PDF pilot (I84).** `pemex_debt_maturity_horizon()` reads the debt maturity horizon of the audited statements (2019-2025, plus 2018) by the content of its row label; V5 and V6 equal the printed figure in every year; the PDFs before 2018 have another layout and are not read (docs/statements_pdf_pilot.md).
 9. **Done in F10: the three other annex gaps.** I72 (the 2022 fuel incentive) is a row of the segment table, now `segment_fuel_incentive`. I49 reads five concepts, all delivered (the earlier '20 concepts' was the whole quarterly file). I84: the annex prints five maturity buckets where the audited PDF prints six, so V5 and V6 stay with the PDF; V2-V4 are annex buckets summed over two currency blocks.
@@ -263,10 +264,12 @@ Related cases that stay out of the core: V1 maturity is the sum of two published
 
 14. **Done in F15: the eight BDI tables with tests, the partial year marked, the catalog.** Each of INDI01, 04, 05, 06, 07, 08, 09 and 12 has a test against the old project's file; 16 rows have a published annex figure for 2024 and 2025 (INDI01, 04, 05, 07, 09, 12); INDI06 and INDI08 have none (control: equal to the dashboard's file). The rows of the current year carry a note in `page_or_table` and `frame.attrs["partial_periods"]`. `pm.pemex_bdi_catalog()` lists the 86 entries of the BDI menu without downloading any table (docs/bdi_catalog.md).
 
+15. **Done in F16: SHCP discovery, licence and pilot (I78, I79).** One CSV of 140.5 MB (monthly, 2011 to October 2026, same bytes as the old project's `Cuenta_Publica_2011_Actual.csv`); `XAB`, `XAB21`, `XAB2120`, `XNA0101` and `XAC` exist and are sector-wide, not Pemex (Pemex's own sector uses `XKC...` keys). The Libre Uso MX terms were read at the original (`historico.datos.gob.mx/libreusomx`; the `www` address gives 404). Detecting a new release is one HEAD (`pm.shcp_update_status()`). See docs/shcp_discovery.md.
+
 ## 7. Limits of this analysis
 
 - The dashboard was read from its source files, not rendered. Which visual triggers a tooltip was taken from the page names and the measures; the dictionary itself leaves one trigger (the contributions tooltip) as SIN EVIDENCIA.
-- Since F15 BDI figures of INDI01, INDI04, INDI05, INDI07, INDI09 and INDI12 were compared with the annex (the 2025 and 2024 annual columns); no figure was compared with an SHCP file. Gap sources come from the inventory and the pypemex docs.
+- Since F15 BDI figures of INDI01, INDI04, INDI05, INDI07, INDI09 and INDI12 were compared with the annex (the 2025 and 2024 annual columns); since F16 the SHCP figures of I78 and I79 (2023-2025) were compared with the Cuenta Pública. Gap sources come from the inventory and the pypemex docs.
 - PASS means the concept is in the catalog and a test checks a value of it against a published figure. For the series 2019-2024 of I09, I11, I12, I53 and I54 the check is year by year against the 20-F; for the other concepts the series is not compared year by year.
 - The dashboard was re-read in F10 only for I49, I71, I72 and I84 (report definition, cleaned tables, segment-tooltip script and source PDFs; nothing was changed there). The script that wrote the segment rows into the cleaned table is still not in the dashboard project: the row was identified by comparing values. The other definitions come from the first reading.
 - F13: the PDF figures of I80 and I81 are as printed (thousands of pesos, and thousands of dollars, euros or yen); that the dashboard's instrument grouping and percentages are reproducible from them was not checked (the dashboard was not read again).

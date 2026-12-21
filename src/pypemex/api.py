@@ -14,6 +14,7 @@ from pypemex.extract.pemex_annexes import extract_annexes
 from pypemex.extract.pemex_bdi import catalog_entries, extract_bdi_table
 from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
 from pypemex.extract.pemex_statements import StatementFormatError, find_debt_maturity_horizon
+from pypemex.extract.shcp import data_through, extract_shcp
 from pypemex.identity import (
     OTHER_SOURCES_MESSAGE,
     can_ask_user,
@@ -24,6 +25,7 @@ from pypemex.normalize.edgar import normalize_facts
 from pypemex.normalize.pemex_annexes import normalize_annexes
 from pypemex.normalize.pemex_bdi import normalize_bdi
 from pypemex.normalize.pemex_statements import normalize_cells, normalize_horizon
+from pypemex.normalize.shcp import normalize_shcp
 from pypemex.schema import make_frame
 from pypemex.sources.edgar import fetch_companyfacts, load_companyfacts
 from pypemex.sources.manifest import read_manifest
@@ -36,6 +38,9 @@ from pypemex.sources.pemex_annexes import (
 )
 from pypemex.sources.pemex_bdi import BDI_TABLES, TREE_ROOTS, fetch_bdi_table, fetch_bdi_tree, table_url
 from pypemex.sources.pemex_statements import fetch_statement, list_statements
+from pypemex.sources.shcp import CSV_URL as SHCP_CSV_URL
+from pypemex.sources.shcp import SHCP_KEYS, csv_path, fetch_shcp_csv
+from pypemex.sources.shcp import update_status as shcp_status
 from pypemex.sources.registry import AVAILABLE_KEYS, KNOWN_KEYS, list_sources
 from pypemex.validate.coverage import annexes_coverage, edgar_coverage
 
@@ -359,3 +364,50 @@ def pemex_bdi_catalog(
     rows += [{"code": code, "title": title, "path": "", "in_tree": False, "read": True}
              for code, title in BDI_TABLES.items() if code not in listed]
     return pd.DataFrame(rows, columns=["code", "title", "path", "in_tree", "read"])
+
+
+def shcp_table(
+    keys: list[str] | tuple[str, ...] | None = None,
+    first_year: int = 2019,
+    last_year: int | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """Pilot: monthly series of the SHCP open-data file "Ingreso, gasto, financiamiento y resultados", as printed, in the unified long format.
+
+    ``keys`` are ``CLAVE_DE_CONCEPTO`` codes; the default is the verified set: ``XAB21`` (petroleum revenue of the
+    public sector), ``XAB`` (revenue of the public sector), ``XAB2120``, ``XNA0101``, ``XAC`` and ``XKC0104`` (own
+    income of Pemex). ``XAB`` and ``XAB21`` are sector-wide, not Pemex. One row per series and month
+    (``period_type`` ``month``, unit 'Miles de Pesos'): the library does not add the twelve months of a year.
+    The year the file still fills is marked in ``page_or_table`` and ``frame.attrs["partial_periods"]`` and
+    raises a ``UserWarning``. The first call downloads the file (about 140 MB, one HEAD and one GET) and caches
+    it; use ``shcp_update_status()`` to see whether a newer one is online and ``refresh=True`` to download it.
+    """
+    chosen = list(SHCP_KEYS) if keys is None else list(keys)
+    path = fetch_shcp_csv(cache_dir, refresh=refresh)
+    cache = resolve_cache(cache_dir)
+    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
+    cells = extract_shcp(path, chosen, first_year, last_year)
+    frame = normalize_shcp(cells, {path.name: by_url.get(SHCP_CSV_URL, "")})
+    if frame.attrs["partial_periods"]:
+        warnings.warn(f"{', '.join(frame.attrs['partial_periods'])} in the SHCP file holds only the months published "
+                      f"so far (up to {data_through(path)}), not a full year", UserWarning, stacklevel=2)
+    return frame
+
+
+def shcp_update_status(cache_dir: str | Path | None = None) -> pd.DataFrame:
+    """One HEAD to the SHCP: is the file online newer than the cached one? One row.
+
+    Columns: ``status`` ('not cached', 'unchanged' or 'changed'), ``remote_last_modified`` and ``remote_size``
+    (the file online), ``cached_last_modified``, ``cached_size``, ``cached_sha256``, ``cached_download_date``
+    (what the manifest recorded) and ``data_through`` (the last month the cached file holds).
+    """
+    result = shcp_status(cache_dir)
+    cached = result["cached"] or {}
+    path = csv_path(resolve_cache(cache_dir)) if cached else None
+    row = {"status": result["status"], "remote_last_modified": result["remote"]["last_modified"],
+           "remote_size": result["remote"]["size"], "cached_last_modified": cached.get("last_modified"),
+           "cached_size": cached.get("size"), "cached_sha256": cached.get("sha256"),
+           "cached_download_date": cached.get("download_date"),
+           "data_through": data_through(path) if path else None}
+    return pd.DataFrame([row])

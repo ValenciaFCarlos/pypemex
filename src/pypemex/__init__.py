@@ -14,6 +14,8 @@ from pypemex.api import (
     pemex_bdi_table,
     pemex_debt_maturity_horizon,
     pemex_statement_tables,
+    shcp_table,
+    shcp_update_status,
     sources,
 )
 from pypemex.schema import (
@@ -47,6 +49,8 @@ __all__ = [
     "pemex_bdi_table",
     "pemex_debt_maturity_horizon",
     "pemex_statement_tables",
+    "shcp_table",
+    "shcp_update_status",
     "validate_frame",
     "sources",
     "validate_raw_frame",

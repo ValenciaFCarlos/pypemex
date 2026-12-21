@@ -10,11 +10,12 @@ from collections.abc import Iterable
 import pandas as pd
 
 # Allowed values of the ``period_type`` column.
+#   month      a flow over one calendar month (the SHCP publishes monthly)
 #   quarter    a flow over about three months
 #   cumulative a flow accumulated since the start of the year (6 or 9 months)
 #   annual     a flow over about one year
 #   instant    a balance at a closing date (no start date in the source)
-PERIOD_TYPES = ("quarter", "cumulative", "annual", "instant")
+PERIOD_TYPES = ("month", "quarter", "cumulative", "annual", "instant")
 
 # Derived results (written only by pypemex.calculations) must use this prefix.
 DERIVED_PREFIX = "calc_"

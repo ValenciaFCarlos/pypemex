@@ -59,7 +59,7 @@ import pypemex as pm
 
 One row per datum, with these columns:
 
-`date`, `period`, `period_type` (`quarter`, `cumulative`, `annual` or `instant` for a balance at a closing date), `concept`, `original_label`, `unit`, `currency`, `value`, `source`, `document`, `page_or_table`, `version`, `derived`, `attribution`.
+`date`, `period`, `period_type` (`month`, `quarter`, `cumulative`, `annual` or `instant` for a balance at a closing date), `concept`, `original_label`, `unit`, `currency`, `value`, `source`, `document`, `page_or_table`, `version`, `derived`, `attribution`.
 
 ## SEC EDGAR (first adapter)
 
