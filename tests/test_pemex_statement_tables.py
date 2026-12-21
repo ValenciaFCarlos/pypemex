@@ -37,6 +37,7 @@ from pypemex.sources.pemex_statements import StatementLink, statement_path
 from xls_builder import build_xls
 
 FIXTURES = Path(__file__).parent / "fixtures"
+SIMPLE = [name for name in TABLES if name != "debt_by_instrument"]  # the debt note by instrument has its own test file
 
 # Printed figures of the fiscal year of each PDF, thousands of pesos, sign as printed. Typed from pdftotext.
 DUTIES_PAID = {2018: -443785240, 2019: -347515447, 2020: -172369522, 2021: -265883549,
@@ -96,6 +97,8 @@ def read_all(recorded, year):
     cells, errors = [], {}
     pages = pages_of(recorded, year)
     for name, function in TABLES.items():
+        if name not in SIMPLE:
+            continue
         try:
             cells += function(pages, f"{year}.pdf")
         except StatementFormatError as error:
@@ -272,7 +275,7 @@ def test_a_changed_debt_note_exchange_sentence_or_duty_note_is_sin_evidencia(rec
 def test_one_broken_table_does_not_hide_the_others(tmp_path, recorded, monkeypatch):
     pages = _replace_in(pages_of(recorded, 2024), "causó este derecho", "reconoció este derecho")
     monkeypatch.setattr("pypemex.extract.pemex_statement_tables.read_pages", lambda path: pages)
-    cells, errors = extract_statement_tables(tmp_path / "2024.pdf")
+    cells, errors = extract_statement_tables(tmp_path / "2024.pdf", SIMPLE)
     assert set(errors) == {"extraction_duty", "exploration_duty"}
     assert {c.concept.split("|")[0] for c in cells} == {"cash_flow", "debt_movement", "exchange_result"}
     with pytest.raises(ValueError, match="unknown table"):
@@ -311,9 +314,9 @@ def test_each_pdf_is_read_once_and_every_table_reads_the_cached_text(tmp_path, r
     real = pdf_text._read_with_pdfplumber
     monkeypatch.setattr(pdf_text, "_read_with_pdfplumber", lambda path: calls.append(path.name) or real(path))
     pdf = _built(recorded, 2024, tmp_path / "2024_efd_2024.pdf")
-    cells, errors = extract_statement_tables(pdf)           # five tables ...
+    cells, errors = extract_statement_tables(pdf, SIMPLE)    # five tables ...
     assert errors == {} and len(calls) == 1
-    extract_statement_tables(pdf)                           # ... again ...
+    extract_statement_tables(pdf, SIMPLE)                   # ... again ...
     find_debt_maturity_horizon_or_none(pdf)                 # ... and the horizon table of the pilot
     assert len(calls) == 1
     saved = json.loads(text_cache_path(pdf).read_text(encoding="utf-8"))
@@ -358,7 +361,7 @@ def _cache(tmp_path, recorded):
 
 
 def test_the_public_function_returns_the_long_format(tmp_path, recorded):
-    frame = pm.pemex_statement_tables(years=[2025, 2024], cache_dir=_cache(tmp_path, recorded))
+    frame = pm.pemex_statement_tables(years=[2025, 2024], tables=SIMPLE, cache_dir=_cache(tmp_path, recorded))
     validate_frame(frame)
     assert set(frame["document"]) == {"E.F. Consolidados 2025.pdf", "efd_2024.pdf"}
     rows = frame[(frame["document"] == "efd_2024.pdf") & (frame["period"] == "2024")].set_index("concept")["value"]
@@ -382,7 +385,7 @@ def test_a_table_that_is_not_recognised_is_skipped_with_a_warning(tmp_path, reco
     cache = _cache(tmp_path, recorded)
     statement_path(cache, StatementLink("", "efd_2024.pdf", 2024)).write_bytes(build_pdf([["otra cosa"]]))
     with pytest.warns(UserWarning) as record:
-        frame = pm.pemex_statement_tables(years=[2025, 2024], cache_dir=cache)
+        frame = pm.pemex_statement_tables(years=[2025, 2024], tables=SIMPLE, cache_dir=cache)
     assert sorted(str(w.message).split(":")[0] for w in record) == [
         "2024 cash_flow", "2024 debt_interest", "2024 exchange_result", "2024 exploration_duty", "2024 extraction_duty"]
     assert set(frame["document"]) == {"E.F. Consolidados 2025.pdf"}  # SIN EVIDENCIA for 2024, nothing guessed

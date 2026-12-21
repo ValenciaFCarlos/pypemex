@@ -7,7 +7,8 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 - `insumos/pemex_inventario_datos.md`: section 7 (analyst rules), section 8 (control figures), and the rest for sources and methods.
 - The dashboard project, read only (as in F0C): the report definition (pages, visuals and the fields each reads), the semantic model measures (the concept each one reads), and its KPI dictionary and measure list.
 - pypemex: `src/pypemex/catalog/` (SEC and annex concepts), `sources/registry.py` (sources and status), `tests/` (which concepts have a value asserted) and `docs/` (control figures, known differences, unmapped annex tables).
-- Revision F12 (this one): the PDF adapter reads each PDF once (text kept in the cache) and five more tables or note sentences of the audited statements: duties paid, interest paid (cash flow and debt note), the exchange result of the debt, DEXTH and DEXPH. It moves I61, I69, I74 and I85 to PASS and I75 to SIN EVIDENCIA (docs/statements_pdf_pilot.md). The dashboard project was not read again.
+- Revision F13 (this one): the PDF adapter reads the debt note by instrument and by currency (every printed row of two years per PDF, with the printed totals) and moves I80 and I81 to PASS (docs/statements_pdf_pilot.md). The dashboard project was not read again.
+- Revision F12: the PDF adapter reads each PDF once (text kept in the cache) and five more tables or note sentences of the audited statements: duties paid, interest paid (cash flow and debt note), the exchange result of the debt, DEXTH and DEXPH. It moves I61, I69, I74 and I85 to PASS and I75 to SIN EVIDENCIA (docs/statements_pdf_pilot.md). The dashboard project was not read again.
 - Revision F11: a pilot PDF adapter reads one table of the audited financial statements, the debt maturity horizon, and closes I84 (docs/statements_pdf_pilot.md). The dashboard project was not read again.
 - Revision F10: the dashboard project was read again, read only (report definition of the year-to-date table, the cleaned tables, the script behind the segment tooltip, the debt table and its source PDFs) to close I49, I71, I72 and I84; the statuses below reflect that. The revision before it was F9: the annex rows for D&A, the investing and financing flows were mapped, and four mapped concepts got published-figure tests; the statuses below reflect that. The test suite was run (the project's own virtual environment; nothing new installed). The inventory does not say how the PDF rows were extracted, so PDF items are treated as manual.
 
@@ -179,8 +180,8 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 
 | Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
 |---|---|---|---|---|---|---|---|
-| I80 | Debt by instrument (bonds, notes, credits, project financing, other, accrued interest) | Closing debt by instrument and its share of principal | fact_deuda Instrumento | NO. No annex concept maps it _Note: The inventory says only the PDF note has it; the unmapped annex tables were not rechecked._ | Financial statements (PDF) | core | PENDING |
-| I81 | Debt by currency, amounts (USD, MXN, EUR, JPY, UDI) | Closing principal by currency and its share | fact_deuda Moneda | NO. The annex prints shares in percent, not amounts of principal _Note: The docs say a USD amount would be share x principal, a product, and it is not implemented (docs/control_figures.md)._ | Financial statements (PDF) | core | PENDING |
+| I80 | Debt by instrument (bonds, notes, credits, project financing, other, accrued interest) | Closing debt by instrument and its share of principal | fact_deuda Instrumento | PDF: `debt_by_instrument\|<currency>\|<instrument>\|mxn` (every printed row of the debt note, 2018-2025) and `debt_totals\|principal`, `\|accrued_interest`, `\|principal_and_interest` _Note: F13: the rows add up to the printed 'Total del principal en moneda nacional' in 8 of 8 years (the test adds), and principal + accrued interest + contractor notes equal the printed total (1,531,298,090 in 2025; 1,794,470,357 in 2023; equal to the annex 'Deuda financiera total' in 7 of 8 years with the real annexes; 2018 differs by 0.312 million). The note groups the rows by currency; how the dashboard groups instruments across currencies (and its percentages) was not verified: grouping and shares are sums and divisions, left out of the library. Instrument labels that changed between PDFs are kept apart (2018: 'Financiamiento por venta y posterior arrendamiento' vs 'Financiamiento de proyecto')._ | Financial statements (PDF) | core | PASS |
+| I81 | Debt by currency, amounts (USD, MXN, EUR, JPY, UDI) | Closing principal by currency and its share | fact_deuda Moneda | PDF: `debt_by_instrument\|<usd,eur,jpy,mxn,udi,other_currencies>\|<instrument>\|mxn` (pesos) and `\|foreign` (US dollars, euros, yen), and `debt_by_currency\|<usd,eur,mxn>\|total\|...` where the note prints the group total _Note: F13: amounts, not shares: 2025 dollars 70,209,303 thousand (1,261,429,484 thousand pesos), euros 2,461,090 (51,922,592), yen 79,982,394 (9,165,982), pesos 135,830,336, UDI 43,138,222; 2024 and 2023 also checked. The foreign cells are in thousands of that currency (inferred: 915,387,717 / 50,949,129 = 17.9667, the printed exchange rate; the page states only 'miles de pesos'). No product of a share and the principal is made._ | Financial statements (PDF) | core | PASS |
 | I82 | Debt exposure by currency, in percent | Share of principal in each currency | debt_exposure | `debt_exposure|by_currency|<currency>` _Note: The USD share is verified by a control figure. Delivered in percent, one row per cell._ | — | core | PASS |
 | I83 | Debt maturing within one year (V1) | Sum of the two published cells (pesos plus other currencies) of the first year | Maturity table cells | `debt_maturity|pesos|<bucket>` and `debt_maturity|other_currencies|<bucket>`; V1 needs their sum _Note: Control figure verified by a test that adds the two cells; the library does not add._ | — | calc | PASS |
 | I84 | Debt maturities V2 to V6 | Buckets after the first year | Maturity table cells | V2-V4: `debt_maturity\|pesos\|<bucket>` and `debt_maturity\|other_currencies\|<bucket>` (annexes); V5 and V6: `debt_maturity_horizon\|<year>` and `debt_maturity_horizon\|<year>_onward` (financial statements, PDF pilot) _Note: F11: the pilot reads the debt maturity horizon of the audited statements, as printed, in thousands of pesos. V5 and V6 (the fifth and sixth printed columns) equal the figure printed in the PDF for 2019-2025 (and 2018); V2, V3 and V4 equal the annex buckets (pesos plus other currencies, a sum made by the test) within 0.002 million for 2022-2025 with the real annexes (offline for 2024 and 2025). The last annex bucket equals V5 + V6. The pilot source is not in `financials()`._ | — | calc | PASS |
@@ -205,21 +206,22 @@ No data indicator: these pages carry text and navigation only; no model field is
 
 ## 4. Totals
 
-The table has 107 rows on 14 page groups (10 pages and 4 tooltip groups; the cover and notes pages have none) and 93 distinct indicators. The totals count each indicator once. Before F9: 53 PASS (see git history, commit 447ac50); before F10: 72 PASS (commit 47a7953); before F11: 75 PASS (commit 8a109c3); before F12: 76 PASS (commit 7ab444d).
+The table has 107 rows on 14 page groups (10 pages and 4 tooltip groups; the cover and notes pages have none) and 93 distinct indicators. The totals count each indicator once. Before F9: 53 PASS (see git history, commit 447ac50); before F10: 72 PASS (commit 47a7953); before F11: 75 PASS (commit 8a109c3); before F12: 76 PASS (commit 7ab444d); before F13: 80 PASS (commit 44da5cb).
 
 | State | Core | Calc | Total |
 |---|---:|---:|---:|
-| PASS | 42 | 38 | 80 |
-| PENDING | 10 | 2 | 12 |
+| PASS | 44 | 38 | 82 |
+| PENDING | 8 | 2 | 10 |
 | SIN EVIDENCIA | 1 | 0 | 1 |
 | **All** | 53 | 40 | 93 |
 
-- **Available today:** 80 of 93 (was 76 before F12, 75 before F11, 72 before F10, 53 before F9): 42 core figures and 38 calculated indicators whose inputs are all available and checked (their formulas are not implemented yet).
+- **Available today:** 82 of 93 (was 80 before F13, 76 before F12, 75 before F11, 72 before F10, 53 before F9): 44 core figures and 38 calculated indicators whose inputs are all available and checked (their formulas are not implemented yet).
 - **Moved from PENDING to PASS in F9: 19** (7 core: I09, I11, I12, I53, I54, I64, I66; 12 calc: I35, I39, I40, I41, I42, I43, I44, I45, I55, I56, I57, I58).
 - **Moved to PASS in F10: 3** (core: I49, I71, I72). I84 stayed PENDING and changed layer (core to calc): V2-V4 were delivered, V5 and V6 were not.
 - **Moved to PASS in F11: 1** (calc: I84). V5 and V6 come from the PDF pilot and V2-V4 are verified against the annexes.
 - **Moved to PASS in F12: 4** (core: I61, I69, I74, I85). I75 moved from PENDING to SIN EVIDENCIA: the PDF note and the control figure disagree.
-- **Missing:** 12 PENDING and 1 SIN EVIDENCIA.
+- **Moved to PASS in F13: 2** (core: I80, I81).
+- **Missing:** 10 PENDING and 1 SIN EVIDENCIA.
 
 ### Missing indicators by source
 
@@ -228,10 +230,9 @@ Each PENDING indicator has exactly one gap source, so `blocked only by it` and `
 | Rank | Source | Indicators unlocked | Which |
 |---:|---|---:|---|
 | 1 | BDI | 8 | I86, I87, I88, I89, I90, I91, I92, I93 |
-| 2 | Financial statements (PDF) | 2 | I80, I81 |
-| 3 | SHCP | 2 | I78, I79 |
+| 2 | SHCP | 2 | I78, I79 |
 
-Check: 12 PENDING = 8 + 2 + 2; with 1 SIN EVIDENCIA (I75) and 80 PASS the total is 93. No indicator is waiting on a row of the annexes any more.
+Check: 10 PENDING = 8 + 2; with 1 SIN EVIDENCIA (I75) and 82 PASS the total is 93. No PENDING indicator waits on the financial-statement PDF any more. No indicator is waiting on a row of the annexes any more.
 
 What is left in the annexes: nothing as a row to map. I49, I71 and I72 closed in F10; I84 closed in F11: V5 and V6, which the annex merges into one bucket, come from the financial-statement PDF.
 
@@ -239,21 +240,22 @@ What is left in the annexes: nothing as a row to map. I49, I71 and I72 closed in
 
 40 indicators: I18, I19, I20, I21, I22, I23, I24, I25, I26, I27, I28, I29, I30, I31, I32, I33, I34, I35, I36, I37, I38, I39, I40, I41, I42, I43, I44, I45, I47, I51, I55, I56, I57, I58, I59, I60, I79, I83, I84, I93.
 
-Related cases that stay out of the core: V1 maturity is the sum of two published cells (I83), and so is each of V2-V4 (I84); a USD debt amount would be a share times the principal, a product (I81, not implemented); the net debt reduction is a difference (I55); the cumulative loss is a sum (I29). None is written into a core table.
+Related cases that stay out of the core: V1 maturity is the sum of two published cells (I83), and so is each of V2-V4 (I84); a USD debt amount is no longer a share times the principal: since F13 the PDF prints it (I81); the net debt reduction is a difference (I55); the cumulative loss is a sum (I29). None is written into a core table.
 
 ## 6. Findings that change the plan
 
 1. **Done in F9: the three annex mappings.** `depreciation_and_amortisation`, `investing_cash_flow` and `financing_cash_flow` come from the cash-flow statement. 2019-2024 equal the 20-F (SEC companyfacts) within 0.05 million (network test); 2025 is the audited annex. That unblocked 11 indicators (I09, I11, I12, I35, I39, I40, I41, I42, I43, I44, I45).
 2. **Done in F9: four concepts verified.** `loan_principal_payments` and `loans_obtained` equal the 20-F 2019-2024 and the annex 2025; the inventory's mean net reduction (+66.1 with GF, -132.6 without) is reproduced. `wells_and_assets_impairment` and `other_expenses` equal the published cells and close the gross-profit and operating-result identities of 2025. That moved I53 to I58, I64 and I66.
 3. **Done in F10: segment sales (I71) is the row 'Clientes externos'.** The dashboard's 2025 Exploración y Producción value (222,212,028,757 pesos) equals that annex cell, not 'Ventas totales' (334,876.9). Now mapped as `segment_external_sales`; `segment_sales` keeps 'Ventas totales'. The earlier question to the owner is closed.
-4. **The PDFs were needed for** DEXTH and DEXPH before 2024, the paid-duties series, the FX result of debt, debt by instrument, debt amounts by currency, and interest paid. Since F12 all but debt by instrument and by currency are read (item 11).
+4. **The PDFs were needed for** DEXTH and DEXPH before 2024, the paid-duties series, the FX result of debt, debt by instrument, debt amounts by currency, and interest paid. Since F13 all of them are read (items 11 and 12).
 5. **BDI feeds only tooltip rows.** Seven BDI series groups and one share are read by the dashboard. The model also loads production by type, processing and sales volumes, but no measure reads them, so they are outside the replica.
 6. **SHCP feeds two tooltip rows.** Three more SHCP concepts are loaded in the model and no measure reads them.
 7. **Not compared here**: the annex debt series 2019-2024 against the dashboard's XBRL-based series.
 8. **Done in F11: the PDF pilot (I84).** `pemex_debt_maturity_horizon()` reads the debt maturity horizon of the audited statements (2019-2025, plus 2018) by the content of its row label; V5 and V6 equal the printed figure in every year; the PDFs before 2018 have another layout and are not read (docs/statements_pdf_pilot.md).
 9. **Done in F10: the three other annex gaps.** I72 (the 2022 fuel incentive) is a row of the segment table, now `segment_fuel_incentive`. I49 reads five concepts, all delivered (the earlier '20 concepts' was the whole quarterly file). I84: the annex prints five maturity buckets where the audited PDF prints six, so V5 and V6 stay with the PDF; V2-V4 are annex buckets summed over two currency blocks.
 10. **D&A has three annex figures.** The cash-flow row (153,518.7 for 2025) is the one equal to the 20-F; the costs table prints 153,503.2 and the EBITDA reconciliation prints depreciation 67,069.7 plus amortisation 94,960.0. Only the first is mapped.
-11. **Done in F12: simple PDF tables (I61, I69, I74, I85) and one disagreement (I75).** Each PDF is read once (about 35-50 s) and its text is cached by SHA256; every table then reads from the cache in milliseconds. 160 figures of 2018-2025 were also found on the same page by a second reader (`pdftotext`); the 80 (concept, year) pairs that two PDFs both print agree. Findings: 2018-2020 DEXTH and DEXPH use 'paid' wording, not 'accrued'; the 2025 duties-paid row has another label; the cash-flow and debt-note interest paid differ in 2022 and 2023; 2020 duties paid differ from both annexes; DEXPH 2024 is 2,437.4 in the PDF note and 2,549.3 in the annex and the inventory. Debt by instrument (I80) and by currency (I81) stay PENDING.
+11. **Done in F12: simple PDF tables (I61, I69, I74, I85) and one disagreement (I75).** Each PDF is read once (about 35-50 s) and its text is cached by SHA256; every table then reads from the cache in milliseconds. 160 figures of 2018-2025 were also found on the same page by a second reader (`pdftotext`); the 80 (concept, year) pairs that two PDFs both print agree. Findings: 2018-2020 DEXTH and DEXPH use 'paid' wording, not 'accrued'; the 2025 duties-paid row has another label; the cash-flow and debt-note interest paid differ in 2022 and 2023; 2020 duties paid differ from both annexes; DEXPH 2024 is 2,437.4 in the PDF note and 2,549.3 in the annex and the inventory. Debt by instrument (I80) and by currency (I81) stayed PENDING until F13.
+12. **Done in F13: debt by instrument and by currency (I80, I81).** One table in the debt note of each PDF (closing year and the year before, one page each); `extract_debt_by_instrument` reads every printed row (about 30 per year) as two cells, pesos and the currency of the group, plus the printed totals, from the cached text. 484 cells of 2018-2025 were also found on the same page by `pdftotext`. The 2023 table of the 2023 PDF is garbled (SIN EVIDENCIA; the 2024 PDF prints it again); the 2017 table of the 2018 PDF is not read. Findings: the 2018 total debt is 2,082,286,116 thousand in the PDF and 2,082,286.428 million in the 4T19D annex; the 2019 PDF prints the euro direct credit as 546,544 thousand euros and the 2020 PDF prints 546,554 for the same year; the 2019 euro total (14,444,111) equals the 2020 rows, not the 2019 ones (off by 10). Both figures are kept with their document.
 
 ## 7. Limits of this analysis
 
@@ -261,5 +263,6 @@ Related cases that stay out of the core: V1 maturity is the sum of two published
 - No figure was compared with a PDF, BDI or SHCP file. Gap sources come from the inventory and the pypemex docs.
 - PASS means the concept is in the catalog and a test checks a value of it against a published figure. For the series 2019-2024 of I09, I11, I12, I53 and I54 the check is year by year against the 20-F; for the other concepts the series is not compared year by year.
 - The dashboard was re-read in F10 only for I49, I71, I72 and I84 (report definition, cleaned tables, segment-tooltip script and source PDFs; nothing was changed there). The script that wrote the segment rows into the cleaned table is still not in the dashboard project: the row was identified by comparing values. The other definitions come from the first reading.
+- F13: the PDF figures of I80 and I81 are as printed (thousands of pesos, and thousands of dollars, euros or yen); that the dashboard's instrument grouping and percentages are reproducible from them was not checked (the dashboard was not read again).
 - F12: the PDF figures of I61, I69, I74, I75 and I85 are as printed (thousands of pesos) and were not compared with the dashboard's own tables (the dashboard was not read again); PASS means a published PDF figure is delivered and checked, as in the other rows. That I74 and I75 are 'accrued' in the dashboard for 2019-2020 was not verified: the PDFs of those years say 'paid'.
 - F11: the figures of I84 now come from PDFs downloaded from pemex.com by the pilot adapter (not from the dashboard project). The PDF figures are as printed (thousands of pesos); the other PDF-only indicators (I61, I69, I74, I75, I80, I81, I85) were not touched. That the dashboard's own V5 and V6 equal these figures was not compared: it was read, not rerun.

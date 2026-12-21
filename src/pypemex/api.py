@@ -269,7 +269,8 @@ def pemex_statement_tables(
 
     ``tables`` is any of ``cash_flow`` (duties paid, interest paid), ``debt_interest``,
     ``exchange_result`` (net and debt part), ``extraction_duty`` (DEXTH) and
-    ``exploration_duty`` (DEXPH); default all. ``years`` are fiscal years of the PDF
+    ``exploration_duty`` (DEXPH) and ``debt_by_instrument`` (the debt note by instrument and by currency:
+    two cells per row, ``|mxn`` and ``|foreign``, plus the printed totals); default all. ``years`` are fiscal years of the PDF
     (default: every listed year from 2018); each PDF also prints comparative years, which
     come back as rows of that document. Each PDF is read once and its text is kept in the
     cache. Years before 2018 changed format: they give a ``UserWarning`` and no rows

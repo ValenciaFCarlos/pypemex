@@ -53,6 +53,9 @@ _TABLE_NAMES = {
     "exchange_result": "nota de riesgos, resultado cambiario",
     "extraction_duty_note": "nota de impuestos y derechos, DEXTH",
     "exploration_duty_note": "nota de impuestos y derechos, DEXPH",
+    "debt_by_instrument": "nota de deuda, instrumentos, monedas y totales",
+    "debt_by_currency": "nota de deuda, instrumentos, monedas y totales",
+    "debt_totals": "nota de deuda, instrumentos, monedas y totales",
 }
 
 

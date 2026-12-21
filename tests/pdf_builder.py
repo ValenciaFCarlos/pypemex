@@ -12,11 +12,11 @@ def build_pdf(pages: list[list[str]]) -> bytes:
         page, content = 3 + 2 * index, 4 + 2 * index
         ops = ["BT", "/F1 7 Tf", "9 TL", "15 780 Td"]
         for line in lines:
-            safe = line.encode("latin-1", "replace").decode("latin-1")
+            safe = line.encode("cp1252", "replace").decode("cp1252")
             safe = safe.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
             ops.append(f"({safe}) '")
         ops.append("ET")
-        stream = "\n".join(ops).encode("latin-1")
+        stream = "\n".join(ops).encode("cp1252", "replace")
         objects[page] = (
             "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
             f"/Contents {content} 0 R /Resources << /Font << /F1 {font} 0 R >> >> >>"

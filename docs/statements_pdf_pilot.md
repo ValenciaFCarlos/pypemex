@@ -111,4 +111,54 @@ The DEXTH and DEXPH figures are sentences of a note ("causó este derecho por un
 
 ## What is left in the PDF
 
-Debt by instrument and by currency (I80, I81) are not read: they are tables of several columns and currencies. The same page-text cache serves them.
+Nothing of I80 and I81: see F13 below.
+
+---
+
+# F13: debt by instrument and by currency (I80, I81)
+
+Nothing is published. Same rules (years 2018-2025, content search, as printed, original labels, nothing added up in the library).
+
+## What you type
+
+```python
+df = pm.pemex_statement_tables(years=[2025], tables=["debt_by_instrument"])   # 2025 and 2024, one row per printed cell
+```
+
+`debt_by_instrument` is now one of the tables; the default (all tables) includes it.
+
+## The table
+
+In the debt note each PDF prints one table per year, on its own page: the closing year and the one before. For each currency group (dólares, euros, yenes, pesos, UDI, otras monedas) the instruments with the rate, the maturity, the amount in pesos ("Moneda nacional") and, for dollars, euros and yen, the amount in that currency ("Moneda extranjera"), then the totals. The page is found by its heading line "En dólares estadounidenses" and the year printed above it, never by page number. Pages by PDF: 2018 p.102; 2019 p.88-89; 2020 p.94-95; 2021 p.90-91; 2022 p.83-84; 2023 p.81-82; 2024 p.82-83; 2025 p.80-81.
+
+| Concept (`<table>\|<group>\|<instrument>\|<column>`) | What |
+|---|---|
+| `debt_by_instrument\|usd\|bonds\|mxn` | the row, amount in thousands of pesos |
+| `debt_by_instrument\|usd\|bonds\|foreign` | the same row in thousands of US dollars (`currency` USD; EUR and JPY for those groups) |
+| `debt_by_currency\|usd\|total\|mxn` and `\|foreign` | "Total en dólares estadounidenses"; euros (2018-2022) and pesos have a total only when the note prints one |
+| `debt_totals\|principal` | "Total del principal en moneda nacional" |
+| `debt_totals\|accrued_interest` | "Intereses devengados" |
+| `debt_totals\|contractor_notes` | "Documentos por pagar a contratistas" (2018-2021; 2022 prints a dash, no cell) |
+| `debt_totals\|principal_and_interest` | "Total principal e intereses de la deuda" (1,531,298,090 in 2025) |
+
+Groups: `usd`, `eur`, `jpy`, `mxn`, `udi`, `other_currencies` ("Otras monedas", not printed in 2025). `period_type` is `instant` (31 December); `original_label` is the printed instrument label. One slug per printed label: a label that changed is not merged with the old one (the 2018 PDF says "Financiamiento por venta y posterior arrendamiento", the 2019 PDF says "Financiamiento de proyecto" for the same 30,903,650). The rate and maturity text of each row and the short-term / long-term split below the totals are not read.
+
+## When it reads and when it does not
+
+Per year page, every line must be a group heading, a row (a known instrument label, the maturity phrase and amounts of the printed shape: two for dollars, euros and yen, one for the rest), a "Total en ..." row under its own group, rate text without amounts, or the totals block, whose labels must be exactly the expected ones with one amount each. The unit line must be on the page. Otherwise that year of that PDF is skipped with a `UserWarning` (SIN EVIDENCIA) and the other year is kept. In the 2023 PDF the 2023 table has its monetization row label and a subtotal rotated in the layout, so it is SIN EVIDENCIA there; the 2024 PDF prints 2023 again, readable. Years before 2018 (2017 in the 2018 PDF) are not read.
+
+## What was checked
+
+- **Published totals, 8 of 8 years.** The test adds the rows (the library does not): the rows in pesos equal the printed "Total del principal en moneda nacional"; principal + interest (+ contractor notes) equal the printed total debt, which equals the annex "Deuda financiera total" (millions) with the real annexes in 2019-2025 (network test; 2018 differs, see below) and with the annex fixture in 2024 and 2025: 1,531.3 (2025), 1,978.8 (2024), 1,794.5 (2023), 2,091.5, 2,249.7, 2,258.7, 1,983.2 and 2,082.3 (2022 to 2018).
+- **By currency in 2023, 2024 and 2025** against the printed rows, and the printed subtotals of dollars, euros and pesos against their rows, in pesos and in the currency.
+- **Second reader.** All 484 cells read from the eight PDFs were found on the same page by `pdftotext`; the test constants were typed from that reading.
+- **A year in two PDFs** (2018-2022, 2024) gives the same figures in each PDF, with the one exception below.
+- Fixture: `tests/fixtures/statements_debt_tables.json` holds the 16 table pages of the eight PDFs (39 KB). `tests/pdf_builder.py` now encodes cp1252 so the euro and yen signs and the dash survive the round trip through a built PDF.
+
+## What does not agree or changed (reported, nothing forced)
+
+0. **Total debt 2018: PDF 2,082,286,116 thousand vs the 4T19D annex 2,082,286.428 million.** 0.312 million apart (the only annex that prints 2018 as closing debt). Both round to 2,082.3. The other seven years agree within 0.001 million. Not forced.
+1. **2019 euro direct credit: 546,544 thousand euros in the 2019 PDF, 546,554 in the 2020 PDF.** The 2019 PDF's euro total (14,444,111) equals the 2020 PDF's rows (13,897,557 + 546,554), not its own (13,897,557 + 546,544 = 14,444,101). Both figures are kept with their document; neither is chosen.
+2. **The foreign cells are in thousands of that currency**, but the page states only "Cifras expresadas en miles de pesos". It follows from the arithmetic (915,387,717 / 50,949,129 = 17.9667, the printed exchange rate); it is not printed.
+3. **The rows change between years**: Préstamos bancarios and Crédito al comprador disappear, Factoraje plus and Monetización de Bonos del Gobierno Federal appear and disappear, and 2025 has no "Otras monedas". Nothing is carried over.
+4. **The dashboard's instrument grouping is not reproduced.** The note groups the rows by currency; any grouping across currencies and any percentage is a sum or a division and was not made here.

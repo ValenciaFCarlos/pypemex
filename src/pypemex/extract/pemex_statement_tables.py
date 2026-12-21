@@ -24,6 +24,7 @@ Items (``concept`` is ``<table>|<kind>``):
 from __future__ import annotations
 
 import re
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -276,6 +277,193 @@ def extract_exploration_duty(pdf_or_pages, document: str = "") -> list[Statement
     return _duty_cells(section, "exploration_duty_note", page, document)
 
 
+# ---- debt by instrument and by currency -----------------------------------------------------------------
+
+_GROUPS = {  # printed group heading -> (slug, currency of the foreign column, None if there is none)
+    "En dólares estadounidenses": ("usd", "USD"), "En euros": ("eur", "EUR"), "En yenes": ("jpy", "JPY"),
+    "En pesos": ("mxn", None), "En UDI": ("udi", None), "Otras monedas": ("other_currencies", None),
+}
+_GROUP_ORDER = [slug for slug, _ in _GROUPS.values()]
+_INSTRUMENTS = {  # printed label -> slug; one slug per printed label: labels that changed between years are NOT merged
+    "Financiamiento por venta y posterior arrendamiento": "sale_leaseback_financing",
+    "Financiamiento de activos de infraestructura": "infrastructure_asset_financing",
+    "Monetización de Bonos del Gobierno Federal": "federal_government_bond_monetization",
+    "Financiamiento de proyectos": "project_financing",
+    "Financiamiento de proyecto": "project_financing_singular",
+    "Certificados bursátiles": "stock_exchange_certificates",
+    "Arrendamiento financiero": "finance_lease",
+    "Crédito al comprador": "buyer_credit",
+    "Crédito revolvente": "revolving_credit",
+    "Crédito sindicado": "syndicated_credit",
+    "Préstamos bancarios": "bank_loans",
+    "Crédito directo": "direct_credit",
+    "Emisión de bonos": "bonds",
+    "Factoraje plus": "factoring_plus",
+    "Otros": "other",
+}
+_TOTAL_ROW = re.compile(r"^(Total en (?:dólares(?: estadounidenses)?|euros|pesos))\s+(.*)$")
+_TOTAL_GROUP = {"dólares": "usd", "euros": "eur", "pesos": "mxn"}
+_MATURITY_ROW = re.compile(r"^(?P<head>.*?)\s+(?:Varios hasta|En|Durante)\s+20\d\d\s+(?P<amounts>\S.*)$")
+_ROW_AMOUNTS = re.compile(
+    r"^\$?\s*(?P<mxn>\d{1,3}(?:,\d{3})*)(?:\s+(?:U\.?\s?S\.?\s?\$|€|¥|\$|�)?\s*(?P<fx>\d{1,3}(?:,\d{3})*))?$"
+)
+_FOOTNOTE = re.compile(r"\s*\((?:\d|[A-D])\)")
+_YEAR_LINE = re.compile(r"^(?:\([A-D0-9]\)\s*)?(20\d\d)(?:\s*\([A-D0-9]\))?$")
+_ANY_AMOUNT = re.compile(r"\d{1,3},\d{3}")
+_SUMMARY = (  # the totals block, in the printed order: (label, concept)
+    ("Total del principal en moneda nacional", "debt_totals|principal"),
+    ("Más:", None),
+    ("Intereses devengados", "debt_totals|accrued_interest"),
+    ("Documentos por pagar a contratistas", "debt_totals|contractor_notes"),
+    ("Total principal e intereses de la deuda", "debt_totals|principal_and_interest"),
+)
+
+
+def _row_amounts(text: str, group: tuple[str, str | None], line: str) -> tuple[int, int | None]:
+    match = _ROW_AMOUNTS.match(_flat(text))
+    if match is None:
+        raise StatementFormatError(f"the amounts of the row {line!r} do not have the printed shape")
+    fx = match.group("fx")
+    if (fx is not None) != (group[1] is not None):
+        raise StatementFormatError(f"the row {line!r} does not have the foreign-currency column of its group")
+    return _number(match.group("mxn")), (_number(fx) if fx is not None else None)
+
+
+def _instrument(head: str, pending: list[str], line: str) -> tuple[str, str]:
+    """The printed label and its slug. The label starts the row, or the text line(s) just above it when the rate text
+    wraps ("Emisión de bonos Tasa Fija de 5.35%, SOFR más 3.500% a" / "3.750% Varios hasta 2060 ...")."""
+    candidates = [head] + [" ".join(pending[k:] + [head]) for k in range(len(pending) - 1, -1, -1)]
+    for candidate in candidates:
+        for label, slug in _INSTRUMENTS.items():
+            if re.match(re.escape(label) + r"(?=\s|\(|$)", candidate):
+                return label, slug
+    raise StatementFormatError(f"the row label of {line!r} is not one of the printed instrument labels")
+
+
+def _debt_cells(prefix: str, group: tuple[str, str | None], slug: str, label: str, year: int, page: int,
+                document: str, values: tuple[int, int | None]) -> list[StatementCell]:
+    cells = [StatementCell(f"{prefix}|{group[0]}|{slug}|mxn", year, values[0], label, page, document,
+                           period_type="instant")]
+    if values[1] is not None:
+        cells.append(StatementCell(f"{prefix}|{group[0]}|{slug}|foreign", year, values[1], label, page, document,
+                                   currency=group[1] or "", period_type="instant"))
+    return cells
+
+
+def _debt_table(text: str, year: int, page: int, document: str) -> list[StatementCell]:
+    lines = [line.strip() for line in text.split("\n") if line.strip()]
+    start = next((i for i, line in enumerate(lines) if line in _GROUPS), None)
+    summary = next((i for i, line in enumerate(lines) if line.startswith("Total del principal")), None)
+    menos = next((i for i, line in enumerate(lines) if line == "Menos:"), None)
+    if start is None or summary is None or menos is None or not start < summary < menos:
+        raise StatementFormatError("the group headings, the totals block and 'Menos:' are not in the recognised order")
+    if not _UNIT.search(_flat(text)):
+        raise StatementFormatError("the unit is not on the debt table page")
+    cells: list[StatementCell] = []
+    group, pending, seen, groups_seen = None, [], set(), []
+    i = start
+    while i < summary:
+        line = lines[i]
+        i += 1
+        if line in _GROUPS:
+            group, pending = _GROUPS[line], []
+            groups_seen.append(group[0])
+            continue
+        total, maturity = _TOTAL_ROW.match(line), _MATURITY_ROW.match(line)
+        if total:
+            label = total.group(1)
+            if label == "Total en dólares" and i < summary and lines[i].startswith("estadounidenses"):
+                label, i = "Total en dólares estadounidenses", i + 1  # the label wraps; the amounts are on its first line
+            slug = _TOTAL_GROUP[label.split()[2]]
+            if group is None or group[0] != slug:
+                raise StatementFormatError(f"{line!r} is not under its own currency heading")
+            cells += _debt_cells("debt_by_currency", group, "total", label, year, page, document,
+                                 _row_amounts(total.group(2), group, line))
+        elif maturity:
+            if group is None:
+                raise StatementFormatError(f"the row {line!r} is before any currency heading")
+            label, slug = _instrument(_flat(maturity.group("head")), pending, line)
+            if (group[0], slug) in seen:
+                raise StatementFormatError(f"the instrument {label!r} is printed twice under {group[0]}")
+            seen.add((group[0], slug))
+            cells += _debt_cells("debt_by_instrument", group, slug, label, year, page, document,
+                                 _row_amounts(maturity.group("amounts"), group, line))
+            pending = []
+        elif _ANY_AMOUNT.search(line):
+            raise StatementFormatError(f"the line {line!r} holds an amount but is not a recognised row")
+        else:  # rate text, or the first half of a wrapped label ("Financiamiento de activos de" / "infraestructura ...")
+            pending.append(line)
+    order = [_GROUP_ORDER.index(g) for g in groups_seen]  # a group that is not printed (2025: no other currencies) is absent
+    if not order or order != sorted(set(order)) or groups_seen[:1] != ["usd"]:
+        raise StatementFormatError(f"the currency headings are not the recognised ones in order: {groups_seen}")
+    return cells + _debt_summary(lines[summary:menos], year, page, document)
+
+
+def _debt_summary(lines: list[str], year: int, page: int, document: str) -> list[StatementCell]:
+    """'Total del principal', 'Intereses devengados', 'Documentos por pagar a contratistas' and the grand total.
+
+    The layout wraps these labels and puts the amount on any of their lines, so the amounts are taken out in
+    order, the words left must be exactly the expected labels in order, and there must be one amount per label.
+    """
+    flat = _flat(" ".join(lines))
+    amounts = [_number(a) for a in re.findall(_AMOUNT, flat)]
+    dash = re.search(r"Documentos por pagar a contratistas(?:\s*\(\d\))?\s*[—–]", flat) is not None  # printed with a dash, no amount
+    words = _flat(_FOOTNOTE.sub("", re.sub(r"\$|[—–]|" + _AMOUNT, " ", flat)))
+    pattern = re.compile("^" + r"\s*".join(
+        f"(?P<l{n}>{re.escape(label)})" + ("?" if concept == "debt_totals|contractor_notes" else "")
+        for n, (label, concept) in enumerate(_SUMMARY)) + r"$")
+    match = pattern.match(words)
+    if match is None:
+        raise StatementFormatError(f"the totals block is not in the recognised wording: {words!r}")
+    found = [(label, concept) for n, (label, concept) in enumerate(_SUMMARY)
+             if concept and match.group(f"l{n}") and not (dash and concept == "debt_totals|contractor_notes")]
+    if len(found) != len(amounts):
+        raise StatementFormatError(f"{len(found)} total labels but {len(amounts)} amounts in the totals block")
+    return [StatementCell(concept, year, value, label, page, document, period_type="instant")
+            for (label, concept), value in zip(found, amounts, strict=True)]
+
+
+def _debt_table_year(text: str) -> int:
+    head = [line.strip() for line in text.split("\n")[:12]]
+    years = {int(m.group(1)) for line in head if (m := _YEAR_LINE.match(line))}
+    if len(years) != 1:
+        raise StatementFormatError(f"the year of the debt table is not printed once: {sorted(years)}")
+    return years.pop()
+
+
+def extract_debt_by_instrument(pdf_or_pages, document: str = "") -> list[StatementCell]:
+    """Debt by instrument and by currency (the debt note): every printed row of two years per PDF.
+
+    The note prints one table per year (the closing year and the one before), each on its own page: for each
+    currency group (dollars, euros, yen, pesos, UDI, other currencies) the instruments, with the amount in pesos
+    (``|mxn``) and, for dollars, euros and yen, the amount in that currency (``|foreign``); the totals of the
+    dollar, euro and peso groups (``debt_by_currency``); and the total principal, the accrued interest, the
+    contractor notes (until 2021) and the total principal and interest (``debt_totals``). Years before 2018 are
+    not read. A year whose page is not in the recognised format is skipped with a ``UserWarning`` (SIN
+    EVIDENCIA); if none can be read, ``StatementFormatError``. Nothing is added up here.
+    """
+    cells: list[StatementCell] = []
+    problems: list[str] = []
+    for index, text in enumerate(_pages(pdf_or_pages)):
+        if not re.search(r"^En dólares estadounidenses\s*$", text, re.M):  # the heading of the first group: one per year
+            continue
+        try:
+            year = _debt_table_year(text)
+            if year >= MIN_YEAR:
+                cells += _debt_table(text, year, index + 1, document)
+        except StatementFormatError as error:
+            problems.append(f"page {index + 1}: {error}")
+    if not cells:
+        raise StatementFormatError("; ".join(problems) or "no debt table by instrument and currency found")
+    for problem in problems:
+        warnings.warn(f"debt by instrument, {problem}: SIN EVIDENCIA for that year in this PDF", UserWarning,
+                      stacklevel=2)
+    keys = [(c.concept, c.year) for c in cells]
+    if len(keys) != len(set(keys)):
+        raise StatementFormatError("the same year is printed twice in the debt tables")
+    return cells
+
+
 # ---- all tables in one pass -----------------------------------------------------------------------------
 
 TABLES = {
@@ -284,6 +472,7 @@ TABLES = {
     "exchange_result": extract_exchange_result,
     "extraction_duty": extract_extraction_duty,
     "exploration_duty": extract_exploration_duty,
+    "debt_by_instrument": extract_debt_by_instrument,
 }
 
 
