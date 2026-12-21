@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemex financial summary - unofficial replica (page 1)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <p class="eyebrow">Executive summary (Resumen Ejecutivo)</p>
+    <h1>Pemex financial performance</h1>
+    <p class="sub">Audited figures 2019-2025. Millions of Mexican pesos unless stated. Pilot page 1 of the replica.</p>
+  </div>
+  <label class="yearpick">Year
+    <select id="year"></select>
+  </label>
+</header>
+
+<aside class="notice" role="note">
+  <strong>Unofficial replica.</strong> This page is not an official Pemex product and PEMEX has not endorsed it.
+  <span id="attribution"></span>
+</aside>
+
+<main>
+  <noscript><p class="warn">This page needs JavaScript.</p></noscript>
+  <p id="loaderror" class="warn" hidden>data.js was not found. Run build_data.py first (see docs/replica_web.md).</p>
+
+  <section aria-labelledby="h-cards">
+    <h2 id="h-cards">Key figures</h2>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section class="grid2" aria-labelledby="h-charts">
+    <h2 id="h-charts" class="span2">Trends 2019-2025</h2>
+    <figure><figcaption>Revenue and EBITDA reported by Pemex (millions of pesos) and EBITDA margin (%)</figcaption>
+      <div class="chartbox"><canvas id="ch-revenue"></canvas></div></figure>
+    <figure><figcaption>Net result (millions of pesos)</figcaption>
+      <div class="chartbox"><canvas id="ch-net"></canvas></div></figure>
+    <figure><figcaption>Total financial debt (millions of pesos) and Debt / EBITDA (x)</figcaption>
+      <div class="chartbox"><canvas id="ch-debt"></canvas></div></figure>
+    <figure><figcaption>Operating cash flow (millions of pesos)</figcaption>
+      <div class="chartbox"><canvas id="ch-cfo"></canvas></div></figure>
+  </section>
+
+  <section class="grid2" aria-labelledby="h-cost">
+    <h2 id="h-cost" class="span2">Cost structure, key indicators and cumulative result</h2>
+    <figure><figcaption id="cap-cost">Cost structure</figcaption>
+      <div class="chartbox"><canvas id="ch-cost"></canvas></div>
+      <table id="t-cost" class="tbl"></table></figure>
+    <div>
+      <h3>Key indicators with previous year</h3>
+      <table id="t-kpi" class="tbl"></table>
+      <h3>Cumulative result 2019-2025</h3>
+      <table id="t-cum" class="tbl"></table>
+      <h3>Executive findings</h3>
+      <div id="findings"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-control">
+    <h2 id="h-control">Control table</h2>
+    <p class="hint">Each figure shown, against the published control figure. Match means equal after the stated rounding.
+      No control means no published figure exists to compare with. Not available means pypemex delivered no value.</p>
+    <div class="scroll"><table id="t-control" class="tbl"></table></div>
+  </section>
+
+  <section aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <p id="sources" class="hint"></p>
+  </section>
+</main>
+<footer>
+  <p>Every number comes from the pypemex library (annexes and calculations layer). Replica pilot; nothing here is published.</p>
+</footer>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

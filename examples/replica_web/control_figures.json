@@ -1,0 +1,220 @@
+{
+ "note": "Published control figures. They are literal numbers from the Pemex audited annex cells or from the inventory section 8 control figures as recorded in docs/control_figures.md; none is read from the data the page shows.",
+ "entries": [
+  {
+   "indicator": "I01",
+   "period": "2025",
+   "unit": "millions",
+   "control": 1528515.694,
+   "control_source": "Pemex annex 4T25D (audited), published cell; tests/test_pemex_annexes.py",
+   "tolerance": 0.001
+  },
+  {
+   "indicator": "I05",
+   "period": "2025",
+   "unit": "millions",
+   "control": 284103.964281,
+   "control_source": "Pemex annex 4T25D (audited), published cell; tests/test_pemex_annexes.py",
+   "tolerance": 0.001
+  },
+  {
+   "indicator": "I20",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure: the inventory states none for EBITDA margin"
+  },
+  {
+   "indicator": "I04",
+   "period": "2025",
+   "unit": "millions",
+   "control": -81665.463,
+   "control_source": "Pemex annex 4T25D (audited), published cell; tests/test_pemex_annexes.py",
+   "tolerance": 0.001
+  },
+  {
+   "indicator": "I10",
+   "period": "2025",
+   "unit": "millions",
+   "control": 155222.641,
+   "control_source": "Pemex annex 4T25D (audited), published cell; tests/test_pemex_annexes.py",
+   "tolerance": 0.001
+  },
+  {
+   "indicator": "I17",
+   "period": "2025",
+   "unit": "thousand million pesos",
+   "control": 1531.3,
+   "control_source": "Control figure of the inventory (section 8): 1,531.3 thousand million pesos, annex 4T25D; docs/control_figures.md",
+   "scale": 1000.0,
+   "decimals": 1,
+   "comparison": "shown value divided by 1,000 and rounded to 0.1"
+  },
+  {
+   "indicator": "I25",
+   "period": "2025",
+   "unit": "x",
+   "control": 5.39,
+   "control_source": "Control figure of the inventory (section 8): 5.39x; docs/control_figures.md",
+   "decimals": 2,
+   "comparison": "shown value rounded to 0.01"
+  },
+  {
+   "indicator": "I29a",
+   "period": "2019-2025",
+   "unit": "trillion pesos",
+   "control": -1.84,
+   "control_source": "Control figure of the inventory (section 8): -1.84 trillion pesos; docs/control_figures.md",
+   "scale": 1000000.0,
+   "decimals": 2,
+   "comparison": "shown value divided by 1,000,000 and rounded to 0.01"
+  },
+  {
+   "indicator": "I29b",
+   "period": "2019-2025",
+   "unit": "years",
+   "control": 5,
+   "control_source": "Control figure of the inventory (section 8): 5 of 7 years with a loss; docs/control_figures.md",
+   "decimals": 0
+  },
+  {
+   "indicator": "I06",
+   "period": "2025",
+   "unit": "millions",
+   "control": 15798.218,
+   "control_source": "Pemex annex 4T25D (audited), published cell; tests/test_pemex_annexes.py",
+   "tolerance": 0.001
+  },
+  {
+   "indicator": "I07",
+   "period": "2025",
+   "unit": "millions",
+   "control": 194961.619,
+   "control_source": "Pemex annex 4T25D (audited), published cell; tests/test_pemex_annexes.py",
+   "tolerance": 0.001
+  },
+  {
+   "indicator": "I22",
+   "period": "2025",
+   "unit": "",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for cost of sales as the dashboard defines it (revenue - gross profit)"
+  },
+  {
+   "indicator": "I32a",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for the cost shares"
+  },
+  {
+   "indicator": "I32b",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for the cost shares"
+  },
+  {
+   "indicator": "I32c",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for the cost shares"
+  },
+  {
+   "indicator": "I19",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for operating margin"
+  },
+  {
+   "indicator": "I23",
+   "period": "2024",
+   "unit": "x",
+   "control": 0.36,
+   "control_source": "Control figure of the inventory (section 8): 0.36; docs/control_figures.md",
+   "decimals": 2,
+   "comparison": "shown value rounded to 0.01"
+  },
+  {
+   "indicator": "I23",
+   "period": "2025",
+   "unit": "x",
+   "control": 0.49,
+   "control_source": "Control figure of the inventory (section 8): 0.49; docs/control_figures.md",
+   "decimals": 2,
+   "comparison": "shown value rounded to 0.01"
+  },
+  {
+   "indicator": "I30a",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for the year-on-year change of revenue"
+  },
+  {
+   "indicator": "I30b",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for the year-on-year change of operating result"
+  },
+  {
+   "indicator": "I30c",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for the year-on-year change of net result"
+  },
+  {
+   "indicator": "I30d",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for the year-on-year change of EBITDA"
+  },
+  {
+   "indicator": "I30e",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for the year-on-year change of debt"
+  },
+  {
+   "indicator": "I30f",
+   "period": "2025",
+   "unit": "percent",
+   "control": null,
+   "control_source": "",
+   "reason": "No published figure for the year-on-year change of operating cash flow"
+  },
+  {
+   "indicator": "I31",
+   "period": "",
+   "unit": "",
+   "control": null,
+   "control_source": "",
+   "reason": "Not available: no definition in the sources"
+  },
+  {
+   "indicator": "I30_labels",
+   "period": "",
+   "unit": "",
+   "control": null,
+   "control_source": "",
+   "reason": "Not available: no threshold defined"
+  }
+ ]
+}
