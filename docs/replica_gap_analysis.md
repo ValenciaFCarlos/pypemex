@@ -7,7 +7,8 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 - `insumos/pemex_inventario_datos.md`: section 7 (analyst rules), section 8 (control figures), and the rest for sources and methods.
 - The dashboard project, read only (as in F0C): the report definition (pages, visuals and the fields each reads), the semantic model measures (the concept each one reads), and its KPI dictionary and measure list.
 - pypemex: `src/pypemex/catalog/` (SEC and annex concepts), `sources/registry.py` (sources and status), `tests/` (which concepts have a value asserted) and `docs/` (control figures, known differences, unmapped annex tables).
-- Revision F16 (this one): the SHCP open-data file was downloaded once (140.5 MB, SHA256 in docs/shcp_discovery.md) and read in blocks; I78 and I79 move to PASS with published control figures (Cuenta Pública 2023-2025). The dashboard project was read only for `extraer_shcp.py` and its cleaned table.
+- Revision F17 (this one): the calculations layer exists (`pypemex.calculations`, 71 formulas, section 5). The statuses of the table are unchanged (they say that the inputs are available); section 5 says which calc rows now have a formula and which stay SIN EVIDENCIA. The dashboard project was not read again.
+- Revision F16: the SHCP open-data file was downloaded once (140.5 MB, SHA256 in docs/shcp_discovery.md) and read in blocks; I78 and I79 move to PASS with published control figures (Cuenta Pública 2023-2025). The dashboard project was read only for `extraer_shcp.py` and its cleaned table.
 - Revision F13: the PDF adapter reads the debt note by instrument and by currency (every printed row of two years per PDF, with the printed totals) and moves I80 and I81 to PASS (docs/statements_pdf_pilot.md). The dashboard project was not read again.
 - Revision F12: the PDF adapter reads each PDF once (text kept in the cache) and five more tables or note sentences of the audited statements: duties paid, interest paid (cash flow and debt note), the exchange result of the debt, DEXTH and DEXPH. It moves I61, I69, I74 and I85 to PASS and I75 to SIN EVIDENCIA (docs/statements_pdf_pilot.md). The dashboard project was not read again.
 - Revision F11: a pilot PDF adapter reads one table of the audited financial statements, the debt maturity horizon, and closes I84 (docs/statements_pdf_pilot.md). The dashboard project was not read again.
@@ -16,7 +17,7 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 ## 2. Reading rules
 
 - **Status.** `PASS`: pypemex delivers the base data today through a catalog concept that a test or control figure checks against a published value. `PENDING`: a source is known but pypemex does not deliver the base data, or no test checks it. `SIN EVIDENCIA`: the link between the dashboard and a source could not be verified.
-- **Layer.** `core` is a figure a source prints. `calc` needs a sum, difference, ratio, share, average or aggregate over years: it belongs to the optional calculations layer (`pypemex.calculations`), never to the core. For `calc` rows, `PASS` means every input is available and checked today. The calculations package holds only a README, so pypemex computes no `calc` row today.
+- **Layer.** `core` is a figure a source prints. `calc` needs a sum, difference, ratio, share, average or aggregate over years: it belongs to the optional calculations layer (`pypemex.calculations`), never to the core. For `calc` rows, `PASS` means every input is available and checked today. Since F17 `pypemex.calculations` holds the formulas (section 5): 39 of the 41 calc rows have one; I31 and I44 do not (SIN EVIDENCIA).
 - **Future source** (for `PENDING`): `Annexes` is a source pypemex already has, where only a row must be mapped or verified (no new adapter). `PDF`, `BDI` and `SHCP` are sources that were not built when the PENDING rows were written (since F11 a pilot PDF adapter exists; since F12 it reads the debt maturity horizon, duties and interest paid, the exchange result of the debt, DEXTH and DEXPH; debt by instrument and by currency are still not read) (since F14 `bdi` is a pilot, see docs/bdi_discovery.md; since F16 `shcp` is a pilot, see docs/shcp_discovery.md).
 - The dashboard shows 2019-2025 plus a preliminary 2026. The SEC `companyfacts` file has no FY2025 annual statements (docs/phase2_guide.md), so FY2025 comes from the annexes. Series 2019-2024 of catalog concepts are checked through the control figures of 2024-2025 and the network test, not year by year.
 - A base figure that a visual reads only inside a ratio or a stack (for example I02, I06, I07) is listed on the page of that visual.
@@ -199,7 +200,7 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 | I90 | Export price, total and by crude type | USD per barrel | fact_operacion: INDI09 | `pm.pemex_bdi_table("INDI09")`, concepts `bdi\|INDI09\|total`, `istmo`, `maya`, `olmeca`, `zapoteco` _Note: F15: the total of 2024 and 2025 (70.565300, 61.111082) equals the annex 4T25D sheet 18 'Mezcla mexicana (USD/b)' to 1e-9; the annex labels it with the mix, not as export price. The four types have no published figure: control 'equal to the dashboard's file' only._ | BDI | core | PASS |
 | I91 | Imports by product (total, fuel oil, diesel, LPG, gasoline, other) | mbd | fact_operacion: INDI12 | Readable with the BDI pilot (`pm.pemex_bdi_table`, INDI12 (LPG and fuel oil equal the annex; gasolines and diesel differ)); no independent published figure, so not PASS (control: equal to the dashboard's file, F15) _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
 | I92 | Sales value by oil product (9 lines) | Millions of MXN | fact_operacion: INDI06 | Readable with the BDI pilot (`pm.pemex_bdi_table`, INDI06 (which 9 of 10 rows is SIN EVIDENCIA)); no independent published figure, so not PASS (control: equal to the dashboard's file, F15) _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
-| I93 | Share of PEP crude exported | I88 total / I87 | ExpVolTotal, ProdPEPConSocios | Inputs: I88, I87 _Note: F15: both inputs (I88 total, I87) are checked; the formula is not implemented._ | BDI | calc | PASS |
+| I93 | Share of PEP crude exported | I88 total / I87 | ExpVolTotal, ProdPEPConSocios | Inputs: I88, I87 _Note: F15: both inputs (I88 total, I87) are checked; since F17 the formula is `crude_export_share`._ | BDI | calc | PASS |
 
 ### Portada (cover) and Notas y fuentes (notes and sources)
 
@@ -216,7 +217,7 @@ The table has 107 rows on 14 page groups (10 pages and 4 tooltip groups; the cov
 | SIN EVIDENCIA | 1 | 0 | 1 |
 | **All** | 52 | 41 | 93 |
 
-- **Available today:** 88 of 93 (was 86 before F16, 83 before F15, 82 before F14, 80 before F13, 76 before F12, 75 before F11, 72 before F10, 53 before F9): 47 core figures and 41 calculated indicators whose inputs are all available and checked (their formulas are not implemented yet).
+- **Available today:** 88 of 93 (was 86 before F16, 83 before F15, 82 before F14, 80 before F13, 76 before F12, 75 before F11, 72 before F10, 53 before F9): 47 core figures and 41 calculated indicators whose inputs are all available and checked (since F17 39 of the 41 have a formula in `pypemex.calculations`; see section 5).
 - **Moved from PENDING to PASS in F9: 19** (7 core: I09, I11, I12, I53, I54, I64, I66; 12 calc: I35, I39, I40, I41, I42, I43, I44, I45, I55, I56, I57, I58).
 - **Moved to PASS in F10: 3** (core: I49, I71, I72). I84 stayed PENDING and changed layer (core to calc): V2-V4 were delivered, V5 and V6 were not.
 - **Moved to PASS in F11: 1** (calc: I84). V5 and V6 come from the PDF pilot and V2-V4 are verified against the annexes.
@@ -245,6 +246,21 @@ What is left in the annexes: nothing as a row to map. I49, I71 and I72 closed in
 
 Related cases that stay out of the core: V1 maturity is the sum of two published cells (I83), and so is each of V2-V4 (I84); a USD debt amount is no longer a share times the principal: since F13 the PDF prints it (I81); the net debt reduction is a difference (I55); the cumulative loss is a sum (I29). None is written into a core table.
 
+### Status of the formulas (F17)
+
+`pypemex.calculations` (README in the package). 71 formulas, each with definition, reference, unit, assumptions, limitations, control figure, a version and a pinned source hash. Results are `derived=True`, `calc_` concepts, with the formula, its version, the inputs and the pypemex version in columns. 39 of the 41 rows have a formula; 2 are SIN EVIDENCIA.
+
+| Group | Indicators | Formula status |
+|---|---|---|
+| Definition in inventory section 7 or 8 and a published control figure reproduced by a test | I21 (-46.7 %), I23 (0.36 and 0.49), I25 (5.39x), I29 (-1.84 billones, 5 of 7; network test), I51 (1.39 billones), I55 (+66.1 and -132.6; network test), I60 (+215.6 mmdp), I83 (345.2 mmdp), I93 (64.9 % and 35.5 %) | implemented, control figure PASS |
+| Same, published figure checked as arithmetic on the published cells (no inventory figure) | I24, I26, I27, I28, I58, I59 | implemented; the definition is in section 7, the test divides the published cells |
+| Control figure from another publication | I78 and I79 (revenue sums equal the Cuenta Publica 2023-2025); I84 V2-V4 (published annex cells, summed); I38 (equity 2019-2025 equals the inventory series; network test) | implemented, control figure PASS |
+| Definition only in this analysis (dashboard reading), not in inventory section 7 or 8: SIN EVIDENCIA in the inventory | I18, I19, I20, I22, I30, I32, I33, I34, I35, I36, I39, I40, I41, I42, I43, I47, I56, I57, I79 (percent of duties) | implemented as read here; the tests reproduce identities and arithmetic on the published cells (for example the waterfall residuals close the published net result and EBITDA), not a figure the inventory states |
+| No new formula, a table of formulas by year | I37 (`KPI_TABLE_I37`), I45 (`KPI_TABLE_I45`; revenue, EBITDA and debt are core figures) | composition |
+| Not implemented, SIN EVIDENCIA | I31 (four text bullets: dashboard presentation, no definition in the sources), I44 (best and worst year: which one is best for debt or coverage is not defined; I38 delivers max and min) | none |
+
+Parts left out of a row that has a formula: the up / down / n-a labels of I30 (no threshold in the sources), the January-September 2026 figure of I56, and which duties the dashboard divides in I79 (not verified). The year-to-date variation (I47) is the cumulative figure as published; 2026 is never annualised. Totals of section 4 are unchanged: they count indicators whose inputs are available.
+
 ## 6. Findings that change the plan
 
 1. **Done in F9: the three annex mappings.** `depreciation_and_amortisation`, `investing_cash_flow` and `financing_cash_flow` come from the cash-flow statement. 2019-2024 equal the 20-F (SEC companyfacts) within 0.05 million (network test); 2025 is the audited annex. That unblocked 11 indicators (I09, I11, I12, I35, I39, I40, I41, I42, I43, I44, I45).
@@ -265,6 +281,8 @@ Related cases that stay out of the core: V1 maturity is the sum of two published
 14. **Done in F15: the eight BDI tables with tests, the partial year marked, the catalog.** Each of INDI01, 04, 05, 06, 07, 08, 09 and 12 has a test against the old project's file; 16 rows have a published annex figure for 2024 and 2025 (INDI01, 04, 05, 07, 09, 12); INDI06 and INDI08 have none (control: equal to the dashboard's file). The rows of the current year carry a note in `page_or_table` and `frame.attrs["partial_periods"]`. `pm.pemex_bdi_catalog()` lists the 86 entries of the BDI menu without downloading any table (docs/bdi_catalog.md).
 
 15. **Done in F16: SHCP discovery, licence and pilot (I78, I79).** One CSV of 140.5 MB (monthly, 2011 to October 2026, same bytes as the old project's `Cuenta_Publica_2011_Actual.csv`); `XAB`, `XAB21`, `XAB2120`, `XNA0101` and `XAC` exist and are sector-wide, not Pemex (Pemex's own sector uses `XKC...` keys). The Libre Uso MX terms were read at the original (`historico.datos.gob.mx/libreusomx`; the `www` address gives 404). Detecting a new release is one HEAD (`pm.shcp_update_status()`). See docs/shcp_discovery.md.
+
+16. **Done in F17: the calculations layer.** 71 formulas; the core does not import them (architecture test). The seven-year control figures need the real annexes (network test: cumulative loss -1.84 billones, 5 of 7 years with a loss, equity 2019-2025, mean net reduction +66.1 and -132.6). Money from the SEC (whole pesos) is converted to millions; when annex and SEC print the same period the annex wins. A user can replace any formula with their own function; the result is marked `formula_origin="user"`.
 
 ## 7. Limits of this analysis
 

@@ -1,0 +1,286 @@
+{
+ "cagr_debt": [
+  "1",
+  "f0cb74dbb001c8f28add2f3d5785118a0c6c117fe5168b2bd668b5ffc9580ccf"
+ ],
+ "cagr_ebitda": [
+  "1",
+  "619212f8e301c11c2bc28f0d26246d99f842afb9956f987660a14f88c0e223f2"
+ ],
+ "cagr_revenue": [
+  "1",
+  "47ddcdc3ff5eb77237fe397a318052cc0a2798c1308e58de2348d50b417ee987"
+ ],
+ "contributions_cumulative": [
+  "1",
+  "af93d1f12d4991563c169af3f9e6e54bb85db26e88a83ccf5859e174cc36cb93"
+ ],
+ "contributions_mean": [
+  "1",
+  "d052b89d85ca0d0415d04f800151fc5773846f9bf6de935dae681a38ad3df214"
+ ],
+ "contributions_to_principal_pct": [
+  "1",
+  "b3baba389e121c7e5dae5d9defc3ae1fdbefadca7572756bf69f380ac681eb0e"
+ ],
+ "conversion_efficiency": [
+  "1",
+  "a7cd9c9fdfacc07d2a1d5e2c31173c896438dc8ece30539a352fcbcd88844c84"
+ ],
+ "cost_of_sales": [
+  "1",
+  "c3fb6b50afb448cbdad0396b7f6b935f2662393585301d82e152fad17474d464"
+ ],
+ "cost_share_administration": [
+  "1",
+  "2c600a5a61c615a5ced546b16b80b415ece0c2414d5d61ee5214e73ef1e6a012"
+ ],
+ "cost_share_cost_of_sales": [
+  "1",
+  "0fad05f52fe8c5b0426cbd66c60adefc20d782f23cf768f2ec749aacbde5f823"
+ ],
+ "cost_share_distribution": [
+  "1",
+  "85f903b10d6d7637797bb4f1ed2328887489ff443a60b3e944d13963921054c5"
+ ],
+ "crude_export_share": [
+  "1",
+  "6aed25c50d361538ec13ac7f9d1efd3bf6f8e39b0c9ce39afb5666db9683c566"
+ ],
+ "cumulative_investment": [
+  "1",
+  "e1d99d44bbdbff6e0ea1a3a45240fedb2f33b11031b8c54452718906ac0fcf6f"
+ ],
+ "cumulative_net_result": [
+  "1",
+  "2017607ca864ca8c4760e175301f7a672fd314215d83c06934beb158eeb6d947"
+ ],
+ "current_ratio": [
+  "1",
+  "4e84810ba576b9491187e051507c3e5a5aa9faa7eb3d9d7719587738d3d2e363"
+ ],
+ "current_ratio_max": [
+  "1",
+  "265a492e740f9b2f9e4cef0e33ed6428d554cf1c42d2bc70a4126a3870a89d99"
+ ],
+ "current_ratio_min": [
+  "1",
+  "9e71ae64c2efe6f55a2e4825caaafeaf006461a885ada098a5d5991e39aed2c8"
+ ],
+ "debt_maturing_within_one_year": [
+  "1",
+  "857faa4efe49efd72945ee95603dfc816876831386b5711c10728cafa1f1c755"
+ ],
+ "debt_maturity_v2": [
+  "1",
+  "7745d5a4953e291ec06cf8088ee0a51f21c555f2b5081300f9d5a543ca9ec4d6"
+ ],
+ "debt_maturity_v3": [
+  "1",
+  "96e804217ae260a5a53931f503b365de0e9df124e02dc8fc6a095465cdc972cd"
+ ],
+ "debt_maturity_v4": [
+  "1",
+  "f7aeed20c97a9bf0704775c1a06add7740732d75d18100f91c20f43b1555135b"
+ ],
+ "debt_maturity_v5_onward": [
+  "1",
+  "c9a7d9b9e222eff539fa2bd878cf96f3fcecfa6745f33aeb8e83d4504951de8a"
+ ],
+ "debt_to_ebitda": [
+  "1",
+  "0a451e539a2edff2b0f6f004d0066b331532077c3fd3464af20d55460b01a031"
+ ],
+ "debt_to_ebitda_max": [
+  "1",
+  "fcd281bf153dddbb2d2af4cf6c277bf490aab10e0e97f16647004300119f439c"
+ ],
+ "debt_to_ebitda_min": [
+  "1",
+  "7257d3c95ef6ec85655fe3bdec4255fbe0d3f841e44ec76b94cfda72eb1da065"
+ ],
+ "duties_to_public_revenue_pct": [
+  "1",
+  "07ce7788db8616523fbc20257d8df281cf327dee8cbeedd231f1afb528012a8b"
+ ],
+ "ebitda_cash_conversion": [
+  "1",
+  "96ab4e5b0248d373a4fdb8d1db3fe2a8728499b992a3334031ee6459c5dd5d10"
+ ],
+ "ebitda_margin": [
+  "1",
+  "9f434dfacf845c358f7a583d3bca6f523c6a53a04f3a3691e64a8132ab359f2a"
+ ],
+ "ebitda_waterfall_residual": [
+  "1",
+  "ce85a45c3b57aca241bee3c485465e939916689e505321cf00f709bc760d8c3c"
+ ],
+ "equity_max": [
+  "1",
+  "73801dddc4592ddacc68030894ed66847c1d32e03eec815971a79895722dc2aa"
+ ],
+ "equity_min": [
+  "1",
+  "ec896ad10902ce3c32ca51f642151e4da2fc84d9f56dc779eaedacfd6777fe05"
+ ],
+ "flow_after_investment": [
+  "1",
+  "6944a5f627db3a70ae9eb0ecb82c0653ff54119f473e020c71cc3007701883ff"
+ ],
+ "flow_after_investment_cumulative": [
+  "1",
+  "0c56163b47bcbb6836d894d8a05f544e26a379450b0150779ae77948f476dcbc"
+ ],
+ "gross_margin": [
+  "1",
+  "d95bc31be226ab85914db7b8a20b76e3814af07b852a96a3e96b225049c9efb0"
+ ],
+ "implied_cost_of_debt": [
+  "1",
+  "c2b99488a679a294337b866c04415d6f2e92cc4519703613d8b05cc628be46fc"
+ ],
+ "index_cost_of_sales": [
+  "1",
+  "a56ff389b20dc1040d054effb0342cee6d8c5f792e5109b3d2cfae1b137deebe"
+ ],
+ "index_ebitda": [
+  "1",
+  "6e9eea1e9b77b7f805fba1566507c9d6ea90c25c5e53ffb3295ff3032f25aeda"
+ ],
+ "index_revenue": [
+  "1",
+  "f59c69fcd46c68c27ad5f12bd171f4b905136709232563dd98258fd51d7fd062"
+ ],
+ "interest_coverage": [
+  "1",
+  "15819ac4671f0b146a0f80c782eca6ebcbf632a4da4c7ff14c3ff389998822f5"
+ ],
+ "interest_coverage_max": [
+  "1",
+  "b1427ef37e6b0d085855f92a02b3e753c16487ebe4916f234dd57329d01919b0"
+ ],
+ "interest_coverage_min": [
+  "1",
+  "d2d9d5b6e7ba450bd632702e6910fc1d36f1ec0b029b2d00ce2c042bddc74d80"
+ ],
+ "investment_of_year": [
+  "1",
+  "7a73f24c632d0fe57ebd23cef0a72eaffea2a3826372d8b5e80bb347ba4f905a"
+ ],
+ "investment_pct_revenue": [
+  "1",
+  "7418cf6c429ce1f141c19eee651bcb0ec8b85704103e053937683e3b5d74d142"
+ ],
+ "loss_years": [
+  "1",
+  "5e102cf7ad4950cbdf32fbbe71090ce1ec47b17295337fa1c9304e8420328f4b"
+ ],
+ "net_debt_reduction": [
+  "1",
+  "01e02dd70437e57392ca47a8c6a21e56fa317ddd5d9e80bb214780b83512b811"
+ ],
+ "net_debt_reduction_mean": [
+  "1",
+  "2744131891b3c59379fc8a519d0d357b14be57363c4b7bc117851f81447d2f70"
+ ],
+ "net_debt_reduction_mean_without_gf": [
+  "1",
+  "2594ef95e2341f78e01b7c583f1ceea5c6fe1f6f28ed2a2157a16b09e701cc11"
+ ],
+ "net_flow_government": [
+  "1",
+  "4137ea72eb75a38dc3f5dbded41c6f3dc428fa1f15524d9a34eff783c0a8a248"
+ ],
+ "net_margin": [
+  "1",
+  "e2866810d01078768cdb1ec775e65cf7ecdca58de68376085004351d838071c9"
+ ],
+ "operating_margin": [
+  "1",
+  "889992d9a30db9bf06be267f38ca85dfdbc078ce3a64ded2ced9be3461d39361"
+ ],
+ "petroleum_revenue_public_sector": [
+  "1",
+  "f459325ca9aa77ed6f696e21b120fa0fec3b0363d3dc84d1e1e0e53db4dcc1eb"
+ ],
+ "public_sector_revenue": [
+  "1",
+  "908d3e4131e372916fa2e6286c0a9e044b0ec865625e4f480074c8e1cdc85815"
+ ],
+ "reinvestment": [
+  "1",
+  "482cefbcd0dd871ec0763e67139879f521dfbcc594f63c6bd10b20376976cfb5"
+ ],
+ "simulated_debt": [
+  "1",
+  "5ee07577f436ed0f02e667939752ab16b2009908a6979b083cc5d5332af9cf08"
+ ],
+ "waterfall_duties_and_other": [
+  "1",
+  "e6d874e9c308d030cc1f1c7a24cec4144d26b4ff29334d4765e813101617074e"
+ ],
+ "waterfall_other_operating": [
+  "1",
+  "73c453d416275801c089d3100f62bb40718816f1899ee23751c58fefbede1e5d"
+ ],
+ "working_capital": [
+  "1",
+  "5d3c605a040f2155e7362ab03a8f55e318c1c289b858e2d630fc985dc4bbe8ec"
+ ],
+ "years_to_repay_with_gf": [
+  "1",
+  "e6e4b52ec578a6650fb7a1015c9599dc5b65d3ba989ae063157a1868305a0773"
+ ],
+ "years_to_repay_without_gf": [
+  "1",
+  "5af1a0896d6797b19ca44a99f816594bf9aa22d90a8712d54315caa84c208f36"
+ ],
+ "yoy_debt": [
+  "1",
+  "9d5bf40e4ec0d510e3e5419263f54c108f22b255af4a9164571fd86b6bdf8796"
+ ],
+ "yoy_ebitda": [
+  "1",
+  "9d5bf40e4ec0d510e3e5419263f54c108f22b255af4a9164571fd86b6bdf8796"
+ ],
+ "yoy_investing_cash_flow": [
+  "1",
+  "9d5bf40e4ec0d510e3e5419263f54c108f22b255af4a9164571fd86b6bdf8796"
+ ],
+ "yoy_net_result": [
+  "1",
+  "9d5bf40e4ec0d510e3e5419263f54c108f22b255af4a9164571fd86b6bdf8796"
+ ],
+ "yoy_operating_cash_flow": [
+  "1",
+  "9d5bf40e4ec0d510e3e5419263f54c108f22b255af4a9164571fd86b6bdf8796"
+ ],
+ "yoy_operating_result": [
+  "1",
+  "9d5bf40e4ec0d510e3e5419263f54c108f22b255af4a9164571fd86b6bdf8796"
+ ],
+ "yoy_revenue": [
+  "1",
+  "9d5bf40e4ec0d510e3e5419263f54c108f22b255af4a9164571fd86b6bdf8796"
+ ],
+ "ytd_variation_ebitda": [
+  "1",
+  "19640b8579e554f82cb7ef7954146816502bb5f3e4899f6d698b596d7ab73927"
+ ],
+ "ytd_variation_net_result": [
+  "1",
+  "19640b8579e554f82cb7ef7954146816502bb5f3e4899f6d698b596d7ab73927"
+ ],
+ "ytd_variation_operating_cash_flow": [
+  "1",
+  "19640b8579e554f82cb7ef7954146816502bb5f3e4899f6d698b596d7ab73927"
+ ],
+ "ytd_variation_operating_result": [
+  "1",
+  "19640b8579e554f82cb7ef7954146816502bb5f3e4899f6d698b596d7ab73927"
+ ],
+ "ytd_variation_revenue": [
+  "1",
+  "19640b8579e554f82cb7ef7954146816502bb5f3e4899f6d698b596d7ab73927"
+ ]
+}
