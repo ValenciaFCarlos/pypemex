@@ -46,6 +46,69 @@ Eight of eight (2018-2025). The table has the same shape in the eight years (fiv
 ## What failed or was left out
 
 - **Years before 2018 changed format and are not supported.** The first network run asked for every listed year (2003-2025; 23 PDFs, 53 MB in `.cache\`). None of the fifteen files of 2003-2017 was read; each was skipped with a warning and no value: 2003-2010 hold no page with the row label; 2011 and 2013-2016 print the label but not the unit text on that page; 2012 has headers the parser does not recognise; 2017 prints the header with "en" before the years. They were not forced: SIN EVIDENCIA. The pilot test now asks for 2018-2025.
-- **Speed.** `pdfplumber` takes about 40 seconds per PDF (it reads every page to be sure the row is on one page only). The real-PDF test takes several minutes when the PDFs are cached.
+- **Speed (F11).** `pdfplumber` took about 40 seconds per PDF per table. Since F12 the text of each PDF is read once and cached; see below.
 - **What the row is.** "Principal and interest of the debt, in national currency", at the closing date. In 2019, 2024 and 2025 its total equals the closing balance of the debt movement note printed above it; the library does not assert that identity.
-- **Only this table.** Other PDF tables (duties accrued, paid duties, the FX result of debt, debt by instrument, interest paid) are not read. See the Carlos report for the cost of extending the method.
+- **Only this table (F11).** F12 adds five more tables and a one-pass text cache; see below.
+
+---
+
+# F12: one pass per PDF and five more tables
+
+Nothing is published. Same rules as above (years 2018-2025, content search, as printed, thousands of pesos, original labels, the library adds nothing).
+
+## What you type
+
+```python
+df = pm.pemex_statement_tables(years=[2023, 2024, 2025])                  # every table below
+df = pm.pemex_statement_tables(years=[2024], tables=["cash_flow", "extraction_duty"])
+```
+
+`tables` is any of `cash_flow`, `debt_interest`, `exchange_result`, `extraction_duty`, `exploration_duty`. Years before 2018 give a `UserWarning` ("SIN EVIDENCIA") and no rows; their PDFs are not even downloaded. A table that does not follow the recognised format in one PDF is skipped with a `UserWarning` naming the year and the table.
+
+## One pass
+
+`extract/pdf_text.py` reads the text of every page of a PDF once and saves it as `<cache>/pemex_statements/pemex_statements_text/<file>.json`, with the SHA256 of the PDF. Every table (the horizon of the pilot too) reads the pages from there. A PDF with another SHA256, or a damaged file, is read again. Measured on the 2024 PDF (170 pages):
+
+| | Before | After |
+|---|---:|---:|
+| One table | 34.6 s (a full `pdfplumber` read per table) | 0.003-0.03 s from the cached text |
+| Six tables (horizon + five) | about 208 s (6 x 34.6) | 36.3 s the first time (read + five tables), 0.13 s afterwards |
+| Pilot horizon test, 8 PDFs | several minutes | seconds (the text of the 8 PDFs is cached) |
+
+The first read of the eight PDFs took 36-51 s each.
+
+## What is read (concept `<table>|<kind>`, thousands of pesos, as printed)
+
+| Table | Concepts | Where | Years per PDF |
+|---|---|---|---|
+| Cash flow statement | `cash_flow\|duties_and_taxes_paid` (2018-2024), `cash_flow\|profit_duties_and_welfare_duty_paid` (2025), `cash_flow\|interest_paid` | the page that has the heading "Estados consolidados del flujo de efectivo" and the row | 3 |
+| Debt movement note | `debt_movement\|interest_accrued`, `debt_movement\|interest_paid` | the page with "Movimientos de la deuda:" | 2 |
+| Exchange result | `exchange_result\|net`, `exchange_result\|debt` | the sentence "PEMEX registró ... en cambios ... la variación cambiaria de la deuda por ..." | 3 |
+| DEXTH | `extraction_duty_note\|accrued`, `\|paid_net`, `\|credit_applied`, `\|net_of_credit` | the sentences under "Derecho de Extracción de Hidrocarburos (DEXTH)" | 1-2 |
+| DEXPH | `exploration_duty_note\|accrued`, `\|paid` | the sentences under "Derecho de Exploración de Hidrocarburos (DEXPH)" | 1-2 |
+
+Each is read only if exactly one page holds it, the years are printed and as many as the amounts, every amount has the printed shape (a figure the layout breaks, like "109,402, 970", is not repaired: SIN EVIDENCIA) and the unit line is on the page. Negative amounts are the parenthesised ones. One row per printed figure and year, `period_type` `annual`, `document` the PDF, `page_or_table` "page N: ...". A year printed in two PDFs (a comparative column) is one row in each; 80 (concept, year) pairs are printed twice and all agree.
+
+The DEXTH and DEXPH figures are sentences of a note ("causó este derecho por un total de $61,062,729"), not a table; the library reads the sentence only when its wording is the recognised one.
+
+## What was checked
+
+- Each of the 160 figures read from the eight PDFs (2018-2025) was found on the same page by a second reader, `pdftotext`. The test constants were typed from that second reading.
+- DEXTH 2024: 45,279,797 thousand (the amount left after the decree credit; 61,062,729 caused, 15,782,932 credited) = 45,279.8 million = the annex line, within 0.001 million.
+- Duties paid equal the annex lines (millions) in 2019 and 2021-2025; the net exchange result equals the annex line in 2018-2025. These two are compared in the network test (real annexes); 2023-2025 and 2024-2025 also offline with the annex fixtures.
+- Fixtures: `tests/fixtures/statements_simple_tables.json` holds, for each year, the located pages trimmed to the relevant lines with their real page numbers (54 KB in all). `tests/pdf_builder.py` rebuilds a small PDF from them so the read-once path runs on a real PDF.
+
+## What does not agree or changed (reported, nothing forced)
+
+1. **DEXPH 2024: PDF 2,437,425 thousand (2,437.4 million) vs annex and inventory 2,549.3 million.** 111.9 million apart. The PDF prints "$2,437,425" in the 2024 and 2025 PDFs. The activity tax of the same note (5,660,511) does not explain it. The control figure 2,549.3 is the annex line; the PDF does not print it. I75 stays without evidence.
+2. **DEXTH and DEXPH before 2021 are "paid", not "accrued".** 2018-2020 say "realizó pagos netos de este derecho" (DEXTH) and "realizó pagos de este derecho" (DEXPH); 2021 onward say "causó". Concepts `paid_net` and `paid` versus `accrued`; not merged. The 2021 PDF prints the 2020 amounts again with "causó", same numbers (37,673,573 and 1,068,598).
+3. **From 2023 the DEXTH sentence has three amounts**: caused, decree credit and what is left. 2023: 65,399,868, 17,840,810 and 47,559,058; 2024: 61,062,729, 15,782,932 and 45,279,797. The 2025 PDF prints no 2025 amount (the duties became the Derecho Petrolero del Bienestar) and repeats the 2024 sentences.
+4. **The duties-paid row changed label in 2025** ("Derechos a la utilidad y Derecho Petrolero del bienestar pagados"; before, "Derechos e impuestos a la utilidad pagados", and in 2018-2019 "Impuestos pagados" and "Impuestos y derechos a la utilidad pagados"). The 2025 row is another concept; its 2023 and 2024 columns are the same numbers as before.
+5. **Duties paid 2020 differ from both annexes**: PDF -172,369,522; 4T20 annex -153,912,687; 4T21 annex -171,210,252. Other years agree.
+6. **Interest paid has two printed figures in 2022 and 2023**: cash flow -153,956,690 and -144,050,336; debt note -154,017,189 and -144,121,371. The other years are equal.
+7. **The sign of the debt exchange variation is opposite** in the note sentence (178,825,721 gain in 2025) and in the debt movement table ("Variación cambiaria (178,825,721)" reduces the debt). `exchange_result|debt` is the sentence.
+8. **Years before 2018** are not read (see above).
+
+## What is left in the PDF
+
+Debt by instrument and by currency (I80, I81) are not read: they are tables of several columns and currencies. The same page-text cache serves them.

@@ -9,6 +9,7 @@ import pandas as pd
 
 from pypemex.extract.edgar import extract_facts
 from pypemex.extract.pemex_annexes import extract_annexes
+from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
 from pypemex.extract.pemex_statements import StatementFormatError, find_debt_maturity_horizon
 from pypemex.identity import (
     OTHER_SOURCES_MESSAGE,
@@ -18,7 +19,7 @@ from pypemex.identity import (
 )
 from pypemex.normalize.edgar import normalize_facts
 from pypemex.normalize.pemex_annexes import normalize_annexes
-from pypemex.normalize.pemex_statements import normalize_horizon
+from pypemex.normalize.pemex_statements import normalize_cells, normalize_horizon
 from pypemex.schema import make_frame
 from pypemex.sources.edgar import fetch_companyfacts, load_companyfacts
 from pypemex.sources.manifest import read_manifest
@@ -256,3 +257,47 @@ def pemex_debt_maturity_horizon(
         if link.url in by_url:
             versions[table.document] = by_url[link.url]
     return normalize_horizon(tables, versions)
+
+
+def pemex_statement_tables(
+    years: list[int] | None = None,
+    tables: list[str] | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """Pilot: simple tables and note sentences of the audited financial statements (PDF), as printed.
+
+    ``tables`` is any of ``cash_flow`` (duties paid, interest paid), ``debt_interest``,
+    ``exchange_result`` (net and debt part), ``extraction_duty`` (DEXTH) and
+    ``exploration_duty`` (DEXPH); default all. ``years`` are fiscal years of the PDF
+    (default: every listed year from 2018); each PDF also prints comparative years, which
+    come back as rows of that document. Each PDF is read once and its text is kept in the
+    cache. Years before 2018 changed format: they give a ``UserWarning`` and no rows
+    (SIN EVIDENCIA, not even downloaded). A table that does not follow the recognised
+    format in a PDF is skipped with a ``UserWarning``; nothing is guessed.
+    """
+    for name in tables or ():
+        if name not in TABLES:
+            raise ValueError(f"unknown table {name!r}; choose from {sorted(TABLES)}")
+    links = {link.year: link for link in list_statements(cache_dir, refresh=refresh)}
+    wanted = sorted(y for y in links if y >= MIN_YEAR) if years is None else list(years)
+    missing = [y for y in wanted if y not in links]
+    if missing:
+        raise ValueError(f"no audited statements listed on pemex.com for {missing}")
+    cache = resolve_cache(cache_dir)
+    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
+    cells, versions = [], {}
+    for year in wanted:
+        if year < MIN_YEAR:
+            warnings.warn(f"{year}: the audited statements before {MIN_YEAR} have another format and are not read "
+                          "(SIN EVIDENCIA)", UserWarning, stacklevel=2)
+            continue
+        link = links[year]
+        path = fetch_statement(link, cache_dir, refresh=refresh)
+        found, errors = extract_statement_tables(path, tables, document=link.filename)
+        for name, why in errors.items():
+            warnings.warn(f"{year} {name}: {why}", UserWarning, stacklevel=2)
+        cells += found
+        if link.url in by_url:
+            versions[link.filename] = by_url[link.url]
+    return normalize_cells(cells, versions)

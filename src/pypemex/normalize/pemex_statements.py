@@ -11,6 +11,7 @@ from collections.abc import Iterable
 
 import pandas as pd
 
+from pypemex.extract.pemex_statement_tables import StatementCell
 from pypemex.extract.pemex_statements import DebtMaturityHorizon
 from pypemex.schema import ATTRIBUTION_PEMEX, make_frame
 
@@ -43,4 +44,34 @@ def normalize_horizon(tables: Iterable[DebtMaturityHorizon], versions: dict[str,
                 "version": versions.get(table.document, ""), "derived": False,
                 "attribution": ATTRIBUTION_PEMEX,
             })
+    return make_frame(rows)
+
+
+_TABLE_NAMES = {
+    "cash_flow": "estado de flujo de efectivo",
+    "debt_movement": "nota de deuda, movimientos de la deuda",
+    "exchange_result": "nota de riesgos, resultado cambiario",
+    "extraction_duty_note": "nota de impuestos y derechos, DEXTH",
+    "exploration_duty_note": "nota de impuestos y derechos, DEXPH",
+}
+
+
+def normalize_cells(cells: Iterable[StatementCell], versions: dict[str, str] | None = None) -> pd.DataFrame:
+    """Long format for the simple tables and note sentences: one row per printed figure and year.
+
+    ``original_label`` is the wording as printed; the sign is the printed one. The same
+    year can appear in two PDFs (as a comparative column); the rows differ in ``document``.
+    """
+    versions = versions or {}
+    rows = []
+    for cell in cells:
+        table = cell.concept.split("|")[0]
+        rows.append({
+            "date": pd.Timestamp(year=cell.year, month=12, day=31), "period": str(cell.year),
+            "period_type": cell.period_type, "concept": cell.concept, "original_label": cell.original_label,
+            "unit": cell.unit, "currency": cell.currency, "value": float(cell.value),
+            "source": SOURCE, "document": cell.document,
+            "page_or_table": f"page {cell.page}: {_TABLE_NAMES[table]}",
+            "version": versions.get(cell.document, ""), "derived": False, "attribution": ATTRIBUTION_PEMEX,
+        })
     return make_frame(rows)

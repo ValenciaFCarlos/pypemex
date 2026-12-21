@@ -12,9 +12,10 @@ SIN EVIDENCIA. The library never forces a layout it does not recognise.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
+
+from pypemex.extract.pdf_text import read_pages
 
 ROW_LABEL = "Vencimientos del total principal e intereses de la deuda (en moneda nacional)"
 _LABEL = re.compile(
@@ -94,32 +95,15 @@ def parse_horizon_text(text: str, document: str = "", page: int = 0) -> DebtMatu
     )
 
 
-def _scan_order(count: int) -> Iterator[int]:
-    """Page indexes to try: from the middle of the document on, then the start.
-
-    The note sits about half way through; the order only saves time, the table is
-    still found by its content wherever it is.
-    """
-    start = int(count * 0.4)
-    yield from range(start, count)
-    yield from range(0, start)
-
-
 def find_debt_maturity_horizon(pdf_path: str | Path) -> DebtMaturityHorizon:
     """Find the maturity-horizon table by its row label in the pages of an audited-statements PDF.
 
-    Raises ``StatementFormatError`` if no page holds the row, if more than one
-    page holds it, or if the one that does cannot be read with certainty.
+    The pages come from the one-pass text cache (``read_pages``). Raises
+    ``StatementFormatError`` if no page holds the row, if more than one page holds
+    it, or if the one that does cannot be read with certainty.
     """
-    import pdfplumber  # imported here: the rest of the library never needs it
-
     path = Path(pdf_path)
-    found: list[tuple[int, str]] = []
-    with pdfplumber.open(path) as pdf:
-        for index in _scan_order(len(pdf.pages)):
-            text = pdf.pages[index].extract_text() or ""
-            if _LABEL.search(_flat(text)):
-                found.append((index + 1, text))
+    found = [(i + 1, text) for i, text in enumerate(read_pages(path)) if _LABEL.search(_flat(text))]
     if len(found) > 1:
         raise StatementFormatError(
             f"{path.name}: the maturity row appears on more than one page {[p for p, _ in found]}"
