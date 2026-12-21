@@ -160,3 +160,22 @@ Two more facts of the same table, found in F10:
 
 - The row 'Incentivo a los combustibles automotrices' (Federal Government) sits between 'Clientes externos' and 'Intersegmentos' in 2022 (111,863.96 million, only Transformación Industrial and Total) and is `segment_fuel_incentive`. The 4T23D annex prints a small 2023 figure for it (23.42 million), and the 2025 annex has no such row.
 - Each year's value depends on the annex: Transformación Industrial 2024 'Clientes externos' is 628,919.01 in 4T24_D and 628,918.72 as the comparative of 4T25D. `version_policy="latest"` returns the newest (4T25D); `"all"` keeps each year in its own annex, as the dashboard does.
+
+## 5. BDI against the annex (F15)
+
+Both figures are kept, each with its source; nothing is reconciled. Annex 4T25D (audited), sheet 17 'Volumen de importaciones', 'Del 1 de enero al 31 de diciembre', against the BDI table INDI12 (annual, thousands of barrels per day):
+
+| Product | Year | Annex 4T25D | BDI INDI12 | Difference |
+|---|---|---:|---:|---:|
+| Gasolinas automotrices (annex) / Gasolinas (BDI) | 2024 | 396.872596 | 397.811823 | +0.939 |
+| Gasolinas automotrices (annex) / Gasolinas (BDI) | 2025 | 343.776253 | 337.594225 | -6.182 |
+| Diésel | 2024 | 138.295835 | 137.492978 | -0.803 |
+| Diésel | 2025 | 81.438273 | 81.177517 | -0.261 |
+
+The cause is not known. The BDI row is `Gasolinas b` with the footnote "Incluye MTBE, producto petroquímico usado en la formulación de gasolinas"; the annex row is 'Gasolinas automotrices'. That the two rows have another scope is an observation, not a verified explanation, and nothing says why diesel differs. Liquefied gas (LPG) and fuel oil of INDI12 equal the annex in 2024 and 2025 (to 1e-6), as does natural gas ('Gas seco (MMpcd)': 737.747 and 843.120). `pm.pemex_bdi_table("INDI12")` returns the BDI figure as printed; the annex figure comes from `pm.pemex_annexes_tables()`.
+
+Smaller differences found while adding the BDI controls:
+
+- **INDI01, 2025.** 'Hidrocarburos líquidos (Mbd)' (annex sheet 1) is 1,635.48571310411; the BDI row `Total Hidrocarburos líquidos de PEP (con socios)` is 1,635.4857129342465 (difference 1.7e-7, the annex keeps fewer decimals in one cell). 2024 is equal to 1e-9.
+- **INDI09 against the annex.** The BDI row is 'Total' of 'Precio promedio de exportación de petróleo crudo'; the annex row with the same figure is 'Mezcla mexicana (USD/b)'. Equal to 1e-9 in 2024 and 2025 (70.565300 and 61.111082). Whether the two are the same series by definition is not stated by either source; the equality of 15 digits in two years is the evidence.
+- **INDI01 'Producción de PEMEX' (annex)** is the BDI row 'PEP (sin socios)', not 'PEP + PTRI' (the row I86 reads); the annex has no figure for the PTRI liquids.

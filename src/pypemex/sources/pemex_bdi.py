@@ -17,6 +17,7 @@ The sequence (verified against the live site, see docs/bdi_discovery.md):
 from __future__ import annotations
 
 import http.cookiejar
+import json
 import re
 import urllib.error
 import urllib.parse
@@ -73,6 +74,9 @@ def _call(opener, url: str, method: str, limiter, what: str, data: dict | None =
     try:
         return opener(request, timeout=TIMEOUT_SECONDS)
     except urllib.error.HTTPError as error:
+        if 300 <= error.code < 400:
+            # Seen once on the live site (F15): HTTP 302 on a page that answered a minute later; retried like a mismatch.
+            raise BdiExportMismatch(f"the BDI answered with a redirect (HTTP {error.code}) for {what} {url}") from error
         raise BdiDownloadError(f"the BDI returned HTTP {error.code} for {what} {url}") from error
     except urllib.error.URLError as error:
         raise BdiDownloadError(f"could not reach the BDI for {what} {url}: {error.reason}") from error
@@ -174,5 +178,76 @@ def fetch_bdi_table(
         cache / MANIFEST_NAME,
         ManifestEntry(url=table_url(cvecua, first_year, last_year), download_date=today,
                       sha256=sha256_file(target), version=f"bdi-{cvecua}-{today}"),
+    )
+    return target
+
+
+# ---- the tree of tables (catalog) --------------------------------------------------------------------
+
+TREE_ROOTS = {"EXTWEB": "Información estadística por proceso", "DATABR": "Datos Abiertos"}
+TREE_FILE = "tree_es.json"
+MAX_TREE_NODES = 2000
+
+
+def tree_url(node: str) -> str:
+    return f"{BASE_URL}herramientas.do?action=getChildren&lang=es&operation=get_children&node={urllib.parse.quote(node)}"
+
+
+def _children(opener, node: str, limiter) -> list[dict]:
+    url = tree_url(node)
+    with _call(opener, url, "HEAD", limiter, "HEAD of"):
+        pass
+    with _call(opener, url, "GET", limiter, "GET of") as response:
+        raw = response.read()
+        found = re.search(r"charset=([\w-]+)", response.headers.get("Content-Type", "") or "", re.I)
+        charset = found.group(1) if found else "utf-8"
+    try:
+        children = json.loads(raw.decode(charset))
+    except (ValueError, LookupError) as error:
+        raise BdiDownloadError(f"the tree of the BDI did not return JSON for node {node!r}") from error
+    if not isinstance(children, list) or not all(isinstance(c, dict) and "attr" in c and "data" in c for c in children):
+        raise BdiDownloadError(f"the tree of the BDI has an unexpected shape for node {node!r}")
+    return children
+
+
+def fetch_bdi_tree(
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+    opener: Callable | None = None,
+    limiter: RateLimiter | None = None,
+) -> Path:
+    """Return the path of the cached JSON of the BDI tree of tables, walking the folders only if needed.
+
+    The tree is read folder by folder from the public menu of the site (two requests per folder: a HEAD,
+    then the GET), starting at the roots ``EXTWEB`` (statistics by process) and ``DATABR`` (open data).
+    No table is downloaded. The file is ``{node id: [children as the site sends them]}``; a manifest line
+    (url, date, SHA256, version) records it.
+    """
+    cache = resolve_cache(cache_dir)
+    target = Path(cache) / SOURCE_DIR / TREE_FILE
+    if target.exists() and not refresh:
+        return target
+    limiter = limiter or _LIMITER
+    opener = opener or session_opener()
+    with _call(opener, f"{CONTROLLER}?action=temas", "HEAD", limiter, "HEAD of"):
+        pass
+    with _call(opener, f"{CONTROLLER}?action=temas", "GET", limiter, "GET of") as response:
+        response.read()  # opens the session
+    tree: dict[str, list[dict]] = {}
+    pending = list(TREE_ROOTS)
+    while pending:
+        node = pending.pop(0)
+        if node in tree:
+            continue
+        if len(tree) >= MAX_TREE_NODES:
+            raise BdiDownloadError(f"the BDI tree has more than {MAX_TREE_NODES} folders; stopped")
+        tree[node] = _children(opener, node, limiter)
+        pending += [c["attr"]["id"] for c in tree[node] if c["attr"].get("rel") == "folder"]
+    _write(target, json.dumps(tree, ensure_ascii=False, indent=1).encode("utf-8"))
+    today = datetime.now(timezone.utc).date().isoformat()
+    append_manifest(
+        cache / MANIFEST_NAME,
+        ManifestEntry(url=tree_url("EXTWEB").rsplit("&node=", 1)[0] + "&node=<tree>", download_date=today,
+                      sha256=sha256_file(target), version=f"bdi-tree-{today}"),
     )
     return target

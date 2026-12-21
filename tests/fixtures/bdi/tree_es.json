@@ -1,0 +1,778 @@
+{
+ "EXTWEB": [
+  {
+   "data": "  Petróleos Mexicanos",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "PMXWEB"
+   }
+  },
+  {
+   "data": "  Exploración y Producción",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "PEPWEB"
+   }
+  },
+  {
+   "data": " Operaciones Industriales",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "PTRIWEB"
+   }
+  },
+  {
+   "data": " Comercio Internacional",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "COEXEWEB"
+   }
+  },
+  {
+   "data": " Visitas a eBDI",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "VISWEB"
+   }
+  }
+ ],
+ "DATABR": [
+  {
+   "data": " Estadísticas operativas seleccionadas",
+   "attr": {
+    "rel": "default",
+    "id": "DAESOPS"
+   }
+  },
+  {
+   "data": " Elaboración de productos petrolíferos y gas licuado",
+   "attr": {
+    "rel": "default",
+    "id": "DAELPROPGL"
+   }
+  },
+  {
+   "data": " Elaboración de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "DAELPROPQS"
+   }
+  },
+  {
+   "data": " Volumen de las ventas internas de productos petrolíferos y gas licuado",
+   "attr": {
+    "rel": "default",
+    "id": "DAVOVIPPGL"
+   }
+  },
+  {
+   "data": " Valor de las ventas internas de productos petrolíferos y gas licuado",
+   "attr": {
+    "rel": "default",
+    "id": "DAVAVIPPGL"
+   }
+  },
+  {
+   "data": " Volumen de las ventas internas de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "DAVOVIPPQ"
+   }
+  },
+  {
+   "data": " Valor de las ventas internas de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "DAVAVIPPQ"
+   }
+  },
+  {
+   "data": " Volumen de las exportaciones de petróleo crudo por destino geográfico",
+   "attr": {
+    "rel": "default",
+    "id": "DAVOEXPCDG"
+   }
+  },
+  {
+   "data": " Valor de las exportaciones de petróleo crudo por destino geográfico",
+   "attr": {
+    "rel": "default",
+    "id": "DAVAEXPCDG"
+   }
+  },
+  {
+   "data": " Precio de las exportaciones de petróleo crudo por destino geográfico",
+   "attr": {
+    "rel": "default",
+    "id": "DAPREXPCDG"
+   }
+  },
+  {
+   "data": " Valor del comercio exterior de productos petrolíferos y gas licuado",
+   "attr": {
+    "rel": "default",
+    "id": "DAVACEPPGN"
+   }
+  },
+  {
+   "data": " Volumen del comercio exterior de productos petrolíferos y gas licuado",
+   "attr": {
+    "rel": "default",
+    "id": "DAVOCEPPGN"
+   }
+  },
+  {
+   "data": " Volumen del comercio exterior de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "DAVOCEPP"
+   }
+  },
+  {
+   "data": " Valor del comercio exterior de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "DAVACEPP"
+   }
+  },
+  {
+   "data": " Valor del comercio exterior de hidrocarburos y sus derivados",
+   "attr": {
+    "rel": "default",
+    "id": "DAVACEHCD"
+   }
+  },
+  {
+   "data": " Volumen del comercio exterior de hidrocarburos y sus derivados",
+   "attr": {
+    "rel": "default",
+    "id": "DAVOCEHCD"
+   }
+  },
+  {
+   "data": " Producción de hidrocarburos líquidos",
+   "attr": {
+    "rel": "default",
+    "id": "DAPROC"
+   }
+  },
+  {
+   "data": " Producción de gas natural",
+   "attr": {
+    "rel": "default",
+    "id": "DAPROGN"
+   }
+  },
+  {
+   "data": " Número de pozos terminados",
+   "attr": {
+    "rel": "default",
+    "id": "DANPZST"
+   }
+  },
+  {
+   "data": " Proceso de petróleo crudo por refinería",
+   "attr": {
+    "rel": "default",
+    "id": "DAPRCCREF"
+   }
+  },
+  {
+   "data": " Elaboración de productos petrolíferos en el Sistema Nacional de Refinación",
+   "attr": {
+    "rel": "default",
+    "id": "DAELPRPPR"
+   }
+  },
+  {
+   "data": " Elaboración de productos petroquímicos en el Sistema Nacional de Refinación",
+   "attr": {
+    "rel": "default",
+    "id": "DAELPRPQPR"
+   }
+  },
+  {
+   "data": " Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación",
+   "attr": {
+    "rel": "default",
+    "id": "DAVAVIPR"
+   }
+  },
+  {
+   "data": " Volumen de ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación",
+   "attr": {
+    "rel": "default",
+    "id": "DAVOVIPR"
+   }
+  },
+  {
+   "data": " Balanza de divisas de productos petrolíferos",
+   "attr": {
+    "rel": "default",
+    "id": "DABALDIVPR"
+   }
+  },
+  {
+   "data": " Elaboración de productos en Complejos Procesadores de Gas",
+   "attr": {
+    "rel": "default",
+    "id": "DAELPRCPG"
+   }
+  },
+  {
+   "data": " Proceso de gas y condensados en Complejos Procesadores de Gas",
+   "attr": {
+    "rel": "default",
+    "id": "DAPRGCOCPG"
+   }
+  },
+  {
+   "data": " Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas",
+   "attr": {
+    "rel": "default",
+    "id": "DAVAVIPGPB"
+   }
+  },
+  {
+   "data": " Balanza de divisas de productos elaborados en los Complejos Procesadores de Gas",
+   "attr": {
+    "rel": "default",
+    "id": "DABADIPGPB"
+   }
+  },
+  {
+   "data": " Elaboracion de productos petroquimicos en Complejos Petroquimicos",
+   "attr": {
+    "rel": "default",
+    "id": "DAELPRPQPQ"
+   }
+  },
+  {
+   "data": " Valor de las ventas internas de productos petroquímicos elaborados en los Complejos Petroquimicos",
+   "attr": {
+    "rel": "default",
+    "id": "DAVAVIPPQO"
+   }
+  },
+  {
+   "data": " Volumen de las ventas internas de productos petroquímicos elaborados en los Complejos Petroquimicos",
+   "attr": {
+    "rel": "default",
+    "id": "DAVOVIPPQO"
+   }
+  },
+  {
+   "data": " Balanza de divisas de productos elaborados en Complejos Petroquimicos",
+   "attr": {
+    "rel": "default",
+    "id": "DABALDIPPQ"
+   }
+  }
+ ],
+ "PMXWEB": [
+  {
+   "data": " Estadísticas operativas seleccionadas",
+   "attr": {
+    "rel": "default",
+    "id": "MESTADOP"
+   }
+  },
+  {
+   "data": " Elaboración de productos petrolíferos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI04"
+   }
+  },
+  {
+   "data": " Elaboración de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI13"
+   }
+  },
+  {
+   "data": " Volumen de las ventas internas de productos petrolíferos y gas natural",
+   "attr": {
+    "rel": "default",
+    "id": "INDI05"
+   }
+  },
+  {
+   "data": " Valor de las ventas internas de productos petrolíferos y gas natural",
+   "attr": {
+    "rel": "default",
+    "id": "INDI06"
+   }
+  },
+  {
+   "data": " Volumen de las ventas internas de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI14"
+   }
+  },
+  {
+   "data": " Valor de las ventas internas de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI15"
+   }
+  },
+  {
+   "data": " Estructura de precios de gasolinas y diesel",
+   "attr": {
+    "rel": "default",
+    "id": "IPET22"
+   }
+  },
+  {
+   "data": " Estructura de precios de turbosina y combustóleo",
+   "attr": {
+    "rel": "default",
+    "id": "IPET31"
+   }
+  }
+ ],
+ "PEPWEB": [
+  {
+   "data": " Reservas, equipos y pozos",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "REEQPO"
+   }
+  },
+  {
+   "data": " Petróleo crudo",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "PETCRU"
+   }
+  },
+  {
+   "data": " Gas natural",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "GASNAT"
+   }
+  }
+ ],
+ "PTRIWEB": [
+  {
+   "data": " Sistema Nacional de Refinación",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "PRWEB"
+   }
+  },
+  {
+   "data": " Complejos Procesadores de Gas",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "PGPWEB"
+   }
+  },
+  {
+   "data": " Complejos Petroquímicos",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "PPQWEB"
+   }
+  }
+ ],
+ "COEXEWEB": [
+  {
+   "data": " Volumen de las exportaciones de petróleo crudo por destino geográfico",
+   "attr": {
+    "rel": "default",
+    "id": "IVOLXCO"
+   }
+  },
+  {
+   "data": " Valor de las exportaciones de petróleo crudo por destino geográfico",
+   "attr": {
+    "rel": "default",
+    "id": "IVALXCO"
+   }
+  },
+  {
+   "data": " Precio de las exportaciones de petróleo crudo por destino geográfico",
+   "attr": {
+    "rel": "default",
+    "id": "IPREXCO"
+   }
+  },
+  {
+   "data": " Volumen de las exportaciones de petróleo crudo por país de destino",
+   "attr": {
+    "rel": "default",
+    "id": "IVOLXPA"
+   }
+  },
+  {
+   "data": " Volumen del comercio exterior de productos petrolíferos y gas natural",
+   "attr": {
+    "rel": "default",
+    "id": "IVOLXPP"
+   }
+  },
+  {
+   "data": " Valor del comercio exterior de productos petrolíferos y gas natural",
+   "attr": {
+    "rel": "default",
+    "id": "IVALXPT"
+   }
+  },
+  {
+   "data": " Volumen del comercio exterior de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "IVOLXPQ"
+   }
+  },
+  {
+   "data": " Valor del comercio exterior de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "IVALXPQ"
+   }
+  },
+  {
+   "data": " Volumen del comercio exterior de hidrocarburos y sus derivados",
+   "attr": {
+    "rel": "default",
+    "id": "IVOLUX"
+   }
+  },
+  {
+   "data": " Valor del comercio exterior de hidrocarburos y sus derivados",
+   "attr": {
+    "rel": "default",
+    "id": "IVALORX"
+   }
+  }
+ ],
+ "VISWEB": [
+  {
+   "data": " Número de visitas a las páginas de eBDI",
+   "attr": {
+    "rel": "default",
+    "id": "NVISWEB"
+   }
+  }
+ ],
+ "REEQPO": [
+  {
+   "data": " Vigente hasta 2001",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "REP01"
+   }
+  },
+  {
+   "data": " Vigente a partir de 2002 a 2019",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "REP19"
+   }
+  },
+  {
+   "data": " Vigente a partir de 2020 a la fecha",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "REP20"
+   }
+  }
+ ],
+ "PETCRU": [
+  {
+   "data": " Vigente a partir de 2018 a la fecha",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "PCRU18"
+   }
+  }
+ ],
+ "GASNAT": [
+  {
+   "data": " Vigente 2017",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "GASN17"
+   }
+  },
+  {
+   "data": " Vigente a partir de 2018 a la fecha",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "GASN18"
+   }
+  }
+ ],
+ "PRWEB": [
+  {
+   "data": " Proceso de petróleo crudo por refinería",
+   "attr": {
+    "rel": "default",
+    "id": "RPROREF"
+   }
+  },
+  {
+   "data": " Elaboración de productos petrolíferos",
+   "attr": {
+    "rel": "default",
+    "id": "RPETROL"
+   }
+  },
+  {
+   "data": " Gasolinas terminadas disponibles",
+   "attr": {
+    "rel": "default",
+    "id": "GASOTERDI"
+   }
+  },
+  {
+   "data": " Elaboración de productos  petrolíferos por refinería",
+   "attr": {
+    "rel": "default",
+    "id": "REPETRE"
+   }
+  },
+  {
+   "data": " Volumen de las ventas internas",
+   "attr": {
+    "rel": "default",
+    "id": "RVOLVIN"
+   }
+  },
+  {
+   "data": " Valor de las ventas internas",
+   "attr": {
+    "rel": "default",
+    "id": "RVALORI"
+   }
+  }
+ ],
+ "PGPWEB": [
+  {
+   "data": "   Elaboración de productos en complejos procesadores de gas",
+   "attr": {
+    "rel": "default",
+    "id": "GPROD_G"
+   }
+  },
+  {
+   "data": "   Proceso de gas y condensados",
+   "attr": {
+    "rel": "default",
+    "id": "GPROGAC_G"
+   }
+  },
+  {
+   "data": "   Balance de gas seco",
+   "attr": {
+    "rel": "default",
+    "id": "GBALGSE_G"
+   }
+  },
+  {
+   "data": "   Balance de gas licuado",
+   "attr": {
+    "rel": "default",
+    "id": "GBALGLP_G"
+   }
+  },
+  {
+   "data": "   Volumen de ventas internas",
+   "attr": {
+    "rel": "default",
+    "id": "GVOLVIN_G"
+   }
+  },
+  {
+   "data": "   Valor de ventas internas",
+   "attr": {
+    "rel": "default",
+    "id": "GVALVIN_G"
+   }
+  }
+ ],
+ "PPQWEB": [
+  {
+   "data": " Elaboración de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "QEPTROQ"
+   }
+  },
+  {
+   "data": " Elaboración de productos petroquímicos por complejo",
+   "attr": {
+    "rel": "default",
+    "id": "QEPTQC"
+   }
+  },
+  {
+   "data": " Volumen de las ventas internas",
+   "attr": {
+    "rel": "default",
+    "id": "QVOLVIN"
+   }
+  },
+  {
+   "data": " Valor de las ventas internas",
+   "attr": {
+    "rel": "default",
+    "id": "QVALORI"
+   }
+  }
+ ],
+ "REP01": [
+  {
+   "data": " Equipos de perforación en operación por región y activo",
+   "attr": {
+    "rel": "default",
+    "id": "EQUIPOS01"
+   }
+  },
+  {
+   "data": " Número de pozos perforados por región y activo",
+   "attr": {
+    "rel": "default",
+    "id": "EPERFO01"
+   }
+  },
+  {
+   "data": " Número de pozos terminados por región y activo",
+   "attr": {
+    "rel": "default",
+    "id": "ETERMIN01"
+   }
+  }
+ ],
+ "REP19": [
+  {
+   "data": "  Reservas de Hidrocarburos, vigente a partir de 2003",
+   "attr": {
+    "rel": "default",
+    "id": "HCSRSV"
+   }
+  },
+  {
+   "data": " Equipos de perforación en operación por región y activo",
+   "attr": {
+    "rel": "default",
+    "id": "EQUIPOS"
+   }
+  },
+  {
+   "data": " Número de pozos perforados por región y activo",
+   "attr": {
+    "rel": "default",
+    "id": "EPERFO"
+   }
+  },
+  {
+   "data": " Número de pozos terminados por región y activo",
+   "attr": {
+    "rel": "default",
+    "id": "ETERMIN"
+   }
+  }
+ ],
+ "REP20": [
+  {
+   "data": "  Reservas de Hidrocarburos, vigente a partir de 2003",
+   "attr": {
+    "rel": "default",
+    "id": "HCSRSV"
+   }
+  },
+  {
+   "data": " Equipos de perforación en operación",
+   "attr": {
+    "rel": "default",
+    "id": "EQPE20"
+   }
+  },
+  {
+   "data": " Número de pozos perforados",
+   "attr": {
+    "rel": "default",
+    "id": "PERF20"
+   }
+  },
+  {
+   "data": " Número de pozos terminados",
+   "attr": {
+    "rel": "default",
+    "id": "TERM20"
+   }
+  }
+ ],
+ "PCRU18": [
+  {
+   "data": " Producción de hidrocarburos líquidos por region y activo",
+   "attr": {
+    "rel": "default",
+    "id": "PROCRU18"
+   }
+  }
+ ],
+ "GASN17": [
+  {
+   "data": " Producción de gas natural por región y activo",
+   "attr": {
+    "rel": "default",
+    "id": "EGASRAI"
+   }
+  },
+  {
+   "data": " Producción de gas natural en campos seleccionados",
+   "attr": {
+    "rel": "default",
+    "id": "EGASCAM"
+   }
+  },
+  {
+   "data": " Producción y distribución de gas natural, vigente a partir de 2009",
+   "attr": {
+    "rel": "default",
+    "id": "EDISGN"
+   }
+  }
+ ],
+ "GASN18": [
+  {
+   "data": " Producción de gas natural por regiones y activos",
+   "attr": {
+    "rel": "default",
+    "id": "PRODGASB18"
+   }
+  },
+  {
+   "data": " Producción y distribución de gas natural, vigente de 2018 a 2019",
+   "attr": {
+    "rel": "default",
+    "id": "DISTGAS18"
+   }
+  }
+ ]
+}

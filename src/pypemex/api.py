@@ -1,6 +1,7 @@
 """High-level public functions."""
 from __future__ import annotations
 
+import json
 import warnings
 from dataclasses import replace
 from datetime import date
@@ -10,7 +11,7 @@ import pandas as pd
 
 from pypemex.extract.edgar import extract_facts
 from pypemex.extract.pemex_annexes import extract_annexes
-from pypemex.extract.pemex_bdi import extract_bdi_table
+from pypemex.extract.pemex_bdi import catalog_entries, extract_bdi_table
 from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
 from pypemex.extract.pemex_statements import StatementFormatError, find_debt_maturity_horizon
 from pypemex.identity import (
@@ -33,7 +34,7 @@ from pypemex.sources.pemex_annexes import (
     list_annexes,
     resolve_cache,
 )
-from pypemex.sources.pemex_bdi import fetch_bdi_table, table_url
+from pypemex.sources.pemex_bdi import BDI_TABLES, TREE_ROOTS, fetch_bdi_table, fetch_bdi_tree, table_url
 from pypemex.sources.pemex_statements import fetch_statement, list_statements
 from pypemex.sources.registry import AVAILABLE_KEYS, KNOWN_KEYS, list_sources
 from pypemex.validate.coverage import annexes_coverage, edgar_coverage
@@ -330,8 +331,31 @@ def pemex_bdi_table(
     cache = resolve_cache(cache_dir)
     by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
     version = by_url.get(table_url(cvecua, first_year, last), "")
-    frame = normalize_bdi(extract_bdi_table(path, cvecua), {path.name: version})
+    frame = normalize_bdi(extract_bdi_table(path, cvecua), {path.name: version}, partial_year=date.today().year)
     if last >= date.today().year and (frame["period"] == str(date.today().year)).any():
         warnings.warn(f"{date.today().year} in the BDI holds only the months published so far, not a full year",
                       UserWarning, stacklevel=2)
     return frame
+
+
+def pemex_bdi_catalog(
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """Every table of the Pemex BDI menu (ebdi.pemex.com), without downloading any of them.
+
+    Columns: ``code`` (the ``cvecua`` of the table), ``title`` and ``path`` as the menu prints them
+    (folders joined with `` > ``), ``in_tree`` (False for a code this library reads that the menu does
+    not list) and ``read`` (True when ``pemex_bdi_table`` is verified for it). The menu is read folder by
+    folder (two requests each, at most 1 per second) and cached; ``refresh=True`` reads it again.
+    No table is downloaded, no layout is checked: ``read`` is not a promise for the other codes.
+    """
+    path = fetch_bdi_tree(cache_dir, refresh=refresh)
+    tree = json.loads(path.read_text(encoding="utf-8"))
+    entries = catalog_entries(tree, TREE_ROOTS)
+    listed = {e.code for e in entries}
+    rows = [{"code": e.code, "title": e.title, "path": e.path, "in_tree": True, "read": e.code in BDI_TABLES}
+            for e in entries]
+    rows += [{"code": code, "title": title, "path": "", "in_tree": False, "read": True}
+             for code, title in BDI_TABLES.items() if code not in listed]
+    return pd.DataFrame(rows, columns=["code", "title", "path", "in_tree", "read"])

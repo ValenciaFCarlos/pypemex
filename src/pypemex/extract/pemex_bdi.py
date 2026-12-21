@@ -151,3 +151,37 @@ def extract_bdi_table(path_or_text: str | Path, cvecua: str, document: str | Non
     if not cells:
         raise BdiFormatError(f"{cvecua}: no figures found")
     return cells
+
+
+# ---- the tree of tables -------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class BdiTableEntry:
+    """One table of the BDI menu: its code, its title and the folders that lead to it."""
+
+    code: str
+    title: str
+    path: str       # folders joined with " > ", starting at the root of the branch
+    in_tree: bool   # False for a code the library reads that the menu does not list
+
+
+def catalog_entries(tree: dict[str, list[dict]], roots: dict[str, str]) -> list[BdiTableEntry]:
+    """Every leaf of the tree under ``roots`` (node id -> its title); folders are not tables.
+
+    A leaf is a child whose ``rel`` is not ``folder``. A code that appears in two folders is
+    listed once per folder: the menu repeats some tables and nothing is merged here.
+    """
+    entries: list[BdiTableEntry] = []
+
+    def walk(node: str, trail: list[str]) -> None:
+        for child in tree.get(node, []):
+            attr, title = child["attr"], " ".join(str(child["data"]).split())
+            if attr.get("rel") == "folder":
+                if attr["id"] in tree:
+                    walk(attr["id"], [*trail, title])
+            else:
+                entries.append(BdiTableEntry(attr["id"], title, " > ".join(trail), True))
+
+    for root, name in roots.items():
+        walk(root, [name])
+    return entries
