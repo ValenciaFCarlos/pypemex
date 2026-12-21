@@ -16,7 +16,7 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 
 - **Status.** `PASS`: pypemex delivers the base data today through a catalog concept that a test or control figure checks against a published value. `PENDING`: a source is known but pypemex does not deliver the base data, or no test checks it. `SIN EVIDENCIA`: the link between the dashboard and a source could not be verified.
 - **Layer.** `core` is a figure a source prints. `calc` needs a sum, difference, ratio, share, average or aggregate over years: it belongs to the optional calculations layer (`pypemex.calculations`), never to the core. For `calc` rows, `PASS` means every input is available and checked today. The calculations package holds only a README, so pypemex computes no `calc` row today.
-- **Future source** (for `PENDING`): `Annexes` is a source pypemex already has, where only a row must be mapped or verified (no new adapter). `PDF`, `BDI` and `SHCP` are sources not built yet (since F11 a pilot PDF adapter exists; since F12 it reads the debt maturity horizon, duties and interest paid, the exchange result of the debt, DEXTH and DEXPH; debt by instrument and by currency are still not read) (`bdi` and `shcp` are 'coming soon' in the registry; no PDF adapter exists).
+- **Future source** (for `PENDING`): `Annexes` is a source pypemex already has, where only a row must be mapped or verified (no new adapter). `PDF`, `BDI` and `SHCP` are sources not built yet (since F11 a pilot PDF adapter exists; since F12 it reads the debt maturity horizon, duties and interest paid, the exchange result of the debt, DEXTH and DEXPH; debt by instrument and by currency are still not read) (`shcp` is 'coming soon' in the registry; since F14 `bdi` is a pilot, see docs/bdi_discovery.md).
 - The dashboard shows 2019-2025 plus a preliminary 2026. The SEC `companyfacts` file has no FY2025 annual statements (docs/phase2_guide.md), so FY2025 comes from the annexes. Series 2019-2024 of catalog concepts are checked through the control figures of 2024-2025 and the network test, not year by year.
 - A base figure that a visual reads only inside a ratio or a stack (for example I02, I06, I07) is listed on the page of that visual.
 - An indicator shown on several pages keeps one `Ixx` and is counted once in the totals.
@@ -191,13 +191,13 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 
 | Id | Indicator | Definition | Base data | Delivered today (catalog concept) | Future source | Layer | Status |
 |---|---|---|---|---|---|---|---|
-| I86 | Total Pemex production (ProdPemexTotal) | Liquid hydrocarbon production, mbd | fact_operacion: INDI01 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
-| I87 | Production of PEP with partners (ProdPEPConSocios) | mbd | fact_operacion: INDI01 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
-| I88 | Crude export volume, total, by type and by destination (Olmeca, Istmo, Maya, Zapoteco, America, Europe, Far East) | mbd | fact_operacion: INDI07 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
-| I89 | Export value, total (ExpValTotal) | Millions of USD | fact_operacion: INDI08 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
-| I90 | Export price, total and by crude type | USD per barrel | fact_operacion: INDI09 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
-| I91 | Imports by product (total, fuel oil, diesel, LPG, gasoline, other) | mbd | fact_operacion: INDI12 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
-| I92 | Sales value by oil product (9 lines) | Millions of MXN | fact_operacion: INDI06 | NO. `bdi` is 'coming soon' in the source registry _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I86 | Total Pemex production (ProdPemexTotal) | Liquid hydrocarbon production, mbd | fact_operacion: INDI01 | Readable with the BDI pilot (`pm.pemex_bdi_table`, INDI01 row `total_hidrocarburos_liquidos_de_pemex_pep_ptri`); no published control figure yet, so not PASS _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I87 | Production of PEP with partners (ProdPEPConSocios) | mbd | fact_operacion: INDI01 | Readable with the BDI pilot (`pm.pemex_bdi_table`, INDI01 row `total_hidrocarburos_liquidos_de_pep_con_socios`); no published control figure yet, so not PASS _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I88 | Crude export volume, total, by type and by destination (Olmeca, Istmo, Maya, Zapoteco, America, Europe, Far East) | mbd | fact_operacion: INDI07 | BDI pilot: `pm.pemex_bdi_table("INDI07")`, concepts `bdi\|INDI07\|total`, `istmo`, `maya`, `olmeca`, `zapoteco`, `por_region\|america`, `europa`, `lejano_oriente` _Note: F14: total, Istmo, Maya, Olmeca and Zapoteco of 2024 and 2025 equal the annex 4T25D 'Crudo (Mbd)' (sheet 16); the table equals the old project's file byte for byte (docs/bdi_discovery.md)._ | BDI | core | PASS |
+| I89 | Export value, total (ExpValTotal) | Millions of USD | fact_operacion: INDI08 | Readable with the BDI pilot (`pm.pemex_bdi_table`, INDI08 row `total`); no published control figure yet, so not PASS _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I90 | Export price, total and by crude type | USD per barrel | fact_operacion: INDI09 | Readable with the BDI pilot (`pm.pemex_bdi_table`, INDI09); no published control figure yet, so not PASS _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I91 | Imports by product (total, fuel oil, diesel, LPG, gasoline, other) | mbd | fact_operacion: INDI12 | Readable with the BDI pilot (`pm.pemex_bdi_table`, INDI12 (LPG and fuel oil equal the annex; gasolines and diesel differ)); no published control figure yet, so not PASS _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
+| I92 | Sales value by oil product (9 lines) | Millions of MXN | fact_operacion: INDI06 | Readable with the BDI pilot (`pm.pemex_bdi_table`, INDI06 (which 9 of 10 rows is SIN EVIDENCIA)); no published control figure yet, so not PASS _Note: The annexes have unmapped operating tables (docs/unmapped_annex_tables.md); whether they equal the BDI series is not verified._ | BDI | core | PENDING |
 | I93 | Share of PEP crude exported | I88 total / I87 | ExpVolTotal, ProdPEPConSocios | Inputs: I88, I87 | BDI | calc | PENDING |
 
 ### Portada (cover) and Notas y fuentes (notes and sources)
@@ -206,22 +206,23 @@ No data indicator: these pages carry text and navigation only; no model field is
 
 ## 4. Totals
 
-The table has 107 rows on 14 page groups (10 pages and 4 tooltip groups; the cover and notes pages have none) and 93 distinct indicators. The totals count each indicator once. Before F9: 53 PASS (see git history, commit 447ac50); before F10: 72 PASS (commit 47a7953); before F11: 75 PASS (commit 8a109c3); before F12: 76 PASS (commit 7ab444d); before F13: 80 PASS (commit 44da5cb).
+The table has 107 rows on 14 page groups (10 pages and 4 tooltip groups; the cover and notes pages have none) and 93 distinct indicators. The totals count each indicator once. Before F9: 53 PASS (see git history, commit 447ac50); before F10: 72 PASS (commit 47a7953); before F11: 75 PASS (commit 8a109c3); before F12: 76 PASS (commit 7ab444d); before F13: 80 PASS (commit 44da5cb); before F14: 82 PASS (commit fa85a43).
 
 | State | Core | Calc | Total |
 |---|---:|---:|---:|
-| PASS | 44 | 38 | 82 |
-| PENDING | 8 | 2 | 10 |
+| PASS | 45 | 38 | 83 |
+| PENDING | 7 | 2 | 9 |
 | SIN EVIDENCIA | 1 | 0 | 1 |
 | **All** | 53 | 40 | 93 |
 
-- **Available today:** 82 of 93 (was 80 before F13, 76 before F12, 75 before F11, 72 before F10, 53 before F9): 44 core figures and 38 calculated indicators whose inputs are all available and checked (their formulas are not implemented yet).
+- **Available today:** 83 of 93 (was 82 before F14, 80 before F13, 76 before F12, 75 before F11, 72 before F10, 53 before F9): 45 core figures and 38 calculated indicators whose inputs are all available and checked (their formulas are not implemented yet).
 - **Moved from PENDING to PASS in F9: 19** (7 core: I09, I11, I12, I53, I54, I64, I66; 12 calc: I35, I39, I40, I41, I42, I43, I44, I45, I55, I56, I57, I58).
 - **Moved to PASS in F10: 3** (core: I49, I71, I72). I84 stayed PENDING and changed layer (core to calc): V2-V4 were delivered, V5 and V6 were not.
 - **Moved to PASS in F11: 1** (calc: I84). V5 and V6 come from the PDF pilot and V2-V4 are verified against the annexes.
 - **Moved to PASS in F12: 4** (core: I61, I69, I74, I85). I75 moved from PENDING to SIN EVIDENCIA: the PDF note and the control figure disagree.
 - **Moved to PASS in F13: 2** (core: I80, I81).
-- **Missing:** 10 PENDING and 1 SIN EVIDENCIA.
+- **Moved to PASS in F14: 1** (core: I88). The other six BDI series (I86, I87, I89-I92) are readable by the pilot but have no published control figure; I93 is a calculation.
+- **Missing:** 9 PENDING and 1 SIN EVIDENCIA.
 
 ### Missing indicators by source
 
@@ -229,10 +230,10 @@ Each PENDING indicator has exactly one gap source, so `blocked only by it` and `
 
 | Rank | Source | Indicators unlocked | Which |
 |---:|---|---:|---|
-| 1 | BDI | 8 | I86, I87, I88, I89, I90, I91, I92, I93 |
+| 1 | BDI | 7 | I86, I87, I89, I90, I91, I92, I93 |
 | 2 | SHCP | 2 | I78, I79 |
 
-Check: 10 PENDING = 8 + 2; with 1 SIN EVIDENCIA (I75) and 82 PASS the total is 93. No PENDING indicator waits on the financial-statement PDF any more. No indicator is waiting on a row of the annexes any more.
+Check: 9 PENDING = 7 + 2; with 1 SIN EVIDENCIA (I75) and 83 PASS the total is 93. No PENDING indicator waits on the financial-statement PDF any more. No indicator is waiting on a row of the annexes any more.
 
 What is left in the annexes: nothing as a row to map. I49, I71 and I72 closed in F10; I84 closed in F11: V5 and V6, which the annex merges into one bucket, come from the financial-statement PDF.
 
@@ -257,10 +258,12 @@ Related cases that stay out of the core: V1 maturity is the sum of two published
 11. **Done in F12: simple PDF tables (I61, I69, I74, I85) and one disagreement (I75).** Each PDF is read once (about 35-50 s) and its text is cached by SHA256; every table then reads from the cache in milliseconds. 160 figures of 2018-2025 were also found on the same page by a second reader (`pdftotext`); the 80 (concept, year) pairs that two PDFs both print agree. Findings: 2018-2020 DEXTH and DEXPH use 'paid' wording, not 'accrued'; the 2025 duties-paid row has another label; the cash-flow and debt-note interest paid differ in 2022 and 2023; 2020 duties paid differ from both annexes; DEXPH 2024 is 2,437.4 in the PDF note and 2,549.3 in the annex and the inventory. Debt by instrument (I80) and by currency (I81) stayed PENDING until F13.
 12. **Done in F13: debt by instrument and by currency (I80, I81).** One table in the debt note of each PDF (closing year and the year before, one page each); `extract_debt_by_instrument` reads every printed row (about 30 per year) as two cells, pesos and the currency of the group, plus the printed totals, from the cached text. 484 cells of 2018-2025 were also found on the same page by `pdftotext`. The 2023 table of the 2023 PDF is garbled (SIN EVIDENCIA; the 2024 PDF prints it again); the 2017 table of the 2018 PDF is not read. Findings: the 2018 total debt is 2,082,286,116 thousand in the PDF and 2,082,286.428 million in the 4T19D annex; the 2019 PDF prints the euro direct credit as 546,544 thousand euros and the 2020 PDF prints 546,554 for the same year; the 2019 euro total (14,444,111) equals the 2020 rows, not the 2019 ones (off by 10). Both figures are kept with their document.
 
+13. **Done in F14: BDI discovery and pilot (I88).** The BDI is public; a table is exported in three requests (open, POST of the period options, export CSV). The eight tables are INDI01, 04, 05, 06, 07, 08, 09 and 12 and equal the old project's files byte for byte. I88 is PASS against the annex; I91 matches the annex for LPG and fuel oil and differs for gasolines and diesel; the current year of the BDI holds only the published months.
+
 ## 7. Limits of this analysis
 
 - The dashboard was read from its source files, not rendered. Which visual triggers a tooltip was taken from the page names and the measures; the dictionary itself leaves one trigger (the contributions tooltip) as SIN EVIDENCIA.
-- No figure was compared with a PDF, BDI or SHCP file. Gap sources come from the inventory and the pypemex docs.
+- Since F14 BDI figures (INDI07, INDI12) were compared with the annex; no figure was compared with an SHCP file. Gap sources come from the inventory and the pypemex docs.
 - PASS means the concept is in the catalog and a test checks a value of it against a published figure. For the series 2019-2024 of I09, I11, I12, I53 and I54 the check is year by year against the 20-F; for the other concepts the series is not compared year by year.
 - The dashboard was re-read in F10 only for I49, I71, I72 and I84 (report definition, cleaned tables, segment-tooltip script and source PDFs; nothing was changed there). The script that wrote the segment rows into the cleaned table is still not in the dashboard project: the row was identified by comparing values. The other definitions come from the first reading.
 - F13: the PDF figures of I80 and I81 are as printed (thousands of pesos, and thousands of dollars, euros or yen); that the dashboard's instrument grouping and percentages are reproducible from them was not checked (the dashboard was not read again).

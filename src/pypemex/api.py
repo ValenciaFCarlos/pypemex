@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import warnings
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
 
 from pypemex.extract.edgar import extract_facts
 from pypemex.extract.pemex_annexes import extract_annexes
+from pypemex.extract.pemex_bdi import extract_bdi_table
 from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
 from pypemex.extract.pemex_statements import StatementFormatError, find_debt_maturity_horizon
 from pypemex.identity import (
@@ -19,6 +21,7 @@ from pypemex.identity import (
 )
 from pypemex.normalize.edgar import normalize_facts
 from pypemex.normalize.pemex_annexes import normalize_annexes
+from pypemex.normalize.pemex_bdi import normalize_bdi
 from pypemex.normalize.pemex_statements import normalize_cells, normalize_horizon
 from pypemex.schema import make_frame
 from pypemex.sources.edgar import fetch_companyfacts, load_companyfacts
@@ -30,6 +33,7 @@ from pypemex.sources.pemex_annexes import (
     list_annexes,
     resolve_cache,
 )
+from pypemex.sources.pemex_bdi import fetch_bdi_table, table_url
 from pypemex.sources.pemex_statements import fetch_statement, list_statements
 from pypemex.sources.registry import AVAILABLE_KEYS, KNOWN_KEYS, list_sources
 from pypemex.validate.coverage import annexes_coverage, edgar_coverage
@@ -302,3 +306,32 @@ def pemex_statement_tables(
         if link.url in by_url:
             versions[link.filename] = by_url[link.url]
     return normalize_cells(cells, versions)
+
+
+def pemex_bdi_table(
+    cvecua: str,
+    first_year: int = 2019,
+    last_year: int | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """Pilot: one annual table of the Pemex BDI (ebdi.pemex.com), as printed, in the unified long format.
+
+    ``cvecua`` is the BDI table code: ``INDI01`` (liquid hydrocarbon production), ``INDI04``,
+    ``INDI05``, ``INDI06``, ``INDI07`` (crude export volume), ``INDI08`` (export value),
+    ``INDI09`` (export price) or ``INDI12`` (imports); other codes are tried but their layout is
+    only checked, not verified. One row per figure and year, with the BDI's own row label; a
+    year with ``N/D`` has no row. The library does not sum or convert anything. The current
+    calendar year of the BDI holds only the months published so far (``UserWarning``): it is not
+    a full year. The CSV is cached (a snapshot); use ``refresh=True`` to download it again.
+    """
+    last = date.today().year if last_year is None else last_year
+    path = fetch_bdi_table(cvecua, first_year, last, cache_dir=cache_dir, refresh=refresh)
+    cache = resolve_cache(cache_dir)
+    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
+    version = by_url.get(table_url(cvecua, first_year, last), "")
+    frame = normalize_bdi(extract_bdi_table(path, cvecua), {path.name: version})
+    if last >= date.today().year and (frame["period"] == str(date.today().year)).any():
+        warnings.warn(f"{date.today().year} in the BDI holds only the months published so far, not a full year",
+                      UserWarning, stacklevel=2)
+    return frame

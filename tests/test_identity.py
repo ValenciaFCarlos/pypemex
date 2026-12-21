@@ -59,7 +59,8 @@ def test_sources_lists_sec_and_annexes_available_and_the_rest_coming_soon():
     table = pm.sources()
     status = dict(zip(table["key"], table["status"]))
     assert status["sec"] == "available" and status["pemex_annexes"] == "available"
-    assert {status[k] for k in ("bdi", "shcp", "banxico", "inegi", "eia")} == {"coming soon"}
+    assert status["bdi"] == "pilot"
+    assert {status[k] for k in ("shcp", "banxico", "inegi", "eia")} == {"coming soon"}
     by_key = table.set_index("key")
     assert bool(by_key.loc["sec", "requires_setup"]) is True
     assert bool(by_key.loc["pemex_annexes", "requires_setup"]) is False
