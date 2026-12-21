@@ -1,0 +1,470 @@
+{
+ "DOCINST": [
+  {
+   "data": " Anuario Estadístico",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "ANUA"
+   }
+  },
+  {
+   "data": " Estadísticas Petroleras",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "INPET"
+   }
+  }
+ ],
+ "ANUA": [
+  {
+   "data": " Petróleos Mexicanos (consolidado)",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "ANEPSPMX"
+   }
+  },
+  {
+   "data": " Exploración y Extracción",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "ANEPSPEP"
+   }
+  },
+  {
+   "data": " Operaciones Industriales",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "ANEPSTRI"
+   }
+  },
+  {
+   "data": "Comercio Internacional",
+   "state": "closed",
+   "attr": {
+    "rel": "folder",
+    "id": "ACIEPS"
+   }
+  }
+ ],
+ "INPET": [
+  {
+   "data": " Producción de hidrocarburos líquidos (Estructura por tipo vigente a partir de 2004, con información desde  2002)",
+   "attr": {
+    "rel": "default",
+    "id": "INDI01"
+   }
+  },
+  {
+   "data": " Producción de gas natural",
+   "attr": {
+    "rel": "default",
+    "id": "INDI02"
+   }
+  },
+  {
+   "data": " Proceso de gas y fraccionamiento de líquidos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI03"
+   }
+  },
+  {
+   "data": " Elaboración de productos petrolíferos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI04"
+   }
+  },
+  {
+   "data": " Volumen de las ventas internas de productos petrolíferos y gas natural",
+   "attr": {
+    "rel": "default",
+    "id": "INDI05"
+   }
+  },
+  {
+   "data": " Valor de las ventas internas de productos petrolíferos y gas natural",
+   "attr": {
+    "rel": "default",
+    "id": "INDI06"
+   }
+  },
+  {
+   "data": " Volumen de las exportaciones de petróleo crudo",
+   "attr": {
+    "rel": "default",
+    "id": "INDI07"
+   }
+  },
+  {
+   "data": " Valor de las exportaciones de petróleo crudo",
+   "attr": {
+    "rel": "default",
+    "id": "INDI08"
+   }
+  },
+  {
+   "data": " Precio promedio de exportación de petróleo crudo",
+   "attr": {
+    "rel": "default",
+    "id": "INDI09"
+   }
+  },
+  {
+   "data": " Valor del comercio exterior de hidrocarburos y sus derivados",
+   "attr": {
+    "rel": "default",
+    "id": "INDI10"
+   }
+  },
+  {
+   "data": " Volumen de las exportaciones de productos petrolíferos, gas natural y petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI11"
+   }
+  },
+  {
+   "data": " Volumen de las importaciones de productos petrolíferos, gas natural y petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI12"
+   }
+  },
+  {
+   "data": " Elaboración de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI13"
+   }
+  },
+  {
+   "data": " Volumen de las ventas internas de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI14"
+   }
+  },
+  {
+   "data": " Valor de las ventas internas de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "INDI15"
+   }
+  }
+ ],
+ "ANEPSPMX": [
+  {
+   "data": " Estadísticas operativas seleccionadas.",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPMX1"
+   }
+  },
+  {
+   "data": " Protección Ambiental",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPMX2A"
+   }
+  },
+  {
+   "data": " Recursos humanos",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPMX3"
+   }
+  },
+  {
+   "data": " Elaboración de productos petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPMX4"
+   }
+  },
+  {
+   "data": " Elaboración de productos petroquímicos por centro de trabajo",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPMX5"
+   }
+  }
+ ],
+ "ANEPSPEP": [
+  {
+   "data": " Reservas y producción de hidrocarburos totales",
+   "attr": {
+    "rel": "default",
+    "id": "RSVREG"
+   }
+  },
+  {
+   "data": " Reservas de hidrocarburos",
+   "attr": {
+    "rel": "default",
+    "id": "RSVANL"
+   }
+  },
+  {
+   "data": " Perforación de pozos y explotación de campos",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPEP3"
+   }
+  },
+  {
+   "data": " Perforación de pozos",
+   "attr": {
+    "rel": "default",
+    "id": "AEPAPEP4"
+   }
+  },
+  {
+   "data": " Produccion de hidrocarburos liquidos por region y activo",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPEP5"
+   }
+  },
+  {
+   "data": " Produccion de hidrocarburos liquidos por region y tipo",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPEP6"
+   }
+  },
+  {
+   "data": " Producción de petróleo crudo en campos seleccionados",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPEP7"
+   }
+  },
+  {
+   "data": " Producción de hidrocarburos líquidos en asignaciones seleccionadas",
+   "attr": {
+    "rel": "default",
+    "id": "ASIGSELC"
+   }
+  },
+  {
+   "data": " Producción de gas natural por región y activo",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPEP8"
+   }
+  },
+  {
+   "data": " Producción de gas natural en campos seleccionados",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPEP9"
+   }
+  },
+  {
+   "data": " Producción de gas en asignaciones seleccionadas",
+   "attr": {
+    "rel": "default",
+    "id": "ASIGSELG"
+   }
+  },
+  {
+   "data": " Producción de gas natural por tipo en campos seleccionados",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPEP10"
+   }
+  },
+  {
+   "data": " Produccion de hidrocarburos liquidos y gas natural por entidad federativa",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPEP11"
+   }
+  },
+  {
+   "data": " Distribución de gas natural",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSPEP13"
+   }
+  },
+  {
+   "data": " Distribución de gas natural (válido a partir de 2018)",
+   "attr": {
+    "rel": "default",
+    "id": "DISTGAS18"
+   }
+  }
+ ],
+ "ANEPSTRI": [
+  {
+   "data": " Capacidad de proceso en plantas de gas",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI1"
+   }
+  },
+  {
+   "data": " Proceso de gas y condensados por complejo",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI2"
+   }
+  },
+  {
+   "data": " Balance de gas natural seco",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI3"
+   }
+  },
+  {
+   "data": " Elaboración de productos en complejos procesadores de gas",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI4"
+   }
+  },
+  {
+   "data": " Capacidad de proceso en refinerías",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI5"
+   }
+  },
+  {
+   "data": " Capacidad de proceso por refinería",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI5A"
+   }
+  },
+  {
+   "data": " Elaboración de productos en refinerías",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI6"
+   }
+  },
+  {
+   "data": " Proceso de crudo y elaboración de productos petrolíferos por refinería",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI7"
+   }
+  },
+  {
+   "data": " Capacidad por complejo petroquímico",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI8"
+   }
+  },
+  {
+   "data": " Elaboracion de Petroquimicos por centro de trabajo",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI9"
+   }
+  },
+  {
+   "data": " Volumen de ventas internas",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI10"
+   }
+  },
+  {
+   "data": " Valor de ventas internas",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI11"
+   }
+  },
+  {
+   "data": " Estaciones de servicio por entidad federativa",
+   "attr": {
+    "rel": "default",
+    "id": "AEPSTRI12"
+   }
+  }
+ ],
+ "ACIEPS": [
+  {
+   "data": " Volumen del comercio exterior de hidrocarburos y sus derivados",
+   "attr": {
+    "rel": "default",
+    "id": "ANE33BZ"
+   }
+  },
+  {
+   "data": " Valor del comercio exterior de hidrocarburos y sus derivados",
+   "attr": {
+    "rel": "default",
+    "id": "ANE33AZ"
+   }
+  },
+  {
+   "data": " Volumen de las exportaciones de petróleo crudo por destino geográfico",
+   "attr": {
+    "rel": "default",
+    "id": "ANE35BZ"
+   }
+  },
+  {
+   "data": " Valor de las exportaciones de petróleo crudo por destino geográfico",
+   "attr": {
+    "rel": "default",
+    "id": "ANE35AZ"
+   }
+  },
+  {
+   "data": "  Precio promedio del petróleo crudo exportado",
+   "attr": {
+    "rel": "default",
+    "id": "ANE37Z"
+   }
+  },
+  {
+   "data": "  Precio promedio del petróleo crudo exportado por destino geográfico",
+   "attr": {
+    "rel": "default",
+    "id": "ANE38Z"
+   }
+  },
+  {
+   "data": "  Volumen del comercio exterior de productos petrolíferos y otros",
+   "attr": {
+    "rel": "default",
+    "id": "ANE39BX"
+   }
+  },
+  {
+   "data": "  Valor del comercio exterior de productos petrolíferos y otros",
+   "attr": {
+    "rel": "default",
+    "id": "ANE39AX"
+   }
+  },
+  {
+   "data": "  Volumen del comercio exterior de petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "ANE42Y"
+   }
+  },
+  {
+   "data": "  Valor del comercio exterior de petroquímicos",
+   "attr": {
+    "rel": "default",
+    "id": "ANE41Y"
+   }
+  }
+ ]
+}

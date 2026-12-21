@@ -137,7 +137,7 @@
  ],
  "implied_cost_of_debt": [
   "1",
-  "c2b99488a679a294337b866c04415d6f2e92cc4519703613d8b05cc628be46fc"
+  "b9a480392f498ca986f7a53be66b3c21122236610f3ea8ba275502ad3edb2a74"
  ],
  "index_cost_of_sales": [
   "1",
@@ -237,50 +237,50 @@
  ],
  "yoy_debt": [
   "2",
-  "4b2f182e524b79e341ae3ff28125991bb35886dbc9d77391fd4b78e3d61ac520"
+  "a13187c71cbe2fb3e029ba88e5697af9b6383dcaa8e9f9b628481d04980a7722"
  ],
  "yoy_ebitda": [
   "2",
-  "4b2f182e524b79e341ae3ff28125991bb35886dbc9d77391fd4b78e3d61ac520"
+  "a13187c71cbe2fb3e029ba88e5697af9b6383dcaa8e9f9b628481d04980a7722"
  ],
  "yoy_investing_cash_flow": [
   "2",
-  "4b2f182e524b79e341ae3ff28125991bb35886dbc9d77391fd4b78e3d61ac520"
+  "a13187c71cbe2fb3e029ba88e5697af9b6383dcaa8e9f9b628481d04980a7722"
  ],
  "yoy_net_result": [
   "2",
-  "4b2f182e524b79e341ae3ff28125991bb35886dbc9d77391fd4b78e3d61ac520"
+  "a13187c71cbe2fb3e029ba88e5697af9b6383dcaa8e9f9b628481d04980a7722"
  ],
  "yoy_operating_cash_flow": [
   "2",
-  "4b2f182e524b79e341ae3ff28125991bb35886dbc9d77391fd4b78e3d61ac520"
+  "a13187c71cbe2fb3e029ba88e5697af9b6383dcaa8e9f9b628481d04980a7722"
  ],
  "yoy_operating_result": [
   "2",
-  "4b2f182e524b79e341ae3ff28125991bb35886dbc9d77391fd4b78e3d61ac520"
+  "a13187c71cbe2fb3e029ba88e5697af9b6383dcaa8e9f9b628481d04980a7722"
  ],
  "yoy_revenue": [
   "2",
-  "4b2f182e524b79e341ae3ff28125991bb35886dbc9d77391fd4b78e3d61ac520"
+  "a13187c71cbe2fb3e029ba88e5697af9b6383dcaa8e9f9b628481d04980a7722"
  ],
  "ytd_variation_ebitda": [
   "2",
-  "af5c3eca70cbb5910930df7da7c39c8db0a28274bc7cb4a49750aebb239b1f1a"
+  "fbf024c19a0b81b2159420ae106ab6b7b7611e20f81722355ee753fbd89e1852"
  ],
  "ytd_variation_net_result": [
   "2",
-  "af5c3eca70cbb5910930df7da7c39c8db0a28274bc7cb4a49750aebb239b1f1a"
+  "fbf024c19a0b81b2159420ae106ab6b7b7611e20f81722355ee753fbd89e1852"
  ],
  "ytd_variation_operating_cash_flow": [
   "2",
-  "af5c3eca70cbb5910930df7da7c39c8db0a28274bc7cb4a49750aebb239b1f1a"
+  "fbf024c19a0b81b2159420ae106ab6b7b7611e20f81722355ee753fbd89e1852"
  ],
  "ytd_variation_operating_result": [
   "2",
-  "af5c3eca70cbb5910930df7da7c39c8db0a28274bc7cb4a49750aebb239b1f1a"
+  "fbf024c19a0b81b2159420ae106ab6b7b7611e20f81722355ee753fbd89e1852"
  ],
  "ytd_variation_revenue": [
   "2",
-  "af5c3eca70cbb5910930df7da7c39c8db0a28274bc7cb4a49750aebb239b1f1a"
+  "fbf024c19a0b81b2159420ae106ab6b7b7611e20f81722355ee753fbd89e1852"
  ]
 }

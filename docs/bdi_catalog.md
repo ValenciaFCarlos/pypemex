@@ -1,13 +1,13 @@
 # BDI catalog (tables of the Pemex Base de Datos Institucional)
 
-The menu of `https://ebdi.pemex.com/bdi/`, read on 2026-12-21 with `pm.pemex_bdi_catalog()` (19 folders, 103 nodes: 86 table entries under `EXTWEB` "Información estadística por proceso" and `DATABR` "Datos Abiertos"). **No table was downloaded to build it**: only the menu (`herramientas.do?action=getChildren`, two requests per folder, at most 1 per second). The third branch of the menu, `DOCINST` (Documentos e Información Institucional), holds documents, not tables, and is not listed. Figures come from Pemex ("Información proporcionada por PEMEX / Information provided by PEMEX"); pypemex is not official.
+The menu of `https://ebdi.pemex.com/bdi/`, read on 2026-12-21 with `pm.pemex_bdi_catalog()` (19 folders, 103 nodes: 86 table entries under `EXTWEB` "Información estadística por proceso" and `DATABR` "Datos Abiertos"). **No table was downloaded to build it**: only the menu (`herramientas.do?action=getChildren`, two requests per folder, at most 1 per second). The third branch of the menu, `DOCINST` (Documentos e Información Institucional), is listed at the end of this page (F20): its leaves open as table pages too. Figures come from Pemex ("Información proporcionada por PEMEX / Information provided by PEMEX"); pypemex is not official.
 
 ```python
 import pypemex as pm
 pm.pemex_bdi_catalog()   # columns: code, title, path, in_tree, read
 ```
 
-`read` = yes means `pm.pemex_bdi_table(code)` is verified for that code (annual view; see [bdi_discovery.md](bdi_discovery.md)). **For every other code nothing is promised**: the layout was not checked (the ones tried are in the discovery document). Five read codes (INDI01, INDI07, INDI08, INDI09, INDI12) are not in the menu, but their table pages answer; they are listed at the end. `HCSRSV` sits in two folders of the menu and appears twice.
+`read` = yes means `pm.pemex_bdi_table(code)` (the **mapped** reader, with concepts) is verified for that code (annual view; see [bdi_discovery.md](bdi_discovery.md)). Since F20 **every table of the menu is also in the raw layer** `pm.pemex_bdi_raw_cells()` (one row per printed figure, nothing mapped), each with a state READ / PARTIAL / NOT READ and its reason in [bdi_coverage.md](bdi_coverage.md): 91 READ, 45 PARTIAL, 0 NOT READ over 136 distinct codes. `read` is still about the mapped reader only. Five read codes (INDI01, INDI07, INDI08, INDI09, INDI12) are not in `EXTWEB`/`DATABR`; since F20 we know they sit in `DOCINST` ("Estadísticas Petroleras"); they are listed at the end. `HCSRSV` sits in two folders of the menu and appears twice.
 
 Totals: 91 rows = 86 menu entries (85 distinct codes) + 5 codes read but not in the menu; 8 read.
 
@@ -171,3 +171,71 @@ Totals: 91 rows = 86 menu entries (85 distinct codes) + 5 codes read but not in 
 | `INDI08` | Valor de las exportaciones de petróleo crudo | yes |
 | `INDI09` | Precio promedio de exportación de petróleo crudo | yes |
 | `INDI12` | Volumen de las importaciones de productos petrolíferos, gas natural y petroquímicos | yes |
+
+## Documentos e Información Institucional (`DOCINST`), added in F20
+
+The third branch of the menu was listed with `pm.pemex_bdi_documents()` (64 nodes: 6 folders and 58 leaves; two requests per folder, nothing downloaded to build the list). The name says "documents", but the site treats every leaf as the others: `js/dist/tree.js` sends a leaf to `bdiController.do?action=cuadro&cvecua=<id>`, the same table page. So they are tables, and F20 read them like the rest (state per table in [bdi_coverage.md](bdi_coverage.md)). Folders: *Anuario Estadístico* (Petróleos Mexicanos consolidado, Exploración y Extracción, Operaciones Industriales, Comercio Internacional: 43 leaves) and *Estadísticas Petroleras* (`INDI01`-`INDI15`: 15 leaves). Seven of the 58 codes (`INDI04`, `INDI05`, `INDI06`, `INDI13`, `INDI14`, `INDI15`, `DISTGAS18`) also sit under `EXTWEB`/`DATABR`; the other 51 are listed only here: the 5 codes the library reads (`INDI01`, `INDI07`, `INDI08`, `INDI09`, `INDI12`), `INDI02`, `INDI03`, `INDI10` and `INDI11` (not mapped), and the Anuario tables.
+
+`pm.pemex_bdi_catalog(include_docinst=True)` adds these leaves (144 rows).
+
+| Code | Title | Folder | Also in `EXTWEB`/`DATABR` |
+|---|---|---|---|
+| `AEPSPMX1` | Estadísticas operativas seleccionadas. | Anuario Estadístico > Petróleos Mexicanos (consolidado) | no |
+| `AEPSPMX2A` | Protección Ambiental | Anuario Estadístico > Petróleos Mexicanos (consolidado) | no |
+| `AEPSPMX3` | Recursos humanos | Anuario Estadístico > Petróleos Mexicanos (consolidado) | no |
+| `AEPSPMX4` | Elaboración de productos petroquímicos | Anuario Estadístico > Petróleos Mexicanos (consolidado) | no |
+| `AEPSPMX5` | Elaboración de productos petroquímicos por centro de trabajo | Anuario Estadístico > Petróleos Mexicanos (consolidado) | no |
+| `RSVREG` | Reservas y producción de hidrocarburos totales | Anuario Estadístico > Exploración y Extracción | no |
+| `RSVANL` | Reservas de hidrocarburos | Anuario Estadístico > Exploración y Extracción | no |
+| `AEPSPEP3` | Perforación de pozos y explotación de campos | Anuario Estadístico > Exploración y Extracción | no |
+| `AEPAPEP4` | Perforación de pozos | Anuario Estadístico > Exploración y Extracción | no |
+| `AEPSPEP5` | Produccion de hidrocarburos liquidos por region y activo | Anuario Estadístico > Exploración y Extracción | no |
+| `AEPSPEP6` | Produccion de hidrocarburos liquidos por region y tipo | Anuario Estadístico > Exploración y Extracción | no |
+| `AEPSPEP7` | Producción de petróleo crudo en campos seleccionados | Anuario Estadístico > Exploración y Extracción | no |
+| `ASIGSELC` | Producción de hidrocarburos líquidos en asignaciones seleccionadas | Anuario Estadístico > Exploración y Extracción | no |
+| `AEPSPEP8` | Producción de gas natural por región y activo | Anuario Estadístico > Exploración y Extracción | no |
+| `AEPSPEP9` | Producción de gas natural en campos seleccionados | Anuario Estadístico > Exploración y Extracción | no |
+| `ASIGSELG` | Producción de gas en asignaciones seleccionadas | Anuario Estadístico > Exploración y Extracción | no |
+| `AEPSPEP10` | Producción de gas natural por tipo en campos seleccionados | Anuario Estadístico > Exploración y Extracción | no |
+| `AEPSPEP11` | Produccion de hidrocarburos liquidos y gas natural por entidad federativa | Anuario Estadístico > Exploración y Extracción | no |
+| `AEPSPEP13` | Distribución de gas natural | Anuario Estadístico > Exploración y Extracción | no |
+| `DISTGAS18` | Distribución de gas natural (válido a partir de 2018) | Anuario Estadístico > Exploración y Extracción | yes |
+| `AEPSTRI1` | Capacidad de proceso en plantas de gas | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI2` | Proceso de gas y condensados por complejo | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI3` | Balance de gas natural seco | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI4` | Elaboración de productos en complejos procesadores de gas | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI5` | Capacidad de proceso en refinerías | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI5A` | Capacidad de proceso por refinería | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI6` | Elaboración de productos en refinerías | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI7` | Proceso de crudo y elaboración de productos petrolíferos por refinería | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI8` | Capacidad por complejo petroquímico | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI9` | Elaboracion de Petroquimicos por centro de trabajo | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI10` | Volumen de ventas internas | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI11` | Valor de ventas internas | Anuario Estadístico > Operaciones Industriales | no |
+| `AEPSTRI12` | Estaciones de servicio por entidad federativa | Anuario Estadístico > Operaciones Industriales | no |
+| `ANE33BZ` | Volumen del comercio exterior de hidrocarburos y sus derivados | Anuario Estadístico > Comercio Internacional | no |
+| `ANE33AZ` | Valor del comercio exterior de hidrocarburos y sus derivados | Anuario Estadístico > Comercio Internacional | no |
+| `ANE35BZ` | Volumen de las exportaciones de petróleo crudo por destino geográfico | Anuario Estadístico > Comercio Internacional | no |
+| `ANE35AZ` | Valor de las exportaciones de petróleo crudo por destino geográfico | Anuario Estadístico > Comercio Internacional | no |
+| `ANE37Z` | Precio promedio del petróleo crudo exportado | Anuario Estadístico > Comercio Internacional | no |
+| `ANE38Z` | Precio promedio del petróleo crudo exportado por destino geográfico | Anuario Estadístico > Comercio Internacional | no |
+| `ANE39BX` | Volumen del comercio exterior de productos petrolíferos y otros | Anuario Estadístico > Comercio Internacional | no |
+| `ANE39AX` | Valor del comercio exterior de productos petrolíferos y otros | Anuario Estadístico > Comercio Internacional | no |
+| `ANE42Y` | Volumen del comercio exterior de petroquímicos | Anuario Estadístico > Comercio Internacional | no |
+| `ANE41Y` | Valor del comercio exterior de petroquímicos | Anuario Estadístico > Comercio Internacional | no |
+| `INDI01` | Producción de hidrocarburos líquidos (Estructura por tipo vigente a partir de 2004, con información desde 2002) | Estadísticas Petroleras | no |
+| `INDI02` | Producción de gas natural | Estadísticas Petroleras | no |
+| `INDI03` | Proceso de gas y fraccionamiento de líquidos | Estadísticas Petroleras | no |
+| `INDI04` | Elaboración de productos petrolíferos | Estadísticas Petroleras | yes |
+| `INDI05` | Volumen de las ventas internas de productos petrolíferos y gas natural | Estadísticas Petroleras | yes |
+| `INDI06` | Valor de las ventas internas de productos petrolíferos y gas natural | Estadísticas Petroleras | yes |
+| `INDI07` | Volumen de las exportaciones de petróleo crudo | Estadísticas Petroleras | no |
+| `INDI08` | Valor de las exportaciones de petróleo crudo | Estadísticas Petroleras | no |
+| `INDI09` | Precio promedio de exportación de petróleo crudo | Estadísticas Petroleras | no |
+| `INDI10` | Valor del comercio exterior de hidrocarburos y sus derivados | Estadísticas Petroleras | no |
+| `INDI11` | Volumen de las exportaciones de productos petrolíferos, gas natural y petroquímicos | Estadísticas Petroleras | no |
+| `INDI12` | Volumen de las importaciones de productos petrolíferos, gas natural y petroquímicos | Estadísticas Petroleras | no |
+| `INDI13` | Elaboración de productos petroquímicos | Estadísticas Petroleras | yes |
+| `INDI14` | Volumen de las ventas internas de productos petroquímicos | Estadísticas Petroleras | yes |
+| `INDI15` | Valor de las ventas internas de productos petroquímicos | Estadísticas Petroleras | yes |
+

@@ -54,13 +54,17 @@ BDI_TABLES = {
     "INDI09": "Precio promedio de exportación de petróleo crudo",
     "INDI12": "Volumen de las importaciones de productos petrolíferos, gas natural y petroquímicos",
 }
-_CODE = re.compile(r"^[A-Z0-9]{3,12}$")
+_CODE = re.compile(r"^[A-Z0-9_]{3,12}$")
 
 _LIMITER = RateLimiter()
 
 
 class BdiDownloadError(AnnexDownloadError):
     """The BDI did not return the table as expected."""
+
+
+class BdiAccessBlocked(BdiDownloadError):
+    """The BDI asks for a login or refuses access (HTTP 401/403): BLOCKED, not retried and not insisted on."""
 
 
 class BdiExportMismatch(BdiDownloadError):
@@ -77,6 +81,8 @@ def _call(opener, url: str, method: str, limiter, what: str, data: dict | None =
         if 300 <= error.code < 400:
             # Seen once on the live site (F15): HTTP 302 on a page that answered a minute later; retried like a mismatch.
             raise BdiExportMismatch(f"the BDI answered with a redirect (HTTP {error.code}) for {what} {url}") from error
+        if error.code in (401, 403):
+            raise BdiAccessBlocked(f"BLOCKED: the BDI answered HTTP {error.code} (access control) for {what} {url}") from error
         raise BdiDownloadError(f"the BDI returned HTTP {error.code} for {what} {url}") from error
     except urllib.error.URLError as error:
         raise BdiDownloadError(f"could not reach the BDI for {what} {url}: {error.reason}") from error
@@ -117,6 +123,8 @@ def _export_once(cvecua, first_year, last_year, opener, limiter) -> bytes:
         pass
     with _call(opener, open_url, "GET", limiter, "GET of") as response:
         page = response.read().decode("iso-8859-1", errors="replace")
+    if "cuadroTable" not in page and re.search(r"type=[\"']?password", page, re.I):
+        raise BdiAccessBlocked(f"BLOCKED: {open_url} asks for a login")
     if "cuadroTable" not in page:
         raise BdiExportMismatch(f"{open_url} did not return a table (is {cvecua!r} a table code?)")
     with _call(opener, f"{CONTROLLER}?action=cuadro&subAction=applyOptions", "POST", limiter,
@@ -136,7 +144,7 @@ def _export_once(cvecua, first_year, last_year, opener, limiter) -> bytes:
         raise BdiExportMismatch(f"the export of {cvecua}: received {len(body)} bytes, HEAD said {declared}")
     if not body.lstrip().startswith(b'"'):
         raise BdiDownloadError(f"the export of {cvecua} does not look like the BDI CSV")
-    if b"OBSERVADO-ANUAL" not in body:
+    if not re.search(rb'"OBSERVADO(-ANUAL)?( (I/)?\d{4})?"', body):  # annual columns, or one period; not the monthly view
         raise BdiExportMismatch(f"the export of {cvecua} is not the annual table that was asked for")
     return body
 
@@ -186,6 +194,9 @@ def fetch_bdi_table(
 
 TREE_ROOTS = {"EXTWEB": "Información estadística por proceso", "DATABR": "Datos Abiertos"}
 TREE_FILE = "tree_es.json"
+# The third branch of the menu holds documents, not tables (F20: listed, never downloaded).
+DOC_ROOTS = {"DOCINST": "Documentos e Información Institucional"}
+DOC_TREE_FILE = "tree_docinst_es.json"
 MAX_TREE_NODES = 2000
 
 
@@ -215,6 +226,8 @@ def fetch_bdi_tree(
     refresh: bool = False,
     opener: Callable | None = None,
     limiter: RateLimiter | None = None,
+    roots: dict[str, str] | None = None,
+    filename: str = TREE_FILE,
 ) -> Path:
     """Return the path of the cached JSON of the BDI tree of tables, walking the folders only if needed.
 
@@ -224,7 +237,8 @@ def fetch_bdi_tree(
     (url, date, SHA256, version) records it.
     """
     cache = resolve_cache(cache_dir)
-    target = Path(cache) / SOURCE_DIR / TREE_FILE
+    roots = TREE_ROOTS if roots is None else roots
+    target = Path(cache) / SOURCE_DIR / filename
     if target.exists() and not refresh:
         return target
     limiter = limiter or _LIMITER
@@ -234,7 +248,7 @@ def fetch_bdi_tree(
     with _call(opener, f"{CONTROLLER}?action=temas", "GET", limiter, "GET of") as response:
         response.read()  # opens the session
     tree: dict[str, list[dict]] = {}
-    pending = list(TREE_ROOTS)
+    pending = list(roots)
     while pending:
         node = pending.pop(0)
         if node in tree:
@@ -247,7 +261,8 @@ def fetch_bdi_tree(
     today = datetime.now(timezone.utc).date().isoformat()
     append_manifest(
         cache / MANIFEST_NAME,
-        ManifestEntry(url=tree_url("EXTWEB").rsplit("&node=", 1)[0] + "&node=<tree>", download_date=today,
-                      sha256=sha256_file(target), version=f"bdi-tree-{today}"),
+        ManifestEntry(url=tree_url("EXTWEB").rsplit("&node=", 1)[0] + "&node=<tree>" + ("" if roots is TREE_ROOTS else "&roots=" + ",".join(roots)),
+                      download_date=today, sha256=sha256_file(target),
+                      version=f"bdi-{'tree' if roots is TREE_ROOTS else 'doctree'}-{today}"),
     )
     return target

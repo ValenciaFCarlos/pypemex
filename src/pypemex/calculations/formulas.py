@@ -223,7 +223,8 @@ def interest_coverage(ebitda, finance_cost):
 
 @register(name="implied_cost_of_debt", version="1", title="Implied cost of debt", indicators=("I27",),
           definition="finance_cost / ((debt(t) + debt(t-1)) / 2) x 100", reference=INV7, unit="percent",
-          inputs=[FINANCE_COST, DEBT], limitations="Needs the previous closing: the first year of a series has no value.",
+          inputs=[FINANCE_COST, DEBT], helpers=(previous_year,),
+          limitations="Needs the previous closing: the first year of a series has no value.",
           control="2025 from the published debt of 2024 and 2025 and the finance cost (arithmetic test).")
 def implied_cost_of_debt(finance_cost, debt):
     return _ratio(finance_cost, (debt + previous_year(debt)) / 2, 100)
@@ -264,10 +265,16 @@ def _percent_change(current: pd.Series) -> pd.DataFrame:
     return pd.DataFrame({"value": value[both], "note": note[both]})
 
 
+# Everything the percent-change formulas call: pinned in their source hash, so changing the helper or its thresholds
+# without raising the formulas' version fails tests/test_calculations.py.
+_PERCENT_CHANGE_HELPERS = (_percent_change, previous_year, ("NEAR_ZERO_MILLIONS", NEAR_ZERO_MILLIONS),
+                           ("NOT_MEANINGFUL", NOT_MEANINGFUL))
+
+
 def _register_yoy(name: str, title: str, concepts: tuple, kind: str = "annual"):
     def change(current):
         return _percent_change(current)
-    register(name=name, version="2", title=title, indicators=("I30",),
+    register(name=name, version="2", title=title, indicators=("I30",), helpers=_PERCENT_CHANGE_HELPERS,
              definition="(current - previous) / abs(previous) x 100; NaN with the note 'not meaningful' if the base "
                         "is zero or within 0.01 million of zero, or the sign changes",
              reference=GAP, unit="percent",
@@ -591,7 +598,7 @@ def net_flow_government(contributions, duties_paid):
 def _register_ytd(name: str, title: str, concepts: tuple):
     def variation(current):
         return _percent_change(current)
-    register(name=name, version="2", title=title, indicators=("I47",),
+    register(name=name, version="2", title=title, indicators=("I47",), helpers=_PERCENT_CHANGE_HELPERS,
              definition="(cumulative(period) - cumulative(same period of the year before)) / abs(cumulative(year before)) x 100; "
                         "NaN with the note 'not meaningful' if the base is zero or within 0.01 million of zero, or the sign changes",
              reference=GAP, unit="percent", inputs=[Input("current", concepts, "cumulative")],

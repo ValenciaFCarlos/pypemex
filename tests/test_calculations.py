@@ -108,6 +108,23 @@ def test_a_changed_formula_needs_a_new_version():
     assert current == pinned, "versions or hashes differ from the pinned file: refresh it"
 
 
+def test_the_percent_change_helper_and_its_thresholds_are_part_of_the_hash(monkeypatch):
+    """F20: the auxiliary of the percent change (and its constants) is hashed with the 12 yoy_* / ytd_variation_*
+    formulas, so changing it without raising their version fails test_a_changed_formula_needs_a_new_version."""
+    from pypemex.calculations import formulas
+
+    names = [n for n in calc.list_formulas()["name"] if n.startswith(("yoy_", "ytd_variation_"))]
+    assert len(names) == 12
+    before = {n: calc.formula(n).source_hash for n in names}
+    monkeypatch.setattr(formulas, "NEAR_ZERO_MILLIONS", 0.5)
+    helpers = [(h[0], 0.5) if isinstance(h, tuple) and h[0] == "NEAR_ZERO_MILLIONS" else h
+               for h in calc.formula(names[0]).helpers]
+    from dataclasses import replace
+    assert replace(calc.formula(names[0]), helpers=tuple(helpers)).source_hash != before[names[0]]
+    assert replace(calc.formula(names[0]), helpers=()).source_hash != before[names[0]]
+    assert all(len(calc.formula(n).helpers) == 4 for n in names)
+
+
 def test_unknown_formula_is_an_error():
     with pytest.raises(KeyError):
         calc.formula("no_such_formula")

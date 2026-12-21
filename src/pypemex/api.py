@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import warnings
 from dataclasses import replace
 from datetime import date
@@ -12,6 +13,7 @@ import pandas as pd
 from pypemex.extract.edgar import extract_facts
 from pypemex.extract.pemex_annexes import extract_annexes
 from pypemex.extract.pemex_bdi import catalog_entries, extract_bdi_table
+from pypemex.extract.pemex_bdi_raw import NOT_READ, RawTable, classify, merge_years, parse_raw_table, read_raw_table
 from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
 from pypemex.extract.pemex_statements import StatementFormatError, find_debt_maturity_horizon
 from pypemex.extract.shcp import data_through, extract_shcp
@@ -24,6 +26,7 @@ from pypemex.identity import (
 from pypemex.normalize.edgar import normalize_facts
 from pypemex.normalize.pemex_annexes import normalize_annexes
 from pypemex.normalize.pemex_bdi import normalize_bdi
+from pypemex.normalize.pemex_bdi_raw import raw_frame
 from pypemex.normalize.pemex_statements import normalize_cells, normalize_horizon
 from pypemex.normalize.shcp import normalize_shcp
 from pypemex.schema import make_frame
@@ -36,7 +39,17 @@ from pypemex.sources.pemex_annexes import (
     list_annexes,
     resolve_cache,
 )
-from pypemex.sources.pemex_bdi import BDI_TABLES, TREE_ROOTS, fetch_bdi_table, fetch_bdi_tree, table_url
+from pypemex.sources.pemex_bdi import (
+    BDI_TABLES,
+    DOC_ROOTS,
+    DOC_TREE_FILE,
+    TREE_ROOTS,
+    BdiAccessBlocked,
+    BdiDownloadError,
+    fetch_bdi_table,
+    fetch_bdi_tree,
+    table_url,
+)
 from pypemex.sources.pemex_statements import fetch_statement, list_statements
 from pypemex.sources.shcp import CSV_URL as SHCP_CSV_URL
 from pypemex.sources.shcp import SHCP_KEYS, csv_path, fetch_shcp_csv
@@ -346,6 +359,7 @@ def pemex_bdi_table(
 def pemex_bdi_catalog(
     cache_dir: str | Path | None = None,
     refresh: bool = False,
+    include_docinst: bool = False,
 ) -> pd.DataFrame:
     """Every table of the Pemex BDI menu (ebdi.pemex.com), without downloading any of them.
 
@@ -354,16 +368,191 @@ def pemex_bdi_catalog(
     not list) and ``read`` (True when ``pemex_bdi_table`` is verified for it). The menu is read folder by
     folder (two requests each, at most 1 per second) and cached; ``refresh=True`` reads it again.
     No table is downloaded, no layout is checked: ``read`` is not a promise for the other codes.
+
+    ``include_docinst=True`` adds the leaves of the third branch of the menu, ``DOCINST`` ("Documentos e
+    Información Institucional"): the site opens each of them as a table page (``cvecua=<id>``), the same as the
+    other branches (``tree.js``). Five of the codes the library reads are listed there and nowhere else.
     """
     path = fetch_bdi_tree(cache_dir, refresh=refresh)
     tree = json.loads(path.read_text(encoding="utf-8"))
     entries = catalog_entries(tree, TREE_ROOTS)
+    if include_docinst:
+        docs = fetch_bdi_tree(cache_dir, refresh=refresh, roots=DOC_ROOTS, filename=DOC_TREE_FILE)
+        entries += catalog_entries(json.loads(docs.read_text(encoding="utf-8")), DOC_ROOTS)
     listed = {e.code for e in entries}
     rows = [{"code": e.code, "title": e.title, "path": e.path, "in_tree": True, "read": e.code in BDI_TABLES}
             for e in entries]
     rows += [{"code": code, "title": title, "path": "", "in_tree": False, "read": True}
              for code, title in BDI_TABLES.items() if code not in listed]
     return pd.DataFrame(rows, columns=["code", "title", "path", "in_tree", "read"])
+
+
+BDI_RAW_FIRST_YEAR = 1960   # the earliest year the BDI offers; a table's own N/D years are not rows
+_EMPTY_YEARS_BEFORE_DATA = 10   # tables with one period per export: years tried from the latest before giving up
+_EMPTY_YEARS_AFTER_DATA = 3     # ... and consecutive all-N/D years that end the walk back once data was seen
+
+
+def _failed(code: str, error: Exception) -> RawTable:
+    table = RawTable(code, "", "", [], "", [])
+    table.status = NOT_READ
+    table.reason = f"{'BLOCKED' if isinstance(error, BdiAccessBlocked) else 'not downloaded'}: {error}"
+    return table
+
+
+def _bdi_read_by_year(code, first_year, last_year, cache_dir, refresh, menu_title) -> RawTable:
+    """A table whose export holds one period (a dimension, such as refineries, in the columns): one export per
+    year, from the latest back, until ``_EMPTY_YEARS_AFTER_DATA`` consecutive years have no figure."""
+    parts, empty, seen_data, failed = [], 0, False, []
+    for year in range(last_year, first_year - 1, -1):
+        try:
+            path = fetch_bdi_table(code, year, year, cache_dir=cache_dir, refresh=refresh)
+        except BdiAccessBlocked:
+            raise
+        except BdiDownloadError as error:   # the site answers wrongly now and then: the year is reported, the walk goes on
+            failed.append(f"{year}: {error}")
+            if len(failed) >= 3 and not parts:
+                break
+            continue
+        part = parse_raw_table(path.read_text(encoding="utf-8"), code, path.name)
+        parts.append(part)
+        seen_data, empty = (True, 0) if part.cells else (seen_data, empty + 1)
+        if empty >= (_EMPTY_YEARS_AFTER_DATA if seen_data else _EMPTY_YEARS_BEFORE_DATA):
+            break
+    if not parts:
+        raise BdiDownloadError("; ".join(failed) or f"{code}: no year could be read")
+    merged = merge_years(code, parts)
+    merged.document = parts[0].document
+    merged.issues += [f"year not downloaded after one retry ({why})" for why in failed]
+    classify(merged, menu_title)
+    walked = f"{parts[-1].years[0]}-{parts[0].years[0]}" if parts else ""
+    note = (f"one period per export: read year by year ({walked}, stopped after {empty} consecutive years without "
+            "a figure)" if merged.cells else "")
+    if merged.cells:
+        merged.reason = "; ".join(x for x in (note, merged.reason) if x)
+    return merged
+
+
+def _bdi_read_tables(codes, first_year, last_year, cache_dir, refresh, titles=None) -> dict[str, RawTable]:
+    """Download (or read from the cache) and parse each code; a table that cannot be read is a NOT READ table with
+    the literal reason, never an exception."""
+    tables: dict[str, RawTable] = {}
+    for code in codes:
+        title = (titles or {}).get(code, "")
+        try:
+            path = fetch_bdi_table(code, first_year, last_year, cache_dir=cache_dir, refresh=refresh)
+            table = read_raw_table(path, code, path.name, title)
+            if table.layout == "columns":
+                table = _bdi_read_by_year(code, first_year, last_year, cache_dir, refresh, title)
+        except (BdiDownloadError, ValueError) as error:
+            table = _failed(code, error)
+        tables[code] = table
+    return tables
+
+
+def _document_versions(tables, by_url) -> dict[str, str]:
+    """Manifest version of every file a table was read from (``<code>_annual_<first>_<last>.csv``)."""
+    versions = {}
+    for code, table in tables.items():
+        for document in {c.document for c in table.cells}:
+            found = re.fullmatch(rf"{re.escape(code)}_annual_(\d{{4}})_(\d{{4}})\.csv", document)
+            if found:
+                versions[document] = by_url.get(table_url(code, int(found.group(1)), int(found.group(2))), "")
+    return versions
+
+
+def pemex_bdi_raw_cells(
+    codes: list[str] | tuple[str, ...] | None = None,
+    first_year: int = BDI_RAW_FIRST_YEAR,
+    last_year: int | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+    include_docinst: bool = True,
+) -> pd.DataFrame:
+    """The raw layer of the Pemex BDI: every figure of every table that could be read, one row per cell, not mapped.
+
+    ``codes=None`` reads the whole menu (``include_docinst`` adds the tables of its third branch): about 5
+    requests per table, at most 1 per second, cached. Columns: ``table_code``, ``table_title``, ``section`` (headings
+    above the row, as printed), ``original_label``, ``column_label`` (column header, for tables with a dimension in
+    the columns such as refineries; empty otherwise), ``period``, ``value``, ``unit`` (as printed: the table's unit
+    line, or the unit the row prints in its label), ``unit_source``, ``source``, ``document``, ``version``,
+    ``partial_period`` (the calendar year the BDI is still filling: months published so far, never annualised),
+    ``read_status`` (READ or PARTIAL; see ``pemex_bdi_coverage`` for the limitation), ``line`` and ``attribution``.
+    Tables that are NOT READ have no rows; their reason is in ``pemex_bdi_coverage``. Nothing is summed, converted
+    or mapped to a concept.
+    """
+    last = date.today().year if last_year is None else last_year
+    menu = pemex_bdi_catalog(cache_dir, include_docinst=include_docinst)
+    if codes is None:
+        codes = list(dict.fromkeys(menu["code"]))
+    titles = dict(zip(menu["code"], menu["title"], strict=True))
+    tables = _bdi_read_tables(codes, first_year, last, cache_dir, refresh, titles)
+    cache = resolve_cache(cache_dir)
+    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
+    versions = _document_versions(tables, by_url)
+    return raw_frame(tables.values(), versions, partial_year=date.today().year, titles=titles)
+
+
+def pemex_bdi_coverage(
+    first_year: int = BDI_RAW_FIRST_YEAR,
+    last_year: int | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+    include_docinst: bool = True,
+) -> pd.DataFrame:
+    """Every entry of the BDI menu with its state: READ, PARTIAL (read, with a limitation) or NOT READ (with the reason).
+
+    One row per menu entry (a code listed in two folders or branches appears twice, with the same state) plus the
+    codes the library reads that the menu does not list. Columns: ``branch`` (the root of the menu the entry sits
+    under, or "(not in the menu)"), ``code``, ``title``, ``path``, ``in_tree``, ``status``,
+    ``reason``, ``cells`` (figures read), ``rows`` (rows with at least one figure), ``first_period``,
+    ``last_period``, ``unit`` (the table's printed unit), ``mapped`` (True for the eight tables that
+    ``pemex_bdi_table`` maps), ``document`` and ``version``. It downloads every table not yet cached.
+    """
+    last = date.today().year if last_year is None else last_year
+    menu = pemex_bdi_catalog(cache_dir, include_docinst=include_docinst)
+    titles = dict(zip(menu["code"], menu["title"], strict=True))
+    tables = _bdi_read_tables(list(dict.fromkeys(menu["code"])), first_year, last, cache_dir, refresh, titles)
+    cache = resolve_cache(cache_dir)
+    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
+    rows = []
+    for entry in menu.itertuples():
+        t = tables[entry.code]
+        periods = sorted({c.period for c in t.cells})
+        rows.append({
+            "branch": entry.path.split(" > ")[0] if entry.path else "(not in the menu)",
+            "code": entry.code, "title": entry.title, "path": entry.path, "in_tree": entry.in_tree,
+            "status": t.status, "reason": t.reason, "cells": len(t.cells), "rows": t.data_rows,
+            "first_period": periods[0] if periods else "", "last_period": periods[-1] if periods else "",
+            "unit": t.unit, "mapped": entry.code in BDI_TABLES, "document": t.document,
+            "version": ", ".join(sorted(set(v for v in _document_versions({entry.code: t}, by_url).values() if v)))[:200],
+        })
+    return pd.DataFrame(rows)
+
+
+def pemex_bdi_documents(
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """What the ``DOCINST`` branch of the BDI menu ("Documentos e Información Institucional") contains, listed only.
+
+    The menu is read folder by folder (two requests each, at most 1 per second) and cached; **no document is
+    downloaded**. Columns: ``id``, ``title``, ``path`` (folders joined with `` > ``) and ``kind`` (the ``rel`` the
+    menu gives the node: ``folder`` or the type of leaf).
+    """
+    path = fetch_bdi_tree(cache_dir, refresh=refresh, roots=DOC_ROOTS, filename=DOC_TREE_FILE)
+    tree = json.loads(path.read_text(encoding="utf-8"))
+    rows = []
+
+    def walk(node: str, trail: list[str]) -> None:
+        for child in tree.get(node, []):
+            attr, title = child["attr"], " ".join(str(child["data"]).split())
+            rows.append({"id": attr["id"], "title": title, "path": " > ".join(trail), "kind": attr.get("rel", "")})
+            if attr.get("rel") == "folder" and attr["id"] in tree:
+                walk(attr["id"], [*trail, title])
+
+    for root, name in DOC_ROOTS.items():
+        walk(root, [name])
+    return pd.DataFrame(rows, columns=["id", "title", "path", "kind"])
 
 
 def shcp_table(

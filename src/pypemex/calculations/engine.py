@@ -62,6 +62,7 @@ class Formula:
     indicators: tuple = ()
     currency: str = ""
     origin: str = "pypemex"
+    helpers: tuple = ()  # functions (or (name, value) constants) the formula calls; part of its source hash
 
     @property
     def source(self) -> str:
@@ -73,7 +74,9 @@ class Formula:
 
     @property
     def source_hash(self) -> str:
-        return hashlib.sha256(self.source.replace("\r\n", "\n").encode("utf-8")).hexdigest()
+        """SHA256 of the function's source plus the source of its ``helpers`` (a helper changes the result too)."""
+        parts = [self.source] + [function_source(h) if callable(h) else f"{h[0]} = {h[1]!r}" for h in self.helpers]
+        return hashlib.sha256("\n".join(parts).replace("\r\n", "\n").encode("utf-8")).hexdigest()
 
 
 _REGISTRY: dict[str, Formula] = {}
