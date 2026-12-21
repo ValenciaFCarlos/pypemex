@@ -179,3 +179,36 @@ Smaller differences found while adding the BDI controls:
 - **INDI01, 2025.** 'Hidrocarburos líquidos (Mbd)' (annex sheet 1) is 1,635.48571310411; the BDI row `Total Hidrocarburos líquidos de PEP (con socios)` is 1,635.4857129342465 (difference 1.7e-7, the annex keeps fewer decimals in one cell). 2024 is equal to 1e-9.
 - **INDI09 against the annex.** The BDI row is 'Total' of 'Precio promedio de exportación de petróleo crudo'; the annex row with the same figure is 'Mezcla mexicana (USD/b)'. Equal to 1e-9 in 2024 and 2025 (70.565300 and 61.111082). Whether the two are the same series by definition is not stated by either source; the equality of 15 digits in two years is the evidence.
 - **INDI01 'Producción de PEMEX' (annex)** is the BDI row 'PEP (sin socios)', not 'PEP + PTRI' (the row I86 reads); the annex has no figure for the PTRI liquids.
+
+## 6. Found in F19
+
+### Percent change over a base that is zero, almost zero or on the other side of zero
+
+The year-on-year change of the net result 2023 -> 2024 was printed as -9,675.8 %: the 2023 base is +8,151.66 million and 2024 is -780,587.96 million (Anexos 4T25D). The arithmetic is right and the number is useless: the base is positive, the result is a loss, and the percent only says that the swing is 96 times the base. It also happened in other years: net result 2022 (+133.9 %, from a loss of 294,775.88 million to a profit of 99,998.47) and four years of the operating result (2020 -161.3 %, 2021 +463.0 %, 2024 -113.0 %, 2025 +313.9 %).
+
+Rule (formulas `yoy_*` and `ytd_variation_*`, version 2; `pypemex.calculations.formulas._percent_change`):
+
+| Case | Value | Note |
+|---|---|---|
+| Base is zero, or within 0.01 million of zero (an absolute value below 10 thousand pesos) | NaN | `not meaningful: the base is zero or within 0.01 million of zero` |
+| Base and current have opposite signs | NaN | `not meaningful: the sign changes between the base and the current value` |
+| Anything else, including a change to exactly zero and any same-sign change however large | (current - previous) / abs(previous) x 100 | empty |
+
+Why these three and no other threshold:
+
+- **Zero:** the division is undefined.
+- **Near zero:** 0.01 million is not a materiality threshold. The annexes are read at two decimals of a million, so a base under 0.01 is indistinguishable from zero in the source and the percent would measure rounding. The library does not say how small is "small" for a reader: a same-sign change over a tiny but visible base (1 -> 5,000 million is +499,900 %) keeps its value and the caller decides.
+- **Sign change:** the percent of a change that crosses zero compares the size of the swing with a base on the other side of zero; it is not a rate of growth (a profit of 100 that becomes a loss of 100 reads as -200 %, and so would a drop from 100 to -100 whatever the scale of the business: the figure says nothing a reader can compare with another year). Between two losses the sign is the same and the percent keeps its usual reading (-100 -> -50 is +50 %: the loss halved).
+
+The calculation result has a new column `note` (empty when the value is a number). A NaN row is kept, not dropped, so that a chart shows "n/a" with its reason instead of a missing year. The example page data (`examples/replica_web/data.json` and `data.js`) was rebuilt by `build_data.py` with the new formulas, because a test compares it with the build: exactly those six values (I30b 2020, 2021, 2024, 2025; I30c 2022, 2024) are now `null`, which the page already shows as "n/a", with the note in the data. `index.html`, `app.js` and `style.css` were not changed.
+
+### DEXPH 2024: PDF 2,437.4 million, annex and inventory 2,549.3 million (111.9 apart)
+
+Searched, in the cached text of the audited statements 2024 (page 123 of the PDF, note page 121) and 2025 (page 120):
+
+- The note section "C. Derecho de Exploración de Hidrocarburos (DEXPH)" says only: the monthly quota in 2024 was 1,741.65 pesos per km2 of non-productive area (4,164.86 after 60 months, updated by the INPC); "Durante 2024 y 2023 Pemex Exploración y Producción causó este derecho por un total de $2,437,425 y $1,768,612 respectivamente, los cuales fueron registrados en el costo de ventas". The 2025 PDF repeats $2,437,425 for 2024 with no restatement.
+- No other page of either PDF prints a DEXPH amount, an area in km2, a restatement, or the figures 2,549 or 111.86. The only places that name the duty are the section above and the paragraph that says that the duty was merged in 2025 into the Derecho Petrolero para el Bienestar.
+- The neighbouring figure (activity tax, 5,660,511 thousand) is another item and does not explain the difference. The 111.86 million is close to the incentive 111,863,956 thousand printed for 2022 on the sales line, but that is a 2022 sales item and the two numbers are not equal (111,860.56 against 111,863.96 thousand): a coincidence, not an explanation.
+- The annex row "Derechos a la exploración" (Anexos 4T25D, sheet 25) prints 2,549.29 for 2024 and 4.82 for 2025; the annex gives no definition of the line.
+
+Conclusion: **the text does not explain the difference. SIN EVIDENCIA.** Neither figure is chosen or adjusted: `pemex_statement_tables` returns 2,437,425 thousand (`exploration_duty_note|accrued`, with its PDF and page) and `financials` returns 2,549.28555912 million (`hydrocarbon_exploration_duty`, with its annex); they are two concepts (the PDF note and the annex line), so each is its own series. `tests/test_pemex_statement_tables.py` pins the two values and their distance.

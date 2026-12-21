@@ -121,9 +121,12 @@ def _calc_indicator(result: pd.DataFrame, skipped: dict, ind_id: str, spec: dict
     for key in keys:
         one = rows[rows["period"] == key]
         if len(one) == 1:
-            series[key] = float(one.iloc[0]["value"])
+            value = float(one.iloc[0]["value"])
+            series[key] = None if value != value else value          # NaN = "not meaningful": shown as n/a with its note
             sources[key] = {"formula": str(one.iloc[0]["formula"]), "formula_version": str(one.iloc[0]["formula_version"]),
                             "inputs": json.loads(one.iloc[0]["inputs"])}
+            if one.iloc[0]["note"]:
+                sources[key]["reason"] = str(one.iloc[0]["note"])
         else:
             series[key] = None
             sources[key] = {"reason": skipped.get(formula, "no row for this period")}

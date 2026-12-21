@@ -238,18 +238,44 @@ def ebitda_cash_conversion(operating_cash_flow, ebitda):
 
 # ---- year-on-year change (I30) ----------------------------------------------------------------------------------
 
-def _yoy(current: pd.Series) -> pd.Series:
-    previous = previous_year(current)
-    return (current - previous) / previous.abs().where(previous != 0) * 100
+NOT_MEANINGFUL = "not meaningful"
+# Money here is millions of pesos; the annexes are read at two decimals (0.01 million = 10 thousand pesos). A base below
+# that is indistinguishable from zero in the sources, so a percent over it measures rounding, not change.
+NEAR_ZERO_MILLIONS = 0.01
+
+
+def _percent_change(current: pd.Series) -> pd.DataFrame:
+    """(current - previous) / abs(previous) x 100, as a ``value`` and a ``note`` column.
+
+    The percent is NaN with the note "not meaningful: ..." when the base is zero or within NEAR_ZERO_MILLIONS of
+    zero, or when current and previous have opposite signs (a change that crosses zero is not a rate of growth: the
+    percent only restates the size of the swing against a base on the other side of zero). Going to exactly zero
+    (e.g. a loss that disappears) and any same-sign change, however large, keep their value.
+    """
+    previous = previous_year(current).reindex(current.index)
+    both = current.notna() & previous.notna()
+    near_zero = both & (previous.abs() < NEAR_ZERO_MILLIONS)
+    crosses = both & ~near_zero & (current * previous < 0)
+    value = (current - previous) / previous.abs().where(~near_zero) * 100
+    value = value.where(both & ~near_zero & ~crosses)
+    note = pd.Series("", index=current.index, dtype="object")
+    note[near_zero] = f"{NOT_MEANINGFUL}: the base is zero or within {NEAR_ZERO_MILLIONS} million of zero"
+    note[crosses] = f"{NOT_MEANINGFUL}: the sign changes between the base and the current value"
+    return pd.DataFrame({"value": value[both], "note": note[both]})
 
 
 def _register_yoy(name: str, title: str, concepts: tuple, kind: str = "annual"):
     def change(current):
-        return _yoy(current)
-    register(name=name, version="1", title=title, indicators=("I30",),
-             definition="(current - previous) / abs(previous) x 100", reference=GAP, unit="percent",
+        return _percent_change(current)
+    register(name=name, version="2", title=title, indicators=("I30",),
+             definition="(current - previous) / abs(previous) x 100; NaN with the note 'not meaningful' if the base "
+                        "is zero or within 0.01 million of zero, or the sign changes",
+             reference=GAP, unit="percent",
              inputs=[Input("current", concepts, kind)],
-             limitations="The up / down / n-a labels of the dashboard cards have no threshold in the sources: not implemented.",
+             assumptions="Rule of docs/known_differences.md section 4: a percent over a base that is zero, almost zero "
+                         "or on the other side of zero is not a rate of change, so it is not given as a figure.",
+             limitations="The up / down / n-a labels of the dashboard cards have no threshold in the sources: not implemented. "
+                         "A same-sign change over a very small base is still returned: the library does not decide materiality.",
              control="Arithmetic on the published 2024 and 2025 cells (test).")(change)
 
 
@@ -564,11 +590,13 @@ def net_flow_government(contributions, duties_paid):
 
 def _register_ytd(name: str, title: str, concepts: tuple):
     def variation(current):
-        return _yoy(current)
-    register(name=name, version="1", title=title, indicators=("I47",),
-             definition="(cumulative(period) - cumulative(same period of the year before)) / abs(cumulative(year before)) x 100",
+        return _percent_change(current)
+    register(name=name, version="2", title=title, indicators=("I47",),
+             definition="(cumulative(period) - cumulative(same period of the year before)) / abs(cumulative(year before)) x 100; "
+                        "NaN with the note 'not meaningful' if the base is zero or within 0.01 million of zero, or the sign changes",
              reference=GAP, unit="percent", inputs=[Input("current", concepts, "cumulative")],
-             assumptions="Cumulative figures are used as published; 2026 is preliminary and never annualised.",
+             assumptions="Cumulative figures are used as published; 2026 is preliminary and never annualised. "
+                         "Same 'not meaningful' rule as the year-on-year change.",
              limitations="Needs the same cumulative period of the year before (for example 2025-9M for 2026-9M).",
              control="Nine months 2026 against 2025 from the 3T26 annex cells (test).")(variation)
 

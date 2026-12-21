@@ -19,7 +19,7 @@ import pypemex
 from pypemex.schema import COLUMNS, DERIVED_PREFIX, SchemaError, make_frame, validate_frame
 
 SOURCE = "pypemex.calculations"
-EXTRA_COLUMNS = ("formula", "formula_version", "formula_origin", "inputs", "pypemex_version")
+EXTRA_COLUMNS = ("formula", "formula_version", "formula_origin", "inputs", "pypemex_version", "note")
 RESULT_COLUMNS = COLUMNS + EXTRA_COLUMNS
 
 # Money in the core is millions of pesos (annexes) or whole pesos (SEC); everything here is millions.
@@ -220,9 +220,17 @@ def _rows(formula_: Formula, frame: pd.DataFrame, params: dict | None) -> tuple[
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         result = _call(formula_.function, {n: s.values for n, s in assembled.items()}, params)
+    notes = pd.Series(dtype="object")
+    if isinstance(result, pd.DataFrame):          # value + note: a NaN with a note is kept (see "not meaningful")
+        if "value" not in result.columns:
+            raise TypeError(f"formula '{formula_.name}' returned a DataFrame without a 'value' column")
+        notes = result["note"] if "note" in result.columns else notes
+        result = result["value"]
     if not isinstance(result, pd.Series):
         raise TypeError(f"formula '{formula_.name}' must return a pandas Series indexed by period")
-    result = pd.to_numeric(result, errors="raise").replace([float("inf"), float("-inf")], float("nan")).dropna()
+    result = pd.to_numeric(result, errors="raise").replace([float("inf"), float("-inf")], float("nan"))
+    notes = notes.reindex(result.index).fillna("").astype(str)
+    result = result[result.notna() | (notes != "")]          # no value and no explanation: the period has no row
     if result.empty:
         return make_frame(), "no period has every input"
     dates = {}
@@ -246,6 +254,7 @@ def _rows(formula_: Formula, frame: pd.DataFrame, params: dict | None) -> tuple[
             "version": formula_.version, "derived": True, "attribution": attributions,
             "formula": formula_.definition, "formula_version": formula_.version,
             "formula_origin": formula_.origin, "inputs": inputs_text, "pypemex_version": pypemex.__version__,
+            "note": notes.get(period, ""),
         })
     return _frame(rows), ""
 
@@ -261,8 +270,8 @@ def calculate(frame: pd.DataFrame, names: list[str] | None = None, params: dict 
     """Run registered formulas over a unified long frame (``financials()``, ``pemex_bdi_table()``,
     ``shcp_table()`` or their concatenation). ``names`` limits the formulas (default: all).
 
-    Returns the unified format plus ``formula``, ``formula_version``, ``formula_origin``, ``inputs`` and
-    ``pypemex_version``; every row is ``derived=True`` with a ``calc_`` concept. A formula whose inputs are
+    Returns the unified format plus ``formula``, ``formula_version``, ``formula_origin``, ``inputs``,
+    ``pypemex_version`` and ``note`` (empty, or why a value is NaN: "not meaningful ..."); every row is ``derived=True`` with a ``calc_`` concept. A formula whose inputs are
     missing gives no rows; the reason is in ``result.attrs["skipped"]``. ``params`` are named arguments for
     the formulas that accept them (for example ``first_year``).
     """

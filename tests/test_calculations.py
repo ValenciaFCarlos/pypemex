@@ -398,6 +398,83 @@ def test_real_annexes_reproduce_the_seven_year_control_figures(tmp_path, real_ne
     assert got(result, "conversion_efficiency", "2019-2025") == pytest.approx(7 * 66.1e3 / 1.39e6, rel=0.01)
 
 
+# ---- percent change: not meaningful when the base is zero, almost zero or on the other side of zero ---------------
+
+def net_result_frame(**by_year):
+    """Annual net_result rows (millions of pesos, MXN) for the given years."""
+    rows = [{"date": pd.Timestamp(year=int(y), month=12, day=31), "period": y, "period_type": "annual",
+             "concept": "net_result", "original_label": "Resultado neto", "unit": "millions", "currency": "MXN",
+             "value": v, "source": "pemex_annexes", "document": "Anexos 4T25D.xls", "page_or_table": "test",
+             "version": "v", "derived": False, "attribution": pm.ATTRIBUTION_PEMEX}
+            for y, v in ((k[1:], v) for k, v in by_year.items())]
+    return make_frame(rows)
+
+
+def change_row(result, period):
+    rows = result[(result["concept"] == "calc_yoy_net_result") & (result["period"] == period)]
+    assert len(rows) == 1, period
+    return rows.iloc[0]
+
+
+def test_net_result_2023_to_2024_is_not_given_as_minus_9676_percent():
+    """The published cells: 2023 = +8,151.66 and 2024 = -780,587.96 million (Anexos 4T25D). The old formula gave
+    -9,675.8 %: a base of +8 thousand million against a loss of 780 thousand million, a swing across zero."""
+    result = calc.calculate(net_result_frame(y2023=8151.6567752751, y2024=-780587.9607088021), ["yoy_net_result"])
+    row = change_row(result, "2024")
+    assert pd.isna(row["value"]) and row["note"].startswith("not meaningful") and "sign" in row["note"]
+    assert row["formula_version"] == "2" and row["derived"]
+    assert not (result["value"].round(1) == -9675.8).any()
+    calc.validate_result(result)
+
+
+def test_the_rule_in_each_case():
+    frame = net_result_frame(y2019=0.0, y2020=5.0, y2021=0.004, y2022=-0.004, y2023=100.0, y2024=-100.0,
+                             y2025=-50.0, y2026=0.0, y2027=-10.0)
+    result = calc.calculate(frame, ["yoy_net_result"])
+    value = lambda year: change_row(result, year)["value"]
+    note = lambda year: change_row(result, year)["note"]
+    assert pd.isna(value("2020")) and "zero" in note("2020")                    # base 0
+    assert value("2021") == pytest.approx((0.004 - 5.0) / 5.0 * 100) and note("2021") == ""   # tiny current, normal base
+    assert pd.isna(value("2022")) and "zero" in note("2022")                    # base 0.004 million: as good as 0
+    assert pd.isna(value("2023")) and "zero" in note("2023")                    # base -0.004 million
+    assert pd.isna(value("2024")) and "sign" in note("2024")                    # +100 -> -100 crosses zero
+    assert value("2025") == pytest.approx(50.0) and note("2025") == ""         # -100 -> -50: same sign, the loss halved
+    assert value("2026") == pytest.approx(100.0) and note("2026") == ""        # -50 -> 0: the loss disappears, a real change
+    assert pd.isna(value("2027")) and "zero" in note("2027")                    # base 0
+    # a change of the same sign keeps its value however large
+    big = calc.calculate(net_result_frame(y2023=1.0, y2024=5000.0), ["yoy_net_result"])
+    assert change_row(big, "2024")["value"] == pytest.approx(499900.0) and change_row(big, "2024")["note"] == ""
+
+
+def test_unchanged_results_keep_an_empty_note_and_their_value(annex_frame):
+    result = calc.calculate(annex_frame, ["yoy_net_result", "yoy_debt"])
+    assert set(result["note"]) == {""} and "note" in calc.EXTRA_COLUMNS
+    calc.validate_result(result)
+
+
+def test_the_year_to_date_variation_uses_the_same_rule():
+    rows = [{"date": pd.Timestamp(year=y, month=9, day=30), "period": f"{y}-9M", "period_type": "cumulative",
+             "concept": "net_result", "original_label": "Resultado neto", "unit": "millions", "currency": "MXN",
+             "value": v, "source": "pemex_annexes", "document": "d", "page_or_table": "t", "version": "v",
+             "derived": False, "attribution": ""} for y, v in ((2025, 12.0), (2026, -30.0))]
+    result = calc.calculate(make_frame(rows), ["ytd_variation_net_result"])
+    row = result.iloc[0]
+    assert pd.isna(row["value"]) and row["note"].startswith("not meaningful") and row["formula_version"] == "2"
+
+
+def test_only_the_percent_change_formulas_moved_to_version_2():
+    changed = {n for n in calc.list_formulas()["name"] if calc.formula(n).version == "2"}
+    assert changed == {n for n in calc.list_formulas()["name"] if n.startswith(("yoy_", "ytd_variation_"))}
+    assert len(changed) == 12 and {calc.formula(n).version for n in calc.list_formulas()["name"]} == {"1", "2"}
+
+
+def test_a_user_function_returning_a_series_still_works_and_gets_an_empty_note(annex_frame):
+    def own(net_result):
+        return net_result * 2
+    result = calc.calculate_with(own, annex_frame, inputs={"net_result": "net_result"}, name="double_net", version="user-1")
+    assert set(result["note"]) == {""}
+
+
 def pinned_content() -> str:
     current = {n: [calc.formula(n).version, calc.formula(n).source_hash] for n in sorted(calc.list_formulas()["name"])}
     return json.dumps(current, indent=1, sort_keys=True)

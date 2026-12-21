@@ -28,6 +28,7 @@ from pypemex.schema import (
     validate_frame,
     validate_raw_frame,
 )
+from pypemex.timeseries import series
 
 __version__ = "0.0.1"
 
@@ -50,6 +51,7 @@ __all__ = [
     "pemex_debt_maturity_horizon",
     "pemex_statement_tables",
     "shcp_table",
+    "series",
     "shcp_update_status",
     "validate_frame",
     "sources",
