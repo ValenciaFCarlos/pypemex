@@ -14,6 +14,7 @@ from pypemex.extract.edgar import extract_facts
 from pypemex.extract.pemex_annexes import extract_annexes
 from pypemex.extract.pemex_bdi import catalog_entries, extract_bdi_table
 from pypemex.extract.pemex_bdi_raw import NOT_READ, RawTable, classify, merge_years, parse_raw_table, read_raw_table
+from pypemex.extract.pemex_statement_raw import read_raw_pdf
 from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
 from pypemex.extract.pemex_statements import StatementFormatError, find_debt_maturity_horizon
 from pypemex.extract.shcp import data_through, extract_shcp
@@ -27,7 +28,9 @@ from pypemex.normalize.edgar import normalize_facts
 from pypemex.normalize.pemex_annexes import normalize_annexes
 from pypemex.normalize.pemex_bdi import normalize_bdi
 from pypemex.normalize.pemex_bdi_raw import raw_frame
+from pypemex.normalize.pemex_statement_raw import coverage_frame, raw_cells_frame
 from pypemex.normalize.pemex_statements import normalize_cells, normalize_horizon
+from pypemex.progress import reporter
 from pypemex.normalize.shcp import normalize_shcp
 from pypemex.schema import make_frame
 from pypemex.sources.edgar import fetch_companyfacts, load_companyfacts
@@ -327,6 +330,75 @@ def pemex_statement_tables(
     return normalize_cells(cells, versions)
 
 
+def _statement_raw_reads(years, cache_dir, refresh, progress):
+    """(fiscal year, RawPdf) of every requested PDF, and the manifest version of each document."""
+    links = {link.year: link for link in list_statements(cache_dir, refresh=refresh)}
+    wanted = sorted(y for y in links if y >= MIN_YEAR) if years is None else list(years)
+    missing = [y for y in wanted if y not in links]
+    if missing:
+        raise ValueError(f"no audited statements listed on pemex.com for {missing}")
+    cache = resolve_cache(cache_dir)
+    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
+    reads, versions = [], {}
+    readable = [y for y in wanted if y >= MIN_YEAR]
+    for year in sorted(set(wanted) - set(readable)):
+        warnings.warn(f"{year}: the audited statements before {MIN_YEAR} have another format and are not read "
+                      "(SIN EVIDENCIA)", UserWarning, stacklevel=3)
+    step = reporter("statements", len(readable), progress)
+    for done, year in enumerate(readable, start=1):
+        link = links[year]
+        step(done, f"{year} {link.filename}: download or cache")
+        path = fetch_statement(link, cache_dir, refresh=refresh)
+
+        def page_step(page, total, done=done, year=year):
+            if page % 25 == 0 or page == total:
+                step(done, f"{year} reading page {page}/{total}")
+
+        reads.append((year, replace(read_raw_pdf(path, progress=page_step), document=link.filename)))
+        if link.url in by_url:
+            versions[link.filename] = by_url[link.url]
+    return reads, versions
+
+
+def pemex_statements_raw_cells(
+    years: list[int] | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+    progress: bool = True,
+) -> pd.DataFrame:
+    """The raw layer of the audited financial statements (PDF): every table of every page, one row per cell, not mapped.
+
+    Tables are found by the alignment of the words (the statements have no ruling lines): a table is a run of lines
+    with figures in several cells. Columns: ``document``, ``year`` (fiscal year of the PDF), ``page``, ``table`` (number
+    on the page), ``row``, ``column`` (within the table), ``header`` (the column header over the cell, if the table has
+    one), ``original_text`` (as printed), ``value`` (the number if the text is one; parentheses are negative; a
+    parenthesised one- or two-digit integer is a note reference and has no value), ``figure`` (the text is a formatted
+    amount), ``unit`` (as printed on the page, e.g. "miles de pesos") and ``unit_source``, ``source``, ``version``,
+    ``attribution``. Years before 2018 give a ``UserWarning`` and no rows. Each PDF is read once (about 35 s) and its
+    tables are kept in the cache. ``progress=False`` silences the "statements 3/8" lines. What is NOT in a table is
+    measured by ``pemex_statements_raw_coverage``.
+    """
+    reads, versions = _statement_raw_reads(years, cache_dir, refresh, progress)
+    return raw_cells_frame(reads, versions)
+
+
+def pemex_statements_raw_coverage(
+    years: list[int] | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+    by_page: bool = False,
+    progress: bool = True,
+) -> pd.DataFrame:
+    """What the raw layer of the audited statements finds and leaves out, per PDF (``by_page=True``: per page).
+
+    Counts pages, pages with a table, tables, cells, and the *figures* (formatted amounts such as ``1,234``, ``(1,234)``
+    or ``12.5`` printed anywhere in the page) split into those inside a detected table and those not
+    (``figures_not_in_tables``: prose sentences with amounts, for example).
+    """
+    reads, _ = _statement_raw_reads(years, cache_dir, refresh, progress)
+    return coverage_frame(reads, by_page=by_page)
+
+
 def pemex_bdi_table(
     cvecua: str,
     first_year: int = 2019,
@@ -432,11 +504,14 @@ def _bdi_read_by_year(code, first_year, last_year, cache_dir, refresh, menu_titl
     return merged
 
 
-def _bdi_read_tables(codes, first_year, last_year, cache_dir, refresh, titles=None) -> dict[str, RawTable]:
+def _bdi_read_tables(codes, first_year, last_year, cache_dir, refresh, titles=None, progress=False) -> dict[str, RawTable]:
     """Download (or read from the cache) and parse each code; a table that cannot be read is a NOT READ table with
-    the literal reason, never an exception."""
+    the literal reason, never an exception. ``progress`` prints "BDI 12/136 <code>" to stderr for each table."""
     tables: dict[str, RawTable] = {}
-    for code in codes:
+    codes = list(codes)
+    step = reporter("BDI", len(codes), progress)
+    for done, code in enumerate(codes, start=1):
+        step(done, code)
         title = (titles or {}).get(code, "")
         try:
             path = fetch_bdi_table(code, first_year, last_year, cache_dir=cache_dir, refresh=refresh)
@@ -467,6 +542,7 @@ def pemex_bdi_raw_cells(
     cache_dir: str | Path | None = None,
     refresh: bool = False,
     include_docinst: bool = True,
+    progress: bool = True,
 ) -> pd.DataFrame:
     """The raw layer of the Pemex BDI: every figure of every table that could be read, one row per cell, not mapped.
 
@@ -478,14 +554,15 @@ def pemex_bdi_raw_cells(
     ``partial_period`` (the calendar year the BDI is still filling: months published so far, never annualised),
     ``read_status`` (READ or PARTIAL; see ``pemex_bdi_coverage`` for the limitation), ``line`` and ``attribution``.
     Tables that are NOT READ have no rows; their reason is in ``pemex_bdi_coverage``. Nothing is summed, converted
-    or mapped to a concept.
+    or mapped to a concept. ``progress`` (default True) prints "BDI 12/136 <code>" to stderr for each table;
+    ``progress=False`` silences it.
     """
     last = date.today().year if last_year is None else last_year
     menu = pemex_bdi_catalog(cache_dir, include_docinst=include_docinst)
     if codes is None:
         codes = list(dict.fromkeys(menu["code"]))
     titles = dict(zip(menu["code"], menu["title"], strict=True))
-    tables = _bdi_read_tables(codes, first_year, last, cache_dir, refresh, titles)
+    tables = _bdi_read_tables(codes, first_year, last, cache_dir, refresh, titles, progress)
     cache = resolve_cache(cache_dir)
     by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
     versions = _document_versions(tables, by_url)
@@ -498,6 +575,7 @@ def pemex_bdi_coverage(
     cache_dir: str | Path | None = None,
     refresh: bool = False,
     include_docinst: bool = True,
+    progress: bool = True,
 ) -> pd.DataFrame:
     """Every entry of the BDI menu with its state: READ, PARTIAL (read, with a limitation) or NOT READ (with the reason).
 
@@ -506,12 +584,13 @@ def pemex_bdi_coverage(
     under, or "(not in the menu)"), ``code``, ``title``, ``path``, ``in_tree``, ``status``,
     ``reason``, ``cells`` (figures read), ``rows`` (rows with at least one figure), ``first_period``,
     ``last_period``, ``unit`` (the table's printed unit), ``mapped`` (True for the eight tables that
-    ``pemex_bdi_table`` maps), ``document`` and ``version``. It downloads every table not yet cached.
+    ``pemex_bdi_table`` maps), ``document`` and ``version``. It downloads every table not yet cached;
+    ``progress=False`` silences the "BDI 12/136" lines.
     """
     last = date.today().year if last_year is None else last_year
     menu = pemex_bdi_catalog(cache_dir, include_docinst=include_docinst)
     titles = dict(zip(menu["code"], menu["title"], strict=True))
-    tables = _bdi_read_tables(list(dict.fromkeys(menu["code"])), first_year, last, cache_dir, refresh, titles)
+    tables = _bdi_read_tables(list(dict.fromkeys(menu["code"])), first_year, last, cache_dir, refresh, titles, progress)
     cache = resolve_cache(cache_dir)
     by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
     rows = []

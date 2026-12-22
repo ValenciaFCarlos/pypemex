@@ -162,3 +162,21 @@ Per year page, every line must be a group heading, a row (a known instrument lab
 2. **The foreign cells are in thousands of that currency**, but the page states only "Cifras expresadas en miles de pesos". It follows from the arithmetic (915,387,717 / 50,949,129 = 17.9667, the printed exchange rate); it is not printed.
 3. **The rows change between years**: Préstamos bancarios and Crédito al comprador disappear, Factoraje plus and Monetización de Bonos del Gobierno Federal appear and disappear, and 2025 has no "Otras monedas". Nothing is carried over.
 4. **The dashboard's instrument grouping is not reproduced.** The note groups the rows by currency; any grouping across currencies and any percentage is a sum or a division and was not made here.
+
+---
+
+# F21: the raw layer of every table of the eight PDFs
+
+Nothing is published. The mapped tables above (F11-F13) read what they need by content; F21 reads **all** the tables of the eight audited PDFs (2018-2025) into a raw layer, one row per cell, without mapping anything. The method, the cell definition, the coverage per PDF and the second reading are in [statements_coverage.md](statements_coverage.md).
+
+```python
+cells = pm.pemex_statements_raw_cells()               # 77,607 cells, 1,419 tables, 1,347 pages; progress on stderr
+cov = pm.pemex_statements_raw_coverage()              # per PDF (by_page=True: per page)
+cells = pm.pemex_statements_raw_cells(years=[2025], progress=False)
+```
+
+- **Result.** 758 of 1,347 pages hold at least one table; 1,419 tables and 77,607 cells in all (8,794 to 10,258 cells per PDF); 41,157 cells have a number. 87.7% of the formatted amounts printed (39,281 of 44,789) are in a table; the other 5,508 are in sentences of the notes and are counted, not read.
+- **Second reading.** On 160 sampled pages, all 5,666 figures of the raw tables are printed on the same page by `pdftotext`; 88.5% of what `pdftotext` prints there is in a raw table (the rest is prose).
+- **The mapped tables.** The 620 values that F11-F13 return from tables (horizon, cash flow, debt movement, debt by instrument and currency, with totals) are cells of the raw layer on the same page with the same value (network-marked test, `.cache\`); the 80 values read from sentences (exchange result, DEXTH, DEXPH) are in the lines the layer reports as outside every table. The mapped readers were not changed.
+- **Progress.** `pemex_statements_raw_cells`, `pemex_statements_raw_coverage`, `pemex_bdi_raw_cells` and `pemex_bdi_coverage` print one line per step to stderr (`statements 3/8 2020 reading page 100/176`, `BDI 12/136 INDI07`); `progress=False` silences them.
+- **What is lost.** Prose figures (12.3%), 305 cells whose figure the PDF font breaks (`1 ,056,918`; kept as printed, no value), and the structure the PDF does not carry (headers and columns are the detector's). 2018 and 2021 hold most of the broken figures.
