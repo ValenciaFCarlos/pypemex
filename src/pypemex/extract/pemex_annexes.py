@@ -241,7 +241,10 @@ def find_tables(cells: pd.DataFrame) -> pd.DataFrame:
             "document": document, "sheet_number": number, "sheet_name": sheet["sheet_name"].iloc[0],
             "range": f"{cell_name(first, left)}:{cell_name(last, right)}",
             "title": title, "title_cell": title_row.cell if title_row else "",
-            "kind": "index" if normalize_text(title) == "contenido" else "table",
+            # Anexos 4T21D has no "Contenido" title: its index sheet (named Índice) lists the tables, and the first
+            # listed title would be read as a table of its own.
+            "kind": "index" if normalize_text(title) == "contenido"
+            or normalize_text(sheet["sheet_name"].iloc[0]) == "indice" else "table",
         })
     return _frame(rows, ANNEX_TABLE_COLUMN_DTYPES)
 

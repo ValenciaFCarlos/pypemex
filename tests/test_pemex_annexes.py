@@ -380,10 +380,12 @@ def test_frame_follows_the_unified_format(cells):
     assert not frame["derived"].any()
     assert (frame["attribution"] == ATTRIBUTION_PEMEX).all()
     shares = frame["concept"].str.startswith("debt_exposure")  # F7: percentages have no currency
-    assert (frame[~shares]["unit"] == "millions").all() and set(frame[~shares]["currency"]) == {"MXN", "USD"}
+    money = frame["unit"] == "millions"  # F22: operations tables carry their own unit (Mbd, MMpcd, ...)
+    assert set(frame[money]["currency"]) == {"MXN", "USD"}
     assert (frame[shares]["unit"] == "percent").all() and frame[shares]["currency"].isna().all()
     assert {"quarter", "cumulative", "annual", "instant"} == set(frame["period_type"])
-    assert frame.attrs["unclassified_columns"] == 0
+    # the two annual Deer Park columns start on 20 January ("Del 20 de enero al 31 de diciembre"): left out, counted
+    assert frame.attrs["unclassified_columns"] == 2
 
 
 def test_control_figures_debt_2025(cells):
@@ -619,10 +621,11 @@ def test_coverage_counts_sheets_tables_mapped_and_unmapped(books, tmp_path):
 
     report = annexes_coverage(sheets, tables, normalize_annexes(cells, "all")).set_index("document")
     row = report.loc[BOOK_4T25]
-    assert (row["sheets_total"], row["sheets_read"], row["tables_detected"]) == (13, 13, 13)
-    assert row["tables_mapped"] == 11 and row["tables_unmapped"] == 2
+    assert (row["sheets_total"], row["sheets_read"], row["tables_detected"]) == (35, 35, 35)
+    # the trimmed sheet "1" of the fixture (INDI01 rows only) has no 'Total de hidrocarburos' row: it stays unmapped
+    assert row["tables_mapped"] == 34 and row["tables_unmapped"] == 1
     assert "Principales estadísticas de producción" in row["unmapped_titles"]
-    assert report.loc[BOOK_3T26, "tables_mapped"] == 8 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
+    assert report.loc[BOOK_3T26, "tables_mapped"] == 11 and report.loc[BOOK_3T26, "tables_unmapped"] == 0
     book = report.loc["Anexos 4T23_D.xlsx"]
     assert (book["sheets_read"], book["tables_detected"]) == (0, 0)
     assert "could not open" in book["unreadable_reason"]
@@ -1060,7 +1063,7 @@ def test_f7_tables_are_found_when_sheet_numbers_change(tmp_path):
 
 def test_annex_catalog_uses_english_names_and_keeps_the_inventory_name():
     catalog = load_annex_catalog()
-    assert len(catalog) == len(ANNEX_CONCEPTS) == 45
+    assert len(catalog) == len(ANNEX_CONCEPTS) == 70
     names = [c.canonical_name for c in ANNEX_CONCEPTS]
     assert len(names) == len(set(names))
     assert all(n.isascii() and n == n.lower() and " " not in n for n in names)
@@ -1140,7 +1143,140 @@ def test_raw_cells_tables_and_coverage_functions(cache):
     tables = pm.pemex_annexes_tables(annexes=[BOOK_4T25], cache_dir=cache)
     assert "Deuda financiera consolidada total" in set(tables["title"])
     report = pm.pemex_annexes_coverage_report(annexes=[BOOK_4T25], cache_dir=cache)
-    assert report.iloc[0]["sheets_read"] == 13
+    assert report.iloc[0]["sheets_read"] == 35
+
+
+# ---- F22: operations, ratio and cost tables; each concept against a figure the audited annex publishes ----------------
+# (period, period_type, currency, unit, value, cell of Anexos 4T25D.xls); the fixture sheets are copies of the real cells.
+
+F22_FIGURES = {
+    "total_hydrocarbons_production": ("2025", "annual", None, "Mbpced", 2363.0404802274, "I9"),
+    "heavy_crude_production": ("2024", "annual", None, "Mbd", 921.715767789617, "H9"),
+    "natural_gas_production_total": ("2025", "annual", None, "MMpcd", 3677.08856569315, "I8"),
+    "seismic_3d_surveyed": ("2025", "annual", None, "km2", 1915.36, "I9"),
+    "wells_completed": ("2025", "annual", None, "wells", 78.0, "I8"),
+    "drilling_rigs_in_operation": ("2025Q4", "quarter", None, "rigs", 32.0, "D9"),
+    "crude_oil_processed": ("2025", "annual", None, "Mbd", 1013.8171397424651, "I8"),
+    "petroleum_products_production": ("2025", "annual", None, "Mbd", 1057.168155089107, "I8"),
+    "natural_gas_processed": ("2025", "annual", None, "MMpcd", 2144.932507769866, "I8"),
+    "petrochemicals_production_total": ("2025", "annual", None, "Mt", 1198.2448116189998, "I8"),
+    "deer_park_total_processed": ("2025Q4", "quarter", None, "Mbd", 197.67899999999997, "D9"),
+    "greenhouse_gas_emissions": ("2025", "annual", None, "MMt", 68.370620481162, "I10"),
+    "sulfur_oxides_emissions": ("2025", "annual", None, "Mt", 1342.686767656, "I11"),
+    "exploration_production_sales_per_boe": ("2025", "annual", "MXN", "MXN/boe", 388.2586769765047, "D9"),
+    "domestic_dry_gas_sales_volume": ("2025", "annual", None, "MMpcd", 1225.6033111091, "I8"),
+    "crude_export_volume": ("2025", "annual", None, "Mbd", 580.6207999999999, "I8"),
+    "dry_gas_import_volume": ("2025", "annual", None, "MMpcd", 843.119922945113, "I8"),
+    "mexican_blend_price": ("2025", "annual", "USD", "USD/b", 61.1110822704118, "I8"),
+    "ebitda_to_sales_ratio": ("2025", "annual", None, "ratio", 0.18586918362448868, "H12"),
+    "working_capital": ("2025", "instant", "MXN", "millions", -530541.0192908567, "D10"),
+    "domestic_gasoline_sales_income": ("2025", "annual", "MXN", "millions", 461340.3204791895, "J13"),
+    "operating_costs_and_expenses": ("2025", "annual", "MXN", "millions", 1479358.2228860722, "J9"),
+    "products_for_resale_purchases": ("2025Q4", "quarter", "MXN", "millions", 116022.48337382998, "D12"),
+    "crude_production_by_block_total": ("2025Q4", "quarter", None, "Mbd", 1647.78277401087, "P9"),
+    "natural_gas_production_by_asset_total": ("2025Q4", "quarter", None, "MMpcd", 4790.399262086956, "P9"),
+}
+
+
+@pytest.mark.parametrize("concept", sorted(F22_FIGURES))
+def test_f22_concept_matches_the_published_figure_of_the_audited_annex(cells, concept):
+    period, period_type, currency, unit, expected, cell = F22_FIGURES[concept]
+    frame = normalize_annexes(cells, "all")
+    rows = frame[(frame["concept"] == concept) & (frame["document"] == BOOK_4T25) & (frame["period"] == period)
+                 & (frame["period_type"] == period_type)]
+    if currency:
+        rows = rows[rows["currency"] == currency]
+    (row,) = rows.itertuples()
+    assert row.value == pytest.approx(expected, rel=1e-12)
+    assert row.unit == unit and (row.currency == currency if currency else pd.isna(row.currency))
+    assert row.page_or_table.endswith(f"| {cell}")
+
+
+def test_f22_every_new_concept_has_a_figure_and_a_ratio_is_not_turned_into_a_percent():
+    new = {c.canonical_name for c in ANNEX_CONCEPTS[45:]}
+    assert new == set(F22_FIGURES) and len(new) == 25  # the cap of the mission is 30
+    assert get_annex_concept("ebitda_to_sales_ratio").unit == "ratio"  # the fraction as printed (F7 shares: percent)
+
+
+def test_f22_a_row_that_repeats_per_block_is_read_in_the_block_asked_for(cells):
+    """'Gasolinas' is read after 'Ventas en México', in the MXN and the USD columns."""
+    frame = normalize_annexes(cells, "all")
+    rows = frame[(frame["concept"] == "domestic_gasoline_sales_income") & (frame["document"] == BOOK_4T25)]
+    assert {r.page_or_table.split("|")[-1].strip()[-2:] for r in rows.itertuples()} == {"13"}
+    assert value(frame, "domestic_gasoline_sales_income", "2025", "annual", "USD", BOOK_4T25) == [
+        pytest.approx(25677.52121865393)]
+
+
+def test_f22_unit_in_the_header_wins_and_per_boe_columns_are_read_in_both_currencies(cells):
+    frame = normalize_annexes(cells, "all")
+    rows = frame[frame["concept"] == "exploration_production_sales_per_boe"]
+    got = {(r.document, r.period, r.period_type, r.currency, r.unit): r.value for r in rows.itertuples()}
+    assert got[(BOOK_4T25, "2025", "annual", "USD", "USD/boe")] == pytest.approx(21.60990482261655)
+    # 3T26: "Al 30 de septiembre de" over a ratio is nine months to date
+    assert got[(BOOK_3T26, "2026-9M", "cumulative", "MXN", "MXN/boe")] == pytest.approx(205.337, abs=1e-3)
+    assert got[(BOOK_3T26, "2026-9M", "cumulative", "USD", "USD/boe")] == pytest.approx(11.509, abs=1e-3)
+    assert not [k for k in got if k[0] == BOOK_3T26 and k[1] == "2025"]  # the "-" of the 2025 column is no number
+
+
+def test_f22_quarter_grid_gives_years_then_quarters_as_the_table_prints_them(cells):
+    frame = normalize_annexes(cells, "all")
+    block = frame[(frame["concept"] == "crude_production_by_block_total") & (frame["document"] == BOOK_4T25)]
+    got = {r.period: (r.period_type, r.value) for r in block.itertuples()}
+    assert got["2021"] == ("annual", pytest.approx(1756.409724)) and got["2022"][0] == "annual"
+    assert got["2023Q1"] == ("quarter", pytest.approx(1872.677479)) and got["2025Q4"][0] == "quarter"
+    assert len(got) == 14 and "2023" not in got  # the table has no annual column from 2023 on
+    assets = frame[(frame["concept"] == "natural_gas_production_by_asset_total") & (frame["document"] == BOOK_3T26)]
+    assert max(assets["period"]) == "2026Q3"
+    assert value(frame, "natural_gas_production_by_asset_total", "2026Q3", "quarter", None, BOOK_3T26) == []  # no currency: NaN
+    assert list(assets[assets["period"] == "2026Q3"]["value"]) == [pytest.approx(5016.631702, abs=1e-6)]
+
+
+def test_f22_quarter_grid_whose_years_are_one_behind_its_file_is_not_mapped(books):
+    """1T26 and 3T26 print the production-by-block table with every year one behind its data (docs/known_differences.md).
+    The same sheet under a 1T26 name has its last labelled quarter (2025Q4) away from the file's (2026Q1): nothing is
+    mapped, the table is counted, and the years are not corrected."""
+    sheet = next((name, rows) for name, rows in _sample()[BOOK_4T25] if name == "F22-4")
+    as_1t26 = books / "Anexos 1T26.xls"
+    as_1t26.write_bytes(build_xls([sheet]))
+    frame = normalize_annexes(extract_annexes([as_1t26])[0], "all")
+    assert frame.empty and frame.attrs["unclassified_columns"] == 1
+    as_4t25 = books / "Anexos 4T25D.xls"
+    as_4t25.write_bytes(build_xls([sheet]))
+    assert len(normalize_annexes(extract_annexes([as_4t25])[0], "all")) == 14
+
+
+def test_f22_deer_park_year_to_date_from_20_january_is_not_a_calendar_year(cells):
+    frame = normalize_annexes(cells, "all")
+    deer = frame[(frame["concept"] == "deer_park_total_processed") & (frame["document"] == BOOK_4T25)]
+    assert set(deer["period_type"]) == {"quarter"} and sorted(deer["period"]) == ["2024Q4", "2025Q4"]
+    assert frame.attrs["unclassified_columns"] == 2  # the 2024 and 2025 columns "Del 20 de enero al 31 de diciembre"
+
+
+def test_f22_title_renamed_in_2025_is_one_series_with_equal_2024_figures(books):
+    """'Producción de crudo por tipo' (4T24_D) became 'Producción de hidrocarburos líquidos por tipo' (4T25D)."""
+    (books / BOOK_4T24).write_bytes(book_bytes(BOOK_4T24))
+    frame = normalize_annexes(extract_annexes([books / BOOK_4T24, books / BOOK_4T25])[0], "all")
+    heavy = frame[(frame["concept"] == "heavy_crude_production") & (frame["period"] == "2024")
+                  & (frame["period_type"] == "annual")]
+    assert dict(zip(heavy["document"], heavy["value"])) == {BOOK_4T24: pytest.approx(921.715768),
+                                                            BOOK_4T25: pytest.approx(921.715768)}
+    titles = " ".join(heavy["page_or_table"])
+    assert "crudo por tipo" in titles and "líquidos por tipo" in titles
+    emissions = frame[(frame["concept"] == "greenhouse_gas_emissions") & (frame["period"] == "2024")
+                      & (frame["period_type"] == "annual")]
+    assert dict(zip(emissions["document"], emissions["value"])) == {BOOK_4T24: pytest.approx(57.025947),
+                                                                    BOOK_4T25: pytest.approx(57.641081)}  # restated
+
+
+def test_f22_the_index_sheet_of_4t21d_is_not_a_table(books):
+    """Anexos 4T21D has no 'Contenido' title: its index sheet lists the tables and the first listed title was read as
+    a table. The sheet is recognised by its name."""
+    index = ("Índice", [[None, None, "Índice"], [None, "1", "Principales estadísticas de producción"],
+                        [None, "2", "Producción de crudo por tipo"]])
+    book = books / "Anexos 4T21D.xls"
+    book.write_bytes(build_xls([index]))
+    tables = extract_annexes([book])[2]
+    assert list(tables["kind"]) == ["index"]
 
 
 # ---- real download (only with PYPEMEX_RUN_NETWORK=1) ------------------------------------------------
@@ -1264,3 +1400,33 @@ def test_real_download_reproduces_the_f10_annex_gaps(tmp_path, real_network):
             "operating_cash_flow": (155651.901, 171325.368)}.items():
         assert of("Anexos 3T26.xls", concept, "2025-9M", "cumulative") == pytest.approx(y2025, abs=0.001), concept
         assert of("Anexos 3T26.xls", concept, "2026-9M", "cumulative") == pytest.approx(y2026, abs=0.001), concept
+
+
+@pytest.mark.network
+def test_real_download_f22_coverage_and_figures_of_the_fourteen_default_annexes(tmp_path, real_network):
+    """F22 against the real annexes: 472 of 478 tables mapped, the six that are not, and figures of the audited 4T25D."""
+    report = pm.pemex_annexes_coverage_report(cache_dir=tmp_path)
+    assert report["tables_detected"].sum() == 478 and report["tables_mapped"].sum() == 472
+    left = {row.document: row.unmapped_titles for row in report.itertuples() if row.tables_unmapped}
+    assert set(left) == {"Anexo 4T25.xls", "Anexos 1T26.xls", "Anexos 3T26.xls", "Anexos 4T22D.xls", "Anexos 4T23_D.xlsx"}
+    assert left["Anexos 1T26.xls"] == left["Anexos 3T26.xls"] == "Producción de hidrocarburos líquidos por bloques"
+    assert left["Anexos 4T22D.xls"] == "Principales estadísticas Deer Park"
+    assert left["Anexos 4T23_D.xlsx"] == "Operating Offshore Platforms"
+    frame = pm.financials(sources=["pemex_annexes"], cache_dir=tmp_path, version_policy="all")
+    for concept, (period, period_type, currency, unit, expected, _cell) in F22_FIGURES.items():
+        rows = frame[(frame["concept"] == concept) & (frame["document"] == BOOK_4T25) & (frame["period"] == period)
+                     & (frame["period_type"] == period_type)]
+        if currency:
+            rows = rows[rows["currency"] == currency]
+        assert list(rows["value"]) == [pytest.approx(expected, rel=1e-12)], concept
+    # the 1T26 and 3T26 block tables are not mapped, so the default delivery keeps the audited 2022 figure
+    latest = pm.financials(sources=["pemex_annexes"], cache_dir=tmp_path)
+    (block_2022,) = latest[(latest["concept"] == "crude_production_by_block_total")
+                           & (latest["period"] == "2022")]["value"]
+    assert block_2022 == pytest.approx(1784.584471, abs=1e-6)
+    # every quarter-grid table ends on the quarter of its own file
+    quarters = frame[(frame["period_type"] == "quarter") & frame["concept"].isin(
+        ["crude_production_by_block_total", "natural_gas_production_by_asset_total"])]
+    for document, rows in quarters.groupby("document"):
+        quarter, year = re.search(r"(\d)T[_ ]?(\d{2})", document).groups()
+        assert max(rows["period"]) == f"20{year}Q{quarter}", document

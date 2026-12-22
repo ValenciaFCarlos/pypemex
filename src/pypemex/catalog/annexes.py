@@ -21,6 +21,30 @@ _BALANCE = r"(estado de situacion financiera|balance general consolidado)"
 _DUTIES = r"impuestos y derechos"
 _INTEREST = r"intereses a cargo e intereses a favor"
 _DERIVATIVES = r"instrumentos financieros derivados$"
+# F22: operations, ratios and cost tables. Units are given by the concept because these tables print none.
+_PRODUCTION_STATS = r"principales estadisticas de produccion"
+_CRUDE_BY_TYPE = r"produccion de (crudo|hidrocarburos liquidos) por tipo"  # renamed in the 2025 annexes, same figures
+_CRUDE_BY_BLOCK = r"produccion de (crudo|hidrocarburos liquidos) por (bloques|subdireccion y activos)"
+_GAS_BY_ASSET = r"produccion de gas (natural )?por (activo integral|subdireccion y activos)"
+_GAS_PRODUCTION = r"produccion de gas natural y envio de gas a la atmosfera"
+_SEISMIC = r"informacion sismica"
+_WELLS = r"pozos terminados y en operacion"
+_RIGS = r"equipos de perforacion en operacion promedio"
+_CRUDE_PROCESS = r"proceso de crudo"
+_PRODUCTS = r"produccion de petroliferos"
+_GAS_PROCESS = r"proceso de gas natural y produccion"
+_PETROCHEMICALS = r"produccion de petroquimicos"
+_DEER_PARK = r"principales estadisticas deer park"
+_SAFETY = r"seguridad industrial y proteccion ambiental"
+_SALES_VOLUME = r"volumen de ventas en el pais"
+_EXPORT_VOLUME = r"volumen de exportaciones"
+_IMPORT_VOLUME = r"volumen de importaciones"
+_PRICES = r"tipos de cambio y precios de referencias promedio"
+_RATIOS = r"indicadores financieros$"
+_SELECTED_FINANCIAL = r"indicadores financieros seleccionados"
+_REVENUE = r"ingresos por ventas y servicios"
+_COSTS = r"costos y gastos de operacion"
+_SELECTED = r"indicadores seleccionados"
 
 
 @dataclass(frozen=True)
@@ -32,6 +56,11 @@ class AnnexConcept:
     kind: str            # "flow" (a period) or "balance" (a closing date)
     source: str = SOURCE_ANNEXES
     note: str = ""
+    # F22: tables of operations and ratios print no "(MXN millones)" row; the unit is then the one the label prints.
+    unit: str = ""       # overrides the unit read from the header ("Mbd", "ratio", ...); empty = read it
+    currency: str = ""   # overrides the currency read from the header; empty = read it
+    after: str = ""      # regex: the row counts only after a row with this label (the same label repeats per block)
+    layout: str = "periods"  # "periods" (years over columns) or "quarters" (a year, then 1T..4T; see _quarter_rows)
 
 
 ANNEX_CONCEPTS = (
@@ -132,6 +161,53 @@ ANNEX_CONCEPTS = (
     AnnexConcept("total_financial_debt", "DeudaFinancieraTotal", _DEBT, r"deuda financiera total", "balance"),
     AnnexConcept("short_term_debt", "DeudaCortoPlazo", _DEBT, r"deuda corto plazo", "balance"),
     AnnexConcept("long_term_debt", "DeudaLargoPlazo", _DEBT, r"largo plazo", "balance"),
+    # F22: one row per title, to read the tables that were not mapped. Production, processing, trade and safety rows
+    # are operations data; the BDI is the inventory's source for them (docs/unmapped_annex_tables.md).
+    AnnexConcept("total_hydrocarbons_production", "", _PRODUCTION_STATS, r"total de hidrocarburos", "flow",
+                 unit="Mbpced",
+                 note="the 2022 and 2023 figures of 4T23_D print the unit as MMbpced; the magnitude is the same"),
+    AnnexConcept("heavy_crude_production", "", _CRUDE_BY_TYPE, r"pesado$", "flow", unit="Mbd",
+                 note="the table is titled 'Producción de crudo por tipo' up to 4T24_D and 'Producción de hidrocarburos "
+                      "líquidos por tipo' from the 2025 annexes; the 2024 figures are equal in both"),
+    AnnexConcept("natural_gas_production_total", "", _GAS_PRODUCTION, r"total \(mmpcd\)", "flow", unit="MMpcd"),
+    AnnexConcept("seismic_3d_surveyed", "", _SEISMIC, r"3d \(km2?\)", "flow", unit="km2",
+                 note="4T19D prints the unit as km (3D (km)); the later annexes print km2, same magnitude"),
+    AnnexConcept("wells_completed", "", _WELLS, r"pozos terminados$", "flow", unit="wells"),
+    AnnexConcept("drilling_rigs_in_operation", "", _RIGS, r"total$", "flow", unit="rigs"),
+    AnnexConcept("crude_oil_processed", "", _CRUDE_PROCESS, r"proceso total", "flow", unit="Mbd"),
+    AnnexConcept("petroleum_products_production", "", _PRODUCTS, r"produccion total", "flow", unit="Mbd"),
+    AnnexConcept("natural_gas_processed", "", _GAS_PROCESS, r"proceso de gas \(mmpcd\)", "flow", unit="MMpcd"),
+    AnnexConcept("petrochemicals_production_total", "", _PETROCHEMICALS, r"produccion total", "flow", unit="Mt"),
+    AnnexConcept("deer_park_total_processed", "", _DEER_PARK, r"total procesado", "flow", unit="Mbd",
+                 note="the annual column of the annexes starts on 20 January (the table says so): not a calendar "
+                      "year, so only the quarters are delivered"),
+    AnnexConcept("greenhouse_gas_emissions", "", _SAFETY, r"emisiones de dioxido de carbono equivalente", "flow",
+                 unit="MMt", note="4T22D and earlier print the unit as Mt, the later annexes as MMt; the magnitude "
+                                  "(about 68 for 2022 in both) is the same"),
+    AnnexConcept("sulfur_oxides_emissions", "", _SAFETY, r"emisiones de oxidos de azufre", "flow", unit="Mt"),
+    AnnexConcept("exploration_production_sales_per_boe", "", _SELECTED,
+                 r"ventas totales / produccion de hidrocarburos", "flow", unit="MXN/boe", currency="MXN",
+                 note="the MXN column takes its unit from the row label '(MXN/bpce)'; the USD column prints "
+                      "'(USD/bpce)' in 4T19D and '(USD/boe)' later (same unit, delivered as USD/boe). The segment is "
+                      "named 'Pemex-Exploración y Producción' up to 4T24_D and 'Pemex segmento de Exploración y "
+                      "Extracción' from 2025"),
+    AnnexConcept("domestic_dry_gas_sales_volume", "", _SALES_VOLUME, r"gas seco \(mmpcd\)", "flow", unit="MMpcd"),
+    AnnexConcept("crude_export_volume", "", _EXPORT_VOLUME, r"crudo \(mbd\)", "flow", unit="Mbd"),
+    AnnexConcept("dry_gas_import_volume", "", _IMPORT_VOLUME, r"gas seco \(mmpcd\)", "flow", unit="MMpcd"),
+    AnnexConcept("mexican_blend_price", "", _PRICES, r"mezcla mexicana \(usd/b\)", "flow", unit="USD/b",
+                 currency="USD"),
+    AnnexConcept("ebitda_to_sales_ratio", "", _RATIOS, r"ebitda / ventas totales", "flow", unit="ratio",
+                 note="a fraction as printed (0.1859), not in percent"),
+    AnnexConcept("working_capital", "", _SELECTED_FINANCIAL, r"capital de trabajo", "balance", unit="millions",
+                 currency="MXN", note="negative when current liabilities exceed current assets, as printed"),
+    AnnexConcept("domestic_gasoline_sales_income", "", _REVENUE, r"gasolinas$", "flow", after=r"ventas en mexico"),
+    AnnexConcept("operating_costs_and_expenses", "", _COSTS, r"costos y gastos de operacion", "flow"),
+    AnnexConcept("products_for_resale_purchases", "", _COSTS, r"compra de productos para reventa", "flow"),
+    AnnexConcept("crude_production_by_block_total", "", _CRUDE_BY_BLOCK, r"total$", "flow", unit="Mbd",
+                 layout="quarters", note="titled 'por bloques' with crude up to 4T24_D and with liquid hydrocarbons "
+                                         "from the 2025 annexes"),
+    AnnexConcept("natural_gas_production_by_asset_total", "", _GAS_BY_ASSET, r"total$", "flow", unit="MMpcd",
+                 layout="quarters"),
 )
 
 # Segment tables: the columns are segments, the rows are items; each block of

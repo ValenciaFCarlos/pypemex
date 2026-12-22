@@ -43,6 +43,7 @@ _RANGE = re.compile(rf"^del (\d{{1,2}}) de {_MONTH} al (\d{{1,2}}) de {_MONTH}(?
 _TO_DATE = re.compile(rf"^al (\d{{1,2}}) de {_MONTH}(?: de (\d{{4}}))?$")
 _YEAR = re.compile(r"^(\d{4})(?:\.0)?$")
 _UNIT = re.compile(r"^\((mxn|usd) (millones)\)$")
+_UNIT_PER_BOE = re.compile(r"^\(usd/(boe|bpce)\)$")  # "bpce" is the older spelling of the same unit
 _DOCUMENT_PERIOD = re.compile(r"(\d)T[_ ]?(\d{2})(_?D)?", re.I)
 _SHEET_REFERENCE = re.compile(r"^sheet (\d+):")
 _BUCKET_YEAR = re.compile(r"^(\d{4})(?:\.0)?$")
@@ -62,6 +63,7 @@ class Span:
     end_month: int
     end_day: int
     year: int | None = None  # only when the header itself carries the year
+    start_day: int = 1
 
 
 def parse_span(label: str) -> Span | None:
@@ -71,7 +73,8 @@ def parse_span(label: str) -> Span | None:
     match = _RANGE.match(text)
     if match:
         year = int(match.group(5)) if match.group(5) else None
-        return Span(_MONTHS[match.group(2)], _MONTHS[match.group(4)], int(match.group(3)), year)
+        return Span(_MONTHS[match.group(2)], _MONTHS[match.group(4)], int(match.group(3)), year,
+                    int(match.group(1)))
     match = _TO_DATE.match(text)
     if match:
         year = int(match.group(3)) if match.group(3) else None
@@ -92,6 +95,8 @@ def classify_span(span: Span, year: int, kind: str) -> tuple[str, str, date] | N
     if span.start_month is None and kind == "balance":
         year_end = (span.end_month, span.end_day) == (12, 31)
         return "instant", str(year) if year_end else quarter, closing
+    if span.start_day != 1:
+        return None  # e.g. Deer Park, "Del 20 de enero al ...": not a calendar period, not guessed
     months = span.end_month - (span.start_month or 1) + 1
     if months == 12:
         return "annual", str(year), closing
@@ -159,10 +164,14 @@ def period_columns(grid: dict) -> tuple[list[PeriodColumn], int]:
             span = _carry(grid, span_row, c, parse_span)
             unit_text = _carry(grid, row + 1, c, lambda t: normalize_text(t))
             match = _UNIT.match(unit_text or "")
+            per_boe = _UNIT_PER_BOE.match(unit_text or "")
             if span is not None:
-                columns.append(PeriodColumn(c, year, span, match.group(1).upper() if match else None,
-                                            "millions" if match else "unknown"))
-        return columns, row + 1
+                columns.append(PeriodColumn(
+                    c, year, span, "USD" if per_boe else match.group(1).upper() if match else None,
+                    "USD/boe" if per_boe else "millions" if match else "unknown"))
+        # Tables of operations print no unit row: the row under the years is then already a data row (it has a label).
+        below = grid.get((row + 1, _LABEL_COLUMN))
+        return columns, row if below is not None and below[0] == "text" and below[1].strip() else row + 1
     return [], 0
 
 
@@ -193,10 +202,16 @@ def _periodic_rows(document, version, number, title, grid, concept, counter) -> 
     from pypemex.extract.pemex_annexes import cell_name
 
     pattern = re.compile(concept.row_label)
+    after = re.compile(concept.after) if concept.after else None
     rows = []
     for row in range(header_end + 1, max((r for r, _ in grid), default=0) + 1):
         label = grid.get((row, _LABEL_COLUMN))
-        if label is None or label[0] != "text" or not pattern.match(normalize_text(label[1])):
+        if label is None or label[0] != "text":
+            continue
+        if after is not None:
+            after = None if after.match(normalize_text(label[1])) else after
+            continue
+        if not pattern.match(normalize_text(label[1])):
             continue
         for column in columns:
             cell = grid.get((row, column.column))
@@ -207,11 +222,67 @@ def _periodic_rows(document, version, number, title, grid, concept, counter) -> 
                 counter[0] += 1
                 continue
             period_type, period, closing = classified
+            known = column.unit != "unknown"  # the unit the header prints wins over the concept's
             rows.append(_frame_row(
                 document, version, number, title, cell_name(row, column.column), concept.canonical_name,
-                label[1].strip(), period, closing, period_type, column.currency, column.unit, cell[1]))
+                label[1].strip(), period, closing, period_type,
+                column.currency if known else concept.currency or None,
+                column.unit if known else concept.unit or "unknown", cell[1]))
         return rows  # the first matching row of the table
     return rows
+
+
+_QUARTER = re.compile(r"^([1-4])t$")
+
+
+def _quarter_rows(document, version, number, title, grid, concept, counter) -> list[dict]:
+    """Tables with a year over each group of columns and ``1T..4T`` below it (production by block or asset).
+
+    A column with a quarter label is that quarter of the nearest year to its left; a column with a year and no
+    quarter label is the year (the older columns of the table). The unit row is not read: the concept gives it.
+    """
+    from pypemex.extract.pemex_annexes import cell_name
+
+    width = max((c for _, c in grid), default=0)
+    year_row = next((r for r in range(1, _HEADER_ROWS)
+                     if sum(1 for c in range(3, width + 1) if _year_of(grid.get((r, c)))) >= 3
+                     and any(grid.get((r + 1, c)) and _QUARTER.match(normalize_text(grid[(r + 1, c)][1]))
+                             for c in range(3, width + 1))), None)
+    if year_row is None:
+        return []
+    labels = {}
+    for c in range(3, width + 1):
+        year = next((_year_of(grid.get((year_row, k))) for k in range(c, 2, -1) if _year_of(grid.get((year_row, k)))), None)
+        quarter = grid.get((year_row + 1, c))
+        match = _QUARTER.match(normalize_text(quarter[1])) if quarter and quarter[0] == "text" else None
+        if match and year:
+            q = int(match.group(1))
+            labels[c] = ("quarter", f"{year}Q{q}", date(year, 3 * q, monthrange(year, 3 * q)[1]))
+        elif _year_of(grid.get((year_row, c))):
+            year = _year_of(grid.get((year_row, c)))
+            labels[c] = ("annual", str(year), date(year, 12, 31))
+    expected = _DOCUMENT_PERIOD.search(document)
+    quarters = [p for t, p, _ in labels.values() if t == "quarter"]
+    if expected and quarters and max(quarters) != f"{2000 + int(expected.group(2))}Q{expected.group(1)}":
+        # The last quarter the table labels is not the quarter of the file (1T26 and 3T26 print every year one
+        # behind their data: docs/known_differences.md). Not mapped, not corrected.
+        counter[0] += 1
+        return []
+    pattern = re.compile(concept.row_label)
+    for row in range(year_row + 2, max(r for r, _ in grid) + 1):
+        label = grid.get((row, _LABEL_COLUMN))
+        if label is None or label[0] != "text" or not pattern.match(normalize_text(label[1])):
+            continue
+        rows = []
+        for column, (period_type, period, closing) in sorted(labels.items()):
+            cell = grid.get((row, column))
+            if cell is not None and cell[0] == "number":
+                rows.append(_frame_row(
+                    document, version, number, title, cell_name(row, column), concept.canonical_name,
+                    label[1].strip(), period, closing, period_type, concept.currency or None,
+                    concept.unit or "unknown", cell[1]))
+        return rows
+    return []
 
 
 def _segment_rows(document, version, number, title, grid, counter) -> list[dict]:
@@ -404,7 +475,8 @@ def normalize_annexes(
         version = versions.get(document) or re.sub(r"\.xlsx?$", "", document, flags=re.I)
         for concept in ANNEX_CONCEPTS:
             if re.match(concept.table_title, normalized_title):
-                rows += _periodic_rows(document, version, number, title, grid, concept, counter)
+                reader = _quarter_rows if concept.layout == "quarters" else _periodic_rows
+                rows += reader(document, version, number, title, grid, concept, counter)
         if re.match(SEGMENT_TABLE_TITLE, normalized_title):
             rows += _segment_rows(document, version, number, title, grid, counter)
         if re.match(MATURITY_TABLE_TITLE, normalized_title):

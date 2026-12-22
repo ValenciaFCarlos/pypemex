@@ -212,3 +212,62 @@ Searched, in the cached text of the audited statements 2024 (page 123 of the PDF
 - The annex row "Derechos a la exploración" (Anexos 4T25D, sheet 25) prints 2,549.29 for 2024 and 4.82 for 2025; the annex gives no definition of the line.
 
 Conclusion: **the text does not explain the difference. SIN EVIDENCIA.** Neither figure is chosen or adjusted: `pemex_statement_tables` returns 2,437,425 thousand (`exploration_duty_note|accrued`, with its PDF and page) and `financials` returns 2,549.28555912 million (`hydrocarbon_exploration_duty`, with its annex); they are two concepts (the PDF note and the annex line), so each is its own series. `tests/test_pemex_statement_tables.py` pins the two values and their distance.
+
+## 7. Found in F22 (operations, ratio and cost tables)
+
+The 25 new concepts were compared across the annexes that print each period. Nothing below was corrected or chosen; each figure keeps its annex in `document`. The default delivery (`version_policy="latest"`) takes the most recently published annex per period; the control is the audited annex (`4T..D`). The cause of a difference is not known unless it says so.
+
+### Production by block: the 2025 and 2026 annexes print the years one behind
+
+Table "Producción de crudo / hidrocarburos líquidos por bloques" (sheet 4), row "Total", Mbd:
+
+| Annex | What the table labels | What the figure is |
+|---|---|---|
+| `Anexos 1T25.xls` | annual columns 2021 and 2022: 1,705.36 and 1,756.41 | those are the 2020 and 2021 figures of the audited annexes (4T24_D: 2020 = 1,705.36; 2021 = 1,756.41). Quarters from 2023 are right (2023 1T = 1,872.68 in every annex). |
+| `Anexos 1T26.xls` | every year one behind: last column "2025 1T" = 1,652.36 | 2026 1T (2T26 prints 1,652.36 as 2026 1T). |
+| `Anexos 3T26.xls` | the same header (2021 to 2025) | the same values as 2T26 (which labels them 2022 to 2026), plus one quarter: 1,641.71, labelled "2025 3T", is 2026 3T. |
+
+Evidence is the overlap with other annexes: the same figures appear in 2T26 (labelled correctly) one year later. Because the default delivery takes the latest annex, a mapped 1T26 or 3T26 table would have replaced the audited 2022-2025 figures by the figures of the following year. The reader therefore compares the last quarter the table labels with the quarter in the file name; if they differ (1T26, 3T26) the table is not mapped. 1T25 passes that check (its last quarter is right) and its stale annual columns are **not** detected: with `version_policy="all"` the 2021 and 2022 annual values of 1T25 are 1,705.36 and 1,756.41 against 1,756.41 and 1,784.58 in the other annexes; with `"latest"` they are replaced by 2T25 and later. The gas table (`natural_gas_production_by_asset_total`) has no such error.
+
+### Differences between audited annexes (annual, more than 0.5 %)
+
+Same period, same concept, two audited annexes. Restatements are normal (the 2025 annex restates 2024); the large ones are listed first. Not investigated unless noted.
+
+| Concept | Period | Lower | Higher |
+|---|---|---|---|
+| `drilling_rigs_in_operation` | 2022 | 38.83 (4T22D) | 52.83 (4T23_D): 14.0000 apart before rounding |
+| `ebitda_to_sales_ratio` | 2019 | 0.24 (4T19D) | 0.28 (4T20_D) |
+| `petrochemicals_production_total` | 2019 | 1,632.45 (4T20_D) | 1,835.04 (4T19D) |
+| `products_for_resale_purchases` (MXN) | 2020 | 273,341.47 (4T20_D) | 300,037.35 (4T21D) |
+| `crude_production_by_block_total` | 2018 | 1,683.76 (4T23_D) | 1,822.52 (4T21D, 4T22D) |
+| `sulfur_oxides_emissions` | 2023 | 1,033.30 (4T23_D) | 1,094.00 (4T24_D) |
+| `crude_production_by_block_total` | 2016 | 2,153.53 (4T19D) | 2,266.83 (4T20_D) |
+| `operating_costs_and_expenses` (MXN) | 2019 | 1,306,871.31 (4T20_D) | 1,372,670.37 (4T19D) |
+| `petroleum_products_production` | 2024 | 901.39 (4T24_D) | 944.16 (4T25D) |
+| `sulfur_oxides_emissions` | 2024 | 1,295.49 (4T25D) | 1,354.70 (4T24_D) |
+| `drilling_rigs_in_operation` | 2019, 2021 | 57.92 (4T20_D); 49.75 (4T22D) | 59.67 (4T19D); 51.25 (4T21D) |
+| `natural_gas_production_total` | 2019, 2020, 2022 | 3,689.64; 3,639.00; 3,865.83 | 3,768.11; 3,729.73; 3,940.88 |
+
+Another 15 comparisons of annual figures differ by less than 1.8 % (total hydrocarbons 2022: 2,514.76 in 4T22D against 2,537.33 in 4T23_D; greenhouse gases 2022: 68.01 against 69.00). They are reproduced by `pm.financials(..., version_policy="all")`.
+
+### Unaudited `Anexo 4T25.xls` against audited `Anexos 4T25D.xls` (2025)
+
+| Concept | Unaudited | Audited |
+|---|---:|---:|
+| `operating_costs_and_expenses` (MXN millions) | 1,454,957.29 | 1,479,358.22 |
+| `operating_costs_and_expenses`, 2025 4T | 324,981.88 | 349,382.81 |
+| `working_capital` | -520,301.67 | -530,541.02 |
+
+Same direction as the differences of F5 and F6 (the audited annex differs from the unaudited one in costs and the balance). No other new concept differs by 0.5 % or more between the two.
+
+### Labels and units that change between annexes (no figure changes)
+
+- **Title.** "Producción de crudo por tipo / por bloques" (to 4T24_D) became "Producción de hidrocarburos líquidos por tipo / por bloques" (the 2025 annexes). The 2024 figures are equal in both (heavy crude 921.715768 Mbd; production by block 2024 1T 1,819.75). One series. 4T22D calls the two tables "por Subdirección y Activos" with the same shape.
+- **Unit text.** Total hydrocarbons: `Mbpced` everywhere except 4T23_D, which prints `MMbpced` over figures of the same size (2,537.33 for 2022). Greenhouse gases: `Mt` in 4T22D, `MMt` later (about 68 for 2022 in both). 3D seismic: `km` in 4T19D, `km2` later. USD per barrel of oil equivalent: `bpce` in 4T19D, `boe` later. The catalog delivers one unit per concept (`Mbpced`, `MMt`, `km2`, `USD/boe`) and keeps the printed label in `original_label`.
+- **Segment name** of the selected indicators: "Pemex-Exploración y Producción" up to 4T24_D, "Pemex segmento de Exploración y Extracción" from the 2025 annexes (same row).
+- **Deer Park.** The table's annual header is "Del 20 de enero al 31 de diciembre de" in every annex: not a calendar year, so no annual value is delivered (quarters only).
+- **Rows added over time.** The safety table prints no greenhouse-gas row in 4T19D to 4T21D (the concept starts with 4T22D, which prints 2021 and 2022).
+
+### Index sheet of `Anexos 4T21D.xls`
+
+The sheet named *Índice* has no "Contenido" title; the detector took the first table it lists as a table of its own, so 4T21D counted 33 tables instead of 32. Fixed in `find_tables` (a sheet named *Índice* is an index), which changes the denominator from 479 to 478. No mapped figure changed.
