@@ -4,12 +4,14 @@ Not official and not affiliated with Petróleos Mexicanos.
 The core never imports pypemex.calculations (optional, user-replaceable).
 """
 from pypemex.api import (
+    coverage,
     edgar_coverage_report,
     edgar_raw_facts,
     financials,
     pemex_annexes_coverage_report,
     pemex_annexes_raw_cells,
     pemex_annexes_tables,
+    pemex_annexes_year_shifts,
     pemex_bdi_catalog,
     pemex_bdi_coverage,
     pemex_bdi_documents,
@@ -43,6 +45,7 @@ __all__ = [
     "RAW_COLUMNS",
     "SchemaError",
     "__version__",
+    "coverage",
     "edgar_coverage_report",
     "financials",
     "edgar_raw_facts",
@@ -51,6 +54,7 @@ __all__ = [
     "pemex_annexes_coverage_report",
     "pemex_annexes_raw_cells",
     "pemex_annexes_tables",
+    "pemex_annexes_year_shifts",
     "pemex_bdi_catalog",
     "pemex_bdi_coverage",
     "pemex_bdi_documents",

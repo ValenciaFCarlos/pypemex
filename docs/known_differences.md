@@ -227,7 +227,22 @@ Table "Producción de crudo / hidrocarburos líquidos por bloques" (sheet 4), ro
 | `Anexos 1T26.xls` | every year one behind: last column "2025 1T" = 1,652.36 | 2026 1T (2T26 prints 1,652.36 as 2026 1T). |
 | `Anexos 3T26.xls` | the same header (2021 to 2025) | the same values as 2T26 (which labels them 2022 to 2026), plus one quarter: 1,641.71, labelled "2025 3T", is 2026 3T. |
 
-Evidence is the overlap with other annexes: the same figures appear in 2T26 (labelled correctly) one year later. Because the default delivery takes the latest annex, a mapped 1T26 or 3T26 table would have replaced the audited 2022-2025 figures by the figures of the following year. The reader therefore compares the last quarter the table labels with the quarter in the file name; if they differ (1T26, 3T26) the table is not mapped. 1T25 passes that check (its last quarter is right) and its stale annual columns are **not** detected: with `version_policy="all"` the 2021 and 2022 annual values of 1T25 are 1,705.36 and 1,756.41 against 1,756.41 and 1,784.58 in the other annexes; with `"latest"` they are replaced by 2T25 and later. The gas table (`natural_gas_production_by_asset_total`) has no such error.
+Evidence is the overlap with other annexes: the same figures appear in 2T26 (labelled correctly) one year later. Because the default delivery takes the latest annex, a mapped 1T26 or 3T26 table would have replaced the audited 2022-2025 figures by the figures of the following year.
+
+**F23: two rules, both by comparing the printed year with the real period; nothing is corrected.** `pm.pemex_annexes_year_shifts()` lists what they find.
+
+1. *Printed quarter against the quarter of the file* (`table_period`). The last quarter the table labels must be the quarter in the file name. 1T26 prints 2025 1T (file: 2026 1T) and 3T26 prints 2025 3T (file: 2026 3T): the table is **not mapped**; it would have delivered 11 and 13 values, none reaches the frame, so none can arrive as `latest`. The tables are counted in `unclassified_columns`.
+2. *Printed year against the other annexes* (`adjacent_year_value`). A row is marked when other annexes print its concept and period with a different figure, and one of them prints this figure for the year before or after. When two annexes accuse each other, the one contradicted by more annexes is marked; a tie marks both. The row **is delivered, with its printed value and period**, and `page_or_table` ends with `YEAR_SHIFT_NOTE` (" | NOTE year shift: the annex prints this year one off from its data ..."); `frame.attrs["year_shift_rows"]` counts the rows. It needs the other annexes in the same call (with a single annex there is nothing to compare, and the rule finds nothing). It is tested only on the two quarters-layout concepts (production by block and by asset).
+
+Result on the 14 default annexes: 4 rows marked, in both `version_policy="all"` and `"latest"`:
+
+| Annex | Rows | What they are |
+|---|---|---|
+| `Anexos 1T25.xls` | 2021 and 2022 annual (1,705.36 and 1,756.41) | the 2020 and 2021 figures of the audited annexes. The 1T25 columns were not detected before F23. |
+| `Anexos 4T20_D.xls` | 2016 annual (2,266.83) | the figure 4T19D prints for 2015 (4T19D prints 2016 = 2,153.53). Found by the rule, not known before. With `"latest"` this is the delivered 2016 figure (4T19D is older), so it reaches the user **with the note**. |
+| `Anexos 4T23_D.xlsx` | 2018 annual (1,683.76) | the figure 4T22D prints for 2019 (4T21D and 4T22D print 2018 = 1,822.52). Found by the rule. The same annex prints 2019 = 1,676.00, which 4T22D prints as 1,683.76; the rule does not mark it (no other annex prints 1,676.00 for a neighbouring year), so it stays unmarked and **may be affected too**. |
+
+With `"latest"` the two 1T25 rows are replaced by 2T25 and later annexes (they are only in `"all"`); the two others are delivered with the note. Not detected: an annual column shifted in an annex with no other annex to compare with, any column outside the two quarters-layout concepts, and a shift where every other annex was also shifted. The gas table (`natural_gas_production_by_asset_total`) has no such error.
 
 ### Differences between audited annexes (annual, more than 0.5 %)
 

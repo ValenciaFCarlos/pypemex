@@ -17,7 +17,7 @@ from pypemex.extract.pemex_bdi_raw import NOT_READ, RawTable, classify, merge_ye
 from pypemex.extract.pemex_statement_raw import read_raw_pdf
 from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
 from pypemex.extract.pemex_statements import StatementFormatError, find_debt_maturity_horizon
-from pypemex.extract.shcp import data_through, extract_shcp
+from pypemex.extract.shcp import count_figures, data_through, extract_shcp
 from pypemex.identity import (
     OTHER_SOURCES_MESSAGE,
     can_ask_user,
@@ -25,7 +25,7 @@ from pypemex.identity import (
     sec_identity,
 )
 from pypemex.normalize.edgar import normalize_facts
-from pypemex.normalize.pemex_annexes import normalize_annexes
+from pypemex.normalize.pemex_annexes import normalize_annexes, year_shift_report
 from pypemex.normalize.pemex_bdi import normalize_bdi
 from pypemex.normalize.pemex_bdi_raw import raw_frame
 from pypemex.normalize.pemex_statement_raw import coverage_frame, raw_cells_frame
@@ -33,7 +33,7 @@ from pypemex.normalize.pemex_statements import normalize_cells, normalize_horizo
 from pypemex.progress import reporter
 from pypemex.normalize.shcp import normalize_shcp
 from pypemex.schema import make_frame
-from pypemex.sources.edgar import fetch_companyfacts, load_companyfacts
+from pypemex.sources.edgar import companyfacts_path, fetch_companyfacts, load_companyfacts
 from pypemex.sources.manifest import read_manifest
 from pypemex.sources.pemex_annexes import (
     MANIFEST_NAME,
@@ -58,6 +58,14 @@ from pypemex.sources.shcp import CSV_URL as SHCP_CSV_URL
 from pypemex.sources.shcp import SHCP_KEYS, csv_path, fetch_shcp_csv
 from pypemex.sources.shcp import update_status as shcp_status
 from pypemex.sources.registry import AVAILABLE_KEYS, KNOWN_KEYS, list_sources
+from pypemex.validate.cell_coverage import (
+    annexes_cell_coverage,
+    bdi_cell_coverage,
+    cell_coverage_frame,
+    edgar_cell_coverage,
+    shcp_cell_coverage,
+    statements_cell_coverage,
+)
 from pypemex.validate.coverage import annexes_coverage, edgar_coverage
 
 # Default annex selection, the same coverage as the Power BI project this
@@ -679,3 +687,87 @@ def shcp_update_status(cache_dir: str | Path | None = None) -> pd.DataFrame:
            "cached_download_date": cached.get("download_date"),
            "data_through": data_through(path) if path else None}
     return pd.DataFrame([row])
+
+
+def pemex_annexes_year_shifts(
+    annexes: list[str] | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+) -> pd.DataFrame:
+    """The annex tables whose printed years do not match their data, one line per table and rule. Nothing is corrected.
+
+    ``table_period``: the last quarter the table labels is not the quarter of the file name (the table is not mapped;
+    ``rows_affected`` is what it would have delivered). ``adjacent_year_value``: rows delivered whose figure equals
+    what the other annexes print for the adjacent year and not for the printed one; they carry the note
+    ``YEAR_SHIFT_NOTE`` in ``page_or_table``. The second rule compares against the other annexes chosen, so it needs
+    the audited ones among them.
+    """
+    paths, _ = _annex_files(annexes, cache_dir, refresh)
+    return year_shift_report(extract_annexes(paths)[0])
+
+
+def _edgar_cached_or_downloaded(name, email, cache_dir, refresh) -> pd.DataFrame | None:
+    cached = companyfacts_path(resolve_cache(cache_dir))
+    if cached.exists() and not refresh:
+        return extract_facts(load_companyfacts(cached))
+    if not has_sec_identity_input(name, email) and not can_ask_user():
+        return None
+    raw = edgar_raw_facts(name=name, email=email, cache_dir=cache_dir, refresh=refresh)
+    return raw if len(raw) else None
+
+
+def coverage(
+    sources: list[str] | None = None,
+    name: str | None = None,
+    email: str | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+    progress: bool = False,
+) -> pd.DataFrame:
+    """Coverage by cells: of the cells with a figure in the raw layer, how many a harmonized concept covers.
+
+    ``sources``: any of ``pemex_annexes``, ``pemex_bdi``, ``pemex_statements``, ``sec`` and ``shcp`` (default all).
+    Columns: ``source``, ``scope`` (``source`` = the one figure of the source, ``document`` = its documents; the
+    BDI by table code), ``document``, ``unit`` (``cells``; ``facts`` for the SEC and ``rows`` for the SHCP, which
+    have no sheets), ``cells`` (in the raw layer), ``homologated`` (covered by a concept) and ``percent``. A cell
+    counts once however many concepts take it. What counts as a cell and as covered is in
+    ``pypemex.validate.cell_coverage``. Everything is read from the raw layers (downloaded once, then cached):
+    the whole BDI menu, the audited PDFs and the SHCP file (about 140 MB) are large. The SEC needs ``name`` and
+    ``email`` only when its file is not cached; without them it is skipped with a ``UserWarning``.
+    """
+    known = ("pemex_annexes", "pemex_bdi", "pemex_statements", "sec", "shcp")
+    chosen = list(known) if sources is None else list(sources)
+    unknown = [s for s in chosen if s not in known]
+    if unknown:
+        raise ValueError(f"unknown source(s) {unknown}; choose from {list(known)}")
+    parts = []
+    if "pemex_annexes" in chosen:
+        paths, versions = _annex_files(None, cache_dir, refresh)
+        cells = extract_annexes(paths)[0]
+        parts.append(annexes_cell_coverage(cells, normalize_annexes(cells, "all", versions)))
+    if "pemex_bdi" in chosen:
+        raw = pemex_bdi_raw_cells(cache_dir=cache_dir, refresh=refresh, progress=progress)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)  # the partial-year warning of each table
+            mapped = pd.concat([pemex_bdi_table(code, first_year=BDI_RAW_FIRST_YEAR, cache_dir=cache_dir, refresh=refresh)
+                                for code in BDI_TABLES], ignore_index=True)
+        parts.append(bdi_cell_coverage(raw, mapped))
+    if "pemex_statements" in chosen:
+        raw = pemex_statements_raw_cells(cache_dir=cache_dir, refresh=refresh, progress=progress)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)  # a PDF that does not follow a recognised table format
+            mapped = pd.concat([pemex_statement_tables(cache_dir=cache_dir, refresh=refresh),
+                                pemex_debt_maturity_horizon(cache_dir=cache_dir, refresh=refresh)], ignore_index=True)
+        parts.append(statements_cell_coverage(raw, mapped))
+    if "sec" in chosen:
+        facts = _edgar_cached_or_downloaded(name, email, cache_dir, refresh)
+        if facts is None:
+            warnings.warn("SEC skipped: its file is not cached and no identity is available (name= and email=)",
+                          UserWarning, stacklevel=2)
+        else:
+            parts.append(edgar_cell_coverage(edgar_coverage(facts)))
+    if "shcp" in chosen:
+        path = fetch_shcp_csv(cache_dir, refresh=refresh)
+        total, mapped_rows = count_figures(path, list(SHCP_KEYS))
+        parts.append(shcp_cell_coverage(total, mapped_rows, path.name))
+    return cell_coverage_frame(*parts)

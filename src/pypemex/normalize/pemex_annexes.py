@@ -46,12 +46,16 @@ _UNIT = re.compile(r"^\((mxn|usd) (millones)\)$")
 _UNIT_PER_BOE = re.compile(r"^\(usd/(boe|bpce)\)$")  # "bpce" is the older spelling of the same unit
 _DOCUMENT_PERIOD = re.compile(r"(\d)T[_ ]?(\d{2})(_?D)?", re.I)
 _SHEET_REFERENCE = re.compile(r"^sheet (\d+):")
+_SHEET_TITLE = re.compile(r"^sheet (\d+): (.*) \| [A-Z]+\d+(?: \| .*)?$")
 _BUCKET_YEAR = re.compile(r"^(\d{4})(?:\.0)?$")
 _BUCKET_RANGE = re.compile(rf"^{_MONTH} ?(\d{{4}}) - {_MONTH} ?(\d{{4}})$")
 _BUCKET_OPEN = re.compile(rf"^{_MONTH} ?(\d{{4}}) en adelante$")
 
 _LABEL_COLUMN = 2
 _HEADER_ROWS = 14
+YEAR_SHIFT_NOTE = ("NOTE year shift: the annex prints this year one off from its data (the figure equals the figure "
+                   "that the other annexes print for the adjacent year); value and period kept as printed, not corrected")
+_SHIFT_TOLERANCE = 1e-6  # relative; the same figure differs by about 1e-10 between annexes
 _GROUP_KEYS = ["concept", "period_type", "period", "date", "currency", "unit"]
 
 
@@ -235,7 +239,7 @@ def _periodic_rows(document, version, number, title, grid, concept, counter) -> 
 _QUARTER = re.compile(r"^([1-4])t$")
 
 
-def _quarter_rows(document, version, number, title, grid, concept, counter) -> list[dict]:
+def _quarter_rows(document, version, number, title, grid, concept, counter, allow_shifted=False) -> list[dict]:
     """Tables with a year over each group of columns and ``1T..4T`` below it (production by block or asset).
 
     A column with a quarter label is that quarter of the nearest year to its left; a column with a year and no
@@ -263,9 +267,11 @@ def _quarter_rows(document, version, number, title, grid, concept, counter) -> l
             labels[c] = ("annual", str(year), date(year, 12, 31))
     expected = _DOCUMENT_PERIOD.search(document)
     quarters = [p for t, p, _ in labels.values() if t == "quarter"]
-    if expected and quarters and max(quarters) != f"{2000 + int(expected.group(2))}Q{expected.group(1)}":
+    if (expected and quarters and max(quarters) != f"{2000 + int(expected.group(2))}Q{expected.group(1)}"
+            and not allow_shifted):
         # The last quarter the table labels is not the quarter of the file (1T26 and 3T26 print every year one
-        # behind their data: docs/known_differences.md). Not mapped, not corrected.
+        # behind their data: docs/known_differences.md). Not mapped, not corrected. ``allow_shifted`` is for the
+        # shift report, which counts the rows the table would have delivered.
         counter[0] += 1
         return []
     pattern = re.compile(concept.row_label)
@@ -447,23 +453,8 @@ def _exposure_rows(document, version, number, title, grid, counter) -> list[dict
     return rows
 
 
-def normalize_annexes(
-    cells: pd.DataFrame,
-    version_policy: str = "latest",
-    versions: dict[str, str] | None = None,
-) -> pd.DataFrame:
-    """Map the raw cells of the annexes to the unified long format.
-
-    ``version_policy``: ``"all"`` keeps what every annex says; ``"latest"``
-    keeps, per concept, period and currency, the most recently published annex
-    (later period first, audited above unaudited). ``versions`` maps a document
-    name to its manifest version; default is the file name without extension.
-    Column headers whose duration fits no period type are left out and counted
-    in ``frame.attrs["unclassified_columns"]``.
-    """
-    if version_policy not in VERSION_POLICIES:
-        raise ValueError(f"version_policy must be one of {VERSION_POLICIES}, got {version_policy!r}")
-    versions = versions or {}
+def _annex_rows(cells: pd.DataFrame, versions: dict[str, str]) -> tuple[list[dict], int]:
+    """Every mapped row of the annexes (all versions) and the count of columns or tables left out."""
     tables = find_tables(cells)
     titles = {(t.document, int(t.sheet_number)): t.title for t in tables.itertuples(index=False)}
     grids = _sheet_grids(cells)
@@ -483,6 +474,129 @@ def normalize_annexes(
             rows += _maturity_rows(document, version, number, title, grid, counter)
         if re.match(EXPOSURE_TABLE_TITLE, normalized_title):
             rows += _exposure_rows(document, version, number, title, grid, counter)
+    return rows, counter[0]
+
+
+def _adjacent_periods(period_type: str, period: str) -> list[str]:
+    """The same period one year before and one year after (annual ``2023``, quarter ``2023Q1``)."""
+    if period_type == "annual" and period.isdigit():
+        return [str(int(period) - 1), str(int(period) + 1)]
+    match = re.match(r"^(\d{4})(Q[1-4])$", period)
+    if period_type == "quarter" and match:
+        return [f"{int(match.group(1)) + d}{match.group(2)}" for d in (-1, 1)]
+    return []
+
+
+def _close(a: float, b: float) -> bool:
+    return abs(a - b) <= _SHIFT_TOLERANCE * max(abs(a), abs(b), 1.0)
+
+
+def shifted_row_indexes(rows: list[dict]) -> set[int]:
+    """Positions of the rows whose figure equals the adjacent year in the other annexes and not the printed one.
+
+    Only the quarters-layout concepts (production by block and by asset) are tested. A row is a candidate when other
+    annexes print its concept and period with a different figure, and one of them prints this figure for the year
+    before or after. When two annexes accuse each other (A matches B's adjacent year and B matches A's), the one
+    contradicted by more annexes at its printed period is the one marked; a tie marks both. Nothing is corrected:
+    the caller only marks the rows.
+    """
+    layout = {c.canonical_name for c in ANNEX_CONCEPTS if c.layout == "quarters"}
+    values: dict[tuple, list[tuple[int, str, float]]] = {}
+    for index, row in enumerate(rows):
+        if row["concept"] in layout:
+            values.setdefault((row["concept"], row["currency"], row["period_type"], row["period"]), []).append(
+                (index, row["document"], row["value"]))
+    candidates: dict[int, tuple[int, list[int]]] = {}  # row -> (annexes contradicting it, rows that match an adjacent year)
+    for index, row in enumerate(rows):
+        if row["concept"] not in layout:
+            continue
+        key = (row["concept"], row["currency"], row["period_type"])
+        printed = [v for _, d, v in values.get((*key, row["period"]), []) if d != row["document"]]
+        if not printed or any(_close(row["value"], v) for v in printed):
+            continue
+        matches = [i for other in _adjacent_periods(row["period_type"], row["period"])
+                   for i, d, v in values.get((*key, other), []) if d != row["document"] and _close(row["value"], v)]
+        if matches:
+            candidates[index] = (len(printed), matches)
+    return {i for i, (count, matches) in candidates.items()
+            if all(m not in candidates or candidates[m][0] <= count for m in matches)}
+
+
+def _mark_year_shifts(rows: list[dict]) -> int:
+    """Append ``YEAR_SHIFT_NOTE`` to ``page_or_table`` of the shifted rows; return how many."""
+    shifted = shifted_row_indexes(rows)
+    for index in shifted:
+        rows[index]["page_or_table"] += f" | {YEAR_SHIFT_NOTE}"
+    return len(shifted)
+
+
+YEAR_SHIFT_COLUMNS = ("document", "sheet_number", "table", "rule", "printed", "expected", "rows_affected", "delivered",
+                      "note")
+
+
+def year_shift_report(cells: pd.DataFrame, versions: dict[str, str] | None = None) -> pd.DataFrame:
+    """The tables and rows whose printed years do not match their data, one line per table and rule.
+
+    Rule ``table_period``: the last quarter a table labels is not the quarter of the file name (1T26, 3T26); the
+    table is not mapped and ``rows_affected`` is what it would have delivered. Rule ``adjacent_year_value``: rows
+    delivered whose figure equals what the other annexes print for the adjacent year and not for the printed one
+    (1T25); they carry ``YEAR_SHIFT_NOTE`` in ``page_or_table``. Nothing is corrected.
+    """
+    tables = find_tables(cells)
+    titles = {(t.document, int(t.sheet_number)): t.title for t in tables.itertuples(index=False)}
+    out = []
+    for (document, number), grid in _sheet_grids(cells).items():
+        title = titles.get((document, number), "")
+        for concept in (c for c in ANNEX_CONCEPTS if c.layout == "quarters"):
+            if not re.match(concept.table_title, normalize_text(title)):
+                continue
+            if _quarter_rows(document, "", number, title, grid, concept, [0]):
+                continue  # delivered: the quarter check passed (or the table is empty)
+            candidate = _quarter_rows(document, "", number, title, grid, concept, [0], allow_shifted=True)
+            if not candidate:
+                continue
+            expected = _DOCUMENT_PERIOD.search(document)
+            out.append({
+                "document": document, "sheet_number": number, "table": title, "rule": "table_period",
+                "printed": max(r["period"] for r in candidate if r["period_type"] == "quarter"),
+                "expected": f"{2000 + int(expected.group(2))}Q{expected.group(1)}",
+                "rows_affected": len(candidate), "delivered": "no (table not mapped)",
+                "note": "the last quarter printed is not the quarter of the file: every year is one behind its data",
+            })
+    rows, _ = _annex_rows(cells, {})
+    counts: dict[tuple, int] = {}
+    for index in shifted_row_indexes(rows):
+        sheet, title = _SHEET_TITLE.match(rows[index]["page_or_table"]).groups()
+        key = (rows[index]["document"], int(sheet), title)
+        counts[key] = counts.get(key, 0) + 1
+    for (document, number, title), count in sorted(counts.items()):
+        out.append({"document": document, "sheet_number": number, "table": title, "rule": "adjacent_year_value",
+                    "printed": "", "expected": "", "rows_affected": count, "delivered": "yes, with note",
+                    "note": YEAR_SHIFT_NOTE})
+    return pd.DataFrame(out, columns=list(YEAR_SHIFT_COLUMNS))
+
+
+def normalize_annexes(
+    cells: pd.DataFrame,
+    version_policy: str = "latest",
+    versions: dict[str, str] | None = None,
+) -> pd.DataFrame:
+    """Map the raw cells of the annexes to the unified long format.
+
+    ``version_policy``: ``"all"`` keeps what every annex says; ``"latest"``
+    keeps, per concept, period and currency, the most recently published annex
+    (later period first, audited above unaudited). ``versions`` maps a document
+    name to its manifest version; default is the file name without extension.
+    Column headers whose duration fits no period type are left out and counted
+    in ``frame.attrs["unclassified_columns"]``. A row whose printed year is one
+    off from its data (``YEAR_SHIFT_NOTE``) keeps its value and period and
+    carries the note in ``page_or_table``; ``frame.attrs["year_shift_rows"]``
+    counts them before ``version_policy`` filters.
+    """
+    if version_policy not in VERSION_POLICIES:
+        raise ValueError(f"version_policy must be one of {VERSION_POLICIES}, got {version_policy!r}")
+    rows, unclassified = _annex_rows(cells, versions or {})
+    shifted = _mark_year_shifts(rows)
     frame = make_frame(rows)
     if not frame.empty:
         frame = frame.drop_duplicates(subset=_GROUP_KEYS + ["document"])
@@ -492,5 +606,6 @@ def normalize_annexes(
     frame = frame.assign(_rank=frame["document"].map(document_rank).astype("int64"))
     frame = frame.sort_values(_GROUP_KEYS + ["_rank", "document"]).drop(columns="_rank")
     frame = frame.reset_index(drop=True)[list(COLUMNS)]
-    frame.attrs["unclassified_columns"] = counter[0]
+    frame.attrs["unclassified_columns"] = unclassified
+    frame.attrs["year_shift_rows"] = shifted
     return frame

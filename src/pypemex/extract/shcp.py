@@ -100,3 +100,24 @@ def data_through(path: str | Path) -> str:
     if not first or len(first) != len(HEADER):
         raise ShcpFormatError(f"{Path(path).name}: no data rows")
     return first[12]
+
+
+def count_figures(path: str | Path, keys: list[str] | tuple[str, ...]) -> tuple[int, int]:
+    """(rows with a figure in the whole file, rows with a figure of the series ``keys``): the cells of the raw layer."""
+    wanted = set(keys)
+    total = mapped = 0
+    with open(path, encoding="utf-8-sig", newline="", buffering=_BUFFER_BYTES) as handle:
+        reader = csv.reader(handle)
+        header = next(reader, None)
+        if tuple(header or ()) != HEADER:
+            raise ShcpFormatError(f"{Path(path).name}: the header differs from the one recognised: {header}")
+        for row in reader:
+            if len(row) != len(HEADER):
+                raise ShcpFormatError(f"{Path(path).name} line {reader.line_num}: {len(row)} columns, expected {len(HEADER)}")
+            try:
+                float(row[15])
+            except ValueError:
+                continue
+            total += 1
+            mapped += row[2] in wanted
+    return total, mapped
