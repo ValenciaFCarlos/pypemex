@@ -11,11 +11,22 @@ from pathlib import Path
 import pandas as pd
 
 from pypemex.extract.edgar import extract_facts
+from pypemex.extract.pdf_text import read_pages
 from pypemex.extract.pemex_annexes import extract_annexes
 from pypemex.extract.pemex_bdi import catalog_entries, extract_bdi_table
 from pypemex.validate.homologation_control import annex_series, bdi_series, sec_series, shcp_series
 from pypemex.validate.homologation_control import verify as verify_series
 from pypemex.validate.topic_coverage import topic_coverage
+from pypemex.validate.unit_audit import (
+    AUDIT_COLUMNS,
+    audit_annexes,
+    audit_bdi,
+    audit_bdi_raw,
+    audit_sec,
+    audit_shcp,
+    audit_statements,
+    shcp_printed_units,
+)
 from pypemex.extract.pemex_bdi_raw import NOT_READ, RawTable, classify, merge_years, parse_raw_table, read_raw_table
 from pypemex.extract.pemex_statement_raw import read_raw_pdf
 from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
@@ -34,7 +45,7 @@ from pypemex.normalize.pemex_bdi import normalize_raw_path, normalize_bdi
 from pypemex.normalize.pemex_bdi_raw import raw_frame
 from pypemex.normalize.pemex_statement_raw import coverage_frame, raw_cells_frame
 from pypemex.normalize.pemex_statements import normalize_cells, normalize_horizon
-from pypemex.normalize.printed_units import printed_unit
+from pypemex.normalize.printed_units import UNIT_TO_CONFIRM_NOTE, printed_unit, unit_to_confirm
 from pypemex.progress import reporter
 from pypemex.normalize.shcp import normalize_shcp
 from pypemex.schema import make_frame
@@ -420,10 +431,13 @@ def pemex_statements_raw_coverage(
     return coverage_frame(reads, by_page=by_page)
 
 
-def _raw_units(path: Path, cvecua: str) -> dict[tuple[int, int], str]:
-    """``{(line, year): unit}`` as the raw layer reads each figure of an exported table (the F27 tables take their units from it)."""
+def _raw_units(path: Path, cvecua: str) -> tuple[dict[tuple[int, int], str], set[tuple[int, int]]]:
+    """``({(line, year): unit}, {(line, year) whose unit is to be confirmed})`` as the raw layer reads each figure of an exported
+    table, with the F29/F30 printed units (the F27 tables take their units from it)."""
     table = parse_raw_table(path.read_text(encoding="utf-8"), cvecua, path.name)
-    return {(c.line, int(c.period)): printed_unit(c.section, c.label, c.unit, c.unit_source) for c in table.cells}
+    units = {(c.line, int(c.period)): printed_unit(c.section, c.label, c.unit, c.unit_source, cvecua) for c in table.cells}
+    confirm = {(c.line, int(c.period)) for c in table.cells if unit_to_confirm(c.section, c.label, c.unit_source, cvecua)}
+    return units, confirm
 
 
 def pemex_bdi_table(
@@ -457,8 +471,12 @@ def pemex_bdi_table(
     cache = resolve_cache(cache_dir)
     by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
     version = by_url.get(table_url(cvecua, first_year, last), "")
-    units = _raw_units(path, cvecua) if cvecua in BDI_TABLES_F27 else None
+    units, confirm = _raw_units(path, cvecua) if cvecua in BDI_TABLES_F27 else (None, set())
     frame = normalize_bdi(extract_bdi_table(path, cvecua, units=units), {path.name: version}, partial_year=date.today().year)
+    if confirm:
+        lines = frame["page_or_table"].str.extract(r"line (\d+), column I/(\d{4})").astype(int)
+        flagged = [(int(a), int(b)) in confirm for a, b in zip(lines[0], lines[1])]
+        frame.loc[flagged, "page_or_table"] += f" [{UNIT_TO_CONFIRM_NOTE}]"
     if last >= date.today().year and (frame["period"] == str(date.today().year)).any():
         warnings.warn(f"{date.today().year} in the BDI holds only the months published so far, not a full year",
                       UserWarning, stacklevel=2)
@@ -877,6 +895,60 @@ def normalized_cells(
     if "pemex_statements" in chosen:
         parts.append(statements_normalized(*_statement_inputs(cache_dir, refresh, progress)))
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=list(NORMALIZED_COLUMNS))
+
+
+def unit_audit(
+    sources: list[str] | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+    progress: bool = False,
+    include_unmapped: bool = False,
+) -> pd.DataFrame:
+    """F30: for every homologated cell, the unit the mapped layer gives it against the unit the source prints for it.
+
+    ``sources``: any of ``pemex_annexes``, ``pemex_bdi``, ``pemex_statements``, ``sec`` and ``shcp`` (default all; the SEC and the
+    SHCP only when their files are already cached). One row per cell: ``assigned``, ``printed``, ``where`` (the nearest place that
+    prints a unit: column, row, heading, unit line, page...), ``verdict`` (``match``, ``mismatch``, ``undecidable``) and
+    ``reason``. ``include_unmapped=True`` adds the raw cells of the BDI tables that are not homologated (``pemex_bdi_unmapped``).
+    The rule is in ``pypemex.validate.unit_audit``; ``pypemex.validate.unit_audit.summary`` counts it per source.
+    """
+    known = ("pemex_annexes", "pemex_bdi", "pemex_statements", "sec", "shcp")
+    chosen = list(known) if sources is None else list(sources)
+    unknown = [s for s in chosen if s not in known]
+    if unknown:
+        raise ValueError(f"unknown source(s) {unknown}; choose from {list(known)}")
+    cache = resolve_cache(cache_dir)
+    parts = []
+    if "pemex_annexes" in chosen:
+        cells, _, mapped = _annex_inputs(cache_dir, refresh)
+        parts.append(audit_annexes(cells, mapped))
+    if "pemex_bdi" in chosen:
+        raw, mapped = _bdi_inputs(cache_dir, refresh, progress)
+        parts.append(audit_bdi(raw, mapped))
+        if include_unmapped:
+            parts.append(audit_bdi_raw(raw, set(ALL_MAPPED_BDI_TABLES)))
+    if "pemex_statements" in chosen:
+        raw, mapped = _statement_inputs(cache_dir, refresh, progress)
+        pages: dict[str, list[str]] = {}
+
+        def page_text(document: str, page: int) -> str:
+            if document not in pages:
+                files = sorted((cache / "pemex_statements").glob(f"*_{document}")) or sorted((cache / "pemex_statements").glob(f"*{document}"))
+                pages[document] = read_pages(files[0]) if files else []
+            return pages[document][page - 1] if 0 < page <= len(pages[document]) else ""
+
+        parts.append(audit_statements(raw, mapped, page_text))
+    if "sec" in chosen:
+        facts_path = companyfacts_path(cache)
+        if facts_path.exists():
+            facts = extract_facts(load_companyfacts(facts_path))
+            parts.append(audit_sec(facts, normalize_facts(facts)))
+    if "shcp" in chosen and csv_path(cache).exists():
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            mapped = shcp_table(keys=list(SHCP_MAPPED_KEYS), cache_dir=cache_dir)
+        parts.append(audit_shcp(mapped, shcp_printed_units(csv_path(cache), mapped)))
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=list(AUDIT_COLUMNS))
 
 
 def coverage(

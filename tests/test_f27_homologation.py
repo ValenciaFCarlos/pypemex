@@ -275,5 +275,5 @@ def test_the_controls_over_the_repository_cache():
     plain = plain[plain["scope"] == "source"].set_index("source")
     assert total.loc["pemex_annexes", "homologated"] == plain.loc["pemex_annexes", "homologated"]
     assert total.loc["pemex_bdi", "homologated"] == plain.loc["pemex_bdi", "homologated"]
-    # the concepts of before F27 keep their counts
-    assert total.loc["pemex_annexes", "previous"] == 7655 and total.loc["pemex_bdi", "previous"] == 2721
+    # the concepts of before F27 keep their counts (annexes +49 in F30: the USD columns of the old workbooks keep their unit)
+    assert total.loc["pemex_annexes", "previous"] == 7704 and total.loc["pemex_bdi", "previous"] == 2721

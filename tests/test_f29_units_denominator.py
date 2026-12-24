@@ -92,7 +92,7 @@ def test_every_corrected_unit_is_printed_in_the_csv_line_or_in_a_row_above_it():
 
     raw, mapped = _bdi_inputs(".cache", False, False)
     by_cell = raw.drop_duplicates(["table_code", "line"]).set_index(["table_code", "line"])
-    corrected = {"MMMpc": 115, "MM$": 1020, "MMUS$": 717, "US$/b": 582, "US$/MMBtu": 37}
+    corrected = {"MMMpc": 115, "MM$": 1020, "MMUS$": 791, "US$/b": 582, "US$/MMBtu": 37}
     cells = mapped[mapped["unit"].isin(corrected) & mapped["table"].isin(["RSVREG", "MESTADOP", "DAESOPS", "AEPSPMX1"])]
     assert cells.groupby("unit").size().to_dict() == corrected
     texts: dict[str, list[str]] = {}

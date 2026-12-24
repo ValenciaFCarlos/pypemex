@@ -86,4 +86,4 @@ def test_real_coverage_of_the_annexes(tmp_path):
     frame = pm.coverage(sources=["pemex_annexes"], cache_dir=tmp_path)
     (total,) = frame[frame["scope"] == "source"].itertuples()
     # F27: 7,655 (8.16 %) before the rows of 32 tables became concepts
-    assert total.cells == 93848 and total.homologated == 41841 and total.percent == pytest.approx(44.58)
+    assert total.cells == 93848 and total.homologated == 42383 and total.percent == pytest.approx(45.16)  # F30: +542 USD columns of the 2010-2013 workbooks (units read from the header)

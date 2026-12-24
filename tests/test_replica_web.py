@@ -109,4 +109,20 @@ def test_page_1_data_is_built_from_pypemex_and_every_control_figure_matches(tmp_
     # is left as it is until the page is finished).
     committed = json.loads((WEB / "data.json").read_text(encoding="utf-8"))
     committed_documents, built_documents = committed.pop("annex_documents"), data.pop("annex_documents")
-    assert committed == data and set(committed_documents) <= set(built_documents)
+    # F30: the 2010-2013 workbooks keep the currency of their columns, so the documents an indicator lists as inputs include
+    # them; the figures and the sources are unchanged (only the lists of documents may grow).
+    def strip(node, lists):
+        if isinstance(node, dict):
+            if isinstance(node.get("documents"), list):
+                lists.append(set(node.pop("documents")))
+            for value in node.values():
+                strip(value, lists)
+        elif isinstance(node, list):
+            for value in node:
+                strip(value, lists)
+
+    committed_lists, built_lists = [], []
+    strip(committed, committed_lists)
+    strip(data, built_lists)
+    assert committed == data and len(committed_lists) == len(built_lists)
+    assert all(c <= b for c, b in zip(committed_lists, built_lists)) and set(committed_documents) <= set(built_documents)

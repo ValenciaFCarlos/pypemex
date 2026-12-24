@@ -1,0 +1,102 @@
+== BEFORE (commit 1098c38, F29), homologated cells: BDI and annexes ==
+       source  match  mismatch  undecidable  cells  percent_match
+pemex_annexes  35939       574         5330  41843          85.89
+    pemex_bdi  65973      1254           37  67264          98.08
+
+BDI mismatches before, by table / assigned / printed:
+table      assigned                          printed        where  
+AEPSPMX1   miles de barriles diarios         MMpcd          heading     69
+                                             Mbpced         heading     37
+                                             Mbpced; MMpcd  heading     33
+                                             Mt             heading     74
+AEPSTRI6   miles de barriles diarios         Mt             heading    177
+DAESOPS    miles de barriles diarios         Mbpced         heading    104
+                                             Mbpced; MMpcd  heading     33
+                                             Mt             heading     74
+GPROGAC_G  millones de pies cúbicos diarios  Mbd            heading    105
+GVOLVIN_G  millones de pies cúbicos diarios  Mt             heading     74
+MESTADOP   miles de barriles diarios         MMUS$; Mt      heading     74
+                                             Mbpced         heading    215
+                                             Mt             heading    185
+
+Annex mismatches before, by assigned / printed / where (top 25):
+assigned  printed       where 
+unknown   millions|mxn  column    498
+          mmm3          row        36
+          usd/mmbtu     row        20
+          millions|mxn  row         8
+          percent       row         8
+ratio     mxn/boe       row         4
+
+Annex rows before: 41843
+
+== AFTER (F30), all sources ==
+            source  match  mismatch  undecidable  cells  percent_match
+     pemex_annexes  37597         0         4788  42385          88.70
+         pemex_bdi  66805         0          459  67264          99.32
+pemex_bdi_unmapped  17007      1592          632  19231          88.44
+  pemex_statements    700         0            0    700         100.00
+               sec    659         0            2    661          99.70
+              shcp   7790         0            0   7790         100.00
+
+Undecidable after, by source / reason (top):
+source              reason                                                                                                            
+pemex_annexes       no unit is printed for the cell                                                                                       3752
+pemex_bdi_unmapped  the mapped row has no unit: the source prints none for the row and the unit line of the table is not applied to it     614
+pemex_bdi           a heading and the unit line print different units and nothing proves which one the row has                             422
+pemex_annexes       the carried prints ['mbd'] and nothing else decides                                                                    421
+                    the carried prints ['mmpcd'] and nothing else decides                                                                  228
+                    the column prints ['millions|mxn'] and another place prints the assigned unit                                          104
+                    the carried prints ['pj'] and nothing else decides                                                                      78
+                    the carried prints ['mt'] and nothing else decides                                                                      50
+                    the carried prints ['usd/mmbtu'] and nothing else decides                                                               40
+pemex_bdi           the mapped row has no unit: the source prints none for the row and the unit line of the table is not applied to it      37
+pemex_annexes       the carried prints ['usd/b'] and nothing else decides                                                                   32
+                    the carried prints ['mmm3'] and nothing else decides                                                                    30
+                    the carried prints ['millions|mxn'] and nothing else decides                                                            24
+pemex_bdi_unmapped  a heading and the unit line print different units and nothing proves which one the row has                              18
+pemex_annexes       the carried prints ['mmbtu'] and nothing else decides                                                                    8
+
+BDI cells 'unit to be confirmed' by table / concept-family (label):
+table
+AEPSPMX1     70
+DAESOPS     137
+MESTADOP    215
+
+Not homologated (BDI tables without a mapper), raw unit vs proved unit:
+table       verdict    
+AEPSPEP11   match           534
+            mismatch        565
+            undecidable      18
+AEPSPEP3    match           572
+AEPSPMX2A   match            35
+            undecidable     176
+AEPSPMX3    match            31
+AEPSTRI1    match           189
+AEPSTRI10   match           835
+            mismatch        567
+AEPSTRI12   match           571
+AEPSTRI2    match           628
+            mismatch        107
+AEPSTRI5    match           291
+AEPSTRI8    match           312
+AEPSTRI9    match          2406
+DAELPRCPG   match            35
+            undecidable     111
+DAPRGCOCPG  match            74
+DAVAVIPPQO  match           327
+DAVOVIPPQO  match           327
+EPERFO      match           795
+EPERFO01    match           647
+EQUIPOS     match           929
+EQUIPOS01   match           670
+ETERMIN     match           798
+ETERMIN01   match           656
+INDI03      undecidable     327
+IVOLXCO     match           541
+NVISWEB     match             7
+PRODGASB18  match           623
+QEPTQC      match          2100
+RPETROL     match           994
+            mismatch        353
+RVOLVIN     match          1080

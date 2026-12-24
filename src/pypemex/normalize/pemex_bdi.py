@@ -16,7 +16,7 @@ from collections.abc import Iterable
 import pandas as pd
 
 from pypemex.extract.pemex_bdi import BdiCell, slug
-from pypemex.normalize.printed_units import printed_unit
+from pypemex.normalize.printed_units import UNIT_TO_CONFIRM_NOTE, printed_unit, unit_to_confirm
 from pypemex.schema import ATTRIBUTION_PEMEX, make_frame
 
 SOURCE = "pemex_bdi"
@@ -109,13 +109,15 @@ def normalize_raw_path(raw: pd.DataFrame, partial_year: int | None = None, block
         if cell.column_label:
             parts.append(slug(shown(cell.column_label)))
         year = int(cell.period)
-        unit = printed_unit(cell.section, cell.original_label, cell.unit, cell.unit_source)
+        unit = printed_unit(cell.section, cell.original_label, cell.unit, cell.unit_source, cell.table_code)
+        confirm = unit_to_confirm(cell.section, cell.original_label, cell.unit_source, cell.table_code)
         rows.append({
             "date": pd.Timestamp(year=year, month=12, day=31), "period": str(year), "period_type": "annual",
             "concept": "|".join(parts), "original_label": cell.original_label, "unit": unit,
             "currency": currency_of(unit), "value": float(cell.value), "source": SOURCE, "document": cell.document,
             "page_or_table": f"cuadro {cell.table_code} ({cell.table_title}), line {cell.line}, column I/{year}"
-                             + (f" [{PARTIAL_YEAR_NOTE}]" if year == partial_year else ""),
+                             + (f" [{PARTIAL_YEAR_NOTE}]" if year == partial_year else "")
+                             + (f" [{UNIT_TO_CONFIRM_NOTE}]" if confirm else ""),
             "version": cell.version, "derived": False, "attribution": ATTRIBUTION_PEMEX,
         })
     frame = make_frame(rows)

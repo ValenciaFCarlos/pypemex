@@ -31,6 +31,7 @@ from pypemex.catalog.annexes import (
 )
 from pypemex.catalog.annex_tables import ANNEX_TABLES, AnnexTable
 from pypemex.extract.pemex_annexes import find_tables, normalize_text
+from pypemex.normalize.annex_units import fill_unknown_units, text_grid
 from pypemex.schema import ATTRIBUTION_PEMEX, COLUMNS, make_frame
 
 VERSION_POLICIES = ("latest", "all")
@@ -46,6 +47,7 @@ _YEAR = re.compile(r"^(\d{4})(?:\.0)?$")
 _UNIT = re.compile(r"^\((mxn|usd) (millones)\)$")
 _UNIT_PER_BOE = re.compile(r"^\(usd/(boe|bpce)\)$")  # "bpce" is the older spelling of the same unit
 _DOCUMENT_PERIOD = re.compile(r"(\d)T[_ ]?(\d{2})(_?D)?", re.I)
+_DOCUMENT_DATE = re.compile(r"^(\d{2})(\d{2})\d{2}_")
 _SHEET_REFERENCE = re.compile(r"^sheet (\d+):")
 _CELL_OF_ROW = re.compile(r"^sheet \d+: .* \| ([A-Z]+[0-9]+)(?: \| .*)?$")
 _SHEET_TITLE = re.compile(r"^sheet (\d+): (.*) \| [A-Z]+\d+(?: \| .*)?$")
@@ -117,6 +119,10 @@ def document_rank(document: str) -> int:
     """Order of publication of an annex: later period first, audited above unaudited."""
     match = _DOCUMENT_PERIOD.search(document)
     if not match:
+        # F30: the workbooks of 2010-2016 are named after their closing date (101231_tablas_e.xls = 31 December 2010)
+        dated = _DOCUMENT_DATE.match(document)
+        if dated:
+            return (2000 + int(dated.group(1))) * 100 + ((int(dated.group(2)) - 1) // 3 + 1) * 10
         return 0
     return (2000 + int(match.group(2))) * 100 + int(match.group(1)) * 10 + (1 if match.group(3) else 0)
 
@@ -605,6 +611,7 @@ def _annex_rows(cells: pd.DataFrame, versions: dict[str, str]) -> tuple[list[dic
                 curated = any(re.match(c.table_title, normalized_title) for c in ANNEX_CONCEPTS)
                 rows += _table_rows(document, version, number, title, grid, table, taken, [0] if curated else counter)
                 break
+        fill_unknown_units(rows[sheet_start:], text_grid(grid))   # F30: a unit the sheet prints for the figure but no reader read
     return rows, counter[0]
 
 

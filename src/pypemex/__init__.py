@@ -27,6 +27,7 @@ from pypemex.api import (
     shcp_table,
     shcp_update_status,
     sources,
+    unit_audit,
 )
 from pypemex.schema import (
     ATTRIBUTION_PEMEX,
@@ -57,6 +58,7 @@ __all__ = [
     "homologation_controls",
     "make_raw_frame",
     "normalized_cells",
+    "unit_audit",
     "pemex_annexes_coverage_report",
     "pemex_annexes_raw_cells",
     "pemex_annexes_tables",

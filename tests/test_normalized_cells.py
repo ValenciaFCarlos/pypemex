@@ -211,10 +211,10 @@ def test_real_annexes_every_figure_has_a_unique_identifier_that_repeats_and_the_
     again = pm.normalized_cells(sources=["pemex_annexes"], cache_dir=tmp_path)
     assert len(first) == 93848 and first["cell_id"].notna().all() and first["cell_id"].is_unique
     assert first["cell_id"].tolist() == again["cell_id"].tolist()
-    assert int(first["homologated"].sum()) == 41841   # F27 (7,655 before)
+    assert int(first["homologated"].sum()) == 42383   # F27 (7,655 before); F30: +542, the USD columns "(U.S.$MM)" of the 2010-2013 workbooks keep their unit
     from pypemex.catalog.annex_tables import ANNEX_TABLES
     curated = first["homologated"] & ~first["concept"].fillna("").str.startswith(tuple(f"{t.key}|" for t in ANNEX_TABLES))
-    assert int(curated.sum()) == 7655                 # the concepts of before F27 keep their cells
+    assert int(curated.sum()) == 7704                 # the concepts of before F27 keep their cells
     assert (first.loc[first["homologated"], "concept"].notna()).all()
 
 
