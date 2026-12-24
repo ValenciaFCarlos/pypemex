@@ -28,7 +28,7 @@ pm.pemex_annexes_coverage_report()                               # sheets read, 
 
 ## Which annexes by default
 
-The audited annual annexes from 2019 and the quarterly annexes from 2025 (the coverage of the Power BI project this library comes from). Use `annexes=[...]` with file names to choose.
+Since F25: every audited annual annex listed (2009-2025) and the quarterly annexes from 2025 (see historical_depth.md). Use `annexes=[...]` with file names to choose.
 
 ## Known limits
 

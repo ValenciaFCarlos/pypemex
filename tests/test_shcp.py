@@ -244,7 +244,7 @@ def test_download_is_a_head_then_one_get_in_blocks_with_a_generic_user_agent(tmp
     fake = FakeShcp()
     path = fetch_shcp_csv(tmp_path, opener=fake, limiter=no_wait)
     assert path == csv_path(tmp_path) and path.read_bytes() == BODY
-    assert [(m, ua) for m, _, ua in fake.calls] == [("HEAD", "pypemex/0.0.1"), ("GET", "pypemex/0.0.1")]
+    assert [(m, ua) for m, _, ua in fake.calls] == [("HEAD", "pypemex/0.1.0"), ("GET", "pypemex/0.1.0")]
     assert "@" not in fake.calls[0][2]
     entry = read_manifest(tmp_path / "manifest.jsonl")[-1]
     assert (entry.url, entry.sha256) == (CSV_URL, hashlib.sha256(BODY).hexdigest()) and entry.sha256 == sha256_file(path)

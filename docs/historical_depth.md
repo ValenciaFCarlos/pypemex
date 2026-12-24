@@ -22,6 +22,32 @@ The dashboard of the project this library comes from shows 2019-2025. That was a
 - `pm.financials(sources=["sec"], version_policy="all")` returns 1,146 rows, dates 2014-12-31 - 2025-06-30, every year 2014-2025 present (2014 has two balance-sheet rows; 2015 ten annual and nine instant). **No year filter exists in the SEC path** (`normalize/edgar.py` keeps no year rule; `from_year`/`to_year` are the caller's). Nothing was removed.
 - The 2025 annual rows are missing because the only annual facts ending 2025-12-31 are four `srt` reserves tags (`StandardizedMeasureOfDiscountedFutureNetCashFlows...` and three more) that the catalog does not map; it is not a cut. The file has no fact before 2014; older filings were not looked for elsewhere.
 
+### SEC: reconciliation with the F0B check (F26)
+
+The F0B check named "FY2017-2024". That is the fiscal year of the **eight 20-F filings** in `companyfacts` (accession numbers 0001193125-18-143901 for FY2017 to 0000932782-25-000008 for FY2024). It is not the list of years the file has figures for: each 20-F carries three years of income and cash-flow statements and two balance sheets, so the period years run **2015 to 2024**. Read on the file of F0B (`companyfacts_CIK0000932782.json`, SHA256 `bc2a7ce2...0cfd21`, the same file read in F25), 20-F and 20-F/A facts only, by the year of the period end:
+
+| Period year | Annual-duration facts (distinct tags) | Instant facts (distinct tags) | Income statement, balance sheet and cash flow core tags | Filings (fiscal year) that print it |
+|---|---:|---:|---|---|
+| 2014 | 0 | 3 | **no**: only `Equity` and `CashAndCashEquivalents` at 2014-12-31 (the opening balances of the FY2017 20-F) and one oil-and-gas reserves tag | FY2017 |
+| 2015 | 80 | 18 | **yes**, all of them | FY2017, FY2018 |
+| 2016 | 102 | 58 | yes | FY2017, FY2018, FY2019 |
+| 2017 | 104 | 76 | yes | FY2017 to FY2020 |
+| 2018 | 100 | 73 | yes | FY2017 to FY2021 |
+| 2019 | 92 | 71 | yes | FY2019 to FY2022 |
+| 2020 | 100 | 74 | yes | FY2019 to FY2023 |
+| 2021 | 99 | 67 | yes | FY2020 to FY2024 |
+| 2022 | 95 | 62 | yes | FY2021 to FY2025 (see below) |
+| 2023 | 93 | 64 | yes | FY2023 to FY2025 (see below) |
+| 2024 | 91 | 55 | yes | FY2024, FY2025 (see below) |
+| 2025 | 3 | 1 | **no**: only `srt` oil-and-gas reserves tags | FY2025 |
+
+"Core tags" means `Revenue`, `GrossProfit`, `ProfitLoss`, `FinanceCosts`, `ProfitLossFromOperatingActivities` (income statement); `Assets`, `Liabilities`, `Equity`, `CurrentAssets`, `CurrentLiabilities` (balance sheet); and the operating, investing and financing cash-flow tags.
+
+- **2015 and 2016 are complete financial statements, not "other facts"**, but only as comparative columns inside the 20-Fs of FY2017 (and FY2018, FY2019). The file has no 20-F for FY2015 or FY2016 (the first with XBRL data in this file is the one filed 2018-04-30), so those years have no filing of their own here.
+- **2014 is not a statement year**: three instant facts only.
+- **FY2025**: the 20-F filed 2026-04-30 and its 20-F/A of 2026-07-23 carry 4 tags, all `srt` oil-and-gas reserve measures (periods 2022-2025). No statements for 2025 exist in `companyfacts` (the 2025 quarters are in 6-K facts, to 2025-06-30). The labels under "FY2025" for 2022-2024 in the table come from those reserve facts, which repeat earlier periods.
+- Conclusion: F0B (FY2017-2024 filings) and F25 (annual facts 2015-2025, statements 2015-2024) agree. "2015-2025" counts 2025 for its reserve tags only.
+
 ## 2. Annexes
 
 The results page of pemex.com lists **17 annual annexes (2009-2025)** and quarterly ones from 2008Q1. The ones before 2019: 54 workbooks (10 annual, 44 quarterly), HEAD total **27.2 MB** (annual 5.5 MB), far under the 300 MB the mission allowed. 53 were downloaded (HEAD before GET, 1 request per second, `pypemex/0.0.1`, SHA256 in `.cache\manifest.jsonl`). One was refused by the library's own signature check: `Anexo_1T16.xls` (quarterly) is a ZIP container (`PK`), an `.xlsx` published with the `.xls` extension; it was not forced. (Its 1 extra check was a 301-byte ranged GET.)

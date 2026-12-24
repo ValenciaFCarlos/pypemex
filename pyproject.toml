@@ -4,22 +4,37 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pypemex"
-version = "0.0.1"
-description = "Open-source Python library that extracts public Pemex data into one unified format. Not official."
+version = "0.1.0"
+description = "Unofficial open-source library that extracts public Pemex data (SEC, pemex.com annexes, BDI, SHCP, audited PDFs) into one unified, traceable table."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Valencia F. Carlos" }]
+keywords = ["pemex", "petroleos mexicanos", "finance", "open data", "sec", "edgar", "xbrl", "oil and gas", "mexico", "shcp"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Natural Language :: English",
+    "Topic :: Office/Business :: Financial",
     "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = ["pandas", "xlrd", "openpyxl", "pdfplumber"]
+
+[project.urls]
+Homepage = "https://github.com/ValenciaFCarlos/pypemex"
+Repository = "https://github.com/ValenciaFCarlos/pypemex"
+Issues = "https://github.com/ValenciaFCarlos/pypemex/issues"
+Changelog = "https://github.com/ValenciaFCarlos/pypemex/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/ValenciaFCarlos/pypemex/tree/main/docs"
 
 [project.optional-dependencies]
 dev = ["pytest"]

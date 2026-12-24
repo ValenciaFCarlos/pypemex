@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/); while the major version is 0 the interface can change between minor versions.
+
+## [0.1.0] - not published yet
+
+First release candidate. Unofficial; not affiliated with Petróleos Mexicanos.
+
+### Added
+
+- **Unified long format** (`date`, `period`, `period_type`, `concept`, `original_label`, `unit`, `currency`, `value`, `source`, `document`, `page_or_table`, `version`, `derived`, `attribution`) with schema validation.
+- **SEC EDGAR adapter** (`companyfacts`, CIK 932782): declared identity from arguments or `PYPEMEX_NAME` / `PYPEMEX_EMAIL` (never stored), at most 1 request per second, cache with SHA256 manifest, `version_policy` `latest` or `all`.
+- **Pemex annexes adapter** (pemex.com Excel, `.xls` and `.xlsx`): links read from the page, every cell in a raw layer, tables found by title, 472 of 478 tables of the 14 reference annexes mapped, year-shift detection with a note.
+- **BDI adapter** (ebdi.pemex.com): catalog of 136 tables, raw layer, eight mapped tables.
+- **SHCP adapter** (monthly public-finance series, "Libre Uso MX").
+- **Audited PDF pilots** (2018-2025): debt maturity horizon, duties and interest paid, exchange result, raw table cells.
+- **Coverage by cells** (`pm.coverage()`) and **normalized layer** (`pm.normalized_cells()`), plus `pm.series()` for one concept as a time series.
+- **Optional calculations** (`pypemex.calculations`), never imported by the core.
+- Historical depth by source (see `docs/historical_depth.md`): annexes from 2007-12-31, BDI from 1960, SHCP from 2011-01, SEC from 2014-12-31.
+- Command line `pypemex`.
+- Documentation: README, `docs/`, `CONTRIBUTING.md`, `docs/data_licenses.md`, `docs/maintenance.md`, `docs/release_checklist.md`.
+- Scheduled monitoring workflow (`.github/workflows/watch.yml`).
+
+### Known limits
+
+- Only a small part of the figures read is mapped to named concepts (annexes 8.2 %, BDI 3.2 %, PDFs 1.6 %, SEC 16.1 %, SHCP 0.2 %): see `docs/coverage_by_cells.md`.
+- Annual annexes before 2019 are read with gaps; the 2009 one maps no table.
+- Audited PDFs before 2018 are not read.
+- SEC annual statements for 2025 are not in `companyfacts`.
+- Differences between annexes are listed, not reconciled (`docs/known_differences.md`).

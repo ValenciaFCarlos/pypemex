@@ -33,3 +33,4 @@ secrets.*
 # Local-only working folders (contain the owner's personal email)
 fase0/
 insumos/
+.venv_clean/
