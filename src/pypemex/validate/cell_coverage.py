@@ -25,7 +25,7 @@ import re
 import pandas as pd
 
 CELL_COVERAGE_COLUMNS = ("source", "scope", "document", "unit", "cells", "normalized", "homologated", "percent",
-                         "normalized_percent")
+                         "normalized_percent", "pemex_cells", "pemex_homologated", "pemex_percent")
 
 _ANNEX_LABEL_COLUMNS = 2
 _ANNEX_HEADER_ROWS = 14
@@ -109,8 +109,15 @@ def edgar_cell_coverage(coverage: pd.DataFrame) -> list[dict]:
     return [_row("sec", "companyfacts", "facts", row["raw_facts"], row["mapped_facts"], "source")]
 
 
-def shcp_cell_coverage(total_rows: int, mapped_rows: int, document: str) -> list[dict]:
-    return [_row("shcp", document, "rows", total_rows, mapped_rows, "source")]
+def shcp_cell_coverage(total_rows: int, mapped_rows: int, document: str, pemex_rows: int | None = None,
+                       pemex_mapped: int | None = None) -> list[dict]:
+    """The whole file is the denominator of ``percent``. With ``pemex_rows`` the row also carries the Pemex-only denominator:
+    ``pemex_cells`` (rows of the series ``XKC...``), ``pemex_homologated`` (those a mapped series covers), ``pemex_percent``."""
+    row = _row("shcp", document, "rows", total_rows, mapped_rows, "source")
+    if pemex_rows is not None:
+        row.update(pemex_cells=int(pemex_rows), pemex_homologated=int(pemex_mapped),
+                   pemex_percent=round(100.0 * pemex_mapped / pemex_rows, 2) if pemex_rows else 0.0)
+    return [row]
 
 
 def add_normalized(rows: list[dict], normalized: pd.DataFrame, by: str) -> list[dict]:
@@ -131,6 +138,8 @@ def cell_coverage_frame(*parts: list[dict]) -> pd.DataFrame:
     rows = [r for part in parts for r in part]
     frame = pd.DataFrame(rows, columns=list(CELL_COVERAGE_COLUMNS))
     frame["normalized"] = frame["normalized"].astype("Int64")   # not applicable (sec, shcp) stays missing
+    for column in ("pemex_cells", "pemex_homologated"):          # only the SHCP row has the Pemex-only denominator
+        frame[column] = frame[column].astype("Int64")
     return frame
 
 

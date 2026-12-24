@@ -1,0 +1,36 @@
+F29 literal output: comparison of the BDI normalized layer, the mapped (homologated) layer and the controls before and after the unit correction.
+Before = commit a2e30ad (F28); after = this commit. Produced by running the library over the repository cache.
+
+rows 86495 86495 same order of ids True
+{'both': 86495, 'left_only': 0, 'right_only': 0}
+unit changed: 0
+value changed: 0
+concept changed: 0
+homologated changed: 0
+location changed: 0
+period changed: 0
+row_label changed: 0
+section changed: 0
+table changed: 0
+mapped rows 67264 67264 {'both': 67264, 'left_only': 0, 'right_only': 0}
+mapped rows whose unit changed 2471
+table_a   unit_a                                              unit_b   
+AEPSPMX1  miles de barriles diarios                           MM$          323
+                                                              MMUS$        310
+                                                              US$/b        182
+DAESOPS   miles de barriles diarios                           MM$          148
+                                                              MMUS$        259
+                                                              US$/b         37
+MESTADOP  miles de barriles diarios                           MM$          549
+                                                              MMUS$        148
+                                                              US$/MMBtu     37
+                                                              US$/b        363
+RSVREG    millones de barriles de petróleo crudo equivalente  MMMpc        115
+
+75 concepts changed
+{'no_control': 3529, 'verified': 1746} {'no_control': 3529, 'verified': 1746}
+{'both': 5275, 'left_only': 0, 'right_only': 0}
+controls changed 0
+Empty DataFrame
+Columns: [row_id, status_a, status_b, counterpart_a, counterpart_b]
+Index: []

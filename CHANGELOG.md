@@ -8,6 +8,8 @@ First release candidate. Unofficial; not affiliated with Petróleos Mexicanos.
 
 ### Added
 
+- **F29, units and denominators** (docs/homologation_f29.md): the mapped layer takes the unit a row prints in its label or heading (`MMMpc` in `RSVREG`; `MM$`, `MMUS$`, `US$/b` in `MESTADOP`, `AEPSPMX1`, `DAESOPS`; 2,471 cells); the raw and normalized layers and every `cell_id` are unchanged. `pm.coverage()` adds `pemex_cells`, `pemex_homologated` and `pemex_percent` (SHCP row only: the share of the Pemex rows) beside `percent`.
+
 - **F28, reserves and SHCP** (docs/homologation_f28.md): the BDI reserve tables `HCSRSV` and `RSVANL` are mapped (the category block is part of the concept; no `cell_id` changes): reserves 13.66 % to 100 % of cells; the 36 SHCP series of Pemex (`XKC...`) are mapped with names from a rule, SHCP 0.24 % to 1.67 % of rows (no control against the annexes: known_differences.md, section 10). `pm.coverage_by_topic()` adds `verified_bdi`, `verified_annex`, `verified_sec`, `verified_shcp` and the source `shcp`.
 
 - **F27, homologation of more concepts** (docs/homologation_f27.md): every row of 32 annex tables (income statement, balance sheet, cash flow, revenue, costs, taxes and duties, debt, derivatives, production, processing, trade, ratios) is a concept; 64 more BDI tables by the strict reader (units from the raw layer) and 34 by the printed path of the raw layer. Coverage by cells: annexes 8.16 % to 44.58 %, BDI 3.15 % to 72.30 %. `pm.coverage_by_topic()` and `pm.homologation_controls()` split the new cells into *verified* (reproduced by another published figure) and *no control*. Nothing is summed or derived.

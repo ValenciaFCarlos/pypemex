@@ -20,7 +20,7 @@ from pypemex.extract.pemex_bdi_raw import NOT_READ, RawTable, classify, merge_ye
 from pypemex.extract.pemex_statement_raw import read_raw_pdf
 from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
 from pypemex.extract.pemex_statements import StatementFormatError, find_debt_maturity_horizon
-from pypemex.extract.shcp import count_figures, data_through, extract_shcp, figure_rows_by_series
+from pypemex.extract.shcp import count_figures, count_figures_pemex, data_through, extract_shcp, figure_rows_by_series
 from pypemex.identity import (
     OTHER_SOURCES_MESSAGE,
     can_ask_user,
@@ -34,6 +34,7 @@ from pypemex.normalize.pemex_bdi import normalize_raw_path, normalize_bdi
 from pypemex.normalize.pemex_bdi_raw import raw_frame
 from pypemex.normalize.pemex_statement_raw import coverage_frame, raw_cells_frame
 from pypemex.normalize.pemex_statements import normalize_cells, normalize_horizon
+from pypemex.normalize.printed_units import printed_unit
 from pypemex.progress import reporter
 from pypemex.normalize.shcp import normalize_shcp
 from pypemex.schema import make_frame
@@ -422,7 +423,7 @@ def pemex_statements_raw_coverage(
 def _raw_units(path: Path, cvecua: str) -> dict[tuple[int, int], str]:
     """``{(line, year): unit}`` as the raw layer reads each figure of an exported table (the F27 tables take their units from it)."""
     table = parse_raw_table(path.read_text(encoding="utf-8"), cvecua, path.name)
-    return {(c.line, int(c.period)): c.unit for c in table.cells}
+    return {(c.line, int(c.period)): printed_unit(c.section, c.label, c.unit, c.unit_source) for c in table.cells}
 
 
 def pemex_bdi_table(
@@ -893,7 +894,9 @@ def coverage(
     BDI by table code), ``document``, ``unit`` (``cells``; ``facts`` for the SEC and ``rows`` for the SHCP, which
     have no sheets), ``cells`` (in the raw layer), ``normalized`` (cells with an identifier, F24: the annexes, the BDI
     and the audited PDFs; missing for the SEC and the SHCP), ``homologated`` (covered by a concept), ``percent`` (of
-    the homologated) and ``normalized_percent``. A cell counts once however many concepts take it. What counts as a cell and as covered is in
+    the homologated) and ``normalized_percent``. F29: ``pemex_cells``, ``pemex_homologated`` and ``pemex_percent`` (the SHCP
+    row only) give the same share with the rows of Pemex (series ``XKC...``) as the only denominator; ``percent`` keeps the
+    whole file as the denominator. A cell counts once however many concepts take it. What counts as a cell and as covered is in
     ``pypemex.validate.cell_coverage``. Everything is read from the raw layers (downloaded once, then cached):
     the whole BDI menu, the audited PDFs and the SHCP file (about 140 MB) are large. The SEC needs ``name`` and
     ``email`` only when its file is not cached; without them it is skipped with a ``UserWarning``.
@@ -923,5 +926,6 @@ def coverage(
     if "shcp" in chosen:
         path = fetch_shcp_csv(cache_dir, refresh=refresh)
         total, mapped_rows = count_figures(path, list(SHCP_MAPPED_KEYS))
-        parts.append(shcp_cell_coverage(total, mapped_rows, path.name))
+        pemex_total, pemex_mapped = count_figures_pemex(path, list(SHCP_MAPPED_KEYS))
+        parts.append(shcp_cell_coverage(total, mapped_rows, path.name, pemex_total, pemex_mapped))
     return cell_coverage_frame(*parts)

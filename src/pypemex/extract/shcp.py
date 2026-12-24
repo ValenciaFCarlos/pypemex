@@ -123,6 +123,36 @@ def count_figures(path: str | Path, keys: list[str] | tuple[str, ...]) -> tuple[
     return total, mapped
 
 
+PEMEX_KEY_PREFIX = "XKC"   # key of the series whose SECTOR is "Petróleos Mexicanos (PEMEX)" (checked on the whole file)
+
+
+def count_figures_pemex(path: str | Path, keys: list[str] | tuple[str, ...]) -> tuple[int, int]:
+    """(rows with a figure of Pemex, rows with a figure of the series ``keys`` that are Pemex): the Pemex-only denominator (F29).
+
+    Pemex is the series whose key starts with ``XKC``; the other sectors of the file (the public sector as a whole, the
+    federal government, the other entities) are not counted.
+    """
+    wanted = set(keys)
+    total = mapped = 0
+    with open(path, encoding="utf-8-sig", newline="", buffering=_BUFFER_BYTES) as handle:
+        reader = csv.reader(handle)
+        header = next(reader, None)
+        if tuple(header or ()) != HEADER:
+            raise ShcpFormatError(f"{Path(path).name}: the header differs from the one recognised: {header}")
+        for row in reader:
+            if len(row) != len(HEADER):
+                raise ShcpFormatError(f"{Path(path).name} line {reader.line_num}: {len(row)} columns, expected {len(HEADER)}")
+            if not row[2].startswith(PEMEX_KEY_PREFIX):
+                continue
+            try:
+                float(row[15])
+            except ValueError:
+                continue
+            total += 1
+            mapped += row[2] in wanted
+    return total, mapped
+
+
 def figure_rows_by_series(path: str | Path) -> dict[str, tuple[str, int]]:
     """``{key: (SUBTEMA, rows with a figure)}`` over the whole file: the cells of the raw layer, by series (F28)."""
     out: dict[str, list] = {}

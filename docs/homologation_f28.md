@@ -50,5 +50,16 @@ Definitions: the tables print no definition of `Probables` or `Posibles`; for `P
 
 - A published figure for the volumes of reserves, to move the reserve cells above the weakest control.
 - A Cuenta Pública table (or another publication) for the Pemex series of the SHCP other than `XKC0104`; the six series of F16 keep their tests.
-- Which January the reserve column year refers to, and the unit of the `RSVREG` row `Reservas de gas seco (MMMpc)` (flagged in known_differences.md).
+- Which January the reserve column year refers to (F29: SIN EVIDENCIA, see [homologation_f29.md](homologation_f29.md), section 4). The unit of the `RSVREG` row `Reservas de gas seco (MMMpc)` was corrected in F29 (section 1).
 - The other 457,808 rows of the SHCP file (other sectors) and the SHCP series that touch Pemex by name in the federal-government sectors.
+
+## SHCP denominators (F29)
+
+`pm.coverage()` gives two percentages for the SHCP, both in the same row. They answer different questions:
+
+| Column | Denominator | Value |
+|---|---|---:|
+| `percent` | all 465,598 rows of the file (Pemex, the public sector, the federal government, banks and funds, other organisms) | 7,790 / 465,598 = 1.67 % |
+| `pemex_percent` | the 6,840 rows of Pemex only (`XKC...`, 36 series x 190 months) | 6,840 / 6,840 = 100 % |
+
+The first says how much of the file the library covers; the second, how much of Pemex. 458,758 rows (98.5 %) are not Pemex: 19.7 % are the public sector as a whole (`Sector Público Federal ...`), 10.5 % the federal government, 6.9 % paraestatal aggregates, 41.4 % other single organisms and 20.1 % banks and funds (table in [homologation_f29.md](homologation_f29.md), section 2). "Mapped" is not "verified": none of the 36 Pemex series is `verified`.
