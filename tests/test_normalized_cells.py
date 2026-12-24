@@ -226,4 +226,4 @@ def test_real_bdi_and_pdf_every_figure_has_a_unique_identifier():
     by_source = frame.groupby("source").size().to_dict()
     assert by_source == {"pemex_bdi": 86495, "pemex_statements": 37869}
     assert frame["cell_id"].is_unique and frame["cell_id"].notna().all()
-    assert int(frame["homologated"].sum()) == 62538 + 616   # F27 (2,721 + 616 before)
+    assert int(frame["homologated"].sum()) == 67264 + 616   # F28: 62,538 of F27 + 4,726 reserve cells (HCSRSV, RSVANL); + 616 of the PDFs

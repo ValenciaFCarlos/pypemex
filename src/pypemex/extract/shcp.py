@@ -121,3 +121,23 @@ def count_figures(path: str | Path, keys: list[str] | tuple[str, ...]) -> tuple[
             total += 1
             mapped += row[2] in wanted
     return total, mapped
+
+
+def figure_rows_by_series(path: str | Path) -> dict[str, tuple[str, int]]:
+    """``{key: (SUBTEMA, rows with a figure)}`` over the whole file: the cells of the raw layer, by series (F28)."""
+    out: dict[str, list] = {}
+    with open(path, encoding="utf-8-sig", newline="", buffering=_BUFFER_BYTES) as handle:
+        reader = csv.reader(handle)
+        header = next(reader, None)
+        if tuple(header or ()) != HEADER:
+            raise ShcpFormatError(f"{Path(path).name}: the header differs from the one recognised: {header}")
+        for row in reader:
+            if len(row) != len(HEADER):
+                raise ShcpFormatError(f"{Path(path).name} line {reader.line_num}: {len(row)} columns, expected {len(HEADER)}")
+            try:
+                float(row[15])
+            except ValueError:
+                continue
+            entry = out.setdefault(row[2], [row[5], 0])
+            entry[1] += 1
+    return {key: (subtema, count) for key, (subtema, count) in out.items()}

@@ -16,7 +16,7 @@ Everything below was checked on 2026-12-21.
 | Requests | 1 HEAD + 1 GET to the file (at least 1 second apart), User-Agent `pypemex/0.0.1`, no email |
 | Same file as the old project's? | Yes, byte for byte: `Cuenta_Publica_2011_Actual.csv` in the dashboard project has the same size and the same SHA256. The old name was inferred in F0 as unverified; now it is verified. |
 
-The same page offers a `.zip` of the same file (4,366,563 bytes, HEAD of F0-bis), a data dictionary (`dic_datos_igfr_actual.pdf`) and metadata (`metadatos_igfr_actual.pdf`). **Neither PDF was read**: opening the dictionary in the browser pane made the server answer with a file download, which was not retried (the authorization covered only the CSV). What follows comes from the data itself, not from the dictionary.
+The same page offers a `.zip` of the same file (4,366,563 bytes, HEAD of F0-bis), a data dictionary (`dic_datos_igfr_actual.pdf`) and metadata (`metadatos_igfr_actual.pdf`). **Neither PDF was read in F16** (both were read in F28: see `homologation_f28.md`; the dictionary defines the columns, not the series): opening the dictionary in the browser pane made the server answer with a file download, which was not retried (the authorization covered only the CSV). What follows comes from the data itself, not from the dictionary.
 
 ## 2. Licence
 

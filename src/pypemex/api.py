@@ -13,14 +13,14 @@ import pandas as pd
 from pypemex.extract.edgar import extract_facts
 from pypemex.extract.pemex_annexes import extract_annexes
 from pypemex.extract.pemex_bdi import catalog_entries, extract_bdi_table
-from pypemex.validate.homologation_control import annex_series, bdi_series, sec_series
+from pypemex.validate.homologation_control import annex_series, bdi_series, sec_series, shcp_series
 from pypemex.validate.homologation_control import verify as verify_series
 from pypemex.validate.topic_coverage import topic_coverage
 from pypemex.extract.pemex_bdi_raw import NOT_READ, RawTable, classify, merge_years, parse_raw_table, read_raw_table
 from pypemex.extract.pemex_statement_raw import read_raw_pdf
 from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
 from pypemex.extract.pemex_statements import StatementFormatError, find_debt_maturity_horizon
-from pypemex.extract.shcp import count_figures, data_through, extract_shcp
+from pypemex.extract.shcp import count_figures, data_through, extract_shcp, figure_rows_by_series
 from pypemex.identity import (
     OTHER_SOURCES_MESSAGE,
     can_ask_user,
@@ -49,6 +49,7 @@ from pypemex.sources.pemex_annexes import (
 from pypemex.sources.pemex_bdi import (
     ALL_MAPPED_BDI_TABLES,
     BDI_TABLES,
+    BDI_BLOCK_HEADS,
     BDI_RAW_PATH_TABLES,
     BDI_TABLES_F27,
     DOC_ROOTS,
@@ -62,7 +63,7 @@ from pypemex.sources.pemex_bdi import (
 )
 from pypemex.sources.pemex_statements import fetch_statement, list_statements
 from pypemex.sources.shcp import CSV_URL as SHCP_CSV_URL
-from pypemex.sources.shcp import SHCP_KEYS, csv_path, fetch_shcp_csv
+from pypemex.sources.shcp import SHCP_KEYS, SHCP_MAPPED_KEYS, csv_path, fetch_shcp_csv
 from pypemex.sources.shcp import update_status as shcp_status
 from pypemex.sources.registry import AVAILABLE_KEYS, KNOWN_KEYS, list_sources
 from pypemex.validate.cell_coverage import (
@@ -446,7 +447,7 @@ def pemex_bdi_table(
     last = date.today().year if last_year is None else last_year
     if cvecua in BDI_RAW_PATH_TABLES:
         raw = pemex_bdi_raw_cells([cvecua], first_year, last, cache_dir, refresh, progress=False)
-        frame = normalize_raw_path(raw, partial_year=date.today().year)
+        frame = normalize_raw_path(raw, partial_year=date.today().year, block_heads=BDI_BLOCK_HEADS.get(cvecua))
         if last >= date.today().year and (frame["period"] == str(date.today().year)).any():
             warnings.warn(f"{date.today().year} in the BDI holds only the months published so far, not a full year",
                           UserWarning, stacklevel=2)
@@ -759,7 +760,8 @@ def _bdi_mapped(codes, raw, cache_dir, refresh) -> pd.DataFrame:
         for code in codes:
             if code in BDI_RAW_PATH_TABLES:
                 try:
-                    frame = normalize_raw_path(raw[raw["table_code"] == code], partial_year=date.today().year)
+                    frame = normalize_raw_path(raw[raw["table_code"] == code], partial_year=date.today().year,
+                                               block_heads=BDI_BLOCK_HEADS.get(code))
                 except ValueError as error:
                     warnings.warn(f"BDI {code} not mapped: {error}", UserWarning, stacklevel=3)
                     continue
@@ -798,6 +800,10 @@ def _control_inputs(cache_dir, refresh, progress):
     cached = companyfacts_path(resolve_cache(cache_dir))
     if cached.exists():
         series.update(sec_series(extract_facts(load_companyfacts(cached))))
+    if csv_path(resolve_cache(cache_dir)).exists():   # the SHCP file is read only when it is already cached
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            series.update(shcp_series(shcp_table(keys=list(SHCP_MAPPED_KEYS), cache_dir=cache_dir)))
     return figures, annex_mapped, raw, bdi_mapped, verify_series(series)
 
 
@@ -824,13 +830,18 @@ def coverage_by_topic(
 ) -> pd.DataFrame:
     """F27: coverage by cells of the annexes and the BDI, per topic, with the concepts added in F27 split by control.
 
+    F28: ``verified_bdi``, ``verified_annex``, ``verified_sec`` and ``verified_shcp`` split ``verified`` by the kind of figure that
+    reproduces the concept (another table of the BDI, an annex, the 20-F, the SHCP file); the SHCP appears as a source
+    (``shcp``, unit rows, one topic per SUBTEMA of the file: revenue, expenditure, financing, balance) when its file is cached.
     Columns: ``source``, ``topic``, ``cells``, ``previous`` (homologated before F27), ``verified`` (added in F27 and
     reproduced by another published figure), ``no_control`` (added in F27, homologated, with no figure to compare with:
     not counted as verified), ``open`` (no concept), ``homologated`` (= previous + verified + no_control) and ``percent``.
     A last line per source has the topic ``(all)``. Topics: ``pypemex.catalog.topics.TOPICS``.
     """
     figures, annex_mapped, raw, bdi_mapped, controls = _control_inputs(cache_dir, refresh, progress)
-    return topic_coverage(figures, annex_mapped, raw, bdi_mapped, controls)
+    path = csv_path(resolve_cache(cache_dir))
+    shcp = figure_rows_by_series(path) if path.exists() else None
+    return topic_coverage(figures, annex_mapped, raw, bdi_mapped, controls, shcp)
 
 
 def normalized_cells(
@@ -911,6 +922,6 @@ def coverage(
             parts.append(edgar_cell_coverage(edgar_coverage(facts)))
     if "shcp" in chosen:
         path = fetch_shcp_csv(cache_dir, refresh=refresh)
-        total, mapped_rows = count_figures(path, list(SHCP_KEYS))
+        total, mapped_rows = count_figures(path, list(SHCP_MAPPED_KEYS))
         parts.append(shcp_cell_coverage(total, mapped_rows, path.name))
     return cell_coverage_frame(*parts)

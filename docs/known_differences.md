@@ -337,3 +337,33 @@ Values as published, `version_policy="all"`, the same concept, period and period
 - **Gasoline imports.** The annex and the BDI differ by less than 1 Mbd in 2024 and by about 2 Mbd in 2023, and the annex differs from itself between 4T23_D (422.05) and 4T24_D (421.51) for 2023. The cause is not verified.
 - The rows that used to be left to the raw layer are now concepts with their printed label as the name; where two annexes print the same concept with a different label the concept is the label's slug, so the two are two concepts and are not merged (for example `income_statement|impuesto_sobre_la_renta_y_otros` and `income_statement|impuesto_sobre_la_renta`).
 - Rows of the block and asset production tables in 1T25 that sit in a column with a year-shift note (section "F23") carry the same note, not only the total row.
+
+## 10. Found in F28 (reserves and the SHCP series of Pemex)
+
+**SHCP against the annexes.** The SHCP file records flows on a **paid** (cash) basis in thousands of pesos; the annexes print the accrual income statement and the cash-flow statement of the audited statements. The twelve months of the file were added by the comparison (the library does not add them) and divided by 1,000. No pair is equal in three periods, so none of the 35 new SHCP series is *verified* by an annex; the figures below are kept as published, each with its source, and none is forced to match. The cause of the differences is **not verified** (the data dictionary of the SHCP defines the base "Pagado" and the unit, not the series).
+
+| SHCP series (annual, millions of pesos) | Year | SHCP | Annex concept (workbook) | Annex | SHCP minus annex |
+|---|---|---:|---|---:|---:|
+| `XKC0106` Venta de Bienes y Servicios (Pemex) | 2023 | 818,283.24 | `sales_revenue\|total_sales_and_services_income` (4T24_D) | 1,719,937.61 | -901,654.37 |
+| `XKC0106` | 2024 | 747,780.21 | same (4T25D) | 1,672,672.90 | -924,892.69 |
+| `XKC0106` | 2025 | 776,024.54 | same (4T25D) | 1,528,515.69 | -752,491.15 |
+| `XKC0113` Derechos y Enteros (Pemex), listed under spending | 2024 | 170,708.18 | `income_statement\|total_taxes_and_duties` (4T25D) | 290,281.20 | -119,573.01 |
+| `XKC0113` | 2017 | 447,813.17 | `taxes_and_duties\|total_taxes_and_duties` (4T18D) | 332,980.04 | 114,833.13 |
+| `XKC0113` | 2018 | 532,220.96 | same (4T18D) | 461,578.22 | 70,642.73 |
+| `XKC0146` Inversión Física (Pemex) | 2023 | 315,641.52 | `cash_flow_statement\|investing\|purchases_of_property_plant_and_equipment` (4T24_D) | 256,863.00 | 58,778.52 |
+| `XKC0146` | 2024 | 324,098.13 | same (4T25D) | 230,138.54 | 93,959.58 |
+| `XKC0146` | 2025 | 221,059.49 | same (4T25D) | 226,078.16 | -5,018.66 |
+| `XKC0157` Costo Financiero Neto Intereses (Pemex) | 2023 | 103,810.25 | `cash_flow_statement\|financing\|interest_paid` (4T24_D) | 144,050.34 | -40,240.09 |
+| `XKC0157` | 2024 | 73,145.27 | same (4T25D) | 148,380.96 | -75,235.69 |
+| `XKC0157` | 2025 | 139,954.72 | same (4T25D) | 149,914.57 | -9,959.85 |
+
+- The 2025 value of `income_statement|total_taxes_and_duties` in the 4T25D annex is 715.76, which is not the total the same concept holds for 2024 (290,281.20); it was not compared and its reading was not examined in F28.
+- The SHCP `XKC0171` ("Ingresos Propios sin Estatutarias") is equal to `XKC0104` ("Ingreso Propio") in every full year; `XKC0178` (external sales) is negative in 2025 (-136,035.6) and `XKC0177` + `XKC0178` = `XKC0106` (912,060.2 - 136,035.6 = 776,024.5). Those are relations inside one file: they are not used as a control (a row is never controlled by its own table).
+
+**Reserves.**
+
+- `HCSRSV` ("Reservas de Hidrocarburos, vigente a partir de 2003") and `RSVANL` ("Reservas de hidrocarburos") print the same figures for `Total`, `Probadas`, `Probables` and `Posibles` by region (equal in every period checked by the control); their regions have different printed names (`Región Marina Noreste` against `Subdirección de Producción Región Marina Noreste`), so the concepts differ by name and not by figure. Both are kept.
+- **Two official totals in `RSVANL`.** `Total Valores oficiales dictaminados por CNH` (1999-2025) and `Total Valores oficiales de PEP (d)` (2022 and 2023 only; footnote (d): includes fields the CNH considers under evaluation). For 2022 the second prints 14,894.75 MMb of crude and the first 13,888.88; both are kept as two concepts and the second has no control (two periods).
+- **The date of the figures.** The footnotes say the figures are at the start of the year ("al inicio del año", "al 1 de enero"); the note of the 2025 export cites the CNH ruling on the reserves "al 1 de enero de 2024" (11 June 2024). Which January the column year refers to is not stated clearly: the library keeps the printed column year as the period and does not shift it.
+- `RSVREG` (F27) gives the unit of its table ("millones de barriles de petróleo crudo equivalente") to its row `Reservas de gas seco (MMMpc)`, whose label prints another unit; the raw layer is not changed in F28 and the row is flagged here.
+- Both tables flag "mixed units" in `pm.pemex_bdi_coverage` because each column prints its own unit (`MMb`, `MMbpce`, `MMMpc`); every cell carries the unit of its column.

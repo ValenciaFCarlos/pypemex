@@ -10,6 +10,7 @@ year also say so in ``page_or_table`` (``PARTIAL_YEAR_NOTE``) and the frame list
 """
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 
 import pandas as pd
@@ -56,19 +57,55 @@ def normalize_bdi(
     return frame
 
 
-def normalize_raw_path(raw: pd.DataFrame, partial_year: int | None = None) -> pd.DataFrame:
+_FOOTNOTE_MARK = re.compile(r"\s*\((?:\d{1,2}|[a-z])\)")
+
+
+def _block_of_lines(raw: pd.DataFrame, block_heads: re.Pattern) -> dict[tuple[str, int], str]:
+    """F28: ``{(document, line): label of the block head}`` for the rows of a table whose blocks are not printed as headings.
+
+    The BDI reserve tables print each category (``Total``, ``Probadas``, ``Probables``, ``Posibles``) as a row with
+    figures, and the same four regions under each one with no indentation at all (every row is at indent 0). A row that
+    matches ``block_heads`` opens a block; the rows after it, in the order of the file, belong to it until the next head.
+    The head itself is not in a block. Nothing is read from the figures; the raw layer (and the ``cell_id`` of every cell) is
+    untouched: the block is added to the concept only.
+    """
+    out: dict[tuple[str, int], str] = {}
+    rows = raw[["document", "line", "original_label"]].drop_duplicates().sort_values(["document", "line"])
+    document, head = None, None
+    for doc, line, label in zip(rows["document"], rows["line"], rows["original_label"]):
+        if doc != document:
+            document, head = doc, None
+        if block_heads.match(label):
+            head = label
+        elif head is not None:
+            out[(doc, int(line))] = head
+    return out
+
+
+def normalize_raw_path(raw: pd.DataFrame, partial_year: int | None = None, block_heads: re.Pattern | None = None) -> pd.DataFrame:
     """F27: the cells of tables read by the raw layer, as rows of the unified format with a concept made of the printed path.
 
     The concept is ``bdi|<code>|<headings>|<row label>|<column header>`` (each part as a slug of what the table prints).
     It is accepted only when it is unique per period inside its table: a table where two rows share heading, label and
     column (the hierarchy is not recoverable from the file) raises ``ValueError`` and is not mapped. The unit is the one
     the raw layer reads for the cell; nothing is summed, converted or guessed.
+
+    F28: ``block_heads`` (a compiled pattern, ``pypemex.sources.pemex_bdi.BDI_BLOCK_HEADS``) is for the tables whose blocks
+    repeat the same rows (the reserves: four regions under each category). The head of the block that holds the row (the
+    printed label of the nearest row above it that matches, footnote mark removed) goes between the headings and the row
+    label, and the footnote marks of the labels and column headers of that table are left out of the path (``(2)``, ``(b)``:
+    the two reserve tables print different marks for the same thing). Without ``block_heads`` nothing changes.
     """
     rows = []
+    blocks = _block_of_lines(raw, block_heads) if block_heads is not None else {}
+    shown = (lambda t: _FOOTNOTE_MARK.sub("", t)) if block_heads is not None else (lambda t: t)
     for cell in raw.itertuples(index=False):
-        parts = ["bdi", cell.table_code, *[slug(h) for h in cell.section.split(" > ") if h], slug(cell.original_label)]
+        parts = ["bdi", cell.table_code, *[slug(h) for h in cell.section.split(" > ") if h]]
+        if (cell.document, int(cell.line)) in blocks:
+            parts.append(slug(shown(blocks[(cell.document, int(cell.line))])))
+        parts.append(slug(shown(cell.original_label)))
         if cell.column_label:
-            parts.append(slug(cell.column_label))
+            parts.append(slug(shown(cell.column_label)))
         year = int(cell.period)
         rows.append({
             "date": pd.Timestamp(year=year, month=12, day=31), "period": str(year), "period_type": "annual",

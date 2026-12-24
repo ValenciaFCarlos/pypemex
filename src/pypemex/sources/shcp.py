@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+from pypemex.catalog.shcp import SHCP_PEMEX_SERIES
 from pypemex.sources.edgar import RateLimiter
 from pypemex.sources.manifest import ManifestEntry, append_manifest, read_manifest
 from pypemex.sources.pemex_annexes import MANIFEST_NAME, AnnexDownloadError, resolve_cache, user_agent
@@ -43,6 +44,10 @@ SHCP_KEYS = {
     "XAC": "Gasto Neto Pagado del Sector Público",
     "XKC0104": "Ingreso de Finanzas Públicas Ingreso Propio (Pemex)",
 }
+# F28: every series the library maps: the six above plus the 36 of the unit "Petróleos Mexicanos (PEMEX)" (XKC...).
+# The first six keep their published-figure controls (docs/shcp_discovery.md); the 35 new ones are in
+# ``pypemex.catalog.shcp`` with a name from a rule and a control only when another published table reproduces them.
+SHCP_MAPPED_KEYS = tuple(dict.fromkeys([*SHCP_KEYS, *SHCP_PEMEX_SERIES]))
 _VERSION = re.compile(r"^last-modified (\S+); (\d+) bytes$")
 
 _LIMITER = RateLimiter()

@@ -317,3 +317,26 @@ Annex tables (all 24 default workbooks):
 | Principales descubrimientos al 31 de diciembre de 2010 | 1 | 18 | 18 |
 | Licitaciones superiores a los Ps. 100 MM en el 4T10 | 1 | 5 | 5 |
 
+
+## F28: reserves and the SHCP, in the order they were worked
+
+Order = open cells (cells with no concept), largest first, as in F27. The numbers are from `docs/homologation_f28_coverage_before.txt`.
+
+| # | Target | Open cells before | Why it was open | What was done |
+|---:|---|---:|---|---|
+| 1 | BDI `reserves` (`HCSRSV`, `RSVANL`) | 4,726 | the same four regions are printed under `Total`, `Probadas`, `Probables` and `Posibles`, all at indent 0, so (heading, label, column) repeats four times | a block head (the nearest row above that starts with one of the four words) goes into the concept; the raw layer and every `cell_id` are untouched |
+| 2 | SHCP, unit `Petróleos Mexicanos (PEMEX)` (`XKC...`, 36 series, 6,840 rows) | 6,650 (6,840 rows less the 190 of `XKC0104`) | only 6 series were mapped in F16 | the 36 series, named by a rule, with the control attempt against the annexes and the 20-F |
+| 3 | SHCP, the rest of the file (2,558 series, 457,808 rows) | 457,808 | other sectors and units, not Pemex | **not worked**: not Pemex; the order below is for a later phase |
+
+SHCP open rows by sector after F28 (the sector is the unit printed in the file; Pemex has none open):
+
+| Sector or unit | Series | Rows | Open |
+|---|---:|---:|---:|
+| Sector Público Federal Presupuestario | 476 | 89,276 | 88,516 |
+| Gobierno Federal Presupuestario | 266 | 48,568 | 48,378 |
+| Sector Paraestatal Financiero | 58 | 11,020 | 11,020 |
+| Otros Organismos y Empresas Bajo Control Presupuestal Directo (Histórico) | 72 | 9,432 | 9,432 |
+| Sector Paraestatal No Financiero Bajo Control Presupuestario Directo | 40 | 7,600 | 7,600 |
+| each of the other 53 units (one series per month and concept) | up to 36 | up to 6,840 | the same |
+
+In the sectors of the federal government the series that touch Pemex by name (petroleum revenue, duties on hydrocarbons, transfers of the Fondo Mexicano del Petróleo, physical investment of the hydrocarbons sector) are the next ones to map; none is Pemex's own spending or revenue.

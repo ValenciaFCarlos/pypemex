@@ -71,6 +71,27 @@ def sec_series(facts: pd.DataFrame) -> dict:
     return series
 
 
+def shcp_series(shcp: pd.DataFrame) -> dict:
+    """F28: the SHCP series as annual figures in millions of pesos, **for the comparison only**.
+
+    ``shcp`` is the frame of ``shcp_table``. A year enters only when the file holds its twelve months; the figure is the
+    sum of the twelve months of the file divided by 1,000 (the file is in thousands of pesos). This sum is made here, to
+    compare with the annual figures of the annexes, the BDI and the 20-F; the library never delivers it. Every series has
+    the same table id, so one SHCP series never controls another (they are the same file).
+    """
+    series: dict = {}
+    months = shcp.groupby(["concept", shcp["period"].str[:4]])["value"].agg(["sum", "size"]).reset_index()
+    for concept, year, total, count in zip(months["concept"], months["period"], months["sum"], months["size"]):
+        if count == 12:
+            _add(series, concept, "shcp", "shcp|file", ("annual", str(year)), total / 1000.0)
+    return series
+
+
+def control_kind(counterpart: str) -> str:
+    """Which kind of figure reproduces a verified row: ``bdi`` (another table of the BDI), ``annex``, ``sec`` (20-F), ``shcp``."""
+    return counterpart.split("|", 1)[0] if counterpart else ""
+
+
 def _close(a: float, b: float, same_source: bool) -> bool:
     if same_source:
         return abs(a - b) <= SAME_SOURCE_TOLERANCE * max(1.0, abs(a), abs(b))

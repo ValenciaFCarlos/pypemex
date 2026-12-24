@@ -143,6 +143,8 @@ BDI_RAW_PATH_TABLES = {
     "REPETRE": "Elaboración de productos petrolíferos por refinería",
     "RPROREF": "Proceso de petróleo crudo por refinería",
     "RSVREG": "Reservas y producción de hidrocarburos totales",
+    "HCSRSV": "Reservas de Hidrocarburos, vigente a partir de 2003",
+    "RSVANL": "Reservas de hidrocarburos",
     "AEPSTRI11": "Valor de ventas internas",
     "QVALORI": "Valor de las ventas internas",
     "RVALORI": "Valor de las ventas internas",
@@ -161,6 +163,14 @@ BDI_RAW_PATH_TABLES = {
     "IVALXPQ": "Valor del comercio exterior de productos petroquímicos",
     "IVALXPT": "Valor del comercio exterior de productos petrolíferos y gas natural",
     "IVOLXPQ": "Volumen del comercio exterior de productos petroquímicos",
+}
+# F28: the two reserve tables print each category (Total, Probadas, Probables, Posibles) as a row with figures and the same four
+# regions under each one, all at indent 0, so (heading, label, column) repeats 4 times per region. The row that opens a block is
+# the one whose printed label starts with one of these words; the concept of the rows under it carries that head
+# (``normalize_raw_path(block_heads=...)``). The raw layer and the ``cell_id`` of every cell are unchanged.
+BDI_BLOCK_HEADS = {
+    "HCSRSV": re.compile(r"^(?:Total|Probadas|Probables|Posibles)"),
+    "RSVANL": re.compile(r"^(?:Total|Probadas|Probables|Posibles)"),
 }
 ALL_MAPPED_BDI_TABLES = {**BDI_TABLES, **BDI_TABLES_F27, **BDI_RAW_PATH_TABLES}
 _CODE = re.compile(r"^[A-Z0-9_]{3,12}$")
