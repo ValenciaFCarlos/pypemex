@@ -151,7 +151,7 @@ def _export_once(cvecua, first_year, last_year, opener, limiter) -> bytes:
 
 def fetch_bdi_table(
     cvecua: str,
-    first_year: int = 2019,
+    first_year: int = 1960,
     last_year: int | None = None,
     cache_dir: str | Path | None = None,
     refresh: bool = False,

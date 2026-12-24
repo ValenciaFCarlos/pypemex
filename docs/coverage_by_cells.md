@@ -1,6 +1,6 @@
 # Coverage by cells
 
-Read on 2026-12-24 with `pm.coverage()` over the repository cache (`.cache`), after F24 (the *normalized* columns are new; the *homologated* figures are those of F23, unchanged). Nothing is published. Figures come from Pemex and the other sources named below; pypemex is not official.
+Read on 2026-12-24 with `pm.coverage()` over the repository cache (`.cache`), after F24 and F25 (the annex rows are re-read with the ten pre-2019 annual annexes; the BDI and PDF rows are those of F24) (the *normalized* columns are new; the *homologated* figures are those of F23, unchanged). Nothing is published. Figures come from Pemex and the other sources named below; pypemex is not official.
 
 ```python
 import pypemex as pm
@@ -8,17 +8,17 @@ pm.coverage()                              # every source; columns: source, scop
 pm.coverage(sources=["pemex_annexes"])     # one source
 ```
 
-The table-level coverage of the annexes (`pm.pemex_annexes_coverage_report()`: 472 of 478 tables mapped) says a table has *a* row mapped; this document counts **cells**, which is why the same annexes show about 10 %: a mapped table gives one row of the table, and its other rows are only in the raw layer.
+The table-level coverage of the annexes (`pm.pemex_annexes_coverage_report()`: 472 of 478 tables mapped over the 14 workbooks of F23; the ten annual annexes of 2009-2018 added in F25 map 187 of 351 detected, see historical_depth.md) says a table has *a* row mapped; this document counts **cells**, which is why the same annexes show about 10 %: a mapped table gives one row of the table, and its other rows are only in the raw layer.
 
 ## What counts
 
 - **Cell**: one cell with a figure in the raw layer of the source. A cell counts once.
 - **Homologated (harmonized)**: a row of the unified long format built by the library's own mappers points at that cell and carries its figure. A cell the library reads but no concept takes (the raw layer only) is **not** homologated. A cell taken by two concepts counts once. Rows with a year-shift note (F23, see known_differences.md) count: they are delivered, with the note.
-- Coverage is of what the library *can* homologate over everything its raw layer reads (all years), not of the default delivery: the BDI mapped tables are read from 1960 and the SHCP series from 2011, the annexes are the 14 default workbooks.
+- Coverage is of what the library *can* homologate over everything its raw layer reads (all years), not of the default delivery: the BDI mapped tables are read from 1960 and the SHCP series from 2011, the annexes are the 24 default workbooks (F25: the ten annual annexes before 2019 added; they were 14).
 
 | Source | A cell is | Homologated when |
 |---|---|---|
-| `pemex_annexes` | a numeric cell of a sheet, outside the label columns (A, B) and not a printed year header (an integer 1990-2100 in the first 14 rows). The 72,360 cells with a value of the 14 workbooks are 57,024 numeric; 483 sit in the label columns and 142 are year headers, so 56,399 figures. | a row of `normalize_annexes(version_policy="all")` names the sheet and the cell |
+| `pemex_annexes` | a numeric cell of a sheet, outside the label columns (A, B) and not a printed year header (an integer 1990-2100 in the first 14 rows). The figures of the 24 default workbooks are 93,848 (56,399 in the 14 workbooks of F24). | a row of `normalize_annexes(version_policy="all")` names the sheet and the cell |
 | `pemex_bdi` | one figure of `pemex_bdi_raw_cells()` (table, line, column, period) | `pemex_bdi_table` returns it (the eight mapped tables), matched by table, line, year and value |
 | `pemex_statements` | a formatted amount of a table detected in the eight audited PDFs (`figure`). The 77,607 cells of the raw layer include text; 37,869 are figures. | a row of `pemex_statement_tables` or `pemex_debt_maturity_horizon` has the same document, page and value; each distinct (document, page, value) covers one cell (the first on the page), so a figure printed twice on a page with the same value counts once |
 | `sec` | a fact of `companyfacts` (all taxonomies); the unit is **facts**, not cells | a fact whose tag the catalog maps (`edgar_coverage`) |
@@ -28,7 +28,7 @@ The table-level coverage of the annexes (`pm.pemex_annexes_coverage_report()`: 4
 
 | Source | Unit | Cells (raw layer) | Normalized | % | Harmonized | % |
 |---|---|---:|---:|---:|---:|---:|
-| `pemex_annexes` | cells | 56,399 | 56,399 | 100.00 | 5,689 | 10.09 |
+| `pemex_annexes` | cells | 93,848 | 93,848 | 100.00 | 7,655 | 8.16 |
 | `pemex_bdi` | cells | 86,495 | 86,495 | 100.00 | 2,721 | 3.15 |
 | `pemex_statements` | cells | 37,869 | 37,869 | 100.00 | 616 | 1.63 |
 | `sec` | facts | 7,116 | n/a | n/a | 1,146 | 16.10 |
@@ -38,14 +38,25 @@ The table-level coverage of the annexes (`pm.pemex_annexes_coverage_report()`: 4
 
 ### pemex_annexes
 
+Since F25 the default annexes include the ten audited annual annexes 2009-2018 (24 workbooks); the first rows below are those. The 2009 annex has cells but no mapped table.
+
 | Document | Cells | Normalized | % | Harmonized | % |
 |---|---:|---:|---:|---:|---:|
+| 091231_tablas_e.xls | 2,986 | 2,986 | 100.00 | 0 | 0.00 |
+| 101231_tablas_e.xls | 3,232 | 3,232 | 100.00 | 56 | 1.73 |
+| 111231_tablas_e.xls | 3,460 | 3,460 | 100.00 | 46 | 1.33 |
+| 121231_Anexo 2012D.xls | 3,406 | 3,406 | 100.00 | 46 | 1.35 |
+| 131231_tablas_e.xls | 3,739 | 3,739 | 100.00 | 183 | 4.89 |
+| 141231_tablas_e.xls | 3,610 | 3,610 | 100.00 | 237 | 6.57 |
+| 161231_tablas_e.xls | 4,207 | 4,207 | 100.00 | 294 | 6.99 |
 | Anexo 4T25.xls | 4,555 | 4,555 | 100.00 | 410 | 9.00 |
 | Anexos 1T25.xls | 2,844 | 2,844 | 100.00 | 299 | 10.51 |
 | Anexos 1T26.xls | 3,181 | 3,181 | 100.00 | 299 | 9.40 |
 | Anexos 2T25.xls | 4,414 | 4,414 | 100.00 | 430 | 9.74 |
 | Anexos 2T26.xls | 4,391 | 4,391 | 100.00 | 430 | 9.79 |
 | Anexos 3T26.xls | 4,455 | 4,455 | 100.00 | 421 | 9.45 |
+| Anexos 4T17D.xls | 4,355 | 4,355 | 100.00 | 382 | 8.77 |
+| Anexos 4T18D.xls | 4,293 | 4,293 | 100.00 | 410 | 9.55 |
 | Anexos 4T19D.xls | 4,027 | 4,027 | 100.00 | 417 | 10.36 |
 | Anexos 4T20_D.xls | 3,761 | 3,761 | 100.00 | 404 | 10.74 |
 | Anexos 4T21D.xls | 3,684 | 3,684 | 100.00 | 396 | 10.75 |
@@ -54,6 +65,7 @@ The table-level coverage of the annexes (`pm.pemex_annexes_coverage_report()`: 4
 | Anexos 4T24_D.xls | 4,168 | 4,168 | 100.00 | 438 | 10.51 |
 | Anexos 4T25D.xls | 4,564 | 4,564 | 100.00 | 446 | 9.77 |
 | Anexos_3T25.xls | 4,247 | 4,247 | 100.00 | 428 | 10.08 |
+| Anexos_4T15D.xls | 4,161 | 4,161 | 100.00 | 312 | 7.50 |
 
 ### pemex_bdi
 

@@ -101,12 +101,12 @@ Five homologated and five that are not, chosen with a fixed seed (`random_state=
 
 | Source | Cells with a figure | With identifier | Unique identifiers | Tied (`ambiguous`) | Homologated, linked to their curated concept |
 |---|---:|---:|---:|---:|---:|
-| `pemex_annexes` | 56,399 | 56,399 (100.00 %) | 56,399 | 3,152 | 5,689 |
+| `pemex_annexes` | 93,848 | 93,848 (100.00 %) | 93,848 | 8,047 | 7,655 |
 | `pemex_bdi` | 86,495 | 86,495 (100.00 %) | 86,495 | 5,906 | 2,721 |
 | `pemex_statements` | 37,869 | 37,869 (100.00 %) | 37,869 | 3,162 | 616 |
-| Total | 180,763 | 180,763 | 180,763 | 12,220 | 9,026 |
+| Total | 218,212 | 218,212 | 218,212 | 17,115 | 10,992 |
 
-Two runs of `pm.normalized_cells()` over the same cache give the same 180,763 identifiers in the same order. Every (source, document, table, location) points at one identifier and the other way round. The homologated counts are the F23 ones (5,689, 2,721, 616): the link uses the same matching as `pm.coverage` and the mappers were not touched (`git diff` of `normalize/pemex_*.py` and `extract/` is empty).
+Two runs of `pm.normalized_cells()` over the same cache give the same 218,212 identifiers in the same order. Every (source, document, table, location) points at one identifier and the other way round. The homologated counts are 7,655 (annexes; 5,689 in F23, before the pre-2019 annexes), 2,721 and 616: the link uses the same matching as `pm.coverage` and the mappers were not touched (`git diff` of `normalize/pemex_*.py` and `extract/` is empty).
 
 How complete the reading of each field is (a cell with an empty field is still identified; the empty field is what the source prints or what the raw layer could not place):
 
@@ -120,10 +120,10 @@ How complete the reading of each field is (a cell with an empty field is still i
 
 ## Collisions and ambiguities found, and how they were resolved
 
-1. **Hash collisions between different fields: none.** 180,763 cells, 180,763 distinct 20-digit identifiers (80 bits). The test of uniqueness runs over every real source (network test) and over the synthetic frames.
+1. **Hash collisions between different fields: none.** 218,212 cells, 218,212 distinct 20-digit identifiers (80 bits). The test of uniqueness runs over every real source (network test) and over the synthetic frames.
 2. **Two columns under one printed header** (the merged "Variación" over a percent and an amount; 20,787 annex cells were tied on the first reading because of this and of the next point). Resolved by the *slot*: the position of the column inside its innermost header (`column_slot`). It is part of the identifier, so the two are told apart without a label that is not printed.
 3. **The same title on several sheets of one workbook** ("Ingresos por ventas y servicios" appears on three sheets of a quarterly annex, with different layouts). Resolved by `table_slot` (1 for the first sheet with that title, 2 for the next, in sheet order). The sheet number itself is not used.
-4. **Cells that print the same of every field: tied, 12,220 cells (6.8 %).** Resolved by adding the position to the identifier of the tied cells only and flagging them `ambiguous=True`. Where they come from:
+4. **Cells that print the same of every field: tied, 17,115 cells (7.8 %; 12,220, 6.8 %, in F24 before the ten pre-2019 annual annexes were added; the breakdown below is the F24 one, except the annex total, now 8,047).** Resolved by adding the position to the identifier of the tied cells only and flagging them `ambiguous=True`. Where they come from:
    - `pemex_annexes`, 3,152 cells in 1,451 groups (1,361 pairs; the rest 4, 5 or 7 cells). The largest tables: *Instrumentos financieros derivados* (1,096), *Ingresos por ventas y servicios* (560), *Indicadores financieros seleccionados* (406), *Perfil de vencimientos de la deuda financiera* (342), *Principales estadísticas de producción* (208): blocks of one sheet that repeat the same row label under the same heading (for example `Swaps de tasa de interés` is printed twice under the same heading in the derivatives table, in two blocks that no label-only row separates).
    - `pemex_bdi`, 5,906 cells in 2,017 groups (1,081 pairs, 936 groups of four). 3,744 are the two reserve tables, `RSVANL` and `HCSRSV` (1,872 each): the rows "Probadas", "Probables" and "Posibles" carry figures themselves and are also the heading of the four regional rows below them, so the region repeats under three headings the raw layer does not keep as `section` (a heading with figures is a data row). The rest are the drilling tables (`EQUIPOS`, `ETERMIN`, `EPERFO` and their `01` variants, checked on `EQUIPOS`): the same region is printed under two parent rows that carry figures ("Total exploración" and the development block), so the region repeats under a heading the raw layer does not keep. The parent row is not guessed: the BDI indentation is "not consistent" (see `normalize/pemex_bdi_raw.py`).
    - `pemex_statements`, 3,162 cells in 1,303 groups (up to 9 cells). Typeset labels that wrap onto several lines (the first line is the row label, the continuation is a row of its own) and the same row label in two sub-tables of one page.

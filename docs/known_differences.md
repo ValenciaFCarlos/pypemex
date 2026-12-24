@@ -286,3 +286,37 @@ Same direction as the differences of F5 and F6 (the audited annex differs from t
 ### Index sheet of `Anexos 4T21D.xls`
 
 The sheet named *Índice* has no "Contenido" title; the detector took the first table it lists as a table of its own, so 4T21D counted 33 tables instead of 32. Fixed in `find_tables` (a sheet named *Índice* is an index), which changes the denominator from 479 to 478. No mapped figure changed.
+
+## 8. Found in F25 (annual annexes before 2019)
+
+Same method and same caveat: values as published (MXN millions), `version_policy="all"`, same concept, period, period type and currency; **the cause of none is verified**. The ten annual annexes 2009-2018 are now in the default selection; each is compared with the next annual annex that prints the same periods (annexes before 2013 print few comparable mapped tables, so the pairs are few). Counts of pairs (equal / differing by less than 1 million / by 1 million or more):
+
+| Older annex | Newer annex | Pairs | Equal | < 1 | ≥ 1 |
+|---|---|---:|---:|---:|---:|
+| 2010 | 2011 | 1 | 0 | 0 | 1 |
+| 2011 | 2012 | 1 | 0 | 0 | 1 |
+| 2012 | 2013 | 1 | 1 | 0 | 0 |
+| 2013 | 2014 | 2 | 1 | 0 | 1 |
+| 2014 | 4T15D | 60 | 47 | 6 | 7 |
+| 4T15D | 2016 | 80 | 52 | 8 | 20 |
+| 2016 | 4T17D | 79 | 55 | 1 | 23 |
+| 4T17D | 4T18D | 103 | 80 | 12 | 11 |
+| 4T18D | 4T19D | 82 | 58 | 6 | 18 |
+
+Examples, as printed:
+
+| Concept | Period | Older annex | Value | Newer annex | Value | Difference |
+|---|---|---|---:|---|---:|---:|
+| `operating_cash_flow` | 2017 annual | 4T17D | 63,397.51 | 4T18D | 59,657.40 | 3,740.11 |
+| `investing_cash_flow` | 2017 annual | 4T17D | -80,690.95 | 4T18D | -76,950.84 | -3,740.11 |
+| `operating_cash_flow` | 2018 annual | 4T18D | 86,938.50 | 4T19D | 141,786.58 | -54,848.08 |
+| `investing_cash_flow` | 2018 annual | 4T18D | -44,756.47 | 4T19D | -101,083.91 | 56,327.45 |
+| `income_tax` | 2018 annual | 4T18D | -8,355.37 | 4T19D | 3,303.38 | -11,658.75 |
+| `interest_income` | 2018 annual | 4T18D | 48,741.47 | 4T19D | 31,557.12 | 17,184.35 |
+| `income_tax` | 2016 annual | 2016 annex (`161231_tablas_e.xls`) | -40,291.94 | 4T17D | -12,640.37 | -27,651.57 |
+| `ebitda` | 2016 annual | 2016 annex | 686,663.99 | 4T17D | 296,527.19 | 390,136.80 |
+
+- The 2017 cash-flow pair moves the same 3,740.11 from one line to the other (operating -3,740.11, investing +3,740.11 in the newer annex); a reclassification between the two lines is a reading, not a verified cause.
+- **`ebitda` 2016 is not the same line.** The 2016 annex's sheet is titled "Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización" and the 4T17D sheet "...depreciación, amortización, deterioro, y costo neto de beneficios a empleados". The two sheets print the same row label "(EBITDA)" with another definition. The library keeps both, each with its sheet in `page_or_table`; it does not choose. The same applies to any older EBITDA row before 4T17D.
+- The Q4 rows of the 4T17D annex differ from the 4T18D ones for the same quarter in several concepts (for example `services_income` 2017Q4: -443.70 and 2,922.37); the two annexes were published a year apart.
+- The 2009 annex maps no table, so it has no comparison.

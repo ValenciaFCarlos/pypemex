@@ -70,9 +70,10 @@ from pypemex.validate.cell_coverage import (
 )
 from pypemex.validate.coverage import annexes_coverage, edgar_coverage
 
-# Default annex selection, the same coverage as the Power BI project this
-# library comes from: audited annual annexes from 2019 and quarterly ones from 2025.
-DEFAULT_ANNUAL_FROM = 2019
+# Default annex selection: every audited annual annex listed on pemex.com (the earliest is 2009;
+# F25 removed the 2019 floor of the Power BI project this library comes from) and the quarterly
+# ones from 2025. ``None`` means no lower limit.
+DEFAULT_ANNUAL_FROM: int | None = None
 DEFAULT_QUARTERLY_FROM = 2025
 
 
@@ -124,7 +125,7 @@ def _select_annexes(links: list[AnnexLink], names: list[str] | None) -> list[Ann
     return [
         link for link in links
         if link.year is not None and link.suffix in (".xls", ".xlsx")
-        and ((link.kind == "annual" and link.year >= DEFAULT_ANNUAL_FROM)
+        and ((link.kind == "annual" and (DEFAULT_ANNUAL_FROM is None or link.year >= DEFAULT_ANNUAL_FROM))
              or (link.kind == "quarterly" and link.year >= DEFAULT_QUARTERLY_FROM))
     ]
 
@@ -147,7 +148,8 @@ def pemex_annexes_raw_cells(
     """Every cell with a value of the chosen Pemex annexes, every sheet, nothing filtered.
 
     ``annexes``: file names as listed on pemex.com (see ``pemex_annexes_tables``);
-    default is the audited annual annexes from 2019 and the quarterly ones from 2025.
+    default is every audited annual annex listed (2009 onwards; the layouts before 2019 are read with notices, see
+    docs/historical_depth.md) and the quarterly ones from 2025.
     No setup or identity is needed.
     """
     paths, _ = _annex_files(annexes, cache_dir, refresh)
@@ -411,7 +413,7 @@ def pemex_statements_raw_coverage(
 
 def pemex_bdi_table(
     cvecua: str,
-    first_year: int = 2019,
+    first_year: int = 1960,
     last_year: int | None = None,
     cache_dir: str | Path | None = None,
     refresh: bool = False,
@@ -646,14 +648,14 @@ def pemex_bdi_documents(
 
 def shcp_table(
     keys: list[str] | tuple[str, ...] | None = None,
-    first_year: int = 2019,
+    first_year: int | None = None,
     last_year: int | None = None,
     cache_dir: str | Path | None = None,
     refresh: bool = False,
 ) -> pd.DataFrame:
     """Pilot: monthly series of the SHCP open-data file "Ingreso, gasto, financiamiento y resultados", as printed, in the unified long format.
 
-    ``keys`` are ``CLAVE_DE_CONCEPTO`` codes; the default is the verified set: ``XAB21`` (petroleum revenue of the
+    ``first_year`` / ``last_year`` default to the whole file (2011 to the last published month). ``keys`` are ``CLAVE_DE_CONCEPTO`` codes; the default is the verified set: ``XAB21`` (petroleum revenue of the
     public sector), ``XAB`` (revenue of the public sector), ``XAB2120``, ``XNA0101``, ``XAC`` and ``XKC0104`` (own
     income of Pemex). ``XAB`` and ``XAB21`` are sector-wide, not Pemex. One row per series and month
     (``period_type`` ``month``, unit 'Miles de Pesos'): the library does not add the twelve months of a year.
