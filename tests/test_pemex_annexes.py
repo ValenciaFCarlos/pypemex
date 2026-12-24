@@ -1402,17 +1402,20 @@ def test_real_download_reproduces_the_f10_annex_gaps(tmp_path, real_network):
         assert of("Anexos 3T26.xls", concept, "2026-9M", "cumulative") == pytest.approx(y2026, abs=0.001), concept
 
 
+F22_BOOKS = ["Anexos 4T19D.xls", "Anexos 4T20_D.xls", "Anexos 4T21D.xls", "Anexos 4T22D.xls", "Anexos 4T23_D.xlsx", "Anexos 4T24_D.xls", "Anexos 4T25D.xls", "Anexo 4T25.xls", "Anexos 1T25.xls", "Anexos 2T25.xls", "Anexos_3T25.xls", "Anexos 1T26.xls", "Anexos 2T26.xls", "Anexos 3T26.xls"]   # the 14 default annexes of F22; F25 added the ten annual annexes before 2019
+
+
 @pytest.mark.network
 def test_real_download_f22_coverage_and_figures_of_the_fourteen_default_annexes(tmp_path, real_network):
     """F22 against the real annexes: 472 of 478 tables mapped, the six that are not, and figures of the audited 4T25D."""
-    report = pm.pemex_annexes_coverage_report(cache_dir=tmp_path)
+    report = pm.pemex_annexes_coverage_report(annexes=F22_BOOKS, cache_dir=tmp_path)
     assert report["tables_detected"].sum() == 478 and report["tables_mapped"].sum() == 472
     left = {row.document: row.unmapped_titles for row in report.itertuples() if row.tables_unmapped}
     assert set(left) == {"Anexo 4T25.xls", "Anexos 1T26.xls", "Anexos 3T26.xls", "Anexos 4T22D.xls", "Anexos 4T23_D.xlsx"}
     assert left["Anexos 1T26.xls"] == left["Anexos 3T26.xls"] == "Producción de hidrocarburos líquidos por bloques"
     assert left["Anexos 4T22D.xls"] == "Principales estadísticas Deer Park"
     assert left["Anexos 4T23_D.xlsx"] == "Operating Offshore Platforms"
-    frame = pm.financials(sources=["pemex_annexes"], cache_dir=tmp_path, version_policy="all")
+    frame = pm.financials(sources=["pemex_annexes"], annexes=F22_BOOKS, cache_dir=tmp_path, version_policy="all")
     for concept, (period, period_type, currency, unit, expected, _cell) in F22_FIGURES.items():
         rows = frame[(frame["concept"] == concept) & (frame["document"] == BOOK_4T25) & (frame["period"] == period)
                      & (frame["period_type"] == period_type)]

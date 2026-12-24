@@ -85,4 +85,4 @@ def test_unknown_source_is_refused():
 def test_real_coverage_of_the_annexes(tmp_path):
     frame = pm.coverage(sources=["pemex_annexes"], cache_dir=tmp_path)
     (total,) = frame[frame["scope"] == "source"].itertuples()
-    assert total.cells == 56399 and total.homologated == 5689 and total.percent == pytest.approx(10.09)
+    assert total.cells == 93848 and total.homologated == 7655 and total.percent == pytest.approx(8.16)

@@ -117,8 +117,8 @@ def test_real_cases_in_the_repository_cache(real_cells):
 
 @pytest.mark.network
 def test_real_cases_from_a_real_download(tmp_path):
-    cells = pm.pemex_annexes_raw_cells(cache_dir=tmp_path)
+    cells = pm.pemex_annexes_raw_cells(annexes=DEFAULT_BOOKS, cache_dir=tmp_path)
     check_real_cases(cells)
-    shifts = pm.pemex_annexes_year_shifts(cache_dir=tmp_path)
+    shifts = pm.pemex_annexes_year_shifts(annexes=DEFAULT_BOOKS, cache_dir=tmp_path)
     assert shifts["rows_affected"].sum() == 11 + 13 + 4
     assert isinstance(shifts, pd.DataFrame)

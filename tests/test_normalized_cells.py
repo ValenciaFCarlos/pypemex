@@ -209,9 +209,9 @@ CACHE = Path(__file__).resolve().parents[1] / ".cache"
 def test_real_annexes_every_figure_has_a_unique_identifier_that_repeats_and_the_curated_concepts_stay(tmp_path):
     first = pm.normalized_cells(sources=["pemex_annexes"], cache_dir=tmp_path)
     again = pm.normalized_cells(sources=["pemex_annexes"], cache_dir=tmp_path)
-    assert len(first) == 56399 and first["cell_id"].notna().all() and first["cell_id"].is_unique
+    assert len(first) == 93848 and first["cell_id"].notna().all() and first["cell_id"].is_unique
     assert first["cell_id"].tolist() == again["cell_id"].tolist()
-    assert int(first["homologated"].sum()) == 5689
+    assert int(first["homologated"].sum()) == 7655
     assert (first.loc[first["homologated"], "concept"].notna()).all()
 
 
