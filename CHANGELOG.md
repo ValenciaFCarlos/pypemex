@@ -8,6 +8,8 @@ First release candidate. Unofficial; not affiliated with Petróleos Mexicanos.
 
 ### Added
 
+- **F27, homologation of more concepts** (docs/homologation_f27.md): every row of 32 annex tables (income statement, balance sheet, cash flow, revenue, costs, taxes and duties, debt, derivatives, production, processing, trade, ratios) is a concept; 64 more BDI tables by the strict reader (units from the raw layer) and 34 by the printed path of the raw layer. Coverage by cells: annexes 8.16 % to 44.58 %, BDI 3.15 % to 72.30 %. `pm.coverage_by_topic()` and `pm.homologation_controls()` split the new cells into *verified* (reproduced by another published figure) and *no control*. Nothing is summed or derived.
+
 - **Unified long format** (`date`, `period`, `period_type`, `concept`, `original_label`, `unit`, `currency`, `value`, `source`, `document`, `page_or_table`, `version`, `derived`, `attribution`) with schema validation.
 - **SEC EDGAR adapter** (`companyfacts`, CIK 932782): declared identity from arguments or `PYPEMEX_NAME` / `PYPEMEX_EMAIL` (never stored), at most 1 request per second, cache with SHA256 manifest, `version_policy` `latest` or `all`.
 - **Pemex annexes adapter** (pemex.com Excel, `.xls` and `.xlsx`): links read from the page, every cell in a raw layer, tables found by title, 472 of 478 tables of the 14 reference annexes mapped, year-shift detection with a note.

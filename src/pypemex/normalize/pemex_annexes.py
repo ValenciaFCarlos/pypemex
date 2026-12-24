@@ -29,6 +29,7 @@ from pypemex.catalog.annexes import (
     SEGMENT_TABLE_TITLE,
     SOURCE_ANNEXES,
 )
+from pypemex.catalog.annex_tables import ANNEX_TABLES, AnnexTable
 from pypemex.extract.pemex_annexes import find_tables, normalize_text
 from pypemex.schema import ATTRIBUTION_PEMEX, COLUMNS, make_frame
 
@@ -46,6 +47,7 @@ _UNIT = re.compile(r"^\((mxn|usd) (millones)\)$")
 _UNIT_PER_BOE = re.compile(r"^\(usd/(boe|bpce)\)$")  # "bpce" is the older spelling of the same unit
 _DOCUMENT_PERIOD = re.compile(r"(\d)T[_ ]?(\d{2})(_?D)?", re.I)
 _SHEET_REFERENCE = re.compile(r"^sheet (\d+):")
+_CELL_OF_ROW = re.compile(r"^sheet \d+: .* \| ([A-Z]+[0-9]+)(?: \| .*)?$")
 _SHEET_TITLE = re.compile(r"^sheet (\d+): (.*) \| [A-Z]+\d+(?: \| .*)?$")
 _BUCKET_YEAR = re.compile(r"^(\d{4})(?:\.0)?$")
 _BUCKET_RANGE = re.compile(rf"^{_MONTH} ?(\d{{4}}) - {_MONTH} ?(\d{{4}})$")
@@ -239,21 +241,16 @@ def _periodic_rows(document, version, number, title, grid, concept, counter) -> 
 _QUARTER = re.compile(r"^([1-4])t$")
 
 
-def _quarter_rows(document, version, number, title, grid, concept, counter, allow_shifted=False) -> list[dict]:
-    """Tables with a year over each group of columns and ``1T..4T`` below it (production by block or asset).
-
-    A column with a quarter label is that quarter of the nearest year to its left; a column with a year and no
-    quarter label is the year (the older columns of the table). The unit row is not read: the concept gives it.
-    """
-    from pypemex.extract.pemex_annexes import cell_name
-
+def _quarter_columns(document, grid, counter, allow_shifted=False):
+    """``(year_row, {column: (period_type, period, closing_date)})`` of a table with a year over each group of columns
+    and ``1T..4T`` below it, or None (no such header, or the table prints every year one behind its data)."""
     width = max((c for _, c in grid), default=0)
     year_row = next((r for r in range(1, _HEADER_ROWS)
                      if sum(1 for c in range(3, width + 1) if _year_of(grid.get((r, c)))) >= 3
                      and any(grid.get((r + 1, c)) and _QUARTER.match(normalize_text(grid[(r + 1, c)][1]))
                              for c in range(3, width + 1))), None)
     if year_row is None:
-        return []
+        return None
     labels = {}
     for c in range(3, width + 1):
         year = next((_year_of(grid.get((year_row, k))) for k in range(c, 2, -1) if _year_of(grid.get((year_row, k)))), None)
@@ -273,7 +270,22 @@ def _quarter_rows(document, version, number, title, grid, concept, counter, allo
         # behind their data: docs/known_differences.md). Not mapped, not corrected. ``allow_shifted`` is for the
         # shift report, which counts the rows the table would have delivered.
         counter[0] += 1
+        return None
+    return year_row, labels
+
+
+def _quarter_rows(document, version, number, title, grid, concept, counter, allow_shifted=False) -> list[dict]:
+    """Tables with a year over each group of columns and ``1T..4T`` below it (production by block or asset).
+
+    A column with a quarter label is that quarter of the nearest year to its left; a column with a year and no
+    quarter label is the year (the older columns of the table). The unit row is not read: the concept gives it.
+    """
+    from pypemex.extract.pemex_annexes import cell_name
+
+    header = _quarter_columns(document, grid, counter, allow_shifted)
+    if header is None:
         return []
+    year_row, labels = header
     pattern = re.compile(concept.row_label)
     for row in range(year_row + 2, max(r for r, _ in grid) + 1):
         label = grid.get((row, _LABEL_COLUMN))
@@ -453,6 +465,117 @@ def _exposure_rows(document, version, number, title, grid, counter) -> list[dict
     return rows
 
 
+_NOTE_ROW = re.compile(r"^\(\d+\)|^(nota|notas|fuente|note|source)\b")
+_UNITS = ("mbd|mbpced|mmbpced|mmbpce|mmpcd|mpcd|mt|mmt|km2?|mmb|mmbarriles|mmbtu|mmmbtu|pj|%|"
+          "(?:mxn|usd) ?/ ?\\w+|(?:mxn|usd) millones")
+_LABEL_UNIT = re.compile(rf"\(({_UNITS})\)(?:\s*\(\d+\))*\s*$", re.I)
+_TRAILING_MARKS = re.compile(r"(?:\s*\(\d+\))+$")
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", text).strip("_")
+
+
+def _row_name(label: str, rules) -> tuple[str, str]:
+    """``(English name, or the slug of the printed label, and the unit the label prints or "")``."""
+    found = _LABEL_UNIT.search(label.strip())
+    unit = re.sub(r"\s+", "", found.group(1)) if found and "/" in found.group(1) else found.group(1) if found else ""
+    key = _TRAILING_MARKS.sub("", normalize_text(label))
+    key = _TRAILING_MARKS.sub("", re.sub(rf"\(({_UNITS})\)$", "", key)).strip()
+    for pattern, name in rules:
+        if re.match(pattern, key):
+            return name, unit
+    return _slug(key), unit
+
+
+def _heading(grid, row) -> str | None:
+    """The text of a row that prints no figure (a heading), read from the first two columns."""
+    for column in (_LABEL_COLUMN, 1):
+        cell = grid.get((row, column))
+        if cell is not None and cell[0] == "text" and cell[1].strip():
+            text = normalize_text(cell[1])
+            return None if _NOTE_ROW.match(text) or len(text) > 90 else text
+    return None
+
+
+def _table_rows(document, version, number, title, grid, table: AnnexTable, taken: set, counter) -> list[dict]:
+    """Every row of a registered table (``catalog.annex_tables``) that prints a figure under a period column."""
+    from pypemex.extract.pemex_annexes import cell_name
+
+    labels, by_column = {}, {}
+    if table.layout == "quarters":
+        header = _quarter_columns(document, grid, counter)
+        if header is None:
+            return []
+        header_end, labels = header[0] + 1, header[1]
+        columns = list(labels)
+    else:
+        found, header_end = period_columns(grid)
+        if not found:
+            return []
+        columns = [c.column for c in found]
+        by_column = {c.column: c for c in found}
+    width = max((c for _, c in grid), default=0)
+    rows, used, section, carried, skipped = [], {}, None, "", set()
+    for row in range(header_end + 1, max((r for r, _ in grid), default=0) + 1):
+        label = grid.get((row, _LABEL_COLUMN))
+        numbers = [c for c in columns if grid.get((row, c)) is not None and grid[(row, c)][0] == "number"]
+        if not numbers:
+            if any(grid.get((row, c)) is not None for c in range(3, width + 1)):
+                continue  # a row with something other than a figure under the period columns ("N/A", a note) is no heading
+            heading = _heading(grid, row)
+            if heading:
+                section = next((name for pattern, name in table.sections if re.match(pattern, heading)), _slug(heading))
+            continue
+        if label is None or label[0] != "text" or not label[1].strip() or _NOTE_ROW.match(normalize_text(label[1])):
+            continue
+        name, printed_unit = _row_name(label[1], table.names)
+        opens = next((block for pattern, block in table.sections if re.match(pattern, normalize_text(label[1]))), None)
+        if printed_unit:
+            carried = printed_unit
+        ratio = " / " in label[1]
+        concept = "|".join(x for x in (table.key, None if opens is not None else section, name) if x)
+        pending = []
+        for column in numbers:
+            ref = cell_name(row, column)
+            if ref in taken:
+                continue
+            if table.layout == "quarters":
+                period_type, period, closing = labels[column]
+                currency, unit = None, printed_unit or table.unit or "unknown"
+            else:
+                col = by_column[column]
+                classified = classify_span(col.span, col.year, table.kind)
+                if classified is None:
+                    if column not in skipped:  # a column counts once per table, not once per row
+                        skipped.add(column)
+                        counter[0] += 1
+                    continue
+                period_type, period, closing = classified
+                # The unit a row prints in its own label wins over the header's; then the header's; then the rows above.
+                unit = printed_unit or (col.unit if col.unit != "unknown" else "") or (
+                    "ratio" if ratio else carried if table.carry_unit else "") or table.unit or "unknown"
+                currency = col.currency if unit == col.unit else None
+                if re.match(r"^(mxn|usd) millones$", unit, re.I):
+                    currency, unit = unit[:3].upper(), "millions"
+                elif re.match(r"^(mxn|usd) ?/", unit, re.I):
+                    currency = unit[:3].upper()
+            pending.append(_frame_row(document, version, number, title, ref, concept, label[1].strip(), period, closing,
+                                      period_type, currency, unit, grid[(row, column)][1]))
+        if not pending:
+            if opens is not None:
+                section = opens or None
+            continue
+        used[concept] = used.get(concept, 0) + 1
+        if used[concept] > 1:
+            for item in pending:
+                item["concept"] = f"{concept}|{used[concept]}"
+        rows += pending
+        if opens is not None:  # a row that opens a block (sales in Mexico, exports): the rows below belong to it
+            section = opens or None
+    return rows
+
+
 def _annex_rows(cells: pd.DataFrame, versions: dict[str, str]) -> tuple[list[dict], int]:
     """Every mapped row of the annexes (all versions) and the count of columns or tables left out."""
     tables = find_tables(cells)
@@ -463,6 +586,7 @@ def _annex_rows(cells: pd.DataFrame, versions: dict[str, str]) -> tuple[list[dic
     for (document, number), grid in grids.items():
         title = titles.get((document, number), "")
         normalized_title = normalize_text(title)
+        sheet_start = len(rows)
         version = versions.get(document) or re.sub(r"\.xlsx?$", "", document, flags=re.I)
         for concept in ANNEX_CONCEPTS:
             if re.match(concept.table_title, normalized_title):
@@ -474,6 +598,13 @@ def _annex_rows(cells: pd.DataFrame, versions: dict[str, str]) -> tuple[list[dic
             rows += _maturity_rows(document, version, number, title, grid, counter)
         if re.match(EXPOSURE_TABLE_TITLE, normalized_title):
             rows += _exposure_rows(document, version, number, title, grid, counter)
+        for table in ANNEX_TABLES:
+            if re.match(table.table_title, normalized_title):
+                taken = {m.group(1) for r in rows[sheet_start:] if (m := _CELL_OF_ROW.match(r["page_or_table"]))}
+                # a column already counted by the curated concepts of the same table is not counted twice
+                curated = any(re.match(c.table_title, normalized_title) for c in ANNEX_CONCEPTS)
+                rows += _table_rows(document, version, number, title, grid, table, taken, [0] if curated else counter)
+                break
     return rows, counter[0]
 
 
@@ -522,11 +653,25 @@ def shifted_row_indexes(rows: list[dict]) -> set[int]:
             if all(m not in candidates or candidates[m][0] <= count for m in matches)}
 
 
+def _sheet_column(row: dict) -> tuple[str, str, str]:
+    """``(document, sheet number, column letters)`` of the cell a mapped row points at."""
+    sheet = _SHEET_REFERENCE.match(row["page_or_table"]).group(1)
+    return row["document"], sheet, re.sub(r"\d+", "", _CELL_OF_ROW.match(row["page_or_table"]).group(1))
+
+
 def _mark_year_shifts(rows: list[dict]) -> int:
     """Append ``YEAR_SHIFT_NOTE`` to ``page_or_table`` of the shifted rows; return how many."""
     shifted = shifted_row_indexes(rows)
+    columns = set()
     for index in shifted:
+        columns.add(_sheet_column(rows[index]))
         rows[index]["page_or_table"] += f" | {YEAR_SHIFT_NOTE}"
+    # F27: the other rows of a block or asset table, in the same column of the same sheet, print the same shifted year.
+    prefixes = tuple(f"{t.key}|" for t in ANNEX_TABLES if t.layout == "quarters")
+    for row in rows:
+        if (row["concept"].startswith(prefixes) and "NOTE year shift" not in row["page_or_table"]
+                and _sheet_column(row) in columns):
+            row["page_or_table"] += f" | {YEAR_SHIFT_NOTE}"
     return len(shifted)
 
 

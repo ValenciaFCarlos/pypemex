@@ -320,3 +320,20 @@ Examples, as printed:
 - **`ebitda` 2016 is not the same line.** The 2016 annex's sheet is titled "Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización" and the 4T17D sheet "...depreciación, amortización, deterioro, y costo neto de beneficios a empleados". The two sheets print the same row label "(EBITDA)" with another definition. The library keeps both, each with its sheet in `page_or_table`; it does not choose. The same applies to any older EBITDA row before 4T17D.
 - The Q4 rows of the 4T17D annex differ from the 4T18D ones for the same quarter in several concepts (for example `services_income` 2017Q4: -443.70 and 2,922.37); the two annexes were published a year apart.
 - The 2009 annex maps no table, so it has no comparison.
+
+## 9. Found in F27 (rows of the tables users search first)
+
+Values as published, `version_policy="all"`, the same concept, period and period type; the cause of none is verified. Both figures are kept, each with its source.
+
+| Quantity | Period | Source A | Value A | Source B | Value B | Difference |
+|---|---|---|---:|---|---:|---:|
+| EBITDA (`ebitda`; `ebitda_reconciliation\|ebitda` carries the same two) | 2016 annual | 2016 annex (`161231_tablas_e.xls`) | 686,663.99 | 4T17D | 296,527.19 | 390,136.80 |
+| Gasoline imports (annex `import_volume\|motor_gasoline`, Mbd) | 2024 | 4T25D annex | 396.87 | BDI `INDI12` `gasolinas` | 397.81 | -0.94 |
+| Gasoline imports, same pair | 2023 | 4T24_D annex | 421.51 | BDI `INDI12` `gasolinas` | 419.44 | 2.07 |
+| Gasoline output (annex `petroleum_products_output\|motor_gasoline`, Mbd) | 2024 | 4T25D annex "Gasolinas automotrices" | 320.24 | BDI `INDI04` `gasolinas` | 290.29 | 29.95 |
+
+- **EBITDA 2016.** The two definitions are the ones of section 8: the 2016 annex prints a reconciliation with a different set of lines than 4T17D. The two figures are kept. F27 maps every row of the reconciliation table, so the other reconciliation lines of each annex are delivered too, each in its own concept.
+- **Gasoline output.** The annex figure for 2024 (320.24) equals the BDI line "gasolinas disponibles" (`INDI04|gasolinas_disponibles`, 320.24), not the BDI line "gasolinas" (290.29). The annex label says "Gasolinas automotrices"; which BDI definition it follows is a reading from the equality, not stated by either source. Both are delivered.
+- **Gasoline imports.** The annex and the BDI differ by less than 1 Mbd in 2024 and by about 2 Mbd in 2023, and the annex differs from itself between 4T23_D (422.05) and 4T24_D (421.51) for 2023. The cause is not verified.
+- The rows that used to be left to the raw layer are now concepts with their printed label as the name; where two annexes print the same concept with a different label the concept is the label's slug, so the two are two concepts and are not merged (for example `income_statement|impuesto_sobre_la_renta_y_otros` and `income_statement|impuesto_sobre_la_renta`).
+- Rows of the block and asset production tables in 1T25 that sit in a column with a year-shift note (section "F23") carry the same note, not only the total row.

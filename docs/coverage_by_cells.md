@@ -2,6 +2,8 @@
 
 Read on 2026-12-24 with `pm.coverage()` over the repository cache (`.cache`), after F24 and F25 (the annex rows are re-read with the ten pre-2019 annual annexes; the BDI and PDF rows are those of F24) (the *normalized* columns are new; the *homologated* figures are those of F23, unchanged). Nothing is published. Figures come from Pemex and the other sources named below; pypemex is not official.
 
+> **F27 update (2026-12-24).** The tables below are the reading before F27. After F27 the homologated cells are 41,841 of 93,848 in the annexes (44.58 %) and 62,538 of 86,495 in the BDI (72.30 %); the PDF, SEC and SHCP rows are unchanged. The new cells are split into *verified* and *no control* in [homologation_f27.md](homologation_f27.md); the literal outputs are `homologation_coverage_before.txt` and `homologation_coverage_after.txt`.
+
 ```python
 import pypemex as pm
 pm.coverage()                              # every source; columns: source, scope, document, unit, cells, normalized, homologated, percent, normalized_percent

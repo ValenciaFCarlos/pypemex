@@ -211,7 +211,10 @@ def test_real_annexes_every_figure_has_a_unique_identifier_that_repeats_and_the_
     again = pm.normalized_cells(sources=["pemex_annexes"], cache_dir=tmp_path)
     assert len(first) == 93848 and first["cell_id"].notna().all() and first["cell_id"].is_unique
     assert first["cell_id"].tolist() == again["cell_id"].tolist()
-    assert int(first["homologated"].sum()) == 7655
+    assert int(first["homologated"].sum()) == 41841   # F27 (7,655 before)
+    from pypemex.catalog.annex_tables import ANNEX_TABLES
+    curated = first["homologated"] & ~first["concept"].fillna("").str.startswith(tuple(f"{t.key}|" for t in ANNEX_TABLES))
+    assert int(curated.sum()) == 7655                 # the concepts of before F27 keep their cells
     assert (first.loc[first["homologated"], "concept"].notna()).all()
 
 
@@ -223,4 +226,4 @@ def test_real_bdi_and_pdf_every_figure_has_a_unique_identifier():
     by_source = frame.groupby("source").size().to_dict()
     assert by_source == {"pemex_bdi": 86495, "pemex_statements": 37869}
     assert frame["cell_id"].is_unique and frame["cell_id"].notna().all()
-    assert int(frame["homologated"].sum()) == 2721 + 616
+    assert int(frame["homologated"].sum()) == 62538 + 616   # F27 (2,721 + 616 before)

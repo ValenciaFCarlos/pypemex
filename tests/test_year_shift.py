@@ -94,7 +94,7 @@ def check_real_cases(cells):
         assert stale["page_or_table"].str.contains(YEAR_SHIFT_NOTE, regex=False).all()
         assert set(noted["document"]) <= {"Anexos 1T25.xls", "Anexos 4T20_D.xls", "Anexos 4T23_D.xlsx"}
         if policy == "all":
-            assert len(noted) == 4 and len(stale) == 4
+            assert (noted["concept"] == CONCEPT).sum() == 4 and len(stale) == 4
         # the table of 1T26 and 3T26 never reaches the frame, so no shifted row arrives as latest
         assert not frame[frame["document"].isin(["Anexos 1T26.xls", "Anexos 3T26.xls"])
                          & (frame["concept"] == CONCEPT)].shape[0]

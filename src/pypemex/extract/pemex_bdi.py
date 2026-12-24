@@ -76,8 +76,15 @@ def _clean_label(label: str, marks: set[str], abbreviations: set[str]) -> tuple[
     return clean, unit
 
 
-def extract_bdi_table(path_or_text: str | Path, cvecua: str, document: str | None = None) -> list[BdiCell]:
-    """Every figure of an annual BDI export, with its section path in ``concept``."""
+def extract_bdi_table(path_or_text: str | Path, cvecua: str, document: str | None = None,
+                      units: dict[tuple[int, int], str] | None = None) -> list[BdiCell]:
+    """Every figure of an annual BDI export, with its section path in ``concept``.
+
+    ``units`` maps ``(line, year)`` to the unit the raw layer reads for that cell (F27). It replaces the unit this reader
+    would give (the table's unit, or the abbreviation of the row): for the tables that print several units (``Mt`` rows
+    under a "miles de barriles diarios" title) the table's unit is wrong for some rows, and the raw layer is the one that
+    reads the unit of the row or of its heading. A figure the raw layer does not have makes the table unreadable here.
+    """
     if isinstance(path_or_text, Path):
         document = document or path_or_text.name
         text = path_or_text.read_text(encoding="utf-8")
@@ -147,6 +154,10 @@ def extract_bdi_table(path_or_text: str | Path, cvecua: str, document: str | Non
                 number = float(value)
             except ValueError as error:
                 raise BdiFormatError(f"{cvecua} line {line}: {value!r} is not a number") from error
+            if units is not None:
+                if (line, year) not in units:
+                    raise BdiFormatError(f"{cvecua} line {line}: the raw layer has no figure for {year}")
+                unit = units[(line, year)]
             cells.append(BdiCell(cvecua, title, unit, year, label, concept, number, line, document))
     if not cells:
         raise BdiFormatError(f"{cvecua}: no figures found")

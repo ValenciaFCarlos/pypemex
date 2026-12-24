@@ -1,0 +1,19 @@
+           source               topic  cells  previous  verified  no_control   open  homologated  percent
+0   pemex_annexes                debt   6691      1618       174        2325   2574         4117    61.53
+1   pemex_annexes           cash_flow   5775       463        93        2813   2406         3369    58.34
+2   pemex_annexes             revenue  34254      3465      1837        5097  23855        10399    30.36
+3   pemex_annexes        taxes_duties   2225       267       215         599   1144         1081    48.58
+4   pemex_annexes          production  19161       922       434       11674   6131        13030    68.00
+5   pemex_annexes   refining_gasoline   4900       304       152        1670   2774         2126    43.39
+6   pemex_annexes               trade   3736       152         0        1476   2108         1628    43.58
+7   pemex_annexes  financial_position   4821       254       126        2338   2103         2718    56.38
+8   pemex_annexes               other  12285       210        56        3107   8912         3373    27.46
+9   pemex_annexes               (all)  93848      7655      3087       31099  52007        41841    44.58
+10      pemex_bdi             revenue   5158       435      2932        1464    327         4831    93.66
+11      pemex_bdi          production  29882       287     13435        9353   6807        23075    77.22
+12      pemex_bdi   refining_gasoline  28935       869      6243       12922   8901        20034    69.24
+13      pemex_bdi               trade  14391      1130     10479        2241    541        13850    96.24
+14      pemex_bdi            reserves   5474         0         0         748   4726          748    13.66
+15      pemex_bdi               other   2655         0         0           0   2655            0     0.00
+16      pemex_bdi               (all)  86495      2721     33089       26728  23957        62538    72.30
+secs 32.30815029144287

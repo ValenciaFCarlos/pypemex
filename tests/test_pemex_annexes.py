@@ -1242,7 +1242,8 @@ def test_f22_quarter_grid_whose_years_are_one_behind_its_file_is_not_mapped(book
     assert frame.empty and frame.attrs["unclassified_columns"] == 1
     as_4t25 = books / "Anexos 4T25D.xls"
     as_4t25.write_bytes(build_xls([sheet]))
-    assert len(normalize_annexes(extract_annexes([as_4t25])[0], "all")) == 14
+    mapped = normalize_annexes(extract_annexes([as_4t25])[0], "all")
+    assert (mapped["concept"] == "crude_production_by_block_total").sum() == 14
 
 
 def test_f22_deer_park_year_to_date_from_20_january_is_not_a_calendar_year(cells):
@@ -1409,11 +1410,11 @@ F22_BOOKS = ["Anexos 4T19D.xls", "Anexos 4T20_D.xls", "Anexos 4T21D.xls", "Anexo
 def test_real_download_f22_coverage_and_figures_of_the_fourteen_default_annexes(tmp_path, real_network):
     """F22 against the real annexes: 472 of 478 tables mapped, the six that are not, and figures of the audited 4T25D."""
     report = pm.pemex_annexes_coverage_report(annexes=F22_BOOKS, cache_dir=tmp_path)
-    assert report["tables_detected"].sum() == 478 and report["tables_mapped"].sum() == 472
+    assert report["tables_detected"].sum() == 478 and report["tables_mapped"].sum() == 473  # 472 before F27
     left = {row.document: row.unmapped_titles for row in report.itertuples() if row.tables_unmapped}
-    assert set(left) == {"Anexo 4T25.xls", "Anexos 1T26.xls", "Anexos 3T26.xls", "Anexos 4T22D.xls", "Anexos 4T23_D.xlsx"}
+    # F27 reads every row of the Deer Park table, so 4T22D has no unmapped table any more
+    assert set(left) == {"Anexo 4T25.xls", "Anexos 1T26.xls", "Anexos 3T26.xls", "Anexos 4T23_D.xlsx"}
     assert left["Anexos 1T26.xls"] == left["Anexos 3T26.xls"] == "Producción de hidrocarburos líquidos por bloques"
-    assert left["Anexos 4T22D.xls"] == "Principales estadísticas Deer Park"
     assert left["Anexos 4T23_D.xlsx"] == "Operating Offshore Platforms"
     frame = pm.financials(sources=["pemex_annexes"], annexes=F22_BOOKS, cache_dir=tmp_path, version_policy="all")
     for concept, (period, period_type, currency, unit, expected, _cell) in F22_FIGURES.items():

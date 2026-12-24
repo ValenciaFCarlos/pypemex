@@ -13,6 +13,9 @@ import pandas as pd
 from pypemex.extract.edgar import extract_facts
 from pypemex.extract.pemex_annexes import extract_annexes
 from pypemex.extract.pemex_bdi import catalog_entries, extract_bdi_table
+from pypemex.validate.homologation_control import annex_series, bdi_series, sec_series
+from pypemex.validate.homologation_control import verify as verify_series
+from pypemex.validate.topic_coverage import topic_coverage
 from pypemex.extract.pemex_bdi_raw import NOT_READ, RawTable, classify, merge_years, parse_raw_table, read_raw_table
 from pypemex.extract.pemex_statement_raw import read_raw_pdf
 from pypemex.extract.pemex_statement_tables import MIN_YEAR, TABLES, extract_statement_tables
@@ -27,7 +30,7 @@ from pypemex.identity import (
 from pypemex.normalize.edgar import normalize_facts
 from pypemex.normalize.normalized_cells import NORMALIZED_COLUMNS, annexes_normalized, bdi_normalized, statements_normalized
 from pypemex.normalize.pemex_annexes import normalize_annexes, year_shift_report
-from pypemex.normalize.pemex_bdi import normalize_bdi
+from pypemex.normalize.pemex_bdi import normalize_raw_path, normalize_bdi
 from pypemex.normalize.pemex_bdi_raw import raw_frame
 from pypemex.normalize.pemex_statement_raw import coverage_frame, raw_cells_frame
 from pypemex.normalize.pemex_statements import normalize_cells, normalize_horizon
@@ -44,7 +47,10 @@ from pypemex.sources.pemex_annexes import (
     resolve_cache,
 )
 from pypemex.sources.pemex_bdi import (
+    ALL_MAPPED_BDI_TABLES,
     BDI_TABLES,
+    BDI_RAW_PATH_TABLES,
+    BDI_TABLES_F27,
     DOC_ROOTS,
     DOC_TREE_FILE,
     TREE_ROOTS,
@@ -60,6 +66,7 @@ from pypemex.sources.shcp import SHCP_KEYS, csv_path, fetch_shcp_csv
 from pypemex.sources.shcp import update_status as shcp_status
 from pypemex.sources.registry import AVAILABLE_KEYS, KNOWN_KEYS, list_sources
 from pypemex.validate.cell_coverage import (
+    annex_figure_cells,
     add_normalized,
     annexes_cell_coverage,
     bdi_cell_coverage,
@@ -411,6 +418,12 @@ def pemex_statements_raw_coverage(
     return coverage_frame(reads, by_page=by_page)
 
 
+def _raw_units(path: Path, cvecua: str) -> dict[tuple[int, int], str]:
+    """``{(line, year): unit}`` as the raw layer reads each figure of an exported table (the F27 tables take their units from it)."""
+    table = parse_raw_table(path.read_text(encoding="utf-8"), cvecua, path.name)
+    return {(c.line, int(c.period)): c.unit for c in table.cells}
+
+
 def pemex_bdi_table(
     cvecua: str,
     first_year: int = 1960,
@@ -422,18 +435,28 @@ def pemex_bdi_table(
 
     ``cvecua`` is the BDI table code: ``INDI01`` (liquid hydrocarbon production), ``INDI04``,
     ``INDI05``, ``INDI06``, ``INDI07`` (crude export volume), ``INDI08`` (export value),
-    ``INDI09`` (export price) or ``INDI12`` (imports); other codes are tried but their layout is
+    ``INDI09`` (export price) or ``INDI12`` (imports); since F27 also the 64 tables of
+    ``BDI_TABLES_F27`` (their unit is the one the raw layer reads for each row) and the 34 of ``BDI_RAW_PATH_TABLES``
+    (concept = the printed path of the row, read from the raw layer); other codes are tried but their layout is
     only checked, not verified. One row per figure and year, with the BDI's own row label; a
     year with ``N/D`` has no row. The library does not sum or convert anything. The current
     calendar year of the BDI holds only the months published so far (``UserWarning``): it is not
     a full year. The CSV is cached (a snapshot); use ``refresh=True`` to download it again.
     """
     last = date.today().year if last_year is None else last_year
+    if cvecua in BDI_RAW_PATH_TABLES:
+        raw = pemex_bdi_raw_cells([cvecua], first_year, last, cache_dir, refresh, progress=False)
+        frame = normalize_raw_path(raw, partial_year=date.today().year)
+        if last >= date.today().year and (frame["period"] == str(date.today().year)).any():
+            warnings.warn(f"{date.today().year} in the BDI holds only the months published so far, not a full year",
+                          UserWarning, stacklevel=2)
+        return frame
     path = fetch_bdi_table(cvecua, first_year, last, cache_dir=cache_dir, refresh=refresh)
     cache = resolve_cache(cache_dir)
     by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
     version = by_url.get(table_url(cvecua, first_year, last), "")
-    frame = normalize_bdi(extract_bdi_table(path, cvecua), {path.name: version}, partial_year=date.today().year)
+    units = _raw_units(path, cvecua) if cvecua in BDI_TABLES_F27 else None
+    frame = normalize_bdi(extract_bdi_table(path, cvecua, units=units), {path.name: version}, partial_year=date.today().year)
     if last >= date.today().year and (frame["period"] == str(date.today().year)).any():
         warnings.warn(f"{date.today().year} in the BDI holds only the months published so far, not a full year",
                       UserWarning, stacklevel=2)
@@ -614,7 +637,7 @@ def pemex_bdi_coverage(
             "code": entry.code, "title": entry.title, "path": entry.path, "in_tree": entry.in_tree,
             "status": t.status, "reason": t.reason, "cells": len(t.cells), "rows": t.data_rows,
             "first_period": periods[0] if periods else "", "last_period": periods[-1] if periods else "",
-            "unit": t.unit, "mapped": entry.code in BDI_TABLES, "document": t.document,
+            "unit": t.unit, "mapped": entry.code in ALL_MAPPED_BDI_TABLES, "document": t.document,
             "version": ", ".join(sorted(set(v for v in _document_versions({entry.code: t}, by_url).values() if v)))[:200],
         })
     return pd.DataFrame(rows)
@@ -727,14 +750,29 @@ def _annex_inputs(cache_dir, refresh):
     return cells, tables, normalize_annexes(cells, "all", versions)
 
 
+def _bdi_mapped(codes, raw, cache_dir, refresh) -> pd.DataFrame:
+    """The rows of every mapped BDI table (a ``table`` column says which): the strict reader for its codes, and the raw
+    layer's printed paths for ``BDI_RAW_PATH_TABLES``. A table whose paths turn out not to be unique is left out."""
+    frames = []
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)  # the partial-year warning of each table
+        for code in codes:
+            if code in BDI_RAW_PATH_TABLES:
+                try:
+                    frame = normalize_raw_path(raw[raw["table_code"] == code], partial_year=date.today().year)
+                except ValueError as error:
+                    warnings.warn(f"BDI {code} not mapped: {error}", UserWarning, stacklevel=3)
+                    continue
+            else:
+                frame = pemex_bdi_table(code, first_year=BDI_RAW_FIRST_YEAR, cache_dir=cache_dir, refresh=refresh)
+            frames.append(frame.assign(table=code))
+    return pd.concat(frames, ignore_index=True)
+
+
 def _bdi_inputs(cache_dir, refresh, progress):
     """The raw layer of the whole BDI menu and the rows ``pemex_bdi_table`` delivers for its mapped tables."""
     raw = pemex_bdi_raw_cells(cache_dir=cache_dir, refresh=refresh, progress=progress)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UserWarning)  # the partial-year warning of each table
-        mapped = pd.concat([pemex_bdi_table(code, first_year=BDI_RAW_FIRST_YEAR, cache_dir=cache_dir, refresh=refresh)
-                            for code in BDI_TABLES], ignore_index=True)
-    return raw, mapped
+    return raw, _bdi_mapped(list(ALL_MAPPED_BDI_TABLES), raw, cache_dir, refresh)
 
 
 def _statement_inputs(cache_dir, refresh, progress):
@@ -745,6 +783,54 @@ def _statement_inputs(cache_dir, refresh, progress):
         mapped = pd.concat([pemex_statement_tables(cache_dir=cache_dir, refresh=refresh),
                             pemex_debt_maturity_horizon(cache_dir=cache_dir, refresh=refresh)], ignore_index=True)
     return raw, mapped
+
+
+def _control_inputs(cache_dir, refresh, progress):
+    """Everything the F27 reports read: the annex figure cells (with their table title), the mapped annex rows, the BDI raw
+    layer, the mapped BDI rows (with their table code) and the controls of every mapped row. The 20-F facts are used only
+    when their file is already cached (nothing is downloaded for it)."""
+    cells, tables, annex_mapped = _annex_inputs(cache_dir, refresh)
+    titles = {(d, int(n)): t for d, n, t in zip(tables["document"], tables["sheet_number"], tables["title"])}
+    figures = annex_figure_cells(cells)
+    figures = figures.assign(title=[titles.get((d, int(n)), "") for d, n in zip(figures["document"], figures["sheet_number"])])
+    raw, bdi_mapped = _bdi_inputs(cache_dir, refresh, progress)
+    series = {**bdi_series(bdi_mapped), **annex_series(annex_mapped)}
+    cached = companyfacts_path(resolve_cache(cache_dir))
+    if cached.exists():
+        series.update(sec_series(extract_facts(load_companyfacts(cached))))
+    return figures, annex_mapped, raw, bdi_mapped, verify_series(series)
+
+
+def homologation_controls(
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+    progress: bool = False,
+) -> pd.DataFrame:
+    """F27: for every homologated row of the BDI and the annexes, whether another published figure reproduces it.
+
+    One line per row (a BDI line of a mapped table, or an annex concept with its currency and unit followed through the
+    workbooks): ``points`` (periods with a figure other than a small one), ``matched`` (periods a single other row of
+    another table, or a fact of the 20-F, reproduces), ``counterpart`` and ``status`` (``verified`` or ``no_control``).
+    The rule is in ``pypemex.validate.homologation_control``; nothing is summed or derived. The 20-F facts count only
+    when their file is cached.
+    """
+    return _control_inputs(cache_dir, refresh, progress)[4]
+
+
+def coverage_by_topic(
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+    progress: bool = False,
+) -> pd.DataFrame:
+    """F27: coverage by cells of the annexes and the BDI, per topic, with the concepts added in F27 split by control.
+
+    Columns: ``source``, ``topic``, ``cells``, ``previous`` (homologated before F27), ``verified`` (added in F27 and
+    reproduced by another published figure), ``no_control`` (added in F27, homologated, with no figure to compare with:
+    not counted as verified), ``open`` (no concept), ``homologated`` (= previous + verified + no_control) and ``percent``.
+    A last line per source has the topic ``(all)``. Topics: ``pypemex.catalog.topics.TOPICS``.
+    """
+    figures, annex_mapped, raw, bdi_mapped, controls = _control_inputs(cache_dir, refresh, progress)
+    return topic_coverage(figures, annex_mapped, raw, bdi_mapped, controls)
 
 
 def normalized_cells(
