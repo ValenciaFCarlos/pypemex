@@ -25,6 +25,7 @@ from pypemex.identity import (
     sec_identity,
 )
 from pypemex.normalize.edgar import normalize_facts
+from pypemex.normalize.normalized_cells import NORMALIZED_COLUMNS, annexes_normalized, bdi_normalized, statements_normalized
 from pypemex.normalize.pemex_annexes import normalize_annexes, year_shift_report
 from pypemex.normalize.pemex_bdi import normalize_bdi
 from pypemex.normalize.pemex_bdi_raw import raw_frame
@@ -59,6 +60,7 @@ from pypemex.sources.shcp import SHCP_KEYS, csv_path, fetch_shcp_csv
 from pypemex.sources.shcp import update_status as shcp_status
 from pypemex.sources.registry import AVAILABLE_KEYS, KNOWN_KEYS, list_sources
 from pypemex.validate.cell_coverage import (
+    add_normalized,
     annexes_cell_coverage,
     bdi_cell_coverage,
     cell_coverage_frame,
@@ -716,6 +718,67 @@ def _edgar_cached_or_downloaded(name, email, cache_dir, refresh) -> pd.DataFrame
     return raw if len(raw) else None
 
 
+def _annex_inputs(cache_dir, refresh):
+    """The raw cells of the default annexes, their tables and the rows the annex mappers deliver (all versions)."""
+    paths, versions = _annex_files(None, cache_dir, refresh)
+    cells, _, tables = extract_annexes(paths)
+    return cells, tables, normalize_annexes(cells, "all", versions)
+
+
+def _bdi_inputs(cache_dir, refresh, progress):
+    """The raw layer of the whole BDI menu and the rows ``pemex_bdi_table`` delivers for its mapped tables."""
+    raw = pemex_bdi_raw_cells(cache_dir=cache_dir, refresh=refresh, progress=progress)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)  # the partial-year warning of each table
+        mapped = pd.concat([pemex_bdi_table(code, first_year=BDI_RAW_FIRST_YEAR, cache_dir=cache_dir, refresh=refresh)
+                            for code in BDI_TABLES], ignore_index=True)
+    return raw, mapped
+
+
+def _statement_inputs(cache_dir, refresh, progress):
+    """The raw layer of the audited PDFs and the rows the PDF mappers deliver (tables and debt horizon)."""
+    raw = pemex_statements_raw_cells(cache_dir=cache_dir, refresh=refresh, progress=progress)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)  # a PDF that does not follow a recognised table format
+        mapped = pd.concat([pemex_statement_tables(cache_dir=cache_dir, refresh=refresh),
+                            pemex_debt_maturity_horizon(cache_dir=cache_dir, refresh=refresh)], ignore_index=True)
+    return raw, mapped
+
+
+def normalized_cells(
+    sources: list[str] | None = None,
+    cache_dir: str | Path | None = None,
+    refresh: bool = False,
+    progress: bool = False,
+) -> pd.DataFrame:
+    """The normalized layer: every cell with a figure of the raw layers of the annexes, the BDI and the audited PDFs,
+    with an identifier made by a rule (``cell_id``), not by a name. Nothing is published, summed or renamed.
+
+    ``sources``: any of ``pemex_annexes``, ``pemex_bdi``, ``pemex_statements`` (default all). One row per cell, the same
+    cells ``coverage`` counts. The identifier is ``<source>:<20 hex digits>`` of a SHA-256 over the source, the document
+    or table, the table, the heading, the original row label, the original column header path, the period, the unit and
+    the currency, so it repeats on every run; two cells that print the same of everything (``ambiguous``) get the position
+    in the source added. The labels as published are in ``section``, ``row_label`` and ``column_path``; ``table_slot`` and
+    ``column_slot`` count the sheets with the same title and the columns under one header. ``concept`` and ``homologated``
+    link the cell to the curated concept a mapper already assigns (never changed here). The rule is in
+    docs/normalized_layer.md. Reads the raw layers like ``coverage``: large, downloaded once, then cached.
+    """
+    known = ("pemex_annexes", "pemex_bdi", "pemex_statements")
+    chosen = list(known) if sources is None else list(sources)
+    unknown = [s for s in chosen if s not in known]
+    if unknown:
+        raise ValueError(f"unknown source(s) {unknown}; choose from {list(known)}")
+    parts = []
+    if "pemex_annexes" in chosen:
+        cells, tables, mapped = _annex_inputs(cache_dir, refresh)
+        parts.append(annexes_normalized(cells, tables, mapped))
+    if "pemex_bdi" in chosen:
+        parts.append(bdi_normalized(*_bdi_inputs(cache_dir, refresh, progress)))
+    if "pemex_statements" in chosen:
+        parts.append(statements_normalized(*_statement_inputs(cache_dir, refresh, progress)))
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=list(NORMALIZED_COLUMNS))
+
+
 def coverage(
     sources: list[str] | None = None,
     name: str | None = None,
@@ -729,8 +792,9 @@ def coverage(
     ``sources``: any of ``pemex_annexes``, ``pemex_bdi``, ``pemex_statements``, ``sec`` and ``shcp`` (default all).
     Columns: ``source``, ``scope`` (``source`` = the one figure of the source, ``document`` = its documents; the
     BDI by table code), ``document``, ``unit`` (``cells``; ``facts`` for the SEC and ``rows`` for the SHCP, which
-    have no sheets), ``cells`` (in the raw layer), ``homologated`` (covered by a concept) and ``percent``. A cell
-    counts once however many concepts take it. What counts as a cell and as covered is in
+    have no sheets), ``cells`` (in the raw layer), ``normalized`` (cells with an identifier, F24: the annexes, the BDI
+    and the audited PDFs; missing for the SEC and the SHCP), ``homologated`` (covered by a concept), ``percent`` (of
+    the homologated) and ``normalized_percent``. A cell counts once however many concepts take it. What counts as a cell and as covered is in
     ``pypemex.validate.cell_coverage``. Everything is read from the raw layers (downloaded once, then cached):
     the whole BDI menu, the audited PDFs and the SHCP file (about 140 MB) are large. The SEC needs ``name`` and
     ``email`` only when its file is not cached; without them it is skipped with a ``UserWarning``.
@@ -742,23 +806,14 @@ def coverage(
         raise ValueError(f"unknown source(s) {unknown}; choose from {list(known)}")
     parts = []
     if "pemex_annexes" in chosen:
-        paths, versions = _annex_files(None, cache_dir, refresh)
-        cells = extract_annexes(paths)[0]
-        parts.append(annexes_cell_coverage(cells, normalize_annexes(cells, "all", versions)))
+        cells, tables, mapped = _annex_inputs(cache_dir, refresh)
+        parts.append(add_normalized(annexes_cell_coverage(cells, mapped), annexes_normalized(cells, tables, mapped), "document"))
     if "pemex_bdi" in chosen:
-        raw = pemex_bdi_raw_cells(cache_dir=cache_dir, refresh=refresh, progress=progress)
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)  # the partial-year warning of each table
-            mapped = pd.concat([pemex_bdi_table(code, first_year=BDI_RAW_FIRST_YEAR, cache_dir=cache_dir, refresh=refresh)
-                                for code in BDI_TABLES], ignore_index=True)
-        parts.append(bdi_cell_coverage(raw, mapped))
+        raw, mapped = _bdi_inputs(cache_dir, refresh, progress)
+        parts.append(add_normalized(bdi_cell_coverage(raw, mapped), bdi_normalized(raw, mapped), "table"))
     if "pemex_statements" in chosen:
-        raw = pemex_statements_raw_cells(cache_dir=cache_dir, refresh=refresh, progress=progress)
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)  # a PDF that does not follow a recognised table format
-            mapped = pd.concat([pemex_statement_tables(cache_dir=cache_dir, refresh=refresh),
-                                pemex_debt_maturity_horizon(cache_dir=cache_dir, refresh=refresh)], ignore_index=True)
-        parts.append(statements_cell_coverage(raw, mapped))
+        raw, mapped = _statement_inputs(cache_dir, refresh, progress)
+        parts.append(add_normalized(statements_cell_coverage(raw, mapped), statements_normalized(raw, mapped), "document"))
     if "sec" in chosen:
         facts = _edgar_cached_or_downloaded(name, email, cache_dir, refresh)
         if facts is None:

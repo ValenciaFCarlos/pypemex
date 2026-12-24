@@ -100,7 +100,8 @@ raw = pm.pemex_annexes_raw_cells()              # every cell of every sheet, not
 print(pm.pemex_annexes_tables())                # tables found by title: sheet, range, title
 print(pm.pemex_annexes_coverage_report())       # sheets read, tables mapped / not mapped
 print(pm.pemex_annexes_year_shifts())           # tables whose printed years are one off from their data (not corrected)
-print(pm.coverage())                            # cells with a figure vs cells homologated, per source (docs/coverage_by_cells.md)
+print(pm.coverage())                            # cells with a figure vs cells normalized and homologated, per source (docs/coverage_by_cells.md)
+cells = pm.normalized_cells()                    # every cell with a figure of the annexes, BDI and PDFs, with an identifier made by a rule (docs/normalized_layer.md)
 df = pm.pemex_debt_maturity_horizon(years=[2024, 2025])   # pilot: one table of the audited PDF statements (docs/statements_pdf_pilot.md)
 df = pm.pemex_statement_tables(years=[2024, 2025])        # pilot: duties and interest paid, exchange result of the debt, DEXTH, DEXPH (PDF read once)
 raw = pm.pemex_statements_raw_cells()                  # pilot: every table of the eight audited PDFs, one row per cell, not mapped (docs/statements_coverage.md)

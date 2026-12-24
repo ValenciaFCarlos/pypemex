@@ -1,10 +1,10 @@
 # Coverage by cells
 
-Read on 2026-12-22 with `pm.coverage()` over the repository cache (`.cache`), after F22. Nothing is published. Figures come from Pemex and the other sources named below; pypemex is not official.
+Read on 2026-12-24 with `pm.coverage()` over the repository cache (`.cache`), after F24 (the *normalized* columns are new; the *homologated* figures are those of F23, unchanged). Nothing is published. Figures come from Pemex and the other sources named below; pypemex is not official.
 
 ```python
 import pypemex as pm
-pm.coverage()                              # every source; columns: source, scope, document, unit, cells, homologated, percent
+pm.coverage()                              # every source; columns: source, scope, document, unit, cells, normalized, homologated, percent, normalized_percent
 pm.coverage(sources=["pemex_annexes"])     # one source
 ```
 
@@ -26,60 +26,62 @@ The table-level coverage of the annexes (`pm.pemex_annexes_coverage_report()`: 4
 
 ## Per source: one figure
 
-| Source | Unit | Cells (raw layer) | Harmonized | % |
-|---|---|---:|---:|---:|
-| `pemex_annexes` | cells | 56,399 | 5,689 | 10.09 |
-| `pemex_bdi` | cells | 86,495 | 2,721 | 3.15 |
-| `pemex_statements` | cells | 37,869 | 616 | 1.63 |
-| `sec` | facts | 7,116 | 1,146 | 16.10 |
-| `shcp` | rows | 465,598 | 1,140 | 0.24 |
+| Source | Unit | Cells (raw layer) | Normalized | % | Harmonized | % |
+|---|---|---:|---:|---:|---:|---:|
+| `pemex_annexes` | cells | 56,399 | 56,399 | 100.00 | 5,689 | 10.09 |
+| `pemex_bdi` | cells | 86,495 | 86,495 | 100.00 | 2,721 | 3.15 |
+| `pemex_statements` | cells | 37,869 | 37,869 | 100.00 | 616 | 1.63 |
+| `sec` | facts | 7,116 | n/a | n/a | 1,146 | 16.10 |
+| `shcp` | rows | 465,598 | n/a | n/a | 1,140 | 0.24 |
+
+**Normalized** = the cell has an identifier made by a rule (`pm.normalized_cells()`, `docs/normalized_layer.md`); it says nothing about what the cell means. **Harmonized** = a curated concept takes the cell (unchanged since F23). The SEC and the SHCP are not part of the normalized layer (their units are facts and rows, not cells of a table).
 
 ### pemex_annexes
 
-| Document | Cells | Harmonized | % |
-|---|---:|---:|---:|
-| Anexo 4T25.xls | 4,555 | 410 | 9.00 |
-| Anexos 1T25.xls | 2,844 | 299 | 10.51 |
-| Anexos 1T26.xls | 3,181 | 299 | 9.40 |
-| Anexos 2T25.xls | 4,414 | 430 | 9.74 |
-| Anexos 2T26.xls | 4,391 | 430 | 9.79 |
-| Anexos 3T26.xls | 4,455 | 421 | 9.45 |
-| Anexos 4T19D.xls | 4,027 | 417 | 10.36 |
-| Anexos 4T20_D.xls | 3,761 | 404 | 10.74 |
-| Anexos 4T21D.xls | 3,684 | 396 | 10.75 |
-| Anexos 4T22D.xls | 3,924 | 436 | 11.11 |
-| Anexos 4T23_D.xlsx | 4,184 | 435 | 10.40 |
-| Anexos 4T24_D.xls | 4,168 | 438 | 10.51 |
-| Anexos 4T25D.xls | 4,564 | 446 | 9.77 |
-| Anexos_3T25.xls | 4,247 | 428 | 10.08 |
+| Document | Cells | Normalized | % | Harmonized | % |
+|---|---:|---:|---:|---:|---:|
+| Anexo 4T25.xls | 4,555 | 4,555 | 100.00 | 410 | 9.00 |
+| Anexos 1T25.xls | 2,844 | 2,844 | 100.00 | 299 | 10.51 |
+| Anexos 1T26.xls | 3,181 | 3,181 | 100.00 | 299 | 9.40 |
+| Anexos 2T25.xls | 4,414 | 4,414 | 100.00 | 430 | 9.74 |
+| Anexos 2T26.xls | 4,391 | 4,391 | 100.00 | 430 | 9.79 |
+| Anexos 3T26.xls | 4,455 | 4,455 | 100.00 | 421 | 9.45 |
+| Anexos 4T19D.xls | 4,027 | 4,027 | 100.00 | 417 | 10.36 |
+| Anexos 4T20_D.xls | 3,761 | 3,761 | 100.00 | 404 | 10.74 |
+| Anexos 4T21D.xls | 3,684 | 3,684 | 100.00 | 396 | 10.75 |
+| Anexos 4T22D.xls | 3,924 | 3,924 | 100.00 | 436 | 11.11 |
+| Anexos 4T23_D.xlsx | 4,184 | 4,184 | 100.00 | 435 | 10.40 |
+| Anexos 4T24_D.xls | 4,168 | 4,168 | 100.00 | 438 | 10.51 |
+| Anexos 4T25D.xls | 4,564 | 4,564 | 100.00 | 446 | 9.77 |
+| Anexos_3T25.xls | 4,247 | 4,247 | 100.00 | 428 | 10.08 |
 
 ### pemex_bdi
 
-| Table code | Cells | Harmonized | % |
-|---|---:|---:|---:|
-| INDI01 | 287 | 287 | 100.00 |
-| INDI04 | 344 | 344 | 100.00 |
-| INDI05 | 525 | 525 | 100.00 |
-| INDI06 | 435 | 435 | 100.00 |
-| INDI07 | 263 | 263 | 100.00 |
-| INDI08 | 261 | 261 | 100.00 |
-| INDI09 | 257 | 257 | 100.00 |
-| INDI12 | 349 | 349 | 100.00 |
+| Table code | Cells | Normalized | % | Harmonized | % |
+|---|---:|---:|---:|---:|---:|
+| INDI01 | 287 | 287 | 100.00 | 287 | 100.00 |
+| INDI04 | 344 | 344 | 100.00 | 344 | 100.00 |
+| INDI05 | 525 | 525 | 100.00 | 525 | 100.00 |
+| INDI06 | 435 | 435 | 100.00 | 435 | 100.00 |
+| INDI07 | 263 | 263 | 100.00 | 263 | 100.00 |
+| INDI08 | 261 | 261 | 100.00 | 261 | 100.00 |
+| INDI09 | 257 | 257 | 100.00 | 257 | 100.00 |
+| INDI12 | 349 | 349 | 100.00 | 349 | 100.00 |
 
 ### pemex_statements
 
-| Document | Cells | Harmonized | % |
-|---|---:|---:|---:|
-| 2020_Pemex_EFCD.pdf | 4,773 | 88 | 1.84 |
-| 2021_Pemex_EFCD.pdf | 4,626 | 90 | 1.95 |
-| Dictamen Consolidado dic 2019.pdf | 4,826 | 88 | 1.82 |
-| E.F. Consolidados 2025.pdf | 4,320 | 72 | 1.67 |
-| PetroleosMexicanos_efc 2022.pdf | 4,907 | 92 | 1.87 |
-| PetroleosMexicanos_efc2023.pdf | 4,900 | 55 | 1.12 |
-| dictamen 2018.pdf | 4,794 | 53 | 1.11 |
-| efd_2024.pdf | 4,723 | 78 | 1.65 |
+| Document | Cells | Normalized | % | Harmonized | % |
+|---|---:|---:|---:|---:|---:|
+| 2020_Pemex_EFCD.pdf | 4,773 | 4,773 | 100.00 | 88 | 1.84 |
+| 2021_Pemex_EFCD.pdf | 4,626 | 4,626 | 100.00 | 90 | 1.95 |
+| Dictamen Consolidado dic 2019.pdf | 4,826 | 4,826 | 100.00 | 88 | 1.82 |
+| E.F. Consolidados 2025.pdf | 4,320 | 4,320 | 100.00 | 72 | 1.67 |
+| PetroleosMexicanos_efc 2022.pdf | 4,907 | 4,907 | 100.00 | 92 | 1.87 |
+| PetroleosMexicanos_efc2023.pdf | 4,900 | 4,900 | 100.00 | 55 | 1.12 |
+| dictamen 2018.pdf | 4,794 | 4,794 | 100.00 | 53 | 1.11 |
+| efd_2024.pdf | 4,723 | 4,723 | 100.00 | 78 | 1.65 |
 
-The 128 BDI tables not listed above have 0 homologated cells (they are in the raw layer and the coverage report `docs/bdi_coverage.md`); the full frame is `pm.coverage()`.
+The 128 BDI tables not listed above have 0 homologated cells and every one of their cells is normalized (136 of 136 tables at 100.00 %) (they are in the raw layer and the coverage report `docs/bdi_coverage.md`); the full frame is `pm.coverage()`.
 
 ## How to read the figures
 
@@ -88,3 +90,4 @@ The 128 BDI tables not listed above have 0 homologated cells (they are in the ra
 - `pemex_statements`: the PDF mappers deliver 700 distinct (document, page, value) figures; 616 of them are a figure of a table the raw layer detected (the covered cells). The other 84 have no figure cell with that value on that page: note sentences, or a table the raw layer did not detect. They are not counted as cells.
 - The 4 annex rows with a year-shift note (known_differences.md) count as homologated: the value is delivered as printed. The block tables of 1T26 and 3T26, which print every year one behind, are not mapped, so their cells count as **not** homologated (the "Total" row alone would have delivered 11 and 13 values).
 - The SEC row is in facts, the SHCP row in rows: they are the raw layers' own units, so they are not summed with the cells of the others.
+- Normalized and homologated are separate questions. `normalized_percent` is 100.00 for the three table sources because the rule gives every cell with a figure an identifier, including the cells whose meaning no concept captures; the 3,152 + 5,906 + 3,162 cells whose identifier needed the position of the cell (`ambiguous`) are listed by table in `docs/normalized_layer.md`.

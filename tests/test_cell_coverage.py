@@ -73,7 +73,7 @@ def test_edgar_coverage_is_facts_not_cells():
 def test_frame_columns_and_markdown():
     frame = cell_coverage_frame(edgar_cell_coverage(pd.DataFrame([{"raw_facts": 4, "mapped_facts": 1}])))
     assert list(frame.columns) == list(CELL_COVERAGE_COLUMNS)
-    assert "| `sec` | facts | 4 | 1 | 25.00 |" in coverage_markdown(frame)
+    assert "| `sec` | facts | 4 | n/a | n/a | 1 | 25.00 |" in coverage_markdown(frame)
 
 
 def test_unknown_source_is_refused():

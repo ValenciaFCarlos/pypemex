@@ -24,7 +24,8 @@ import re
 
 import pandas as pd
 
-CELL_COVERAGE_COLUMNS = ("source", "scope", "document", "unit", "cells", "homologated", "percent")
+CELL_COVERAGE_COLUMNS = ("source", "scope", "document", "unit", "cells", "normalized", "homologated", "percent",
+                         "normalized_percent")
 
 _ANNEX_LABEL_COLUMNS = 2
 _ANNEX_HEADER_ROWS = 14
@@ -32,6 +33,7 @@ _YEAR_RANGE = (1990, 2100)
 _ANNEX_CELL = re.compile(r"^sheet (\d+): .* \| ([A-Z]+[0-9]+)(?: \| NOTE.*)?$")
 _BDI_CELL = re.compile(r"^cuadro (\w+) \(.*\), line (\d+), column I/(\d{4})")
 _STATEMENT_PAGE = re.compile(r"^page (\d+)")
+ANNEX_CELL, BDI_CELL, STATEMENT_PAGE = _ANNEX_CELL, _BDI_CELL, _STATEMENT_PAGE  # the references of the mapped rows
 
 
 def _row(source: str, document: str, unit: str, cells: int, homologated: int, scope: str = "document") -> dict:
@@ -111,21 +113,44 @@ def shcp_cell_coverage(total_rows: int, mapped_rows: int, document: str) -> list
     return [_row("shcp", document, "rows", total_rows, mapped_rows, "source")]
 
 
+def add_normalized(rows: list[dict], normalized: pd.DataFrame, by: str) -> list[dict]:
+    """Fill ``normalized`` (cells with an identifier, F24) and ``normalized_percent`` of the rows of one source.
+
+    ``normalized`` is the frame of ``normalized_cells`` for that source; ``by`` the column that holds the document of each
+    row (``document``, or ``table`` for the BDI, whose documents are table codes).
+    """
+    counts = normalized.loc[normalized["cell_id"].notna()].groupby(by).size()
+    for row in rows:
+        done = len(normalized) - int(normalized["cell_id"].isna().sum()) if row["scope"] == "source"             else int(counts.get(row["document"], 0))
+        row["normalized"] = done
+        row["normalized_percent"] = round(100.0 * done / row["cells"], 2) if row["cells"] else 0.0
+    return rows
+
+
 def cell_coverage_frame(*parts: list[dict]) -> pd.DataFrame:
     rows = [r for part in parts for r in part]
-    return pd.DataFrame(rows, columns=list(CELL_COVERAGE_COLUMNS))
+    frame = pd.DataFrame(rows, columns=list(CELL_COVERAGE_COLUMNS))
+    frame["normalized"] = frame["normalized"].astype("Int64")   # not applicable (sec, shcp) stays missing
+    return frame
+
+
+def _cell(value, template: str) -> str:
+    return "n/a" if pd.isna(value) else template.format(value)
 
 
 def coverage_markdown(frame: pd.DataFrame) -> str:
     """The summary table per source and one table per source with its documents."""
-    out = ["| Source | Unit | Cells (raw layer) | Harmonized | % |", "|---|---|---:|---:|---:|"]
+    head = "| Cells | Normalized | % | Harmonized | % |"
+    out = ["| Source | Unit | Cells (raw layer) | Normalized | % | Harmonized | % |", "|---|---|---:|---:|---:|---:|---:|"]
     for r in frame[frame["scope"] == "source"].itertuples():
-        out.append(f"| `{r.source}` | {r.unit} | {r.cells:,} | {r.homologated:,} | {r.percent:.2f} |")
+        out.append(f"| `{r.source}` | {r.unit} | {r.cells:,} | {_cell(r.normalized, '{:,}')} | "
+                   f"{_cell(r.normalized_percent, '{:.2f}')} | {r.homologated:,} | {r.percent:.2f} |")
     for source in dict.fromkeys(frame["source"]):
         part = frame[(frame["source"] == source) & (frame["scope"] == "document")]
         if part.empty:
             continue
         label = "table code" if source == "pemex_bdi" else "document"
-        out += ["", f"### {source}", "", f"| {label.capitalize()} | Cells | Harmonized | % |", "|---|---:|---:|---:|"]
-        out += [f"| {r.document} | {r.cells:,} | {r.homologated:,} | {r.percent:.2f} |" for r in part.itertuples()]
+        out += ["", f"### {source}", "", f"| {label.capitalize()} {head}", "|---|---:|---:|---:|---:|---:|"]
+        out += [f"| {r.document} | {r.cells:,} | {_cell(r.normalized, '{:,}')} | {_cell(r.normalized_percent, '{:.2f}')} | "
+                f"{r.homologated:,} | {r.percent:.2f} |" for r in part.itertuples()]
     return "\n".join(out) + "\n"
