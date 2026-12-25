@@ -51,3 +51,12 @@ NO EVIDENCE: whether Pemex would consent to redistribution; whether the annex fi
 ## Not used
 
 The Fondo Mexicano del Petróleo: none of the candidate domains resolved on 2026-12-17; no source was built.
+
+## Reserve publications (Pemex, CNH), read 2026-12-25 (F31)
+
+Five PDF were downloaded once into the ignored cache for reading; none is in the repository.
+
+- **Pemex Exploración y Producción**, *Evaluación de las reservas de hidrocarburos* at 1 January 2019 and 2020: the second page prints "© 2019/2020 Pemex Exploración y Producción. Derechos Reservados" and that no part may be reproduced, stored or transmitted by any means, "ya sea para uso personal o lucro", without prior written authorization from Pemex Exploración y Producción. The 2015 publication (21 pages) prints no such notice that was found.
+- **CNH** (gob.mx) report of 1 January 2021 and resolution CNH.E.06.01-2023: no licence or reuse text was found in the text of either PDF.
+- What pypemex does: it quotes a few printed totals, with their source and page, as test and control values, and never copies the files or their text. Whether quoting figures under that notice is allowed was not settled.
+- NO EVIDENCE: written consent from Pemex Exploración y Producción; the terms of the gob.mx site for these CNH documents; whether the numbers alone are covered by the notice.

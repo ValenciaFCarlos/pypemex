@@ -12,19 +12,21 @@ import pandas as pd
 import pypemex as pm
 from pypemex.api import _control_inputs
 from pypemex.validate.homologation_control import control_kind
+from pypemex.validate.reserves_published import control as official_control
 
 TABLES = ("HCSRSV", "RSVANL", "RSVREG")
 COLUMN_UNIT_NOTE = {
     "Crudo MMb": "MMb", "Gas seco MMbpce": "MMbpce", "Total MMbpce": "MMbpce",
     "Memorandum Reservas de gas seco MMMpc": "MMMpc",
 }
-CONTROL_TEXT = {"bdi": "another table of the BDI", "annex": "an annex", "sec": "the 20-F", "shcp": "the SHCP file"}
+CONTROL_TEXT = {"bdi": "another table of the BDI (weak: the three reserve tables repeat the same figures)", "annex": "an annex", "sec": "the 20-F", "shcp": "the SHCP file"}
 
 
 def render(cache_dir=".cache") -> str:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         _, _, raw, mapped, controls = _control_inputs(cache_dir, False, False)
+    official = dict(zip(official_control(mapped)["concept"], official_control(mapped).itertuples(index=False)))
     status = dict(zip(controls["row_id"], controls["status"]))
     counterpart = dict(zip(controls["row_id"], controls["counterpart"]))
     out = ["# Reserve concepts (F28)", "",
@@ -43,8 +45,19 @@ def render(cache_dir=".cache") -> str:
             "The notes of both tables name the categories **1P, 2P and 3P** (reserves reported by Pemex and ruled on favourably by the CNH), "
             "but they do not say which printed row is which, so the library does **not** name a row `1P`, `2P` or `3P`: "
             "the rows are `total`, `probadas`, `probables` and `posibles` as printed. The figures are \"al inicio del año\" / \"al 1 de enero\" "
-            "(footnote): which January the column year refers to is not stated beyond that, and the note of the 2025 export cites "
-            "1 January 2024 (see `known_differences.md`). The `period` of the library is the printed column year, nothing more.", ""]
+            "(footnote): which January the column year refers to is not stated by the BDI itself (the note of the 2025 export cites "
+            "1 January 2024, see `known_differences.md`); the official publications settle it for 2015-2020 (section below). The `period` of the library is the printed column year, nothing more.", ""]
+    out += ["## Reference date of the year columns (F31)", "",
+            "Read from the official publications (see `control_figures.md`, section *Reserves*). `Pemex` = Pemex total; `national` = all operators.", "",
+            "| Column year | Cut-off date | Evidence | Result |", "|---|---|---|---|",
+            "| 2015 | 1 January 2015 | Pemex, *Reservas de hidrocarburos al 1 de enero de 2015* prints the date in the title of Cuadros A2 and A4 | the four categories equal the BDI to the decimal |",
+            "| 2016, 2017, 2018 | the publication of 1 January 2019 prints these rows in its historical tables; the date is not printed row by row | Pemex 2019 publication, Cuadros 3.1, 3.3, 3.9, 3.11 | the four categories equal the BDI to the decimal; the cut-off of each row is **not printed**, only the year |",
+            "| 2019 | 1 January 2019 | Pemex 2019 publication (title and tables), and the 2020 publication repeats the row | equal |",
+            "| 2020 | 1 January 2020 | Pemex 2020 publication (title and tables); the BDI carries the row *Valores Oficiales CNH* (`a`), not *Valores Pemex* (`b`) | equal for the `a` row |",
+            "| 2021 | national figures at 1 January 2021 (CNH) | CNH report, Tabla 2 | **not comparable**: national, not Pemex alone; no Pemex-alone total printed; the date of the BDI column is without evidence from this document |",
+            "| 2022 | no publication read | | SIN EVIDENCIA |",
+            "| 2023 | national figures at 1 January 2023 (CNH) | CNH resolution CNH.E.06.01-2023, PDF pages 9 and 10 | **not comparable** (national); date of the BDI column without evidence from this document |",
+            "| 2024, 2025, 2026 | | | SIN EVIDENCIA |", ""]
     for code in TABLES:
         group = mapped[mapped["table"] == code]
         if group.empty:
@@ -55,6 +68,14 @@ def render(cache_dir=".cache") -> str:
         for concept, one in group.groupby("concept", sort=False):
             periods = sorted(one["period"])
             row_id = f"bdi|{concept}"
+            if concept in official and official[concept].status == "verified_official":
+                line = official[concept]
+                out.append(f"| `{concept}` | {one['original_label'].iloc[0]} | {', '.join(sorted(set(one['unit'])))} | "
+                           f"{periods[0]}-{periods[-1]} ({len(periods)}) | **verified by the official publication** "
+                           f"({line.matched} of {line.years} years 2015-2020 equal the printed figure; `reserves_published.py`); "
+                           f"2021-2026: no evidence |")
+                shown += 1
+                continue
             state = status.get(row_id, "no_control")
             how = (f"verified by {CONTROL_TEXT.get(control_kind(counterpart.get(row_id, '')), 'a table of the BDI')} "
                    f"(`{counterpart.get(row_id, '').split('|')[2] if counterpart.get(row_id) else ''}`)"
