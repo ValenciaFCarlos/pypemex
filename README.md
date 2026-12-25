@@ -60,17 +60,39 @@ More functions (raw layers, normalized cells, the audited-PDF pilots, the BDI an
 
 ## Coverage, honestly
 
-"Cells" are the figures the library reads (raw layer). **Normalized** means a cell has an identifier made by a rule; it says nothing about what the cell means. **Homologated** means a curated concept takes the cell. Measured with `pm.coverage()` on 2026-12-24 ([docs/coverage_by_cells.md](docs/coverage_by_cells.md)):
+"Cells" are the figures the library reads (raw layer). **Normalized** means a cell has an identifier made by a rule; it says nothing about what the cell means. **Homologated** means a curated concept takes the cell. **Verified** always names the control used; a homologated cell with no control is not counted as verified. Measured on 2026-12-25 with `pm.coverage()` and `pm.coverage_by_topic()` over the repository cache; the literal output is [docs/coverage_f32.txt](docs/coverage_f32.txt).
 
-| Source | Unit | Figures read | Normalized | Homologated |
+### Cells with a concept, by source
+
+| Source | Unit | Figures read | Normalized | With a concept |
 |---|---|---:|---:|---:|
-| Pemex annexes | cells | 93,848 | 93,848 (100 %) | 7,655 (8.2 %) |
-| BDI | cells | 86,495 | 86,495 (100 %) | 2,721 (3.2 %) |
+| Pemex annexes | cells | 93,848 | 93,848 (100 %) | 42,383 (45.2 %) |
+| BDI | cells | 86,495 | 86,495 (100 %) | 67,264 (77.8 %) |
 | Audited PDFs | cells | 37,869 | 37,869 (100 %) | 616 (1.6 %) |
 | SEC | facts | 7,116 | not applicable | 1,146 (16.1 %) |
-| SHCP | rows | 465,598 | not applicable | 1,140 (0.2 %) |
+| SHCP | rows | 465,598 | not applicable | 7,790 (1.7 % of the file; 6,840 of 6,840 = 100 % of the Pemex rows) |
 
-In short: everything is readable and traceable; only a small part is mapped to named concepts. The unmapped part stays in the raw layers (`pm.pemex_annexes_raw_cells()`, `pm.pemex_bdi_raw_cells()`, `pm.pemex_statements_raw_cells()`, `pm.edgar_raw_facts()`). Of the 478 tables in the 14 reference annexes, 472 are mapped to at least one row; that is table-level, not cell-level.
+A fresh download of everything on 2026-12-25 (clean environment, empty cache) gave the same figures for the annexes, the PDFs and the SHCP, and **85,092 BDI cells (66,402 with a concept, 78.0 %)** instead of 86,495, because the BDI site answered with different content than on the dates of the repository cache (1,403 cells fewer; the cause was not investigated). The BDI is a live site: expect small differences between downloads.
+
+### Verified, and by which control
+
+The controls differ in strength. In order, strongest first:
+
+1. **Published figure** (an official publication or a control figure of the project, tested one by one: SHCP Cuenta Pública, the audited annex, the 20-F).
+2. **Annex or 20-F** (another table of the annexes, or the 20-F, reproduces the series: the same figure printed in two documents of Pemex).
+3. **Another table of the same source** (BDI against BDI): the weakest, because many BDI tables are views of the same data.
+
+| Source | With a concept | Published figure | Annex or 20-F | Other table of the same source | No control |
+|---|---:|---:|---:|---:|---:|
+| Pemex annexes | 42,383 | 7,704 | 3,075 (3,070 annex, 5 20-F) | not applicable | 31,604 |
+| BDI | 67,264 | 2,721 | 9 | 38,451 | 26,083 |
+| SHCP | 7,790 rows | 1,140 | 0 | 0 | 6,650 |
+| Audited PDFs | 616 | not split by kind; duties paid and the exchange result are compared with the annexes | | | |
+| SEC | 1,146 | the facts are the 20-F printed by Pemex; not classified | | | |
+
+"Published figure" counts the cells of the series that have a test against a published figure. The 12 reserve concepts that follow the Pemex total, probadas, probables and posibles (`HCSRSV`, `RSVANL`, `RSVREG`) are additionally verified for 2015-2020 against Pemex publications ([docs/control_figures.md](docs/control_figures.md)); they sit inside the BDI column above. The same thing by topic, annexes and BDI: `pm.coverage_by_topic()`.
+
+In short: everything is readable and traceable; a large part is mapped to named concepts; a smaller part has a control, and the weak controls are labelled as such. The unmapped part stays in the raw layers (`pm.pemex_annexes_raw_cells()`, `pm.pemex_bdi_raw_cells()`, `pm.pemex_statements_raw_cells()`, `pm.edgar_raw_facts()`). Of the 478 tables in the 14 reference annexes, 472 are mapped to at least one row; that is table-level, not cell-level.
 
 ## Historical depth by source
 
@@ -91,6 +113,17 @@ What each source holds and what the library returns with its defaults (details a
 - Annual annexes before 2019 are read with gaps (2018 completely, 2010-2017 only the recognised tables, 2009 none).
 - The SEC does not hold the 2025 annual statements yet.
 - Annex `Anexo_1T16.xls` is an `.xlsx` published with the wrong extension and is refused.
+
+## Known limitations
+
+- **Reserves have a weak control.** The Pemex total and its three categories are checked against official Pemex publications for 2015-2020 only: 2015 is weak (the column is read from magnitude and from equality with the BDI, not from a clear header), 2016-2020 strong. 2021-2026 have no strong control: the national figures of the CNH for 2021 and 2023 are not comparable with the BDI. The cut-off date of the 2016-2018 rows is not printed row by row (taken from the publication of 1 January 2019). The other reserve concepts (regions, crude, liquids, dry gas) keep only the control of other BDI tables.
+- **SHCP has no control against the annexes or the 20-F.** The SHCP file records cash payments ("efectivo"), the annexes and the 20-F record accruals ("devengado"), so the series do not reproduce each other. Only six Pemex series have a test against a published figure; the other 30 mapped series are names from a rule with no control. What a series measures has no evidence beyond its printed name.
+- **440 cells say "unit to be confirmed".** Their rows sit under a heading whose unit could not be proved; they keep the unit of the table line and say so in `page_or_table`.
+- **1,610 cells in 4 unmapped BDI tables** (`AEPSPEP11`, `AEPSTRI10`, `AEPSTRI2`, `RPETROL`) keep the unit of the table line in the raw and normalized layers, which can differ from what a row prints; the proofs are listed in [docs/unit_audit_f30.md](docs/unit_audit_f30.md), not applied.
+- **Audited PDFs only 2018-2025**; earlier ones are not read.
+- **20-F of 2025 has no financial statements** in the SEC `companyfacts` yet.
+- **The BDI licence is for internal use of your own company**, according to the site; the terms of the annexes and the PDFs also restrict republishing. Read [docs/data_licenses.md](docs/data_licenses.md) before redistributing anything you download. The reserve publications of Pemex E&P print "Derechos Reservados"; pypemex neither downloads nor ships them and keeps only a few printed totals as control values, with citation.
+- Several things have **no evidence** and are listed as such in the licence document (consent from Pemex, the reuse terms of the SEC data, reserve publications for 2022 and 2024-2026).
 
 ## Principle: extracts, does not decide
 

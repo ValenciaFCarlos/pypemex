@@ -1,0 +1,34 @@
+F32 literal output, 2026-12-25, pm.coverage(cache_dir='.cache') (rows with scope=='source'; the per-document rows are in the same call) and pm.coverage_by_topic(cache_dir='.cache').
+
+               source   scope                 document   unit   cells  normalized  homologated  percent  normalized_percent  pemex_cells  pemex_homologated  pemex_percent
+0       pemex_annexes  source                    (all)  cells   93848       93848        42383    45.16               100.0         <NA>               <NA>            NaN
+25          pemex_bdi  source                    (all)  cells   86495       86495        67264    77.77               100.0         <NA>               <NA>            NaN
+162  pemex_statements  source                    (all)  cells   37869       37869          616     1.63               100.0         <NA>               <NA>            NaN
+171               sec  source             companyfacts  facts    7116        <NA>         1146    16.10                 NaN         <NA>               <NA>            NaN
+172              shcp  source  ingreso_gasto_finan.csv   rows  465598        <NA>         7790     1.67                 NaN         6840               6840          100.0
+
+           source               topic   cells  previous  verified  no_control    open  homologated  percent  verified_bdi  verified_annex  verified_sec  verified_shcp
+0   pemex_annexes                debt    6691      1618       170        2445    2458         4233    63.26             0             170             0              0
+1   pemex_annexes           cash_flow    5775       483        23        3024    2245         3530    61.13             0              18             5              0
+2   pemex_annexes             revenue   34254      3481      1881        5165   23727        10527    30.73             0            1881             0              0
+3   pemex_annexes        taxes_duties    2225       267       227         613    1118         1107    49.75             0             227             0              0
+4   pemex_annexes          production   19161       922       434       11674    6131        13030    68.00             0             434             0              0
+5   pemex_annexes   refining_gasoline    4900       304       152        1670    2774         2126    43.39             0             152             0              0
+6   pemex_annexes               trade    3736       152         0        1476    2108         1628    43.58             0               0             0              0
+7   pemex_annexes  financial_position    4821       267       132        2430    1992         2829    58.68             0             132             0              0
+8   pemex_annexes               other   12285       210        56        3107    8912         3373    27.46             0              56             0              0
+9   pemex_annexes               (all)   93848      7704      3075       31604   51465        42383    45.16             0            3070             5              0
+10      pemex_bdi             revenue    5158       435      2932        1464     327         4831    93.66          2932               0             0              0
+11      pemex_bdi          production   29882       287     13435        9353    6807        23075    77.22         13426               9             0              0
+12      pemex_bdi   refining_gasoline   28935       869      6243       12922    8901        20034    69.24          6243               0             0              0
+13      pemex_bdi               trade   14391      1130     10479        2241     541        13850    96.24         10479               0             0              0
+14      pemex_bdi            reserves    5474         0      5371         103       0         5474   100.00          5371               0             0              0
+15      pemex_bdi               other    2655         0         0           0    2655            0     0.00             0               0             0              0
+16      pemex_bdi               (all)   86495      2721     38460       26083   19231        67264    77.77         38451               9             0              0
+17           shcp             balance   36420         0         0         570   35850          570     1.57             0               0             0              0
+18           shcp         expenditure  220690       190         0        3230  217270         3420     1.55             0               0             0              0
+19           shcp           financing   87556         0         0         570   86986          570     0.65             0               0             0              0
+20           shcp             revenue  120932       950         0        2280  117702         3230     2.67             0               0             0              0
+21           shcp               (all)  465598      1140         0        6650  457808         7790     1.67             0               0             0              0
+
+Clean-install run (empty cache, 2026-12-25, pm.coverage() of README example 5): annexes 93,848 / 42,383; BDI 85,092 / 66,402 (78.04 %); PDFs 37,869 / 616; SHCP 465,598 / 7,790 (pemex 6,840 / 6,840). SEC skipped (no identity). Only the BDI differs from the repository cache above.

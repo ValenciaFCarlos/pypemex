@@ -8,6 +8,9 @@ First release candidate. Unofficial; not affiliated with Petróleos Mexicanos.
 
 ### Added
 
+- **F31, official reserve publications as a fixed control** (docs/control_figures.md, section "Reserves"): the Pemex total, probadas, probables and posibles in MMbpce of 2015-2020 are fixed in `pypemex.validate.reserves_published` with publication and page, and the twelve matching concepts of `HCSRSV`, `RSVANL` and `RSVREG` are *verified by the official publication* (6 of 6 years each; 2015 is read from a table whose column header is not clear, so that year is the weaker one). The 2016-2018 rows come from the publication of 1 January 2019, whose cut-off date is printed for the publication and not row by row. The national CNH figures of 2021 and 2023 are **not comparable** with the BDI (they are the whole country) and are not used. 2022 and 2024-2026: no evidence. The other reserve concepts keep the weak control of the BDI.
+- **F32, documentation brought up to date**: README coverage table regenerated from `pm.coverage()` and `pm.coverage_by_topic()`, "Known limitations" section, release checklist ordered by who does each step, `docs/data_licenses.md` extended with the reserve publications.
+
 - **F30, units audit** (docs/unit_audit_f30.md): `pm.unit_audit()` compares the unit of every homologated cell with what the source prints (BDI, annexes, audited statements, SEC, SHCP: 0 contradictions, the undecidable ones listed). Rows under a heading that prints another unit than the table line take the printed unit only with a proof (children add up to the heading, or the same series is printed with its unit elsewhere): 2,424 cells; 440 stay as "unit to be confirmed" and say so in `page_or_table`. Annex cells with unit `unknown` read the unit the sheet prints over the column or in the label; the USD columns of the 2010-2013 workbooks are no longer dropped as duplicates of their MXN columns (annex mapped cells 41,843 to 42,385) and those workbooks are ranked by their closing date for `version_policy="latest"`. No `cell_id` changed.
 
 - **F29, units and denominators** (docs/homologation_f29.md): the mapped layer takes the unit a row prints in its label or heading (`MMMpc` in `RSVREG`; `MM$`, `MMUS$`, `US$/b` in `MESTADOP`, `AEPSPMX1`, `DAESOPS`; 2,471 cells); the raw and normalized layers and every `cell_id` are unchanged. `pm.coverage()` adds `pemex_cells`, `pemex_homologated` and `pemex_percent` (SHCP row only: the share of the Pemex rows) beside `percent`.
@@ -31,8 +34,12 @@ First release candidate. Unofficial; not affiliated with Petróleos Mexicanos.
 
 ### Known limits
 
-- Only a small part of the figures read is mapped to named concepts (annexes 8.2 %, BDI 3.2 %, PDFs 1.6 %, SEC 16.1 %, SHCP 0.2 %): see `docs/coverage_by_cells.md`.
+- Coverage figures are in the README (measured with `pm.coverage()` and `pm.coverage_by_topic()`); a large part of what is mapped has no control beyond another table of the same source.
+- Reserves: only the Pemex total and its three categories for 2015-2020 are verified by an official publication; 2015 is weak (column read from magnitude and equality), 2016-2020 strong, 2021-2026 without a strong control. The cut-off date of the 2016-2018 rows is not printed row by row.
+- SHCP: mapped by a rule from names; the file records cash payments, the annexes and the 20-F record accruals, so no control against them is possible. Only six series have a test against a published figure.
+- 440 cells keep the unit of the table line and say "unit to be confirmed"; 1,610 cells in four BDI tables that are not mapped keep the unit of the table in the raw and normalized layers.
+- Audited PDFs: only 2018-2025 are read. The 20-F of 2025 has no financial statements in `companyfacts` yet.
 - Annual annexes before 2019 are read with gaps; the 2009 one maps no table.
-- Audited PDFs before 2018 are not read.
-- SEC annual statements for 2025 are not in `companyfacts`.
 - Differences between annexes are listed, not reconciled (`docs/known_differences.md`).
+- The licence of the BDI is for internal use of your own company, according to the site (`docs/data_licenses.md`). The reserve publications of Pemex E&P 2019 and 2020 print "Derechos Reservados"; the library does not download or ship them.
+- **No evidence** for: written consent from Pemex; the reuse terms of the SEC data and of the gob.mx pages of the CNH; the SHCP licence text on the SHCP host; reserve publications for 2022 and 2024-2026.

@@ -59,7 +59,7 @@ Exposure is delivered as percent (`unit="percent"`, the printed fraction times 1
 
 ## Reserves (F31)
 
-Control of the reserve columns of the BDI (`HCSRSV`, `RSVANL`, `RSVREG`) with official publications. Read with pdfplumber on 2026-12-25 from files kept in the ignored cache (not in the repository). Unit: MMbpce, **Pemex total remanent reserve**, one decimal as printed. The figures are fixed in `src/pypemex/validate/reserves_published.py`; the tests (`tests/test_f31_reserves_control.py`) do not need the PDFs.
+Control of the reserve columns of the BDI (`HCSRSV`, `RSVANL`, `RSVREG`) with official publications. Read with pdfplumber on 2026-12-25 from five PDF downloaded once to the ignored cache and **deleted on 2026-12-25 (F32)** because the Pemex publications of 2019 and 2020 print "Derechos Reservados" ([data_licenses.md](data_licenses.md)); they were never in the repository. Unit: MMbpce, **Pemex total remanent reserve**, one decimal as printed. The figures are fixed in `src/pypemex/validate/reserves_published.py`; the tests (`tests/test_f31_reserves_control.py`) do not need the PDFs.
 
 | Year | Cut-off | Source (PDF page) | Total (3P) | Probadas (1P) | Probables | Posibles | BDI |
 |---|---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ Control of the reserve columns of the BDI (`HCSRSV`, `RSVANL`, `RSVREG`) with of
 - **2022, 2024, 2025, 2026: SIN EVIDENCIA** (no publication read; the DOF figure of 2024 cited in F29 is national and was not opened here).
 - **Status.** The twelve concepts that follow the Pemex total, probadas, probables and posibles in MMbpce (`HCSRSV`, `RSVANL`, `RSVREG`) are *verified by the official publication* for 2015-2020 (6 of 6 years each). The rest of the reserve concepts (regions, crudo, líquidos, gas seco, memorandum, *Total Valores oficiales de PEP*) keep the weak control of the BDI: no published figure was read for them.
 
-Files read (downloaded 2026-12-25, one time, to the ignored cache; SHA-256 as downloaded):
+Files read (downloaded 2026-12-25, one time; deleted afterwards; the URL and the SHA-256 as downloaded let anyone fetch and check the same file):
 
 | File | URL | Bytes | SHA-256 |
 |---|---|---|---|
