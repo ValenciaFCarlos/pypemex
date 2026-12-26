@@ -22,7 +22,7 @@ First release candidate. Unofficial; not affiliated with Petróleos Mexicanos.
 
 - **Unified long format** (`date`, `period`, `period_type`, `concept`, `original_label`, `unit`, `currency`, `value`, `source`, `document`, `page_or_table`, `version`, `derived`, `attribution`) with schema validation.
 - **SEC EDGAR adapter** (`companyfacts`, CIK 932782): declared identity from arguments or `PYPEMEX_NAME` / `PYPEMEX_EMAIL` (never stored), at most 1 request per second, cache with SHA256 manifest, `version_policy` `latest` or `all`.
-- **Pemex annexes adapter** (pemex.com Excel, `.xls` and `.xlsx`): links read from the page, every cell in a raw layer, tables found by title, 472 of 478 tables of the 14 reference annexes mapped, year-shift detection with a note.
+- **Pemex annexes adapter** (pemex.com Excel, `.xls` and `.xlsx`): links read from the page, every cell in a raw layer, tables found by title, 473 of 478 tables of the 14 reference annexes mapped, year-shift detection with a note.
 - **BDI adapter** (ebdi.pemex.com): catalog of 136 tables, raw layer, eight mapped tables.
 - **SHCP adapter** (monthly public-finance series, "Libre Uso MX").
 - **Audited PDF pilots** (2018-2025): debt maturity horizon, duties and interest paid, exchange result, raw table cells.

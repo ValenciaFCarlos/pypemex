@@ -174,7 +174,7 @@ def test_no_email_address_in_any_repository_file():
     skip = SKIP_DIRS | {".cache", "build", "dist"}
     hits = []
     for folder, dirs, files in os.walk(REPO):
-        dirs[:] = [d for d in dirs if d not in skip and not d.endswith(".egg-info")]
+        dirs[:] = [d for d in dirs if d not in skip and not d.startswith(".venv") and not d.endswith(".egg-info")]
         for name in files:
             path = Path(folder) / name
             if path == Path(__file__):

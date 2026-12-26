@@ -1,0 +1,2 @@
+# The tests need tests/conftest.py, the builders and the fixtures; shipping only some of them gives a suite that cannot run. They live in the repository.
+prune tests

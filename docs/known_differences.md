@@ -368,9 +368,65 @@ Values as published, `version_policy="all"`, the same concept, period and period
 - `RSVREG` (F27): the raw layer gives the unit of its table ("millones de barriles de petróleo crudo equivalente") to its row `Reservas de gas seco (MMMpc)`, whose label prints another unit. **F29:** the mapped (homologated) layer now carries `MMMpc` for that row and the four regions under it; the raw and normalized layers (and every `cell_id`) are unchanged, so those cells still print the table's unit there. The same was found and corrected in the mapped layer for the rows under `Valor (MM$)`, `Valor (MMUS$)` and `Precios (US$/b)` of `MESTADOP`, `AEPSPMX1` and `DAESOPS` (docs/homologation_f29.md, section 1).
 - Both tables flag "mixed units" in `pm.pemex_bdi_coverage` because each column prints its own unit (`MMb`, `MMbpce`, `MMMpc`); every cell carries the unit of its column.
 
-## SEC EDGAR against the annexes (F34)
+## SEC EDGAR against the annexes (F34, recomputed in F37)
 
-Found when the SEC `companyfacts` series were set against the audited annexes. Only the findings are recorded here; **SIN EVIDENCIA: the figures of the comparison were not saved in the repository**, so no number is given. Repeat the comparison (it needs a SEC identity and the cache of annexes) before quoting any value.
+F34 set the SEC `companyfacts` series against the audited annexes but did not keep the figures. F37 recomputed them independently, offline (no identity, no network): the SEC file is the cached `companyfacts_CIK0000932782.json` (SHA256 `bc2a7ce2…cfd21`), the annexes are the cached audited annual annexes 2016 (`161231_tablas_e`) and 4T17D to 4T25D, read with the library's own cell reader and filtered to MXN (the USD columns of the same sheets are other values). MXN millions. SEC annual figures: form 20-F, fiscal year 1 January to 31 December, the latest filing; debt: balance-sheet date 31 December. Annex figure: the latest annex that prints the year. The SEC values are reported in MXN units and divided by 1,000,000.
 
-- **Debt: SEC against the annexes.** The debt the SEC reports for Pemex does not equal the debt of the annexes (financial debt of the audited annex and the maturity table). The two are different measures and scopes (the SEC concept is a tagged balance-sheet item of the 20-F; the annex prints its own debt tables), and the cause of each gap was not verified. Both are kept, each with its source; nothing is reconciled and the library does not pick one.
-- **Different concept names for the same thing.** The SEC concepts and the annex concepts use different names, and sometimes different groupings, for items that look alike (for example revenue, net result, debt). The catalog keeps one concept per source; `docs/homologation_concepts.md` says which are homologated. A concept with a similar name in both sources is not asserted to be the same one.
+**The two names for the same item are different concepts in the two sources, and the library does not merge them:** `net_profit_loss` (SEC, tag `ProfitLoss`) and `net_result` (annex); `revenue` (SEC, tag `Revenue`) and `total_sales_and_services_income` (annex); `borrowings` (SEC, tag `Borrowings`) and `total_financial_debt` (annex).
+
+### Net result and total sales: they coincide
+
+| Year | SEC `ProfitLoss` | Annex `net_result` | Diff | SEC `Revenue` | Annex `total_sales_and_services_income` | Diff |
+|---|---:|---:|---:|---:|---:|---:|
+| 2016 | -191,144.34 | -191,144.37 | 0.03 | 1,074,093.23 | 1,074,093.20 | 0.03 |
+| 2017 | -280,850.62 | -280,850.67 | 0.05 | 1,397,029.72 | 1,397,029.70 | 0.02 |
+| 2018 | -180,419.84 | -180,419.82 | -0.02 | 1,681,119.15 | 1,681,119.17 | -0.02 |
+| 2019 | -282,112.02 | -282,111.98 | -0.05 | 1,401,971.19 | 1,401,971.23 | -0.05 |
+| 2020 | -509,052.07 | -509,052.06 | 0.00 | 953,661.84 | 953,661.84 | 0.00 |
+| 2021 | -294,775.88 | -294,775.88 | 0.00 | 1,495,628.62 | 1,495,628.62 | 0.00 |
+| 2022 | 99,998.47 | 99,998.47 | 0.00 | 2,383,388.31 | 2,383,388.31 | 0.00 |
+| 2023 | 8,151.66 | 8,151.66 | 0.01 | 1,719,937.62 | 1,719,937.61 | 0.01 |
+| 2024 | -780,587.95 | -780,587.96 | 0.01 | 1,672,672.91 | 1,672,672.90 | 0.01 |
+
+Largest absolute difference 2016-2024: 0.051 (net result) and 0.047 (sales). **F34 is confirmed: the two coincide within ±0.05 million.** Rounding is the only reading the data supports; the cause of the hundredths is not verified. Two notes on the vintages. For 2019 the SEC itself carries two values (-347,911.08 in the 20-F of 2020 and -282,112.02 from the 20-F of 2021), the same 65,799.06 gap as annexes 4T19D and 4T20_D (section 2); the table uses the later one, as the annex does. For 2017 the annexes 4T17D and 4T18D differ by 0.03.
+
+### Financial debt: the SEC label `borrowings` does not coincide
+
+| Year | Annex `total_financial_debt` | SEC `Borrowings` | Diff | Diff % |
+|---|---:|---:|---:|---:|
+| 2017 | 2,037,860.93 | 2,153,383.22 | 115,522.29 | +5.67 |
+| 2018 | 2,082,286.43 | 1,913,377.22 | -168,909.21 | -8.11 |
+| 2019 | 1,983,174.09 | 2,035,079.54 | 51,905.45 | +2.62 |
+| 2020 | 2,258,727.32 | 2,232,694.12 | -26,033.20 | -1.15 |
+| 2021 | 2,249,695.89 | 2,211,701.63 | -37,994.26 | -1.69 |
+| 2022 | 2,091,464.00 | 1,853,421.78 | -238,042.21 | -11.38 |
+| 2023 | 1,794,470.36 | 1,577,509.80 | -216,960.56 | -12.09 |
+| 2024 | 1,978,772.26 | 1,745,481.07 | -233,291.18 | -11.79 |
+
+**F34 is confirmed**: the range is -12.1 % to +5.7 % and the four figures it quoted are exact (2017: +115,522; 2018: -168,909; 2022: -238,042; 2024: -233,291).
+
+### Which SEC labels reproduce the annex debt (hypothesis tested in F37)
+
+Difference against the annex `total_financial_debt`, SEC combination minus annex (MXN millions, 31 December):
+
+| Year | `Borrowings` alone | `ShorttermBorrowings` + `LongtermBorrowings` | + `CurrentPortionOfLongtermBorrowings` |
+|---|---:|---:|---:|
+| 2016 | no 31 Dec value | 0.001 | 0.001 |
+| 2017 | 115,522.29 | 14.145 (0.000 against annex 4T17D) | 14.145 |
+| 2018 | -168,909.21 | -0.312 | -0.312 |
+| 2019 | 51,905.45 | 0.000 | 0.000 |
+| 2020 | -26,033.20 | 0.000 | 772,410.00 |
+| 2021 | -37,994.26 | -0.001 | -0.001 |
+| 2022 | -238,042.21 | 0.000 | 0.000 |
+| 2023 | -216,960.56 | 0.000 | 0.000 |
+| 2024 | -233,291.18 | -0.001 | -0.001 |
+
+**Result: hypothesis proved as a numerical reproduction.** For 2019-2024 the sum of the short-term and the long-term borrowings the SEC tags equals the annex financial debt in the six years, to at most 0.001 million (rounding); `Borrowings` alone matches in none. Adding `CurrentPortionOfLongtermBorrowings` is not supported: the only year-end value is 2020 (772,410.00, from a 6-K of 2021) and it breaks the match, which fits that label being already inside the long-term amount (not verified in the filing). Outside the tested window the sum also matches 2016 (0.001) and 2017 against the annex as first published (4T17D: 2,037,875.07; the later 4T18D prints 2,037,860.93, 14.14 less); 2018 differs by -0.31. 2015 cannot be tested (the SEC has the long-term borrowings, not the short-term ones) and 2025 is not in the SEC cache.
+
+What this does and does not say. It shows that the annex figure equals `ShorttermBorrowings` + `LongtermBorrowings`; it does **not** establish why `Borrowings` is larger or smaller than that sum (`Borrowings` minus the sum is +115,508 in 2017, -168,909 in 2018, +51,905 in 2019, -26,033 in 2020, -37,994 in 2021, -238,042 in 2022, -216,961 in 2023 and -233,291 in 2024), nor which items the SEC puts in it. **Cause of the `Borrowings` gap: SIN EVIDENCIA.** The library does not change: the core returns every SEC tag as it is and does not choose or add labels; the sum is a reading the user can make (`pm.financials` returns the three tags as separate series).
+
+### Dates and years that are not comparable
+
+- The SEC reports `Borrowings` values dated **2018-12-28** (112,000.00) and other non-year-end dates (for example 240,550.00 on 2015-11-18 and 34,875.00 on 2019-11-25). They are not year-end balances and were left out of the table; do not read them as the 2018 closing debt (1,913,377.22 is dated 2018-12-31).
+- **2015** exists only in the SEC for net result and sales (-712,567.40 and 1,161,760.39); the annexes begin in 2016. For debt the annexes print 2015 (1,493,381.84, from the 2016 annex) and the SEC `Borrowings` has no 2015 balance.
+- **2025** exists only in the annexes (net result -81,665.46; sales 1,528,515.69; debt 1,531,298.09); the cached SEC file has no annual 2025 figure.

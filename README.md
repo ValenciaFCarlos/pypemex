@@ -60,7 +60,7 @@ More functions (raw layers, normalized cells, the audited-PDF pilots, the BDI an
 
 ## Coverage, honestly
 
-"Cells" are the figures the library reads (raw layer). **Normalized** means a cell has an identifier made by a rule; it says nothing about what the cell means. **Homologated** means a curated concept takes the cell. **Verified** always names the control used; a homologated cell with no control is not counted as verified. Measured on 2026-12-25 with `pm.coverage()` and `pm.coverage_by_topic()` over the repository cache; the literal output is [docs/coverage_f32.txt](docs/coverage_f32.txt).
+"Cells" are the figures the library reads (raw layer). **Normalized** means a cell has an identifier made by a rule; it says nothing about what the cell means. **Homologated** means a curated concept takes the cell. **Verified** always names the control used; a homologated cell with no control is not counted as verified. Measured on 2026-12-25 with `pm.coverage()` and `pm.coverage_by_topic()` over the repository cache, and measured again on 2026-12-26 (F37) with the same figures in every row; the literal output is [docs/coverage_f32.txt](docs/coverage_f32.txt).
 
 ### Cells with a concept, by source
 
@@ -98,7 +98,7 @@ The controls differ in strength. In order, strongest first:
 
 "Published figure" counts the cells of the series that have a test against a published figure. The 12 reserve concepts that follow the Pemex total, probadas, probables and posibles (`HCSRSV`, `RSVANL`, `RSVREG`) are additionally verified for 2015-2020 against Pemex publications ([docs/control_figures.md](docs/control_figures.md)); they sit inside the BDI column above. The same thing by topic, annexes and BDI: `pm.coverage_by_topic()`.
 
-In short: everything is readable and traceable; a large part is mapped to named concepts; a smaller part has a control, and the weak controls are labelled as such. The unmapped part stays in the raw layers (`pm.pemex_annexes_raw_cells()`, `pm.pemex_bdi_raw_cells()`, `pm.pemex_statements_raw_cells()`, `pm.edgar_raw_facts()`). Of the 478 tables in the 14 reference annexes, 472 are mapped to at least one row; that is table-level, not cell-level.
+In short: everything is readable and traceable; a large part is mapped to named concepts; a smaller part has a control, and the weak controls are labelled as such. The unmapped part stays in the raw layers (`pm.pemex_annexes_raw_cells()`, `pm.pemex_bdi_raw_cells()`, `pm.pemex_statements_raw_cells()`, `pm.edgar_raw_facts()`). Of the 478 tables in the 14 annexes from 2019 on (audited annual 2019-2025 and the quarterly ones of 2025-2026), 473 are mapped to at least one row; of the 829 tables in the 24 annexes read by default (older annexes are read with gaps), 678. That is table-level, not cell-level.
 
 ## Historical depth by source
 
@@ -115,6 +115,7 @@ What each source holds and what the library returns with its defaults (details a
 ## Known differences
 
 - The same figure is sometimes printed with different values in different annexes (restatements, audited vs unaudited). The library keeps what each annex says (`version_policy="all"`) or the latest one (`"latest"`, the default). It does not reconcile them. List with values: [docs/known_differences.md](docs/known_differences.md).
+- The SEC and the annexes name the same items differently (`net_profit_loss` / `net_result`, `revenue` / `total_sales_and_services_income`, `borrowings` / `total_financial_debt`). Net result and sales coincide within 0.05 million (2016-2024); the SEC label `borrowings` differs from the annex financial debt by -12.1 % to +5.7 %, while the sum of the SEC short-term and long-term borrowings reproduces it. The cause of that gap is not verified. Figures: [docs/known_differences.md](docs/known_differences.md).
 - Some annexes print years one off from their data; these rows carry a note and are not corrected (`pm.pemex_annexes_year_shifts()`).
 - Annual annexes before 2019 are read with gaps (2018 completely, 2010-2017 only the recognised tables, 2009 none).
 - The SEC does not hold the 2025 annual statements yet.
