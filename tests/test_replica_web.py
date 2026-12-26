@@ -8,6 +8,7 @@ import hashlib
 import importlib.util
 import json
 import re
+from importlib import metadata
 from pathlib import Path
 
 import pytest
@@ -124,5 +125,8 @@ def test_page_1_data_is_built_from_pypemex_and_every_control_figure_matches(tmp_
     committed_lists, built_lists = [], []
     strip(committed, committed_lists)
     strip(data, built_lists)
+    # F34: the committed data.json carries the library version of the day it was built; the version moves with each release
+    # and the page is left as it is, so the version is checked as a field of its own, not compared with the figures.
+    assert committed.pop("pypemex_version") and data.pop("pypemex_version") == metadata.version("pypemex")
     assert committed == data and len(committed_lists) == len(built_lists)
     assert all(c <= b for c, b in zip(committed_lists, built_lists)) and set(committed_documents) <= set(built_documents)
