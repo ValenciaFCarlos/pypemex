@@ -1,6 +1,6 @@
 # Release checklist for 0.1.0
 
-Status on 2026-12-25 (F32): the code, the documentation and the monitoring workflow are ready and the clean-install test and the wheel review were repeated. **Nothing has been published** and none of the steps marked **Carlos** or **Code (future mission)** has been run. Who does each step is written in bold.
+Status on 2026-12-26 (F36; the flow of steps 5-7 changed in F36): the code, the documentation and the monitoring workflow are ready and the clean-install test and the wheel review were repeated. **Nothing has been published** and none of the steps marked **Carlos** or **Code (future mission)** has been run. Who does each step is written in bold.
 
 ## Done
 
@@ -13,29 +13,30 @@ Status on 2026-12-25 (F32): the code, the documentation and the monitoring workf
 
 ## Steps, in order
 
-### A. Accounts and secrets (Carlos, no code needed)
+### A. Accounts (Carlos, no code needed)
 
-1. **Carlos:** two-factor authentication on GitHub. GitHub's limit for the account is **2027-01-18**.
-2. **Carlos:** create a PyPI account and a TestPyPI account, each with two-factor authentication. Prefer a project-scoped API token, or trusted publishing from GitHub Actions, over a password.
-3. **Carlos:** create the repository secrets `PYPEMEX_NAME` and `PYPEMEX_EMAIL` (Settings, Secrets and variables, Actions). They are the identity sent to the SEC by the monitoring workflow. Never write them in the repository.
+1. **Carlos:** two-factor authentication on GitHub **before 2027-01-18** (GitHub's limit for the account).
+2. **Carlos:** create a PyPI account and a TestPyPI account, each with two-factor authentication (PyPI too). Prefer a project-scoped API token, or trusted publishing from GitHub Actions, over a password.
 
-### B. Decision on the demo (Carlos)
+### B. Decision on the demo (taken)
 
-4. **Carlos:** `examples/replica_web/`. Decision already taken: keep the code, **remove `data.json` and `data.js`** (figures derived from Pemex data; the Pemex terms restrict republishing, see `docs/data_licenses.md`) **before the repository is made public**; decide again when the page is finished. Nothing has been removed yet and the folder is not touched by this checklist.
+3. `examples/replica_web/`: keep the code, `control_figures.json` and the vendored Chart.js; **`data.json`, `data.js` and `screenshot_page1.jpg` are removed from the whole history** of the clean copy (figures derived from Pemex data; the Pemex terms restrict republishing, see `docs/data_licenses.md`). The data are regenerated with `build_data.py` (`docs/replica_web.md`); the tests that need them are skipped with a message when they are missing.
 
-### C. History rewrite (Code, future mission approved by Carlos)
+### C. Clean copy and new repository (Code did the copy in F35-F36; Carlos does the rest)
 
-5. **Code:** work on a **copy** of the repository, never on the original. `git filter-repo` with a mailmap that maps the personal email of the 19 earliest commits to the noreply address; the same pass removes `examples/replica_web/data.json` and `data.js` from the whole history if step 4 stands. `fase0/` and `insumos/` are ignored by git and stay out of the copy.
-6. **Code:** review the result on the copy: `git log --format='%ae %ce' | sort -u` shows only noreply; a search of every blob in history finds no email address and no `data.json` / `data.js`; the tests pass; the file tree matches the original except for the removed files.
-7. **Carlos:** look at the report of step 6 and approve before anything replaces the private repository (the rewrite changes every commit id and needs a force push).
+4. **Code (done, F36):** `pypemex_final` is a copy of the history with the personal email of the 19 earliest commits mapped to the noreply address and the three files above removed from every commit, plus one commit with the documentation. Nothing was pushed and no remote is configured in the copy.
+5. **Carlos:** rename the current repository on GitHub (it stays as a **private backup**; do not delete it).
+6. **Carlos:** create a **new, empty, private** repository with the original name. Do not add a README, licence or `.gitignore` from the web form.
+7. **Carlos:** add the remote to `pypemex_final` and push the clean copy to the new repository (the history is new, so there is nothing to force over).
+8. **Carlos:** recreate the repository secrets `PYPEMEX_NAME` and `PYPEMEX_EMAIL` in the **new** repository (Settings, Secrets and variables, Actions): secrets do not travel with a rename or a push. They are the identity sent to the SEC by the monitoring workflow. Never write them in the repository. Run the workflow once by hand to see it works.
 
 ### D. Package (Code, future mission; uploads need Carlos's tokens)
 
-8. **Code:** build in a clean environment (`python -m pip install build`, then `python -m build`) and check the wheel and the sdist again (list below). Check that the name `pypemex` is still free on PyPI that day (it was never reserved).
-9. **Code, with the token of Carlos:** upload to **TestPyPI first** (`twine upload --repository testpypi dist/*`), create a new virtual environment, install with `--index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ pypemex` and run the README examples.
-10. **Carlos:** make the repository **public** (Settings, Danger zone), only after steps 4 to 7; then check branch protection, secret scanning and Actions permissions.
-11. **Carlos:** upload to PyPI, tag `v0.1.0`, create the GitHub release with the CHANGELOG entry.
-12. **Code:** after the release, put the real date in the CHANGELOG, bump to the next development version and replace the README line "Not published to PyPI yet".
+9. **Code:** build in a clean environment (`python -m pip install build`, then `python -m build`) and check the wheel and the sdist again (list below). Check that the name `pypemex` is still free on PyPI that day (it was never reserved).
+10. **Code, with the token of Carlos:** upload to **TestPyPI first** (`twine upload --repository testpypi dist/*`), create a new virtual environment, install with `--index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ pypemex` and run the README examples.
+11. **Carlos:** make the repository **public** (Settings, Danger zone), only after steps 4 to 8 and a TestPyPI install that works; then check branch protection, secret scanning and Actions permissions.
+12. **Carlos:** upload to PyPI, tag `v0.1.0`, create the GitHub release with the CHANGELOG entry.
+13. **Code:** after the release, put the real date in the CHANGELOG, bump to the next development version and replace the README line "Not published to PyPI yet".
 
 ### Check of the package (repeat before every upload)
 

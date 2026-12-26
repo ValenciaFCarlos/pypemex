@@ -20,6 +20,12 @@ WEB = ROOT / "examples" / "replica_web"
 CHARTJS_SHA256 = "48444a82d4edcb5bec0f1965faacdde18d9c17db3063d042abada2f705c9f54a"  # chart.js 4.5.1, jsDelivr
 
 
+DATA_MISSING = ("examples/replica_web/data.json and data.js are not in the repository (Pemex terms restrict republishing "
+                "its figures); generate them with: python examples/replica_web/build_data.py (see docs/replica_web.md)")
+HAVE_DATA = (WEB / "data.json").is_file() and (WEB / "data.js").is_file()
+needs_data = pytest.mark.skipif(not HAVE_DATA, reason=DATA_MISSING)
+
+
 def load_build_module():
     spec = importlib.util.spec_from_file_location("replica_build_data", WEB / "build_data.py")
     module = importlib.util.module_from_spec(spec)
@@ -30,7 +36,7 @@ def load_build_module():
 # ---- offline ---------------------------------------------------------------------------------------
 
 def test_page_files_exist_and_chartjs_is_the_pinned_local_copy():
-    for name in ("index.html", "style.css", "app.js", "build_data.py", "control_figures.json", "data.json", "data.js"):
+    for name in ("index.html", "style.css", "app.js", "build_data.py", "control_figures.json"):
         assert (WEB / name).is_file(), name
     chart = WEB / "vendor" / "chart.umd.min.js"
     assert hashlib.sha256(chart.read_bytes()).hexdigest() == CHARTJS_SHA256
@@ -47,6 +53,7 @@ def test_the_page_makes_no_call_to_the_internet():
     assert scripts == ["vendor/chart.umd.min.js", "data.js", "app.js"]
 
 
+@needs_data
 def test_data_js_is_data_json_and_no_control_figure_disagrees():
     data = json.loads((WEB / "data.json").read_text(encoding="utf-8"))
     js = (WEB / "data.js").read_text(encoding="utf-8")
@@ -104,6 +111,8 @@ def test_page_1_data_is_built_from_pypemex_and_every_control_figure_matches(tmp_
     available = [i for i in data["indicators"].values() if i["status"] == "available"]
     assert len(available) == 23 and {i for i, v in data["indicators"].items() if v["status"] != "available"} == {
         "I31", "I30_labels"}
+    if not HAVE_DATA:
+        pytest.skip("the build works and the control figures match; the comparison with the committed data was skipped: " + DATA_MISSING)
     # the committed data.json is what the build produces now. F27: the list of documents is every annex that has a row of
     # a mapped concept in 2019-2025, and the new concepts (every row of the tables) bring two more unaudited annexes into
     # it; the figures, the sources and every indicator are unchanged, and data.json is not regenerated (examples/replica_web

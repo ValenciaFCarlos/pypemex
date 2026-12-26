@@ -17,7 +17,7 @@ from pypemex.sources.edgar import RateLimiter, fetch_companyfacts
 NAME = "Test Organization"
 EMAIL = "someone-unique-7431" + "@" + "example.org"  # built so no file holds a literal address
 REPO = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".venv", ".venv_clean", ".git", "fase0", "insumos", "__pycache__", ".pytest_cache"}
+SKIP_DIRS = {".venv", ".venv_clean", ".venv_f36", ".git", "fase0", "insumos", "__pycache__", ".pytest_cache"}
 
 
 class FakeTerminal(io.StringIO):

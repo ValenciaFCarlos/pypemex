@@ -10,8 +10,7 @@ Folder: `examples/replica_web/`.
 | `control_figures.json` | The published control figures (literal numbers, with their source) |
 | `index.html`, `style.css`, `app.js` | The page: plain HTML, CSS and JavaScript |
 | `vendor/chart.umd.min.js`, `vendor/LICENSE-chartjs.md` | Chart.js 4.5.1 (MIT), local copy |
-| `data.json`, `data.js` | Generated data (same content; see "Findings" for why there are two) |
-| `screenshot_page1.jpg` | Capture of the page (see "Visual check") |
+| `data.json`, `data.js` | Generated data (same content; see "Findings" for why there are two). **Not in the repository**: generate them with `build_data.py` (see "Regenerate the data") |
 
 ## The page
 
@@ -43,6 +42,8 @@ When two sources differ, the card names the one it shows: each card prints the a
 
 ## Regenerate the data
 
+**`data.json` and `data.js` are not in this repository.** They hold figures derived from Pemex data and the Pemex terms restrict republishing (`docs/data_licenses.md`), so they were removed from the whole history. The page does not draw without them (it shows "data.js was not found"), and the tests that need them are skipped with a message that says so. To generate them, run the command below; it writes both files next to `build_data.py`. The capture `screenshot_page1.jpg` was removed too and is not regenerated.
+
 From the repository root, with the repository's virtual environment (no SEC identity is needed: the page uses the annexes only):
 
 ```
@@ -61,7 +62,7 @@ Same page, last section. For each indicator it shows the value shown, the publis
 
 ## Tests
 
-`tests/test_replica_web.py`. Offline: the files and the pinned Chart.js SHA256, no call to the internet in the page, `data.js` equals `data.json`, the build script reads nothing but pypemex, an indicator that pypemex does not deliver becomes "not available" with its reason, a wrong value is a mismatch. With `PYPEMEX_RUN_NETWORK=1` (it uses the annexes in `.cache`): builds the data and checks that the twelve control figures match, that 23 indicators are available and exactly I31 and the I30 labels are not, and that the committed `data.json` is what the build gives.
+`tests/test_replica_web.py`. Offline: the files and the pinned Chart.js SHA256, no call to the internet in the page, `data.js` equals `data.json`, the build script reads nothing but pypemex, an indicator that pypemex does not deliver becomes "not available" with its reason, a wrong value is a mismatch. With `PYPEMEX_RUN_NETWORK=1` (it uses the annexes in `.cache`): builds the data and checks that the twelve control figures match, that 23 indicators are available and exactly I31 and the I30 labels are not, and that the committed `data.json` is what the build gives (that last comparison is skipped when `data.json` is not present).
 
 ## Chart.js
 
@@ -69,7 +70,7 @@ Version 4.5.1, MIT licence, from jsDelivr `https://cdn.jsdelivr.net/npm/chart.js
 
 ## Visual check
 
-The page was opened in the browser pane of the desktop app through a temporary `http://127.0.0.1` server (the standard library `http.server` of the virtual environment, stopped afterwards) and captured at 1280 px width: `screenshot_page1.jpg`. Seven cards, four charts, the doughnut, the three tables and the control table drew without console errors, and the page requested only its four local files. **SIN EVIDENCIA:** opening by double click (`file://`) was not checked, because the pane shows a `file://` page as a static snapshot without its scripts; the page uses only `<script src>` (no `fetch`), which browsers load from `file://`, but this is not verified. The phone layout and other browsers were not checked either.
+The page was opened in the browser pane of the desktop app through a temporary `http://127.0.0.1` server (the standard library `http.server` of the virtual environment, stopped afterwards) and captured at 1280 px width (the capture, `screenshot_page1.jpg`, is no longer in the repository). Seven cards, four charts, the doughnut, the three tables and the control table drew without console errors, and the page requested only its four local files. **SIN EVIDENCIA:** opening by double click (`file://`) was not checked, because the pane shows a `file://` page as a static snapshot without its scripts; the page uses only `<script src>` (no `fetch`), which browsers load from `file://`, but this is not verified. The phone layout and other browsers were not checked either.
 
 ## Findings: gaps of pypemex that the pilot showed
 

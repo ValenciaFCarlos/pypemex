@@ -30,7 +30,8 @@ What this means for pypemex (inference, not legal advice):
 
 - The library downloads on the user's machine and does not ship data. That fits "internal use".
 - Transforming (homologating, converting) data and publishing the result may conflict with the clauses above. **Decision taken by the maintainer: no consent was requested from Pemex.** Users who publish results derived from Pemex data are on their own and should read the terms.
-- The repository contains a demo, `examples/replica_web/` (`data.json`, `data.js`, a screenshot), with figures derived from the annexes. It is **not** in the wheel. Whether to keep it in a public repository is a decision for the maintainer (see `docs/release_checklist.md`).
+- The repository contains a demo, `examples/replica_web/`. It is **not** in the wheel. Decision taken by the maintainer (F35-F36): **kept** are the code of the page (`index.html`, `app.js`, `style.css`, `build_data.py`), `control_figures.json` and the vendored Chart.js (MIT, with its licence); **removed from every commit** are `data.json`, `data.js` (figures derived from the annexes) and `screenshot_page1.jpg` (a capture of the page with those figures). Anyone can regenerate the data on their own machine with `build_data.py`; that is internal use, see above.
+- Pemex material carries "Derechos Reservados"; the BDI notice limits the information to internal use. pypemex does not ship Pemex data and the clean history contains none of the derived page data.
 - pypemex shows the attribution in the `attribution` column of every row and says it is not official.
 
 NO EVIDENCE: whether Pemex would consent to redistribution; whether the annex files themselves (as opposed to the BDI) carry a narrower licence than the portal conditions; terms of the PDFs beyond the portal conditions.
