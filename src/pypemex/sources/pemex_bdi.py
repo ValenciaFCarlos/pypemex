@@ -22,12 +22,13 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
+import warnings
 from collections.abc import Callable
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 from pypemex.sources.edgar import RateLimiter
-from pypemex.sources.manifest import ManifestEntry, append_manifest, sha256_file
+from pypemex.sources.manifest import ManifestEntry, append_manifest, is_intact, sha256_file
 from pypemex.sources.pemex_annexes import (
     MANIFEST_NAME,
     AnnexDownloadError,
@@ -41,6 +42,7 @@ CONTROLLER = BASE_URL + "bdiController.do"
 SOURCE_DIR = "pemex_bdi"
 TIMEOUT_SECONDS = 120
 MAX_BYTES = 5 * 1024 * 1024
+MAX_ATTEMPTS = 3   # export attempts per table, each with a new session
 ALLOWED_CONTENT_TYPES = ("text/csv",)
 
 # The eight tables the dashboard's operating tooltips read (docs/bdi_discovery.md).
@@ -182,6 +184,10 @@ class BdiDownloadError(AnnexDownloadError):
     """The BDI did not return the table as expected."""
 
 
+class BdiIncompleteWarning(UserWarning):
+    """The BDI answered with something other than the table (retried), or a table could not be downloaded at all."""
+
+
 class BdiAccessBlocked(BdiDownloadError):
     """The BDI asks for a login or refuses access (HTTP 401/403): BLOCKED, not retried and not insisted on."""
 
@@ -253,6 +259,8 @@ def _export_once(cvecua, first_year, last_year, opener, limiter) -> bytes:
     with _call(opener, export_url, "HEAD", limiter, "HEAD of") as head:
         kind = (head.headers.get("Content-Type", "") or "").split(";")[0].strip().lower()
         declared = head.headers.get("Content-Length")
+    if kind == "text/html":   # F33: the site answers a web page instead of the CSV now and then; a new session usually gets the CSV
+        raise BdiExportMismatch(f"the BDI answered a web page (Content-Type {kind!r}) instead of the CSV for the export of {cvecua}")
     if kind not in ALLOWED_CONTENT_TYPES:
         raise BdiDownloadError(f"unexpected Content-Type {kind!r} for the export of {cvecua}")
     if declared is not None and not 0 < int(declared) <= MAX_BYTES:
@@ -291,14 +299,20 @@ def fetch_bdi_table(
         raise ValueError(f"years must satisfy 1960 <= first_year <= last_year <= 2028, got {first_year}, {last_year}")
     cache = resolve_cache(cache_dir)
     target = table_path(cache, cvecua, first_year, last_year)
-    if target.exists() and not refresh:
+    if not refresh and is_intact(cache / MANIFEST_NAME, table_url(cvecua, first_year, last_year), target):
         return target
     limiter = limiter or _LIMITER
-    try:
-        body = _export_once(cvecua, first_year, last_year, opener or session_opener(), limiter)
-    except BdiExportMismatch:
-        # Seen once on the live site: the export did not match its own HEAD. One more try, new session.
-        body = _export_once(cvecua, first_year, last_year, opener or session_opener(), limiter)
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            body = _export_once(cvecua, first_year, last_year, opener or session_opener(), limiter)
+            break
+        except BdiExportMismatch as error:
+            # Seen on the live site: a redirect, a web page or a body that does not match its HEAD instead of the CSV
+            # (F33: this is what made a fresh download read fewer tables). Validate, then repeat with a new session.
+            if attempt == MAX_ATTEMPTS:
+                raise BdiExportMismatch(f"{error} (after {MAX_ATTEMPTS} attempts, each with a new session)") from error
+            warnings.warn(f"BDI {cvecua} {first_year}-{last_year}: {error}; trying again with a new session "
+                          f"(attempt {attempt + 1} of {MAX_ATTEMPTS})", BdiIncompleteWarning, stacklevel=2)
     _write(target, body)
     today = datetime.now(timezone.utc).date().isoformat()
     append_manifest(
@@ -358,7 +372,9 @@ def fetch_bdi_tree(
     cache = resolve_cache(cache_dir)
     roots = TREE_ROOTS if roots is None else roots
     target = Path(cache) / SOURCE_DIR / filename
-    if target.exists() and not refresh:
+    tree_key = (tree_url("EXTWEB").rsplit("&node=", 1)[0] + "&node=<tree>"
+                + ("" if roots is TREE_ROOTS else "&roots=" + ",".join(roots)))
+    if not refresh and is_intact(cache / MANIFEST_NAME, tree_key, target):
         return target
     limiter = limiter or _LIMITER
     opener = opener or session_opener()
@@ -380,8 +396,7 @@ def fetch_bdi_tree(
     today = datetime.now(timezone.utc).date().isoformat()
     append_manifest(
         cache / MANIFEST_NAME,
-        ManifestEntry(url=tree_url("EXTWEB").rsplit("&node=", 1)[0] + "&node=<tree>" + ("" if roots is TREE_ROOTS else "&roots=" + ",".join(roots)),
-                      download_date=today, sha256=sha256_file(target),
+        ManifestEntry(url=tree_key, download_date=today, sha256=sha256_file(target),
                       version=f"bdi-{'tree' if roots is TREE_ROOTS else 'doctree'}-{today}"),
     )
     return target

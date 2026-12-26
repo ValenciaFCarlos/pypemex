@@ -20,7 +20,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pypemex.sources.edgar import RateLimiter
+from pypemex.sources.manifest import is_intact
 from pypemex.sources.pemex_annexes import (
+    MANIFEST_NAME,
     AnnexDownloadError,
     _absolute,
     _open,
@@ -136,7 +138,7 @@ def fetch_statement(
     """
     cache = resolve_cache(cache_dir)
     target = statement_path(cache, link)
-    if target.exists() and not refresh:
+    if not refresh and is_intact(cache / MANIFEST_NAME, link.url, target):
         return target
     limiter = limiter or _LIMITER
     with _open_pdf(opener, link.url, "HEAD", limiter, "HEAD of") as head:

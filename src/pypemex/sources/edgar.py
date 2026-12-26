@@ -16,7 +16,7 @@ from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pypemex.sources.manifest import ManifestEntry, append_manifest, sha256_file
+from pypemex.sources.manifest import ManifestEntry, append_manifest, is_intact, sha256_file, write_atomic
 
 PEMEX_CIK = 932782
 COMPANYFACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
@@ -84,10 +84,10 @@ def fetch_companyfacts(
         raise ValueError("user_agent is required by the SEC: '<name> <email>'")
     cache = Path(cache_dir) if cache_dir is not None else default_cache_dir()
     target = companyfacts_path(cache, cik)
-    if target.exists() and not refresh:
+    url = COMPANYFACTS_URL.format(cik=cik)
+    if not refresh and is_intact(cache / MANIFEST_NAME, url, target):
         return target
 
-    url = COMPANYFACTS_URL.format(cik=cik)
     request = urllib.request.Request(
         url, headers={"User-Agent": agent, "Accept-Encoding": "gzip"}
     )
@@ -105,10 +105,7 @@ def fetch_companyfacts(
         body = gzip.decompress(body)
     json.loads(body)  # fail now, not later, if the body is not JSON
 
-    target.parent.mkdir(parents=True, exist_ok=True)
-    temporary = target.with_suffix(".part")
-    temporary.write_bytes(body)
-    temporary.replace(target)
+    write_atomic(target, body)
 
     today = datetime.now(timezone.utc).date().isoformat()
     append_manifest(

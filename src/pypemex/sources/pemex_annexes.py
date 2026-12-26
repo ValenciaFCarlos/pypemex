@@ -21,7 +21,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from pypemex.sources.edgar import RateLimiter, default_cache_dir
-from pypemex.sources.manifest import ManifestEntry, append_manifest, sha256_file
+from pypemex.sources.manifest import ManifestEntry, append_manifest, is_intact, sha256_file, write_atomic
 
 SITE_URL = "https://www.pemex.com"
 PAGE_URL = f"{SITE_URL}/ri/finanzas/Paginas/resultados.aspx"
@@ -156,10 +156,7 @@ def _register(cache: Path, url: str, path: Path, version: str) -> None:
 
 
 def _write(path: Path, body: bytes) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".part")
-    temporary.write_bytes(body)
-    temporary.replace(path)
+    write_atomic(path, body)
 
 
 def fetch_page(
@@ -171,7 +168,7 @@ def fetch_page(
     """Return the path of the cached results page, downloading it only if needed."""
     cache = resolve_cache(cache_dir)
     target = cache / SOURCE_DIR / "resultados_page.html"
-    if target.exists() and not refresh:
+    if not refresh and is_intact(cache / MANIFEST_NAME, PAGE_URL, target):
         return target
     with _open(opener, PAGE_URL, "GET", limiter or _LIMITER, "the page") as response:
         body = response.read()
@@ -221,7 +218,7 @@ def fetch_annex(
     """
     cache = resolve_cache(cache_dir)
     target = annex_path(cache, link)
-    if target.exists() and not refresh:
+    if not refresh and is_intact(cache / MANIFEST_NAME, link.url, target):
         return target
     limiter = limiter or _LIMITER
     with _open(opener, link.url, "HEAD", limiter, "HEAD of") as head:

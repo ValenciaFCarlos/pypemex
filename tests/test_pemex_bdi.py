@@ -360,7 +360,7 @@ def test_an_export_that_does_not_match_its_head_is_retried_once_then_refused(tmp
     assert not (tmp_path / "pemex_bdi" / "INDI07_annual_2019_2026.csv").exists()
 
 
-def test_a_redirect_answer_is_retried_once_with_a_new_session(tmp_path, no_wait):
+def test_a_redirect_answer_is_retried_with_a_new_session_and_refused_after_three(tmp_path, no_wait):
     """F15: the live site answered HTTP 302 to the open-table request once, and the same request worked a minute later."""
     class Redirects(FakeBdi):
         def __init__(self, *a, times=1, **k):
@@ -375,8 +375,8 @@ def test_a_redirect_answer_is_retried_once_with_a_new_session(tmp_path, no_wait)
 
     path = fetch_bdi_table("INDI08", 2019, 2026, cache_dir=tmp_path, opener=Redirects(csv_bytes()), limiter=no_wait)
     assert path.read_bytes() == csv_bytes()
-    with pytest.raises(BdiDownloadError, match="redirect"):  # twice in a row: refused, nothing cached
-        fetch_bdi_table("INDI07", 2019, 2026, cache_dir=tmp_path, opener=Redirects(csv_bytes(), times=2), limiter=no_wait)
+    with pytest.raises(BdiDownloadError, match="redirect"):  # three times in a row (F33: up to 3 attempts): refused, nothing cached
+        fetch_bdi_table("INDI07", 2019, 2026, cache_dir=tmp_path, opener=Redirects(csv_bytes(), times=3), limiter=no_wait)
     assert not (tmp_path / "pemex_bdi" / "INDI07_annual_2019_2026.csv").exists()
 
 

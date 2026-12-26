@@ -1,0 +1,164 @@
+TOTAL cells: {'base': 86495, 'run1': 86196, 'run2': 85404} {'diff_run1': -299, 'diff_run2': -1091}
+status: {'base': {'READ': 91, 'PARTIAL': 45}, 'run1': {'READ': 90, 'PARTIAL': 45, 'NOT READ': 1}, 'run2': {'READ': 89, 'PARTIAL': 44, 'NOT READ': 3}}
+
+ALL CODES
+            base  run1  run2  diff_run1  diff_run2
+code                                              
+MESTADOP    2508  2508  2508          0          0
+INDI04       344   344   344          0          0
+INDI13       385   385   385          0          0
+INDI05       525   525   525          0          0
+INDI06       435   435   435          0          0
+INDI14       327   327   327          0          0
+INDI15       327   327   327          0          0
+IPET22       507   507   507          0          0
+IPET31       494   494   494          0          0
+EQUIPOS01    670   670   670          0          0
+EPERFO01     647   647   647          0          0
+ETERMIN01    656   656   656          0          0
+HCSRSV      2358  2316  2358        -42          0
+EQUIPOS      929   929   929          0          0
+EPERFO       795   795   795          0          0
+ETERMIN      798   798   798          0          0
+EQPE20       603   603     0          0       -603
+PERF20       588   588   588          0          0
+TERM20       587   587   587          0          0
+PROCRU18     493   493   493          0          0
+EGASRAI     1177  1177  1177          0          0
+EGASCAM     1792  1792  1792          0          0
+EDISGN       659   659   659          0          0
+PRODGASB18   623   623   623          0          0
+DISTGAS18    677   677   677          0          0
+RPROREF      987   987   987          0          0
+RPETROL     1347  1347  1347          0          0
+GASOTERDI     24    24    24          0          0
+REPETRE     4918  4918  4918          0          0
+RVOLVIN     1080  1080  1080          0          0
+RVALORI      902   902   902          0          0
+GPROD_G      146   146   146          0          0
+GPROGAC_G    253   253   253          0          0
+GBALGSE_G    550   550   550          0          0
+GBALGLP_G    633   633   633          0          0
+GVOLVIN_G    215   215   215          0          0
+GVALVIN_G    222   222   222          0          0
+QEPTROQ     1755  1755  1755          0          0
+QEPTQC      2100  2100  2100          0          0
+QVOLVIN      461   461   461          0          0
+QVALORI      505   505   505          0          0
+IVOLXCO      541   541   541          0          0
+IVALXCO      541   541   541          0          0
+IPREXCO      623   623   623          0          0
+IVOLXPA       37    37    37          0          0
+IVOLXPP      788   788   788          0          0
+IVALXPT      742   742   742          0          0
+IVOLXPQ      495   495   495          0          0
+IVALXPQ      494   494   494          0          0
+IVOLUX       413   413   413          0          0
+IVALORX      494   494   494          0          0
+NVISWEB        7     7     7          0          0
+DAESOPS     1120  1120  1120          0          0
+DAELPROPGL   349   349   349          0          0
+DAELPROPQS   385   385   385          0          0
+DAVOVIPPGL   349   349   349          0          0
+DAVAVIPPGL   259   259   259          0          0
+DAVOVIPPQ    327   327   327          0          0
+DAVAVIPPQ    327   327   327          0          0
+DAVOEXPCDG   154   154   154          0          0
+DAVAEXPCDG   154   154   154          0          0
+DAPREXPCDG   154   154   154          0          0
+DAVACEPPGN    74    74    74          0          0
+DAVOCEPPGN   104   104   104          0          0
+DAVOCEPP      74    74    74          0          0
+DAVACEPP      74    74     0          0        -74
+DAVACEHCD    473   473   473          0          0
+DAVOCEHCD    373   373   373          0          0
+DAPROC        37    37    37          0          0
+DAPROGN       37    37    37          0          0
+DANPZST       37    37    37          0          0
+DAPRCCREF     37    37    37          0          0
+DAELPRPPR    431   431   431          0          0
+DAELPRPQPR    37    37    37          0          0
+DAVAVIPR     343   343   343          0          0
+DAVOVIPR     366   366   366          0          0
+DABALDIVPR   111   111   111          0          0
+DAELPRCPG    146   146   146          0          0
+DAPRGCOCPG    74    74    74          0          0
+DAVAVIPGPB   222   222   222          0          0
+DABADIPGPB   111   111   111          0          0
+DAELPRPQPQ   381   381   381          0          0
+DAVAVIPPQO   327   327   327          0          0
+DAVOVIPPQO   327   327   327          0          0
+DABALDIPPQ    74    74    74          0          0
+AEPSPMX1    2126  2126  2126          0          0
+AEPSPMX2A    211   211   211          0          0
+AEPSPMX3      31    31    31          0          0
+AEPSPMX4      83    83    83          0          0
+AEPSPMX5     838   838   838          0          0
+RSVREG       748   748   748          0          0
+RSVANL      2368  2368  2266          0       -102
+AEPSPEP3     572   572   572          0          0
+AEPAPEP4     640   640   640          0          0
+AEPSPEP5     421   421   421          0          0
+AEPSPEP6     185   185   185          0          0
+AEPSPEP7    1020  1020  1020          0          0
+ASIGSELC     765   765   765          0          0
+AEPSPEP8     772   772   772          0          0
+AEPSPEP9    1792  1792  1792          0          0
+ASIGSELG    2902  2902  2902          0          0
+AEPSPEP10   1000  1000  1000          0          0
+AEPSPEP11   1117  1117  1117          0          0
+AEPSPEP13    659   659   659          0          0
+AEPSTRI1     189   189   189          0          0
+AEPSTRI2     735   735   735          0          0
+AEPSTRI3     426   426   426          0          0
+AEPSTRI4     309   309   309          0          0
+AEPSTRI5     291   291   291          0          0
+AEPSTRI5A   1699  1699  1699          0          0
+AEPSTRI6     831   831   831          0          0
+AEPSTRI7     662   662   662          0          0
+AEPSTRI8     312   312     0          0       -312
+AEPSTRI9    2406  2406  2406          0          0
+AEPSTRI10   1402  1402  1402          0          0
+AEPSTRI11   1289  1289  1289          0          0
+AEPSTRI12    571   571   571          0          0
+ANE33BZ      413   413   413          0          0
+ANE33AZ      494   494   494          0          0
+ANE35BZ      541   541   541          0          0
+ANE35AZ      541   541   541          0          0
+ANE37Z       183   183   183          0          0
+ANE38Z       625   625   625          0          0
+ANE39BX     1047  1047  1047          0          0
+ANE39AX      870   870   870          0          0
+ANE42Y       437   437   437          0          0
+ANE41Y       436   436   436          0          0
+INDI01       287   287   287          0          0
+INDI02       191   191   191          0          0
+INDI03       327   327   327          0          0
+INDI07       263   263   263          0          0
+INDI08       261   261   261          0          0
+INDI09       257     0   257       -257          0
+INDI10       328   328   328          0          0
+INDI11       248   248   248          0          0
+INDI12       349   349   349          0          0
+
+CODES THAT DIFFER
+          base  run1  run2  diff_run1  diff_run2
+code                                            
+HCSRSV    2358  2316  2358        -42          0
+EQPE20     603   603     0          0       -603
+DAVACEPP    74    74     0          0        -74
+RSVANL    2368  2368  2266          0       -102
+AEPSTRI8   312   312     0          0       -312
+INDI09     257     0   257       -257          0
+
+run1 HCSRSV: status PARTIAL; one period per export: read year by year (1995-2026, stopped after 3 consecutive years without a figure); year not downloaded after one retry (2000: unexpected Content-Type 'text/html' for the export of HCSRSV); mixed units: MMMpc, MMb, MMbpce (a row without its own unit carries the table's unit line); 12 rows repeat a label under the same headings (the first: 'Región Marina Noreste', lines 13 and
+
+run1 INDI09: status NOT READ; not downloaded: unexpected Content-Type 'text/html' for the export of INDI09
+
+run2 EQPE20: status NOT READ; not downloaded: unexpected Content-Type 'text/html' for the export of EQPE20
+
+run2 DAVACEPP: status NOT READ; not downloaded: the BDI answered with a redirect (HTTP 302) for HEAD of https://ebdi.pemex.com/bdi/bdiController.do?action=cuadro&cvecua=DAVACEPP
+
+run2 RSVANL: status PARTIAL; one period per export: read year by year (1995-2026, stopped after 3 consecutive years without a figure); year not downloaded after one retry (2021: unexpected Content-Type 'text/html' for the export of RSVANL); year not downloaded after one retry (1998: unexpected Content-Type 'text/html' for the export of RSVANL); mixed units: MMMpc, MMb, MMbpce (a row without its own unit carries the table's un
+
+run2 AEPSTRI8: status NOT READ; not downloaded: unexpected Content-Type 'text/html' for the export of AEPSTRI8

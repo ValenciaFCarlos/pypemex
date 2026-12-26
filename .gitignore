@@ -34,3 +34,4 @@ secrets.*
 fase0/
 insumos/
 .venv_clean/
+.cache_f33/

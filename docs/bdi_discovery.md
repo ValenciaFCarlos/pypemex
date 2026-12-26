@@ -80,3 +80,33 @@ INDI07 and INDI08 give the same types and destinations (Istmo, Maya, Olmeca, Zap
 ## Control figures
 
 The pilot indicator is I88 (INDI07). The test `test_control_figures_of_the_pilot_i88_equal_the_annex_and_the_old_project` types the annex figures by hand (not read from the library). In the offline tests, excerpts of the eight CSV files of the live export (`tests/fixtures/bdi`, about 12 KB) and the recorded menu tree are the fixtures. The network test downloads INDI07 and INDI08 into `.cache\` and compares finished years with the fixtures and the annex.
+
+## F33: why a fresh download read fewer cells than the repository cache
+
+**Question.** A fresh download on 2026-12-25 gave 85,092 BDI cells and the repository cache has 86,495 (-1,403).
+
+**Method.** The cache of the repository (offline, `pemex_bdi_coverage(cache_dir=".cache")`) against three downloads of the whole menu, each into an empty cache inside the repository (`.cache_f33/run1`, `run2`, `run3`; ignored by git), 136 codes, about 26 minutes each at 1 request per second. Per code and literal: [bdi_f33_before.txt](bdi_f33_before.txt) (repository cache against downloads 1 and 2, library as it was) and [bdi_f33_after.txt](bdi_f33_after.txt) (repository cache against download 3, library after F33; there the column `run1` is download 3). The comparison is `tools/f33_compare.py`.
+
+| | Cells | Codes that differ from the repository cache |
+|---|---:|---|
+| Repository cache | 86,495 | |
+| Download 1 (library as it was) | 86,196 (-299) | `INDI09` (-257, whole table), `HCSRSV` (-42, one year) |
+| Download 2 (library as it was, empty cache again) | 85,404 (-1,091) | `EQPE20` (-603), `DAVACEPP` (-74), `AEPSTRI8` (-312) whole tables; `RSVANL` (-102, two years) |
+| Download 3 (library after F33, empty cache) | 86,495 (0) | none |
+
+**What was proved.**
+
+- The result of a fresh download is **not stable**: two downloads with the same code and an empty cache each gave different totals (86,196 and 85,404), and different codes failed in each.
+- Every difference is (a) **a whole table absent** or (b) **fewer years in a table that is read year by year** (`HCSRSV`, `RSVANL`: one export per year, a failed year is left out). There is no (c): of the 278 (download 1) and 275 (download 2) CSV files that were downloaded and exist in the repository cache, **0 differ by a single byte**, and every code that was read has the same number of cells. Nothing was removed or reformatted inside a table.
+- The reasons the library recorded for the failures: `unexpected Content-Type 'text/html' for the export of <code>` (the site answers a web page instead of the CSV) and `HTTP 302 for HEAD of ...cvecua=DAVACEPP` (a redirect). Before F33 only a redirect or a body that did not match its HEAD was retried (once); the `text/html` answer was refused without a retry, the table became `NOT READ` and the total silently lost its cells.
+- **The site did not return incomplete data that the library accepted**: the failures were detected (as errors), not accepted. The fault was after the detection: no retry for `text/html`, one retry for the others, and no warning to the user that the result was incomplete.
+- Download 3 recorded 17 retries that succeeded: `did not return a table` (the page was not the table: `MESTADOP`, `REPETRE`, `DAELPROPQS`, `DAELPRPQPR`, `AEPSPMX3`), an export whose body was not the one its HEAD announced (`RVOLVIN`: 166,954 bytes received, 25,633 announced; `IVOLXPQ`, `REPETRE`) and `text/html` (`NVISWEB`). The checks already in the code caught them and a new session recovered them; the total is 86,495 and the codes are the same as in the repository cache.
+
+**What there is no evidence for.** *Which* tables were missing in the 2026-12-25 download that gave 85,092: that cache was not kept (the repository holds only its total), so its per-code table cannot be built. The mechanism above reproduces losses of the same kind and size (299 and 1,091 cells) and explains every difference in the downloads that can be inspected; it is **not demonstrated** that the 1,403 cells were exactly this. What would settle it: `pemex_bdi_coverage()` of that cache, with its `reason` column.
+
+**What changed in the library.**
+
+- An export answered as `text/html` is a `BdiExportMismatch` like the other transient answers. Up to 3 attempts per table (`MAX_ATTEMPTS`), each with a new session and a `BdiIncompleteWarning` that says why; after the third the table is refused as before.
+- A download that still leaves a table out (or a year of a table read year by year) ends with one `BdiIncompleteWarning` naming the codes and saying the result is incomplete; the reason of each stays in `pemex_bdi_coverage()`.
+- No minimum-rows validation against a catalog was added: every failure seen was already detected by the checks that exist (type, size against HEAD, annual columns), so a threshold would have caught nothing more.
+- The cache and the manifest are written atomically and read tolerantly; see "Where the cache is, and interruptions" in the README.

@@ -234,7 +234,7 @@ def test_a_table_without_any_figure_in_ten_years_is_not_read(tmp_path, monkeypat
 def test_a_year_that_fails_is_reported_and_the_walk_goes_on(tmp_path, monkeypatch):
     _fake_years(tmp_path, monkeypatch, figures_from=2020, failing=(2024,))
     table = api._bdi_read_by_year("REPETRE", 2018, 2026, tmp_path, False, "")
-    assert table.status == PARTIAL and "year not downloaded after one retry (2024" in table.reason
+    assert table.status == PARTIAL and "year not downloaded after retrying (2024" in table.reason
     assert {c.period for c in table.cells} == {"2026", "2025", "2023", "2022", "2021", "2020"}
 
 
@@ -401,9 +401,10 @@ def test_coverage_gives_every_menu_entry_a_state_with_its_reason(cache, monkeypa
 def test_the_raw_cells_of_a_cache_carry_the_version_of_each_download(cache, monkeypatch):
     put(cache, "INDI07", (MAPPED / "INDI07_annual_2019_2026.csv").read_text(encoding="utf-8"))
     last = pd.Timestamp.today().year
-    from pypemex.sources.manifest import ManifestEntry, append_manifest  # noqa: PLC0415
+    from pypemex.sources.manifest import ManifestEntry, append_manifest, sha256_file  # noqa: PLC0415
+    file_hash = sha256_file(cache / "pemex_bdi" / f"INDI07_annual_1960_{last}.csv")   # the manifest must match the file
     append_manifest(cache / "manifest.jsonl", ManifestEntry(url=table_url("INDI07", 1960, last), download_date="2026-12-21",
-                                                            sha256="0" * 64, version="bdi-INDI07-2026-12-21"))
+                                                            sha256=file_hash, version="bdi-INDI07-2026-12-21"))
     frame = pm.pemex_bdi_raw_cells(codes=["INDI07"], cache_dir=cache)
     assert set(frame["version"]) == {"bdi-INDI07-2026-12-21"} and set(frame["table_code"]) == {"INDI07"}
     assert set(frame["table_title"]) == {"Volumen de las exportaciones de petróleo crudo"}

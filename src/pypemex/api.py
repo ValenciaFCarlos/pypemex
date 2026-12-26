@@ -69,6 +69,7 @@ from pypemex.sources.pemex_bdi import (
     TREE_ROOTS,
     BdiAccessBlocked,
     BdiDownloadError,
+    BdiIncompleteWarning,
     fetch_bdi_table,
     fetch_bdi_tree,
     table_url,
@@ -549,7 +550,7 @@ def _bdi_read_by_year(code, first_year, last_year, cache_dir, refresh, menu_titl
         raise BdiDownloadError("; ".join(failed) or f"{code}: no year could be read")
     merged = merge_years(code, parts)
     merged.document = parts[0].document
-    merged.issues += [f"year not downloaded after one retry ({why})" for why in failed]
+    merged.issues += [f"year not downloaded after retrying ({why})" for why in failed]
     classify(merged, menu_title)
     walked = f"{parts[-1].years[0]}-{parts[0].years[0]}" if parts else ""
     note = (f"one period per export: read year by year ({walked}, stopped after {empty} consecutive years without "
@@ -576,6 +577,15 @@ def _bdi_read_tables(codes, first_year, last_year, cache_dir, refresh, titles=No
         except (BdiDownloadError, ValueError) as error:
             table = _failed(code, error)
         tables[code] = table
+    lost = [c for c, t in tables.items() if t.status == NOT_READ and t.reason.startswith(("not downloaded", "BLOCKED"))]
+    gaps = [c for c, t in tables.items() if any(i.startswith("year not downloaded") for i in t.issues)]
+    if lost or gaps:   # F33: a fresh download that silently read fewer tables was the cause of 1,403 missing cells
+        warnings.warn(
+            "the BDI download is INCOMPLETE: "
+            + (f"{len(lost)} table(s) could not be downloaded after retrying ({', '.join(lost)}); " if lost else "")
+            + (f"{len(gaps)} table(s) are missing years ({', '.join(gaps)}); " if gaps else "")
+            + "their figures are not in the result. Call again (with refresh=True for the failed tables) to complete it; "
+            "the reason of each is in pemex_bdi_coverage().", BdiIncompleteWarning, stacklevel=2)
     return tables
 
 
