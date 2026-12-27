@@ -633,7 +633,7 @@ def test_coverage_counts_sheets_tables_mapped_and_unmapped(books, tmp_path):
 
 
 # ---- concepts added in F5: each against a figure the annex publishes ----------------------------
-# Control figures come from insumos/pemex_inventario_datos.md section 8.
+# Control figures come from the local data inventory (not in the repository), section 8.
 
 def test_income_statement_concepts_match_the_published_annex_figures(cells):
     frame = normalize_annexes(cells, "all")

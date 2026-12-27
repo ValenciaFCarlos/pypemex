@@ -52,7 +52,7 @@ The second figure says that all 36 Pemex series are mapped; the first that the l
 
 **(b) Comparison with the BDI:** not possible with this file. **SIN EVIDENCIA** (volume of reserves in the SEC file).
 
-**(c) Public pages found (nothing downloaded; for Clau to decide):**
+**(c) Public pages found (nothing downloaded; for the maintainer to decide):**
 
 | Candidate | URL | What it prints |
 |---|---|---|

@@ -4,7 +4,7 @@ Goal: replicate the Pemex financial dashboard using only pypemex. This document 
 
 ## 1. What was read
 
-- `insumos/pemex_inventario_datos.md`: section 7 (analyst rules), section 8 (control figures), and the rest for sources and methods.
+- the local data inventory (a working file, not in the repository): section 7 (analyst rules), section 8 (control figures), and the rest for sources and methods.
 - The dashboard project, read only (as in F0C): the report definition (pages, visuals and the fields each reads), the semantic model measures (the concept each one reads), and its KPI dictionary and measure list.
 - pypemex: `src/pypemex/catalog/` (SEC and annex concepts), `sources/registry.py` (sources and status), `tests/` (which concepts have a value asserted) and `docs/` (control figures, known differences, unmapped annex tables).
 - Revision F23 (this one): `pm.coverage()` measures coverage by cells (homologated cells over the cells with a figure in each raw layer; annexes 10.09 %, BDI 3.15 %, PDFs 1.63 %, SEC 16.10 % of facts, SHCP 0.24 % of rows; docs/coverage_by_cells.md), and the year shift of the annex tables is detected by rule (`pm.pemex_annexes_year_shifts()`, docs/known_differences.md section 7). No status of section 3 changes. The dashboard project was not read again.

@@ -30,7 +30,7 @@ secrets.*
 *.pem
 *.key
 
-# Local-only working folders (contain the owner's personal email)
+# Local working folders, ignored by git
 fase0/
 insumos/
 .venv_clean/

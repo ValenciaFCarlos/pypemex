@@ -32,7 +32,7 @@ Pemex publishes the quarterly annexes about five weeks after quarter end; the au
 - **Major:** reserved for 1.0, when the interface is declared stable.
 - Every release: CHANGELOG entry, coverage figures refreshed (`pm.coverage()` and `docs/coverage_by_cells.md`), the offline suite green, the suite with network green, the wheel inspected (`docs/release_checklist.md`).
 
-## What needs Carlos's approval
+## What needs the maintainer's approval
 
 - Publishing anything: a release, a tag, making the repository public, uploading to TestPyPI or PyPI.
 - Accounts, tokens, two-factor authentication, repository secrets and any change of repository settings.

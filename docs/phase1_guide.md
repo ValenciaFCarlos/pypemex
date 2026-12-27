@@ -7,7 +7,7 @@ Plain-language map of the skeleton. Goal: you can explain and maintain every pie
 - `pyproject.toml`: the package's ID card. Name, version, license, dependencies (`pandas`), the `pypemex` command, and where the code lives (`src/`). `pip install -e .` reads this file.
 - `README.md`: the front page. What the library is, the "not official" notice, the attribution, the rule "extracts, does not decide how to calculate".
 - `LICENSE`: MIT. Anyone may use the code; nobody can sue the author for how it works.
-- `.gitignore`: files git must never save: the virtual environment, caches, downloaded data, secrets, and the local folders `fase0/` and `insumos/` (they contain a personal email).
+- `.gitignore`: files git must never save: the virtual environment, caches, downloaded data, secrets, and local working folders (they may contain personal data).
 - `.venv/`: the private Python installation for this project (pytest and pandas). Not saved in git.
 
 ## `src/pypemex/` (the library)

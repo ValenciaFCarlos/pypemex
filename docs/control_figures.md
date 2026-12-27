@@ -1,6 +1,6 @@
 # Control figures: which annex is the reference
 
-**Reference for control: the audited annex (`4T..D`).** A control figure of the inventory (`insumos/pemex_inventario_datos.md`, section 8) is verified against the audited annual annex, not against a quarterly or unaudited one. The tests do it with `Anexos 4T25D.xls` for 2024-2025 and with the audited annexes 4T20_D to 4T24_D for the earlier years of a series (the real-download test, `PYPEMEX_RUN_NETWORK=1`).
+**Reference for control: the audited annex (`4T..D`).** A control figure of the inventory (the local data inventory, a working file that is not in the repository, section 8) is verified against the audited annual annex, not against a quarterly or unaudited one. The tests do it with `Anexos 4T25D.xls` for 2024-2025 and with the audited annexes 4T20_D to 4T24_D for the earlier years of a series (the real-download test, `PYPEMEX_RUN_NETWORK=1`).
 
 ## What the library returns by default
 

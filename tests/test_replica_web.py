@@ -66,7 +66,7 @@ def test_data_js_is_data_json_and_no_control_figure_disagrees():
 
 def test_the_build_script_reads_nothing_but_pypemex():
     source = (WEB / "build_data.py").read_text(encoding="utf-8")
-    for forbidden in ("read_csv", "read_excel", "pbi-proyectos", "pemex_financiero", ".csv", "PYPEMEX_EMAIL"):
+    for forbidden in ("read_csv", "read_excel", "pemex_financiero", ".csv", "PYPEMEX_EMAIL"):
         assert forbidden not in source, forbidden
 
 

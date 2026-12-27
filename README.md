@@ -155,6 +155,10 @@ python -m venv .venv
 
 Tests run offline by default. Real-download tests run only with `PYPEMEX_RUN_NETWORK=1` (and, for the SEC, `PYPEMEX_NAME` and `PYPEMEX_EMAIL`). See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [docs/maintenance.md](docs/maintenance.md).
 
+## Authorship and AI assistance
+
+pypemex was designed and is maintained by Valencia F. Carlos, who makes its design decisions and is responsible for verifying its results. It was developed with the assistance of AI tools, mainly Claude, made by Anthropic. The AI assistance appears in the commit history as `Co-Authored-By` trailers. pypemex is unofficial and is not affiliated with Petróleos Mexicanos.
+
 ## License
 
 MIT. See `LICENSE`. The licence covers the code of pypemex, not the data of the sources.

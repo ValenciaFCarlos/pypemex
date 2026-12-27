@@ -50,7 +50,7 @@ Before F30 (commit 1098c38, same audit without proofs): BDI 1,254 mismatches, an
 
 ## 3. Source for the reserves (read only, nothing downloaded)
 
-Pemex publishes the reserves evaluations per 1 January on its investor site, with the date in the title and in the file name. Found by search (not opened as files, for Clau to decide):
+Pemex publishes the reserves evaluations per 1 January on its investor site, with the date in the title and in the file name. Found by search (not opened as files, for the maintainer to decide):
 
 | What | URL | Date |
 |---|---|---|
@@ -61,7 +61,7 @@ Pemex publishes the reserves evaluations per 1 January on its investor site, wit
 | CNH resolution consolidating the national reserves at 1 Jan 2023 (gob.mx) | https://www.gob.mx/cms/uploads/attachment/file/826795/II.1_Resolucion_CNH.E.06.01-2023.pdf | 1 Jan 2023 |
 | CNH resolution CNH.37.01/2024 (Pemex, 1 Jan 2024, dictamen of 11 Jun 2024) | cited by the BDI notes; its file was **not found** (F29 candidate `II.1_Resolucion_CNH.E.01.01-2024.pdf` is another one) | 1 Jan 2024 |
 
-What this settles: the series 2019-2021 (and 2015, 2010-2012 with older names) have the 1 January date next to the Pemex figures, so the mapping column year = 1 January of that year **can be checked for those years** against `HCSRSV`. What it does not settle: columns 2024 (dictamen cited, file not found), 2025 and 2026 (no CNH report was published for 2025 according to the press; not official). Nothing was compared: the PDFs were not opened. Until Clau decides to read them, the reserves stay "weak control, reference date to be confirmed" as the README says. Searched: pemex.com and gob.mx/cnh, three queries ("reservas 1 de enero 1P 2P 3P", "CNH dictamen resolución", "20240101_rh_e.pdf"); no 2022-2025 Pemex evaluation file was returned.
+What this settles: the series 2019-2021 (and 2015, 2010-2012 with older names) have the 1 January date next to the Pemex figures, so the mapping column year = 1 January of that year **can be checked for those years** against `HCSRSV`. What it does not settle: columns 2024 (dictamen cited, file not found), 2025 and 2026 (no CNH report was published for 2025 according to the press; not official). Nothing was compared: the PDFs were not opened. Until the maintainer decides to read them, the reserves stay "weak control, reference date to be confirmed" as the README says. Searched: pemex.com and gob.mx/cnh, three queries ("reservas 1 de enero 1P 2P 3P", "CNH dictamen resolución", "20240101_rh_e.pdf"); no 2022-2025 Pemex evaluation file was returned.
 
 ## 4. Tests
 

@@ -6,6 +6,7 @@ by hand from two places that are not the library: the Cuenta Pública 2024 and 2
 Presupuestarios', table 'Ingresos ordinarios del sector público presupuestario', millions of pesos) and the
 cleaned table of the project this library comes from (shcp_anual_2019_2025.csv, a sum of the twelve months).
 """
+import os
 import csv
 import hashlib
 import socket
@@ -35,7 +36,8 @@ from pypemex.sources.shcp import (
 )
 
 FIXTURE = Path(__file__).parent / "fixtures" / "shcp" / "ingreso_gasto_finan_extract.csv"
-OLD_ROOT = Path.home() / "Dev" / "pbi-proyectos" / "pemex_financiero"
+REFERENCE_DIR = os.environ.get("PYPEMEX_REFERENCE_DIR")  # see docs/reference_data.md
+OLD_ROOT = Path(REFERENCE_DIR or "PYPEMEX_REFERENCE_DIR-not-set")
 OLD_FULL = OLD_ROOT / "datos_originales" / "renta petrolera" / "Cuenta_Publica_2011_Actual.csv"
 OLD_CLEAN = OLD_ROOT / "trabajo" / "tablas_limpias" / "shcp_anual_2019_2025.csv"
 REAL_CACHE = Path(__file__).resolve().parents[1] / ".cache"
@@ -176,7 +178,7 @@ def test_i78_and_i79_series_2023_to_2025():
     assert [round(annual_millions(found, "XAB", y), 1) for y in (2023, 2024, 2025)] == [7_039_359.8, 7_492_928.9, 8_228_666.3]
 
 
-@pytest.mark.skipif(not OLD_CLEAN.exists(), reason="the old dashboard project is not on this machine")
+@pytest.mark.skipif(not OLD_CLEAN.exists(), reason="set PYPEMEX_REFERENCE_DIR to the folder with the earlier hand-downloaded reference data (docs/reference_data.md)")
 def test_annual_sums_equal_the_old_projects_table_2019_2025():
     """Control 'equal to the dashboard's file' (labelled as such): all five series, 2019-2025, in thousands of pesos."""
     found = cells()
@@ -188,7 +190,7 @@ def test_annual_sums_equal_the_old_projects_table_2019_2025():
         assert sum(1 for c in found if c.key == r["clave_shcp"] and c.year == int(r["anio"])) == int(r["meses"])
 
 
-@pytest.mark.skipif(not OLD_FULL.exists(), reason="the old dashboard project is not on this machine")
+@pytest.mark.skipif(not OLD_FULL.exists(), reason="set PYPEMEX_REFERENCE_DIR to the folder with the earlier hand-downloaded reference data (docs/reference_data.md)")
 def test_every_cell_of_the_fixture_equals_the_old_projects_full_file():
     whole = {}
     with open(OLD_FULL, encoding="utf-8", newline="") as handle:

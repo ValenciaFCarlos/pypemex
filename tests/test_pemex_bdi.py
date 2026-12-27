@@ -6,6 +6,7 @@ figures below were typed by hand from two other places, not from the library: th
 (sheet 16, 'Volumen de exportaciones', row 'Crudo (Mbd)') and the CSV files of the project this library comes
 from (datos_originales, the same eight tables downloaded by hand on 2026-12-01).
 """
+import os
 import json
 import json
 import socket
@@ -34,8 +35,8 @@ from pypemex.sources.pemex_bdi import (
 from pypemex.sources.registry import AVAILABLE_KEYS
 
 FIXTURES = Path(__file__).parent / "fixtures" / "bdi"
-OLD_PROJECT = Path.home() / "Dev" / "pbi-proyectos" / "pemex_financiero" / "datos_originales" / "producción"
-OLD_PROJECT = Path.home() / "Dev" / "pbi-proyectos" / "pemex_financiero" / "datos_originales" / "producción"
+REFERENCE_DIR = os.environ.get("PYPEMEX_REFERENCE_DIR")  # see docs/reference_data.md
+OLD_PROJECT = Path(REFERENCE_DIR or "PYPEMEX_REFERENCE_DIR-not-set") / "datos_originales" / "producción"
 
 
 def fixture_text(code):
@@ -178,7 +179,7 @@ def test_each_table_in_long_format_has_one_row_per_figure_and_marks_the_partial_
     assert (clean["value"].to_numpy() == frame["value"].to_numpy()).all()  # the mark changes no number
 
 
-@pytest.mark.skipif(not OLD_PROJECT.exists(), reason="the old dashboard project is not on this machine")
+@pytest.mark.skipif(not OLD_PROJECT.exists(), reason="set PYPEMEX_REFERENCE_DIR to the folder with the earlier hand-downloaded reference data (docs/reference_data.md)")
 @pytest.mark.parametrize("code", sorted(BDI_TABLES))
 def test_the_excerpts_agree_with_the_whole_old_files(code):
     """Every figure of an excerpt is the same cell (label, year, value, unit) of the whole file the old project holds."""
