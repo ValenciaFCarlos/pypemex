@@ -10,7 +10,7 @@ pm.coverage()                              # every source; columns: source, scop
 pm.coverage(sources=["pemex_annexes"])     # one source
 ```
 
-The table-level coverage of the annexes (`pm.pemex_annexes_coverage_report()`: 472 of 478 tables mapped over the 14 workbooks of F23; the ten annual annexes of 2009-2018 added in F25 map 187 of 351 detected, see historical_depth.md) says a table has *a* row mapped; this document counts **cells**, which is why the same annexes show about 10 %: a mapped table gives one row of the table, and its other rows are only in the raw layer.
+The table-level coverage of the annexes (`pm.pemex_annexes_coverage_report()`: 473 of 478 tables mapped over the 14 workbooks of F23 (472 when F23 measured it); the ten annual annexes of 2009-2018 added in F25 map 205 of 351 detected (187 when F25 measured it); measured again in F38, see historical_depth.md) says a table has *a* row mapped; this document counts **cells**, which is why the same annexes show about 10 %: a mapped table gives one row of the table, and its other rows are only in the raw layer.
 
 ## What counts
 
