@@ -172,7 +172,8 @@ def test_email_is_only_in_the_request_header_never_in_cache_or_repo(
 
 def test_no_email_address_in_any_repository_file():
     pattern = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}")
-    skip = SKIP_DIRS | {".cache", "build", "dist"}
+    noreply = re.compile(r"[0-9]+\+[A-Za-z0-9-]+@users\.noreply\.github\.com")
+    skip = SKIP_DIRS | {".cache", "build", "dist", ".reference_data"}
     hits = []
     for folder, dirs, files in os.walk(REPO):
         dirs[:] = [d for d in dirs if d not in skip and not d.startswith(".venv") and not d.endswith(".egg-info")]
@@ -184,6 +185,8 @@ def test_no_email_address_in_any_repository_file():
                 text = path.read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 continue
+            if path == REPO / ".mailmap":
+                text = noreply.sub("", text)  # the .mailmap needs the GitHub noreply address as its key, and only that one
             if pattern.search(text):
                 hits.append(str(path.relative_to(REPO)))
     assert hits == []

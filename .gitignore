@@ -35,3 +35,5 @@ fase0/
 insumos/
 .venv_clean/
 .cache_f33/
+.venv_f40/
+.reference_data/
