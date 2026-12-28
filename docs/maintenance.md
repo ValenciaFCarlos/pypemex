@@ -43,3 +43,12 @@ Pemex publishes the quarterly annexes about five weeks after quarter end; the au
 - Deleting a published version or changing the licence.
 
 What does not need approval: fixing a mapper, adding a test or a fixture, refreshing documentation figures, and running the suite.
+
+## Catalog, README figures and how to regenerate them
+
+The figures of the README ("What you get", "What data you get, by topic") and the whole of `docs/catalog.md` are generated; nothing in them is typed by hand. `tools/build_catalog.py` reads `docs/catalog_snapshot.json` (names, units, years, sources, control type and counts, **no figures of Pemex**) and `docs/catalog_highlights.json` (the groups of the by-topic list: each label with the rules that pick its real series, and the topic of the SEC and PDF series).
+
+- After editing the highlights, or after refreshing the snapshot, rewrite the README block and the catalog: `python tools/build_catalog.py render`. `python tools/build_catalog.py check` only compares and exits 1 if they differ.
+- To refresh the snapshot from the library (every quarter, after Pemex publishes, and before a release): download the data (see "Every quarter" above) and run `python tools/build_catalog.py snapshot --cache-dir <cache folder>`, then `render`. It takes a few minutes: it runs `pm.coverage()`, `pm.coverage_by_topic()`, `pm.normalized_cells()`, `pm.homologation_controls()` and the mapped layers, and stops with a message if the series do not add up to the coverage (data points per source, split by control). The SEC is read from the cache; if the file is not there, run `pm.edgar_raw_facts(name=..., email=...)` once first.
+- `tests/test_catalog_docs.py` runs offline on every push: it fails, and prints the command above, if the README block or the catalog differ from what the tool generates, if the snapshot holds anything but the allowed metadata fields or an email, or if a highlight label matches no series.
+- A snapshot is a measurement of its date: a fresh download of the BDI can be incomplete (the library warns); do not regenerate from an incomplete cache.

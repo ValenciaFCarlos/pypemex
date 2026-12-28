@@ -1,0 +1,751 @@
+{
+ "_about": "Highlight groups of the README 'by topic' list. Each group names a topic of the catalog and the rules that pick its real series (regexes on concept, published name or table; a list of sources). tools/build_catalog.py takes counts, years and sources from the matching series; tests/test_catalog_docs.py fails if a group matches none.",
+ "topic_overrides": {
+  "sec": {
+   "revenue": "revenue",
+   "gross_profit": "revenue",
+   "operating_profit_loss": "revenue",
+   "net_profit_loss": "revenue",
+   "depreciation_and_amortisation_expense": "revenue",
+   "administrative_expense": "revenue",
+   "finance_costs": "debt",
+   "operating_cash_flow": "cash_flow",
+   "investing_cash_flow": "cash_flow",
+   "financing_cash_flow": "cash_flow",
+   "cash_and_cash_equivalents": "financial_position",
+   "current_assets": "financial_position",
+   "current_liabilities": "financial_position",
+   "equity": "financial_position",
+   "borrowings": "debt",
+   "short_term_borrowings": "debt",
+   "long_term_borrowings": "debt",
+   "current_portion_of_long_term_borrowings": "debt"
+  },
+  "pemex_statements": {
+   "cash_flow|": "cash_flow",
+   "debt": "debt"
+  }
+ },
+ "groups": [
+  {
+   "topic": "revenue",
+   "label": "Income statement lines",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(income_statement\\||gross_profit$|operating_income$|net_result$|direct_cost_of_sales$|distribution_costs$|administrative_expenses|other_income$|other_expenses$|total_sales_and_services_income$|wells_and_assets_impairment$)"
+    },
+    {
+     "source": [
+      "sec"
+     ],
+     "concept": "^(revenue|gross_profit|operating_profit_loss|net_profit_loss|administrative_expense)$"
+    }
+   ]
+  },
+  {
+   "topic": "revenue",
+   "label": "Sales by type: domestic, export, services",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(sales_revenue\\||domestic_sales$|export_sales$|services_income$|domestic_gasoline_sales_income)"
+    }
+   ]
+  },
+  {
+   "topic": "revenue",
+   "label": "Sales and operating income by segment",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^segment_"
+    }
+   ]
+  },
+  {
+   "topic": "revenue",
+   "label": "Domestic sales value by product (BDI)",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "ventas internas"
+    }
+   ]
+  },
+  {
+   "topic": "revenue",
+   "label": "EBITDA and its reconciliation",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^ebitda"
+    }
+   ]
+  },
+  {
+   "topic": "revenue",
+   "label": "Operating costs and purchases",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(operating_costs|products_for_resale_purchases)"
+    }
+   ]
+  },
+  {
+   "topic": "revenue",
+   "label": "Financial ratios and indicators",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(financial_ratios|financial_indicators|selected_indicators|working_capital)"
+    }
+   ]
+  },
+  {
+   "topic": "revenue",
+   "label": "Exchange rates and reference prices",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(exchange_rates_and_prices|mexican_blend_price|exploration_production_sales_per_boe)"
+    }
+   ]
+  },
+  {
+   "topic": "financial_position",
+   "label": "Balance sheet by line",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^balance_sheet\\|"
+    }
+   ]
+  },
+  {
+   "topic": "financial_position",
+   "label": "Cash, current assets and liabilities, equity",
+   "match": [
+    {
+     "concept": "^(cash_and_cash_equivalents|current_assets|current_liabilities|total_equity|equity)$"
+    }
+   ]
+  },
+  {
+   "topic": "cash_flow",
+   "label": "Cash-flow statement by line",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^cash_flow_statement\\|"
+    }
+   ]
+  },
+  {
+   "topic": "cash_flow",
+   "label": "Operating, investing and financing cash flow",
+   "match": [
+    {
+     "concept": "^(operating|investing|financing)_cash_flow$"
+    }
+   ]
+  },
+  {
+   "topic": "cash_flow",
+   "label": "Loans obtained and principal repaid",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(loans_obtained|loan_principal_payments)$"
+    }
+   ]
+  },
+  {
+   "topic": "cash_flow",
+   "label": "Government contributions and duties paid",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(federal_government_contributions|profit_duties_and_welfare_duty_paid|shared_profit_duty_paid)$"
+    },
+    {
+     "source": [
+      "pemex_statements"
+     ],
+     "concept": "duties"
+    }
+   ]
+  },
+  {
+   "topic": "cash_flow",
+   "label": "Depreciation and amortisation",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^depreciation_and_amortisation"
+    }
+   ]
+  },
+  {
+   "topic": "cash_flow",
+   "label": "Interest paid",
+   "match": [
+    {
+     "source": [
+      "pemex_statements"
+     ],
+     "concept": "interest_paid"
+    }
+   ]
+  },
+  {
+   "topic": "debt",
+   "label": "Total financial debt",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(consolidated_debt\\|(deuda_total|deuda_neta_total)|total_financial_debt)"
+    },
+    {
+     "source": [
+      "sec"
+     ],
+     "concept": "^borrowings$"
+    }
+   ]
+  },
+  {
+   "topic": "debt",
+   "label": "Short-term and long-term debt",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(short_term_debt|long_term_debt|consolidated_debt\\|(corto_plazo|long_term_debt))"
+    },
+    {
+     "source": [
+      "sec"
+     ],
+     "concept": "_borrowings$"
+    }
+   ]
+  },
+  {
+   "topic": "debt",
+   "label": "Debt by instrument",
+   "match": [
+    {
+     "source": [
+      "pemex_statements"
+     ],
+     "concept": "^debt_by_instrument\\|"
+    }
+   ]
+  },
+  {
+   "topic": "debt",
+   "label": "Debt by currency",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^debt_exposure\\|by_currency"
+    },
+    {
+     "source": [
+      "pemex_statements"
+     ],
+     "concept": "^debt_by_currency\\|"
+    }
+   ]
+  },
+  {
+   "topic": "debt",
+   "label": "Debt by maturity",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^debt_maturity\\|"
+    },
+    {
+     "source": [
+      "pemex_statements"
+     ],
+     "concept": "^debt_maturity_horizon\\|"
+    }
+   ]
+  },
+  {
+   "topic": "debt",
+   "label": "Interest and financial result",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(finance_costs_and_income|interest_expense|interest_income|net_finance_income_cost|finance_cost|foreign_exchange_result)"
+    },
+    {
+     "source": [
+      "sec"
+     ],
+     "concept": "^finance_costs$"
+    }
+   ]
+  },
+  {
+   "topic": "debt",
+   "label": "Derivatives (notional, fair value, result)",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(derivative_instruments|derivatives_|debt_derivatives)"
+    }
+   ]
+  },
+  {
+   "topic": "debt",
+   "label": "Debt movements and accrued interest",
+   "match": [
+    {
+     "source": [
+      "pemex_statements"
+     ],
+     "concept": "^(debt_movement|debt_totals)"
+    }
+   ]
+  },
+  {
+   "topic": "taxes_duties",
+   "label": "Taxes and duties paid",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(taxes_and_duties|taxes_duties_and_levies)"
+    }
+   ]
+  },
+  {
+   "topic": "taxes_duties",
+   "label": "Extraction, exploration, profit-sharing and welfare duties",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(hydrocarbon_exploration_duty|hydrocarbon_extraction_duty|petroleum_welfare_duty|shared_profit_duty)"
+    }
+   ]
+  },
+  {
+   "topic": "taxes_duties",
+   "label": "Income tax",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^income_tax"
+    }
+   ]
+  },
+  {
+   "topic": "public_finance",
+   "label": "Revenue of Pemex (own revenue, sales, transfers)",
+   "match": [
+    {
+     "source": [
+      "shcp"
+     ],
+     "label": "^Ingreso de Finanzas"
+    }
+   ]
+  },
+  {
+   "topic": "public_finance",
+   "label": "Petroleum revenue of the federal government and the public sector",
+   "match": [
+    {
+     "source": [
+      "shcp"
+     ],
+     "label": "Petroleros|Ingresos del Sector|Ingresos Presupuestarios"
+    }
+   ]
+  },
+  {
+   "topic": "public_finance",
+   "label": "Expenditure of Pemex (total, operating, capital, interest)",
+   "match": [
+    {
+     "source": [
+      "shcp"
+     ],
+     "label": "^Gasto de Finanzas"
+    }
+   ]
+  },
+  {
+   "topic": "public_finance",
+   "label": "Financing and net borrowing",
+   "match": [
+    {
+     "source": [
+      "shcp"
+     ],
+     "label": "^Financiamiento"
+    }
+   ]
+  },
+  {
+   "topic": "public_finance",
+   "label": "Financial and primary balance",
+   "match": [
+    {
+     "source": [
+      "shcp"
+     ],
+     "label": "^Resultado"
+    }
+   ]
+  },
+  {
+   "topic": "production",
+   "label": "Crude oil and liquids production",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "Producci[oó]n de (petr[oó]leo crudo|hidrocarburos l[ií]quidos)"
+    },
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(crude_production|heavy_crude|total_hydrocarbons)"
+    }
+   ]
+  },
+  {
+   "topic": "production",
+   "label": "Natural gas production and distribution",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "gas natural"
+    },
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^natural_gas_production"
+    }
+   ]
+  },
+  {
+   "topic": "production",
+   "label": "By field, asset and region",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "campos seleccionados|asignaciones seleccionadas|regi[oó]n y (activo|tipo)"
+    },
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "by_(asset|block)"
+    }
+   ]
+  },
+  {
+   "topic": "production",
+   "label": "Wells drilled and rigs",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "pozos|perforaci[oó]n|Equipos de perforaci"
+    },
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(drilling_rigs|wells_)"
+    }
+   ]
+  },
+  {
+   "topic": "production",
+   "label": "Operating statistics",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "Estad[ií]sticas operativas"
+    },
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^production_statistics"
+    }
+   ]
+  },
+  {
+   "topic": "production",
+   "label": "Seismic surveys",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^seismic"
+    }
+   ]
+  },
+  {
+   "topic": "refining_gasoline",
+   "label": "Refined products output and crude processed",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "productos petrol[ií]feros|Proceso de petr[oó]leo crudo|Capacidad de proceso"
+    },
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(petroleum_products|crude_oil_proc)"
+    }
+   ]
+  },
+  {
+   "topic": "refining_gasoline",
+   "label": "Gasoline, diesel and jet-fuel price structure",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "Estructura de precios"
+    }
+   ]
+  },
+  {
+   "topic": "refining_gasoline",
+   "label": "Petrochemicals output",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "petroqu[ií]micos"
+    }
+   ]
+  },
+  {
+   "topic": "refining_gasoline",
+   "label": "Gas processing and balance",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "Balance de gas|complejos procesadores|Proceso de gas|gas seco"
+    },
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(gas_processing|natural_gas_processed)"
+    }
+   ]
+  },
+  {
+   "topic": "refining_gasoline",
+   "label": "Domestic sales volume",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "Volumen de (las )?ventas"
+    },
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(domestic_sales_volume|domestic_dry_gas)"
+    }
+   ]
+  },
+  {
+   "topic": "trade",
+   "label": "Crude oil exports: volume, value and price",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "exportaciones de petr[oó]leo crudo|petr[oó]leo crudo exportado|exportaci[oó]n de petr[oó]leo crudo"
+    },
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(export_volume|crude_export_volume)"
+    }
+   ]
+  },
+  {
+   "topic": "trade",
+   "label": "Products, gas and petrochemicals trade",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "comercio exterior"
+    }
+   ]
+  },
+  {
+   "topic": "trade",
+   "label": "Imports",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "importaciones"
+    },
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(import_volume|dry_gas_import)"
+    }
+   ]
+  },
+  {
+   "topic": "trade",
+   "label": "By geographic destination",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "destino geogr"
+    }
+   ]
+  },
+  {
+   "topic": "reserves",
+   "label": "Reserves by category (proved, probable, possible) and region",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "\\((HCSRSV|RSVANL)\\)"
+    }
+   ]
+  },
+  {
+   "topic": "reserves",
+   "label": "Reserves and production",
+   "match": [
+    {
+     "source": [
+      "pemex_bdi"
+     ],
+     "table": "\\(RSVREG\\)"
+    }
+   ]
+  },
+  {
+   "topic": "other",
+   "label": "Petrochemicals output (annexes)",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^petrochemicals"
+    }
+   ]
+  },
+  {
+   "topic": "other",
+   "label": "Deer Park refinery statistics",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^deer_park"
+    }
+   ]
+  },
+  {
+   "topic": "other",
+   "label": "Safety and environment",
+   "match": [
+    {
+     "source": [
+      "pemex_annexes"
+     ],
+     "concept": "^(safety_and_environment|greenhouse|sulfur)"
+    }
+   ]
+  }
+ ]
+}
