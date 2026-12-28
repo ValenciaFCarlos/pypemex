@@ -37,6 +37,7 @@ Status on 2026-12-26 (F36; the flow of steps 5-7 changed in F36): the code, the 
 11. **Maintainer:** make the repository **public** (Settings, Danger zone), only after steps 4 to 8 and a TestPyPI install that works; then check branch protection, secret scanning and Actions permissions.
 12. **Maintainer:** upload to PyPI, tag `v0.1.0`, create the GitHub release with the CHANGELOG entry.
 13. **Maintainer:** after the release, put the real date in the CHANGELOG, bump to the next development version and replace the README line "Not published to PyPI yet".
+14. **Maintainer:** after the release, change the install line of `assets/terminal.svg` (it shows `pip install git+https://github.com/ValenciaFCarlos/pypemex`) to `pip install pypemex`: edit `terminal_lines()` in `tools/build_assets.py`, run `python tools/build_assets.py render`, and update the matching check of `tests/test_readme_assets.py` (the PyPI-honesty test of the README) at the same time.
 
 ### Check of the package (repeat before every upload)
 

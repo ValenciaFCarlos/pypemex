@@ -1,0 +1,26 @@
+{
+  "cache_dir": ".cache_f47",
+  "columns": [
+    "date",
+    "period",
+    "period_type",
+    "concept",
+    "original_label",
+    "unit",
+    "currency",
+    "value",
+    "source",
+    "document",
+    "page_or_table",
+    "version",
+    "derived",
+    "attribution"
+  ],
+  "coverage_columns": [
+    "scope",
+    "cells",
+    "homologated",
+    "percent"
+  ],
+  "coverage_output": "      scope  cells  homologated  percent\n0    source  93848        42383    45.16\n1  document   2986            0     0.00\n2  document   3232          571    17.67"
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="214" viewBox="0 0 1200 214" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">pypemex at a glance</title>
+<desc id="d">5 sources; 5,324 series; 119,199 data points; 71 formulas. Snapshot of 2026-12-28, pypemex 0.1.0.</desc>
+<rect width="1200" height="214" rx="14" fill="#0d1117"/>
+<rect x="1" y="1" width="1198" height="212" rx="13" fill="none" stroke="#30363d" stroke-width="2"/>
+<rect x="30" y="28" width="270" height="124" rx="12" fill="#0c2433" stroke="#38bdf8" stroke-width="2"/>
+<text x="58" y="82" font-size="40" font-weight="700" fill="#38bdf8" text-anchor="start">5</text>
+<text x="58" y="108" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="start">sources</text>
+<text x="58" y="132" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start">official public sources</text>
+<rect x="320" y="28" width="270" height="124" rx="12" fill="#1d1a36" stroke="#a78bfa" stroke-width="2"/>
+<text x="348" y="82" font-size="40" font-weight="700" fill="#a78bfa" text-anchor="start">5,324</text>
+<text x="348" y="108" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="start">series</text>
+<text x="348" y="132" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start">one per concept, unit and source</text>
+<rect x="610" y="28" width="270" height="124" rx="12" fill="#0c2a22" stroke="#34d399" stroke-width="2"/>
+<text x="638" y="82" font-size="40" font-weight="700" fill="#34d399" text-anchor="start">119,199</text>
+<text x="638" y="108" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="start">data points</text>
+<text x="638" y="132" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start">published value cells</text>
+<rect x="900" y="28" width="270" height="124" rx="12" fill="#2c2410" stroke="#fbbf24" stroke-width="2"/>
+<text x="928" y="82" font-size="40" font-weight="700" fill="#fbbf24" text-anchor="start">71</text>
+<text x="928" y="108" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="start">formulas</text>
+<text x="928" y="132" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start">plain Python you can read</text>
+<text x="30" y="184" font-size="13" font-weight="400" fill="#8b949e" text-anchor="start">Snapshot of 2026-12-28 · pypemex 0.1.0 · counts per source, not distinct facts</text>
+</svg>

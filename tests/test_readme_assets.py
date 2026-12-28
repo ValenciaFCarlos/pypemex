@@ -1,7 +1,8 @@
 """The pictures and links of the README: well-formed, self-contained, honest. Offline, no data needed.
 
-The four SVG files of ``assets/`` are shown by GitHub through ``<img>``; they must work alone (no script, no external font or
-image), say what they show (``<title>``, ``<desc>``) and, for ``stats.svg``, agree with ``docs/catalog_snapshot.json``.
+The six SVG files of ``assets/`` are shown by GitHub through ``<img>``; they must work alone (no script, no external font or
+image), say what they show (``<title>``, ``<desc>``) and, for the generated ones (``stats``, ``glance``, ``data-flow``, ``terminal``),
+agree with ``docs/catalog_snapshot.json`` and ``docs/terminal_capture.json``.
 """
 import importlib.util
 import json
@@ -15,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
 SVG_NS = "{http://www.w3.org/2000/svg}"
-EXPECTED_SVGS = {"banner.svg", "before-after.svg", "data-flow.svg", "stats.svg"}
+EXPECTED_SVGS = {"banner.svg", "before-after.svg", "data-flow.svg", "glance.svg", "stats.svg", "terminal.svg"}
+F47_SVGS = ("terminal.svg", "glance.svg", "data-flow.svg")
+MAX_F47_BYTES = 60 * 1024
 MAX_SVG_BYTES = 100 * 1024
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 PERSONAL_PATH = re.compile(r"[A-Za-z]:\\Users\\|/Users/|/home/|\\\\Users\\\\", re.I)
@@ -43,7 +46,7 @@ def readme():
     return README.read_text(encoding="utf-8")
 
 
-def test_the_four_svg_files_exist():
+def test_the_six_svg_files_exist():
     assert {p.name for p in SVG_FILES} == EXPECTED_SVGS, f"assets/ holds {sorted(p.name for p in SVG_FILES)}, expected {sorted(EXPECTED_SVGS)}"
 
 
@@ -68,9 +71,9 @@ def test_svg_is_self_contained(path):
             if name == "href":
                 assert value.startswith("#"), f"{path.name}: external href {value!r}"
     assert not re.search(r"@import|@font-face|url\(\s*['\"]?(?:https?:|//|data:|file:)", text, re.I), f"{path.name}: external resource"
-    assert not re.search(r"https?://(?!www\.w3\.org/2000/svg)", text), f"{path.name}: a web address inside the picture"
+    assert not re.search(r"https?://(?!www\.w3\.org/2000/svg)", _without_install_line(text)), f"{path.name}: a web address inside the picture"
     for family in re.findall(r'font-family="([^"]+)"', text):
-        assert "sans-serif" in family, f"{path.name}: font-family {family!r} has no generic fallback"
+        assert "sans-serif" in family or "monospace" in family, f"{path.name}: font-family {family!r} has no generic fallback"
 
 
 @pytest.mark.parametrize("path", SVG_FILES, ids=lambda p: p.name)
@@ -84,6 +87,11 @@ def test_svg_has_title_desc_dark_background_and_is_small(path):
         f"{path.name}: the first drawn element must be the dark background rect, so the picture reads the same on a light or dark page")
     assert path.stat().st_size < MAX_SVG_BYTES, f"{path.name} is {path.stat().st_size:,} bytes, the limit is {MAX_SVG_BYTES:,}"
     assert not (EMAIL.findall(path.read_text(encoding="utf-8")) or PERSONAL_PATH.findall(path.read_text(encoding="utf-8")))
+
+
+def _without_install_line(text: str) -> str:
+    """The terminal window prints the install command as visible text; that one address is the only one allowed (never in an attribute)."""
+    return text.replace("git+https://github.com/ValenciaFCarlos/pypemex", "")
 
 
 def _texts(path: Path) -> list[str]:
@@ -154,7 +162,7 @@ def test_every_image_of_the_readme_has_alternative_text(readme):
     markdown = re.findall(r"!\[([^\]]*)\]\(([^)\s]+)\)", readme)
     html = [(alt, src) for src, alt in re.findall(r'<img[^>]*?src="([^"]+)"[^>]*?alt="([^"]*)"', readme)]
     images = markdown + html
-    assert {Path(src).name for _, src in images if src.startswith("assets/")} == EXPECTED_SVGS, "each of the four pictures must appear once"
+    assert {Path(src).name for _, src in images if src.startswith("assets/")} == EXPECTED_SVGS, "each of the six pictures must appear once"
     for alt, src in images:
         needed = 20 if src.startswith("assets/") else 1     # a badge needs a name, a picture needs a description
         assert len(alt.strip()) >= needed, f"image {src} has no descriptive alternative text"
@@ -186,3 +194,74 @@ def test_readme_gives_the_shcp_split_and_does_not_overstate_its_controls(readme,
 def test_readme_has_no_emails_or_personal_paths(readme):
     assert not EMAIL.findall(readme), f"an email address in README.md: {EMAIL.findall(readme)[:3]}"
     assert not PERSONAL_PATH.findall(readme), "a personal path in README.md"
+
+
+@pytest.mark.parametrize("name", F47_SVGS)
+def test_f47_svg_is_small_clean_and_has_no_external_reference(name):
+    path = ASSETS / name
+    text = path.read_text(encoding="utf-8")
+    ET.fromstring(text)                                                     # well-formed XML
+    assert path.stat().st_size < MAX_F47_BYTES, f"{name} is {path.stat().st_size:,} bytes, the limit is {MAX_F47_BYTES:,}"
+    assert "<script" not in text.lower()
+    for el in ET.fromstring(text).iter():
+        for attribute, value in el.attrib.items():
+            if attribute.split("}")[-1] in ("href", "src"):
+                assert value.startswith("#"), f"{name}: external {attribute} {value!r}"
+    assert not re.search(r"https?://(?!www\.w3\.org/2000/svg)", _without_install_line(text)), f"{name}: a web address inside the picture"
+    assert not EMAIL.findall(text) and not PERSONAL_PATH.findall(text)
+    sizes = [float(m) for m in re.findall(r'font-size="([\d.]+)"', text)]
+    assert sizes and min(sizes) >= 11, f"{name}: text smaller than 11 px"
+
+
+def test_glance_svg_figures_match_the_snapshot_and_the_formulas(snapshot):
+    texts = _texts(ASSETS / "glance.svg")
+    series = sum(s["series"] for s in snapshot["sources"].values())
+    points = sum(s["data_points"] for s in snapshot["sources"].values())
+    formulas = len(_load_calculations().list_formulas())
+    assert snapshot["formulas"] == formulas, "docs/catalog_snapshot.json is out of date: the formulas of the code differ"
+    for figure in (str(len(snapshot["sources"])), f"{series:,}", f"{points:,}", str(formulas)):
+        assert figure in texts, f"glance.svg does not show {figure}; regenerate with: {build_assets.REGENERATE}"
+    assert (len(snapshot["sources"]), series, points, formulas) == (5, 5324, 119199, 71)
+
+
+def test_data_flow_svg_shows_the_five_sources_the_layers_and_the_formula_count(snapshot):
+    texts = " | ".join(_texts(ASSETS / "data-flow.svg"))
+    for word in ("SEC EDGAR", "Quarterly annexes", "Annual audited PDFs", "BDI", "SHCP", "sec.gov/edgar", "ebdi.pemex.com", "hacienda.gob.mx",
+                 "raw", "normalized", "homologated", "cell_id", "pypemex tables", "pypemex.calculations", "the core never imports it",
+                 "Cached locally", "Every row keeps its source"):
+        assert word in texts, f"data-flow.svg lacks {word!r}"
+    assert f"{snapshot['formulas']} formulas" in texts
+
+
+def test_terminal_svg_shows_the_literal_capture_and_no_value_rows(snapshot):
+    capture = json.loads((ROOT / "docs" / "terminal_capture.json").read_text(encoding="utf-8"))
+    texts = _texts(ASSETS / "terminal.svg")
+    assert capture["cache_dir"] == ".cache_f47"
+    for row in capture["coverage_output"].split(chr(10)):
+        assert row.strip() in texts, f"terminal.svg does not show the captured output line {row!r}"
+    assert any(t.startswith("['date', 'period'") and t.endswith("...]") for t in texts)
+    assert capture["columns"][:3] == ["date", "period", "period_type"] and len(capture["columns"]) == 14
+    first = capture["coverage_output"].split(chr(10))[1].split()          # the whole-source row: a count of cells, not a financial figure
+    assert int(first[3]) == snapshot["sources"]["pemex_annexes"]["data_points"], "homologated cells of the capture differ from the snapshot"
+    assert "Unofficial · not affiliated with Pemex · MIT" in texts
+    assert not any("latest data" in t.lower() or "pypi.org" in t.lower() for t in texts)
+    assert "$ pip install git+https://github.com/ValenciaFCarlos/pypemex" in texts
+
+
+def test_generated_svgs_are_what_the_tool_generates(snapshot):
+    for path, svg in build_assets.generated(snapshot).items():
+        assert path.read_text(encoding="utf-8") == svg, f"assets/{path.name} is out of date; regenerate with: {build_assets.REGENERATE}"
+
+
+def _load_calculations():
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from pypemex import calculations
+    return calculations
+
+
+def test_readme_shows_terminal_and_glance_after_the_status_and_before_why(readme):
+    order = [readme.index(m) for m in ("**Status: 0.1.0", "assets/terminal.svg", "assets/glance.svg", "## Why pypemex?")]
+    assert order == sorted(order), "README: Status, then terminal.svg, then glance.svg, then Why pypemex?"
+    assert readme.count("assets/terminal.svg") == readme.count("assets/glance.svg") == readme.count("assets/data-flow.svg") == 1
+    assert readme.index("assets/data-flow.svg") > readme.index("## How it works")

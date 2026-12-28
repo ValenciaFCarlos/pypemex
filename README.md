@@ -24,6 +24,10 @@
 
 > **Status: 0.1.0, alpha.** The interface can still change. Not published to PyPI yet: see [Get started](#get-started).
 
+<p align="center"><img src="assets/terminal.svg" alt="A terminal window with a Python session: pip install from GitHub, import pypemex, load the Pemex annexes with pm.financials, print the table columns, build an annual net result series and print the coverage counts of the annexes." width="100%"></p>
+
+<p align="center"><img src="assets/glance.svg" alt="Four cards: 5 sources, 5,324 series, 119,199 data points and 71 formulas, from the snapshot of 2026-12-28." width="100%"></p>
+
 ## Why pypemex?
 
 Pemex is one of the world's largest state-owned oil and gas companies. Its numbers matter to politicians, journalists, students, researchers, suppliers, contractors, banks, bondholders and anyone who follows energy or public finance. Getting them is harder than it should be.

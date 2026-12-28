@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="483" viewBox="0 0 1000 483" role="img" aria-labelledby="t d" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+<title id="t">pypemex in a Python session</title>
+<desc id="d">A terminal window: pip install from GitHub, then a Python session that loads the Pemex annexes with pm.financials, prints the column names of the table, builds an annual series and prints the coverage counts of the annexes. The output is the literal output of a real run; only column names and counts are shown.</desc>
+<rect width="1000" height="483" rx="12" fill="#0d1117"/>
+<rect x="1" y="1" width="998" height="481" rx="11" fill="none" stroke="#30363d" stroke-width="2"/>
+<path d="M1 45 L1 13 Q1 1 13 1 L987 1 Q999 1 999 13 L999 45 Z" fill="#161b22"/>
+<line x1="1" y1="45" x2="999" y2="45" stroke="#30363d"/>
+<circle cx="26" cy="23" r="6.5" fill="#ff5f56"/>
+<circle cx="48" cy="23" r="6.5" fill="#ffbd2e"/>
+<circle cx="70" cy="23" r="6.5" fill="#27c93f"/>
+<text x="500" y="28" font-size="13" font-weight="400" fill="#8b949e" text-anchor="middle">pypemex · python session</text>
+<text x="28" y="82" font-size="14" xml:space="preserve"><tspan fill="#3fb950">$ </tspan><tspan fill="#d2a8ff">pip</tspan><tspan fill="#c9d1d9"> install </tspan><tspan fill="#a5d6ff">git+https://github.com/ValenciaFCarlos/pypemex</tspan></text>
+<text x="28" y="105" font-size="14" xml:space="preserve"><tspan fill="#3fb950">$ </tspan><tspan fill="#c9d1d9">python</tspan></text>
+<text x="28" y="128" font-size="14" xml:space="preserve"><tspan fill="#58a6ff">&gt;&gt;&gt; </tspan><tspan fill="#ff7b72">import</tspan><tspan fill="#c9d1d9"> pypemex </tspan><tspan fill="#ff7b72">as</tspan><tspan fill="#c9d1d9"> pm</tspan></text>
+<text x="28" y="151" font-size="14" xml:space="preserve"><tspan fill="#58a6ff">&gt;&gt;&gt; </tspan><tspan fill="#c9d1d9">df = pm.</tspan><tspan fill="#d2a8ff">financials</tspan><tspan fill="#c9d1d9">(</tspan><tspan fill="#79c0ff">sources</tspan><tspan fill="#c9d1d9">=[</tspan><tspan fill="#a5d6ff">&quot;pemex_annexes&quot;</tspan><tspan fill="#c9d1d9">], </tspan><tspan fill="#79c0ff">cache_dir</tspan><tspan fill="#c9d1d9">=</tspan><tspan fill="#a5d6ff">&quot;.cache_f47&quot;</tspan><tspan fill="#c9d1d9">)</tspan></text>
+<text x="28" y="174" font-size="14" xml:space="preserve"><tspan fill="#58a6ff">&gt;&gt;&gt; </tspan><tspan fill="#d2a8ff">print</tspan><tspan fill="#c9d1d9">(df.columns.</tspan><tspan fill="#d2a8ff">tolist</tspan><tspan fill="#c9d1d9">())</tspan></text>
+<text x="28" y="197" font-size="14" xml:space="preserve"><tspan fill="#c9d1d9">[&#x27;date&#x27;, &#x27;period&#x27;, &#x27;period_type&#x27;, &#x27;concept&#x27;, &#x27;original_label&#x27;, &#x27;unit&#x27;, &#x27;currency&#x27;, &#x27;value&#x27;, ...]</tspan></text>
+<text x="28" y="220" font-size="14" xml:space="preserve"><tspan fill="#8b949e"># 14 columns in all; the list is cut at &quot;...&quot;</tspan></text>
+<text x="28" y="243" font-size="14" xml:space="preserve"><tspan fill="#58a6ff">&gt;&gt;&gt; </tspan><tspan fill="#c9d1d9">line = pm.</tspan><tspan fill="#d2a8ff">series</tspan><tspan fill="#c9d1d9">(df, </tspan><tspan fill="#a5d6ff">&quot;net_result&quot;</tspan><tspan fill="#c9d1d9">, </tspan><tspan fill="#79c0ff">currency</tspan><tspan fill="#c9d1d9">=</tspan><tspan fill="#a5d6ff">&quot;MXN&quot;</tspan><tspan fill="#c9d1d9">, </tspan><tspan fill="#79c0ff">period_type</tspan><tspan fill="#c9d1d9">=</tspan><tspan fill="#a5d6ff">&quot;annual&quot;</tspan><tspan fill="#c9d1d9">, </tspan><tspan fill="#79c0ff">from_year</tspan><tspan fill="#c9d1d9">=</tspan><tspan fill="#79c0ff">2019</tspan><tspan fill="#c9d1d9">)</tspan></text>
+<text x="28" y="266" font-size="14" xml:space="preserve"><tspan fill="#58a6ff">&gt;&gt;&gt; </tspan><tspan fill="#c9d1d9">cov = pm.</tspan><tspan fill="#d2a8ff">coverage</tspan><tspan fill="#c9d1d9">(</tspan><tspan fill="#79c0ff">sources</tspan><tspan fill="#c9d1d9">=[</tspan><tspan fill="#a5d6ff">&quot;pemex_annexes&quot;</tspan><tspan fill="#c9d1d9">], </tspan><tspan fill="#79c0ff">cache_dir</tspan><tspan fill="#c9d1d9">=</tspan><tspan fill="#a5d6ff">&quot;.cache_f47&quot;</tspan><tspan fill="#c9d1d9">)</tspan></text>
+<text x="28" y="289" font-size="14" xml:space="preserve"><tspan fill="#58a6ff">&gt;&gt;&gt; </tspan><tspan fill="#d2a8ff">print</tspan><tspan fill="#c9d1d9">(cov[[</tspan><tspan fill="#a5d6ff">&quot;scope&quot;</tspan><tspan fill="#c9d1d9">, </tspan><tspan fill="#a5d6ff">&quot;cells&quot;</tspan><tspan fill="#c9d1d9">, </tspan><tspan fill="#a5d6ff">&quot;homologated&quot;</tspan><tspan fill="#c9d1d9">, </tspan><tspan fill="#a5d6ff">&quot;percent&quot;</tspan><tspan fill="#c9d1d9">]].</tspan><tspan fill="#d2a8ff">head</tspan><tspan fill="#c9d1d9">(</tspan><tspan fill="#79c0ff">3</tspan><tspan fill="#c9d1d9">))</tspan></text>
+<text x="28" y="312" font-size="14" xml:space="preserve"><tspan fill="#c9d1d9">      scope  cells  homologated  percent</tspan></text>
+<text x="28" y="335" font-size="14" xml:space="preserve"><tspan fill="#c9d1d9">0    source  93848        42383    45.16</tspan></text>
+<text x="28" y="358" font-size="14" xml:space="preserve"><tspan fill="#c9d1d9">1  document   2986            0     0.00</tspan></text>
+<text x="28" y="381" font-size="14" xml:space="preserve"><tspan fill="#c9d1d9">2  document   3232          571    17.67</tspan></text>
+<text x="28" y="404" font-size="14" xml:space="preserve"><tspan fill="#8b949e"># row 0 is the whole source; the other rows are single workbooks</tspan></text>
+<line x1="1" y1="443" x2="999" y2="443" stroke="#30363d"/>
+<text x="28" y="468" font-size="12" font-weight="400" fill="#8b949e" text-anchor="start">Unofficial · not affiliated with Pemex · MIT</text>
+</svg>
