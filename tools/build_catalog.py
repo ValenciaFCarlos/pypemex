@@ -328,7 +328,9 @@ def render_catalog(snapshot: dict) -> str:
     sources = snapshot["sources"]
     series_total = sum(s["series"] for s in sources.values())
     points_total = sum(s["data_points"] for s in sources.values())
-    out = ["# Catalog of series",
+    out = ['<p align="center"><img src="../assets/banner_catalogo.png" alt="pypemex catalog banner: five public sources feed pm.financials(); a table lists the series per topic with a total." width="100%"></p>',
+           "",
+           "# Catalog of series",
            "",
            GENERATED,
            "",

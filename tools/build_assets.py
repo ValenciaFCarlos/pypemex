@@ -211,8 +211,8 @@ def render_glance(snapshot: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-FLOW_SOURCES = (("SEC EDGAR", "sec.gov/edgar"), ("Quarterly annexes", "pemex.com"), ("Annual audited PDFs", "pemex.com"),
-                ("BDI", "ebdi.pemex.com"), ("SHCP", "hacienda.gob.mx"))
+FLOW_SOURCES = (("SHCP", "hacienda.gob.mx"), ("SEC EDGAR", "sec.gov/edgar"), ("Quarterly annexes", "pemex.com"),
+                ("Annual audited PDFs", "pemex.com"), ("BDI", "ebdi.pemex.com"))
 AMBER, CYAN, INDIGO, VIOLET, GREEN, PINK = "#fbbf24", "#22d3ee", "#818cf8", "#c084fc", "#34d399", "#f472b6"
 
 
@@ -226,11 +226,15 @@ def render_flow(snapshot: dict) -> str:
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
            f'role="img" aria-labelledby="t d" font-family="{FONT}">',
            '<title id="t">How the data flows through pypemex</title>',
-           '<desc id="d">Five official public sources (SEC EDGAR, quarterly annexes, annual audited PDFs, BDI, SHCP) feed the raw layer, '
-           'then the normalized layer (stable cell_id) and the homologated layer, and end in the pypemex tables. Apart, with a dashed border, '
+           '<desc id="d">Five official public sources (SHCP, SEC EDGAR, quarterly annexes, annual audited PDFs, BDI). SEC, annexes, PDFs and BDI '
+           'have a raw layer and go from it straight to the homologated layer; the SHCP has no public raw layer and goes to the homologated layer directly. '
+           'From the raw layer of annexes, PDFs and BDI a separate normalized layer gives every cell a stable cell_id and links the concept of the '
+           'homologated layer; it is not a step of the tables. The homologated layer ends in the pypemex tables. Apart, with a dashed border, '
            f'pypemex.calculations holds {snapshot["formulas"]} formulas; the core never imports it. Everything is cached locally and every row keeps its source.</desc>',
            '<defs>',
            '<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/></marker>',
+           f'<marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{AMBER}"/></marker>',
+           f'<marker id="i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{INDIGO}"/></marker>',
            f'<marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{PINK}"/></marker>',
            '</defs>',
            f'<rect width="{width}" height="{height}" rx="14" fill="#0d1117"/>',
@@ -243,19 +247,32 @@ def render_flow(snapshot: dict) -> str:
         y = 106 + i * 70
         centres.append(y + 29)
         out += [_box(30, y, 230, 58, AMBER, "#2c2410"), _t(48, y + 26, name, 16, "#fde68a", "600"), _t(48, y + 46, domain, 13, "#d6c28a")]
-    mid = centres[2]
-    for cy in centres:
+    mid = 250
+    for cy in centres[1:]:
         out.append(f'<path d="M262 {cy} C 290 {cy}, 280 {mid}, 308 {mid}" fill="none" stroke="#8b949e" stroke-width="2"/>')
     layers = ((310, CYAN, "#0c2a30", "raw", ["As the source", "publishes it", "nothing mapped"]),
-              (520, INDIGO, "#1a1c38", "normalized", ["Every cell gets a", "stable cell_id", "annexes, BDI, PDFs"]),
               (730, VIOLET, "#26183a", "homologated", ["Curated concept,", "unit corrected,", "check recorded"]))
     for x, colour, tint, title, rows in layers:
         out += [_box(x, 170, 180, 160, colour, tint), _t(x + 90, 204, title, 18, colour, "700", "middle")]
         out += [_t(x + 90, 236 + j * 24, row, 14, "#e6edf3" if j < 2 else "#9da7b3", "400", "middle") for j, row in enumerate(rows)]
+    out += [_box(520, 360, 180, 90, INDIGO, "#1a1c38"), _t(610, 390, "normalized", 18, INDIGO, "700", "middle"),
+            _t(610, 414, "Every cell gets a", 14, "#e6edf3", "400", "middle"), _t(610, 436, "stable cell_id", 14, "#e6edf3", "400", "middle"),
+            # SHCP: no public raw layer, straight to homologated
+            f'<path d="M262 135 L820 135 L820 168" fill="none" stroke="{AMBER}" stroke-width="2.5" marker-end="url(#s)"/>',
+            _t(540, 126, "SHCP: no public raw layer, mapped directly", 13, "#fde68a", "400", "middle"),
+            # raw -> homologated (SEC, annexes, PDFs, BDI)
+            _t(610, 240, "SEC, annexes, PDFs, BDI", 12, "#9da7b3", "400", "middle"),
+            _t(610, 270, "mapped, not normalized", 12, "#9da7b3", "400", "middle"),
+            # raw -> normalized (annexes, PDFs, BDI)
+            f'<path d="M400 332 C 400 400, 450 405, 518 405" fill="none" stroke="{INDIGO}" stroke-width="2.5" marker-end="url(#i)"/>',
+            _t(412, 376, "annexes, PDFs, BDI", 12, "#a5b4fc"),
+            # homologated -> normalized: only the concept is linked
+            f'<path d="M820 332 C 820 400, 770 405, 702 405" fill="none" stroke="{INDIGO}" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#i)"/>',
+            _t(830, 374, "links the concept", 13, "#a5b4fc")]
     out += [_box(960, 170, 210, 160, GREEN, "#0c2a22"), _t(1065, 204, "pypemex tables", 18, GREEN, "700", "middle"),
             _t(1065, 236, "pm.financials()", 14, "#e6edf3", "400", "middle"), _t(1065, 260, "and the other table", 14, "#e6edf3", "400", "middle"),
             _t(1065, 284, "functions", 14, "#e6edf3", "400", "middle"), _t(1065, 308, "one row per datum", 14, "#9da7b3", "400", "middle")]
-    for x1, x2 in ((492, 518), (702, 728), (912, 958)):
+    for x1, x2 in ((492, 728), (912, 958)):
         out.append(f'<line x1="{x1}" y1="250" x2="{x2}" y2="250" stroke="#8b949e" stroke-width="3" marker-end="url(#a)"/>')
     out += [_box(540, 470, 630, 130, PINK, "#2a1424", dashed=True), _t(570, 506, "pypemex.calculations", 20, PINK, "700"),
             _t(570, 534, f'{snapshot["formulas"]} formulas, plain Python you can read and replace', 14, "#e6edf3"),

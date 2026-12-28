@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="pypemex: open, traceable Pemex data for Python. Unofficial. Banner with abstract data series and linked nodes." width="100%"></p>
+<p align="center"><img src="assets/banner_up.jpeg" alt="pypemex banner: the pypemex wordmark with the line Open, traceable. All Pemex data in one place., the command pip install pypemex, an oil platform and a Python-colored drop, and a panel of series counts by topic." width="100%"></p>
 
 <p align="center">
 <a href="https://github.com/ValenciaFCarlos/pypemex/actions/workflows/tests.yml"><img src="https://github.com/ValenciaFCarlos/pypemex/actions/workflows/tests.yml/badge.svg" alt="CI: tests workflow status"></a>
@@ -298,6 +298,7 @@ pypemex is **not official and not affiliated with, endorsed or approved by Petr√
 **Attribution.** Data from Pemex: **Informaci√≥n proporcionada por PEMEX / Information provided by PEMEX**. Every row in the unified format carries this attribution in its `attribution` column. Keep it when you show the data.
 
 **License.** MIT. See [LICENSE](LICENSE). The licence covers the code of pypemex, not the data of the sources.
+<p align="center"><img src="assets/banner_down.jpeg" alt="pypemex banner: five public sources (SEC EDGAR, quarterly annexes, annual audited PDFs, BDI portal, SHCP) flow through extract, normalize and homologate steps into one table; footer: open-source Python library, MIT license, unofficial, not affiliated with Pemex." width="100%"></p>
 
 ## Documentation
 

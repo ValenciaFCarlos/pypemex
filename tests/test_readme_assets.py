@@ -162,7 +162,9 @@ def test_every_image_of_the_readme_has_alternative_text(readme):
     markdown = re.findall(r"!\[([^\]]*)\]\(([^)\s]+)\)", readme)
     html = [(alt, src) for src, alt in re.findall(r'<img[^>]*?src="([^"]+)"[^>]*?alt="([^"]*)"', readme)]
     images = markdown + html
-    assert {Path(src).name for _, src in images if src.startswith("assets/")} == EXPECTED_SVGS, "each of the six pictures must appear once"
+    shown = {Path(src).name for _, src in images if src.startswith("assets/")}
+    assert shown == (EXPECTED_SVGS - {"banner.svg"}) | {"banner_up.jpeg", "banner_down.jpeg"}, \
+        "the README shows five SVG pictures (banner.svg is kept but no longer used) and the two banners"
     for alt, src in images:
         needed = 20 if src.startswith("assets/") else 1     # a badge needs a name, a picture needs a description
         assert len(alt.strip()) >= needed, f"image {src} has no descriptive alternative text"
@@ -265,3 +267,31 @@ def test_readme_shows_terminal_and_glance_after_the_status_and_before_why(readme
     assert order == sorted(order), "README: Status, then terminal.svg, then glance.svg, then Why pypemex?"
     assert readme.count("assets/terminal.svg") == readme.count("assets/glance.svg") == readme.count("assets/data-flow.svg") == 1
     assert readme.index("assets/data-flow.svg") > readme.index("## How it works")
+
+
+BANNERS = ("banner_up.jpeg", "banner_down.jpeg", "banner_catalogo.png")
+MAX_BANNER_BYTES = 600 * 1024
+
+
+@pytest.mark.parametrize("name", BANNERS)
+def test_banner_exists_and_is_light(name):
+    path = ASSETS / name
+    assert path.is_file(), f"assets/{name} is missing"
+    assert path.stat().st_size < MAX_BANNER_BYTES, f"assets/{name} weighs {path.stat().st_size} bytes (limit {MAX_BANNER_BYTES})"
+
+
+@pytest.mark.parametrize("name", BANNERS[:2])
+def test_readme_references_banners(name):
+    assert f"assets/{name}" in README.read_text(encoding="utf-8")
+
+
+def test_banner_up_is_first_and_banner_down_is_before_documentation():
+    text = README.read_text(encoding="utf-8")
+    assert text.lstrip().startswith('<p align="center"><img src="assets/banner_up.jpeg"')
+    assert "assets/banner.svg" not in text
+    assert text.index("assets/banner_down.jpeg") < text.index("## Documentation")
+
+
+def test_catalog_index_starts_with_catalog_banner():
+    index = (ROOT / "docs" / "catalog.md").read_text(encoding="utf-8")
+    assert index.lstrip().startswith('<p align="center"><img src="../assets/banner_catalogo.png"')
