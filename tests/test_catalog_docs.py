@@ -1,4 +1,4 @@
-"""The README figures and docs/catalog.md are generated from docs/catalog_snapshot.json; these tests keep them honest.
+"""The README figures, docs/catalog.md and docs/catalog/ are generated from docs/catalog_snapshot.json; these tests keep them honest.
 
 Offline, no data needed. When one fails, the message says which command regenerates what.
 """
@@ -49,12 +49,37 @@ def test_readme_auto_block_is_what_the_tool_generates(snapshot, highlights):
         f"Do not edit it by hand; regenerate with: {RENDER}")
 
 
-def test_catalog_md_is_what_the_tool_generates(snapshot):
-    on_disk = (ROOT / "docs" / "catalog.md").read_text(encoding="utf-8")
-    expected = build_catalog.render_catalog(snapshot)
-    assert on_disk == expected, (
-        f"docs/catalog.md is not what tools/build_catalog.py generates ({first_difference(expected, on_disk)}). "
-        f"Regenerate with: {RENDER}")
+def test_catalog_files_are_what_the_tool_generates(snapshot):
+    for path, expected in build_catalog.catalog_files(snapshot).items():
+        name = path.relative_to(ROOT).as_posix()
+        assert path.exists(), f"{name} is missing. Regenerate with: {RENDER}"
+        on_disk = path.read_text(encoding="utf-8")
+        assert on_disk == expected, (
+            f"{name} is not what tools/build_catalog.py generates ({first_difference(expected, on_disk)}). "
+            f"Regenerate with: {RENDER}")
+
+
+def test_catalog_folder_has_no_stale_pages(snapshot):
+    expected = {p.name for p in build_catalog.catalog_files(snapshot) if p.parent == build_catalog.CATALOG_DIR}
+    found = {p.name for p in build_catalog.CATALOG_DIR.glob("*") if p.is_file()}
+    assert found == expected, f"docs/catalog/ differs from what the tool generates (extra: {sorted(found - expected)}, "                              f"missing: {sorted(expected - found)}). Regenerate with: {RENDER}"
+
+
+def test_every_catalog_file_is_small_enough_for_github(snapshot):
+    for path in build_catalog.catalog_files(snapshot):
+        size = path.stat().st_size
+        assert size < build_catalog.MAX_PAGE_BYTES, (
+            f"{path.relative_to(ROOT).as_posix()} is {size:,} bytes; GitHub stops rendering large markdown files. "
+            f"Split the topic by source in tools/build_catalog.py (limit {build_catalog.MAX_PAGE_BYTES:,} bytes)")
+
+
+def test_every_topic_with_series_has_a_page_linked_from_the_index(snapshot):
+    index = (ROOT / "docs" / "catalog.md").read_text(encoding="utf-8")
+    for topic in build_catalog.TOPIC_ORDER:
+        if build_catalog.topic_series(snapshot, topic):
+            page = build_catalog.topic_page(topic)
+            assert (ROOT / page).exists(), f"no page {page} for topic {topic}"
+            assert f"(catalog/{build_catalog.topic_slug(topic)}.md)" in index, f"docs/catalog.md does not link {page}"
 
 
 def test_snapshot_holds_only_metadata_and_no_figures(snapshot):
@@ -93,10 +118,12 @@ def test_snapshot_has_no_float_values_emails_or_personal_paths():
     assert not floats(json.loads(text), []), "the snapshot holds a decimal number: it must hold counts, years and names only"
     assert not EMAIL.findall(text), f"an email address in docs/catalog_snapshot.json: {EMAIL.findall(text)[:3]}"
     assert not PERSONAL_PATH.findall(text), "a personal path in docs/catalog_snapshot.json"
-    for name in ("catalog_highlights.json", "catalog.md"):
-        other = (ROOT / "docs" / name).read_text(encoding="utf-8")
-        assert not EMAIL.findall(other), f"an email address in docs/{name}"
-        assert not PERSONAL_PATH.findall(other), f"a personal path in docs/{name}"
+    others = [ROOT / "docs" / "catalog_highlights.json", ROOT / "docs" / "catalog.md", *sorted((ROOT / "docs" / "catalog").glob("*.md"))]
+    for path in others:
+        other = path.read_text(encoding="utf-8")
+        name = path.relative_to(ROOT).as_posix()
+        assert not EMAIL.findall(other), f"an email address in {name}"
+        assert not PERSONAL_PATH.findall(other), f"a personal path in {name}"
 
 
 def test_snapshot_counts_add_up(snapshot):
@@ -122,4 +149,15 @@ def test_every_highlight_names_a_known_topic(highlights):
 
 
 def test_the_tool_check_mode_agrees_with_the_tests(capsys):
-    assert build_catalog.main(["check"]) == 0, f"README.md or docs/catalog.md out of date; regenerate with: {RENDER}"
+    assert build_catalog.main(["check"]) == 0, f"README.md or the catalog (docs/catalog.md, docs/catalog/) out of date; regenerate with: {RENDER}"
+
+
+def test_verified_headline_never_includes_weak(snapshot):
+    """A topic whose only control is weak must not read as 'verified'; the weak share is always labelled as weak."""
+    reserves = build_catalog.verification_text(build_catalog.topic_series(snapshot, "reserves"))
+    assert reserves.startswith("no strong or annex-or-20F control"), reserves
+    assert "weak only" in reserves
+    for topic in build_catalog.TOPIC_ORDER:
+        text = build_catalog.verification_text(build_catalog.topic_series(snapshot, topic))
+        headline = text.split(";")[0]
+        assert "weak" not in headline.replace("no strong or annex-or-20F control", ""), f"{topic}: weak inside the headline: {text}"

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">How the data flows through pypemex</title>
+<desc id="d">Left to right: official public sources, then the raw layer (as published), the normalized layer (stable cell_id), the homologated layer (concepts and units corrected, marked), and the pypemex tables. Below, apart, pypemex.calculations holds derived values with the formula visible; the core never imports it.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+</defs>
+<rect width="1200" height="520" rx="18" fill="#0b1220"/>
+<text x="40" y="52" font-size="22" font-weight="700" fill="#e2f3ff">From public source to table</text>
+<g font-size="16">
+<rect x="40" y="90" width="190" height="210" rx="12" fill="#111b30" stroke="#24344f" stroke-width="2"/>
+<text x="135" y="120" text-anchor="middle" font-weight="700" fill="#e2e8f0">Sources</text>
+<g font-size="14" fill="#cbd5e1" text-anchor="middle"><text x="135" y="156">SEC (EDGAR)</text><text x="135" y="184">Pemex annexes</text><text x="135" y="212">Audited statements</text><text x="135" y="240">Pemex BDI</text><text x="135" y="268">SHCP</text></g>
+
+<rect x="290" y="90" width="190" height="210" rx="12" fill="#111b30" stroke="#38bdf8" stroke-width="2"/>
+<text x="385" y="124" text-anchor="middle" font-weight="700" fill="#7dd3fc">raw</text>
+<g font-size="14" fill="#cbd5e1" text-anchor="middle"><text x="385" y="160">As the source</text><text x="385" y="182">publishes it</text><text x="385" y="220" fill="#94a3b8">Nothing mapped,</text><text x="385" y="242" fill="#94a3b8">nothing dropped</text></g>
+
+<rect x="530" y="90" width="190" height="210" rx="12" fill="#111b30" stroke="#818cf8" stroke-width="2"/>
+<text x="625" y="124" text-anchor="middle" font-weight="700" fill="#a5b4fc">normalized</text>
+<g font-size="14" fill="#cbd5e1" text-anchor="middle"><text x="625" y="160">Every cell gets a</text><text x="625" y="182">stable cell_id</text><text x="625" y="220" fill="#94a3b8">Says nothing about</text><text x="625" y="242" fill="#94a3b8">what the cell means</text></g>
+
+<rect x="770" y="90" width="190" height="210" rx="12" fill="#111b30" stroke="#c4b5fd" stroke-width="2"/>
+<text x="865" y="124" text-anchor="middle" font-weight="700" fill="#ddd6fe">homologated</text>
+<g font-size="14" fill="#cbd5e1" text-anchor="middle"><text x="865" y="160">Concepts and units</text><text x="865" y="182">corrected, marked</text><text x="865" y="220" fill="#94a3b8">A control says how</text><text x="865" y="242" fill="#94a3b8">far it is verified</text></g>
+
+<rect x="1010" y="90" width="150" height="210" rx="12" fill="#0e2233" stroke="#38bdf8" stroke-width="3"/>
+<text x="1085" y="124" text-anchor="middle" font-weight="700" fill="#7dd3fc">pypemex</text>
+<text x="1085" y="146" text-anchor="middle" font-weight="700" fill="#7dd3fc">tables</text>
+<g font-size="14" fill="#cbd5e1" text-anchor="middle"><text x="1085" y="184">One long table,</text><text x="1085" y="206">source on</text><text x="1085" y="228">every row</text></g>
+</g>
+<g stroke="#38bdf8" stroke-width="3" fill="none">
+<line x1="232" y1="195" x2="286" y2="195" marker-end="url(#a)"/>
+<line x1="482" y1="195" x2="526" y2="195" marker-end="url(#a)"/>
+<line x1="722" y1="195" x2="766" y2="195" marker-end="url(#a)"/>
+<line x1="962" y1="195" x2="1006" y2="195" marker-end="url(#a)"/>
+</g>
+<rect x="30" y="340" width="1140" height="150" rx="14" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="50" y="366" font-size="14" fill="#94a3b8">Outside the core</text>
+<rect x="760" y="380" width="380" height="90" rx="12" fill="#111b30" stroke="#94a3b8" stroke-width="2"/>
+<text x="950" y="412" text-anchor="middle" font-size="18" font-weight="700" fill="#e2e8f0">pypemex.calculations</text>
+<text x="950" y="436" text-anchor="middle" font-size="14" fill="#cbd5e1">Derived values, formula visible</text>
+<text x="950" y="456" text-anchor="middle" font-size="14" fill="#94a3b8">derived=True, formula and inputs recorded</text>
+<path d="M1085 302 L1085 360 L960 360 L960 378" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#g)"/>
+<text x="740" y="430" text-anchor="end" font-size="16" fill="#e2e8f0">The core never imports it.</text>
+<text x="740" y="454" text-anchor="end" font-size="14" fill="#94a3b8">Optional: it reads the tables, nothing flows back.</text>
+</svg>
