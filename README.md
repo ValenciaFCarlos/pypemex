@@ -11,6 +11,7 @@
 <a href="#why-pypemex">Why</a> ·
 <a href="#what-you-get">What you get</a> ·
 <a href="#how-it-works">How it works</a> ·
+<a href="#calculations-how-we-compute-and-how-you-make-your-own">Calculations</a> ·
 <a href="#what-you-can-do">What you can do</a> ·
 <a href="#get-started">Get started</a> ·
 <a href="#how-it-is-verified">Verification</a> ·
@@ -50,47 +51,52 @@ pypemex does not replace Pemex's own publications and is not an official source.
 
 ## What you get
 
-![Panel with the number of series, data points and sources, and the share of data points by type of control, per source](assets/stats.svg)
+![Panel with the number of series, data points and sources, and the share of data points by kind of check, per source](assets/stats.svg)
 
 **5,324 series and 119,199 data points** from 5 public sources, as of the snapshot of 2026-12-28 (pypemex 0.1.0). Counts are per source: the same figure can appear in several sources, so rows are not unique figures and the source rows do not add up to a number of distinct facts ([how we count](#how-we-count)). The full list, one row per series: **[docs/catalog.md](docs/catalog.md)**.
 
-| Source | What it covers | Years | Series | Data points | Strong | Annex or 20-F | Weak | None |
+| Source | What it covers | Years | Series | Data points | Checked against a published figure (`strong`) | Checked against another Pemex document (`annex-or-20F`) | Same-source consistency only (`weak`) | No check (`none`) |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | Pemex annexes | Quarterly and annual results annexes (income statement, balance sheet, cash flow, debt, taxes and duties, operations), as Excel workbooks from pemex.com | 2007–2026 | 2,466 | 42,383 | 18 % | 7.3 % | 0 % | 75 % |
 | Pemex BDI | Open-data tables of ebdi.pemex.com: production, refining, sales, foreign trade, reserves, indicators, since 1960 for some tables | 1960–2026 | 2,709 | 67,264 | 4.0 % | <0.1 % | 57 % | 39 % |
-| Audited financial statements | Debt notes and cash-flow lines read from the audited PDFs on pemex.com | 2016–2025 | 74 | 616 | not classified | — | — | — |
-| SEC EDGAR | XBRL companyfacts of the 20-F and 6-K filings of Pemex (CIK 932782) | 2014–2025 | 34 | 1,146 | not classified | — | — | — |
+| Audited financial statements | Debt notes and cash-flow lines read from the audited PDFs on pemex.com | 2016–2025 | 74 | 616 | not assessed | — | — | — |
+| SEC EDGAR | XBRL companyfacts of the 20-F and 6-K filings of Pemex (CIK 932782) | 2014–2025 | 34 | 1,146 | not assessed | — | — | — |
 | SHCP public finance | Monthly public-finance series of the SHCP open-data file, 36 of them of the Pemex unit | 2011–2026 | 41 | 7,790 | 15 % | 0 % | 0 % | 85 % |
 
-Data point: one published value cell that a series takes. The control columns are shares of the data points of the source, by the strongest control each series has ([how it is verified](#how-it-is-verified)); "not classified" means the library applies no control rule to that source.
+Data point: one published value cell that a series takes. The check columns are shares of the data points of the source, by the strongest check each series has ([how it is verified](#how-it-is-verified)). Kinds of check: Checked against a published figure (`strong`); Checked against another Pemex document (`annex-or-20F`); Same-source consistency only (`weak`); No check (`none`); Not assessed (`not classified`). **Cross-checked** is the first two kinds together; "Same-source consistency only" is never counted in it, and "Not assessed" means the library applies no check rule to that source.
 
 ## What data you get, by topic
 
-One line per topic: series, sources, years and how verified (shares of the data points that have a control rule). Each item under "Includes" gives its number of series, sources and years; an item can overlap another.
+One row per topic. **Cross-checked %** is the share of the data points of the topic that were checked against a published figure or against another Pemex document; same-source consistency is never counted in it. The items inside each topic, with their series, sources and years, are on the topic page of the catalog.
 
-- **Income statement, sales and segments**: 804 series · annexes, BDI, SEC · 1990–2026 · verified 38 % (strong 25 %, annex-or-20F 12 %); weak only 19 % (another table of the same source); 438 points not classified. Includes: Income statement lines (266; annexes, SEC; 2012–2026); Sales by type: domestic, export, services (118; annexes; 2012–2026); Sales and operating income by segment (110; annexes; 2009–2026); Domestic sales value by product (BDI) (145; BDI; 1990–2026); EBITDA and its reconciliation (65; annexes; 2012–2026); Operating costs and purchases (56; annexes; 2012–2026); Financial ratios and indicators (23; annexes; 2009–2026); Exchange rates and reference prices (14; annexes; 2012–2026); and 7 more in [the catalog](docs/catalog/income-statement-sales-and-segments.md).
-- **Balance sheet**: 235 series · annexes, SEC · 2009–2026 · verified 14 % (strong 9.4 %, annex-or-20F 4.7 %); 289 points not classified. Includes: Balance sheet by line (211; annexes; 2009–2026); Cash, current assets and liabilities, equity (24; annexes, SEC; 2009–2026).
-- **Cash flow**: 470 series · annexes, PDFs, SEC · 2009–2026 · verified 14 % (strong 14 %, annex-or-20F 0.7 %); 216 points not classified. Includes: Cash-flow statement by line (431; annexes; 2009–2026); Operating, investing and financing cash flow (18; annexes, SEC; 2009–2026); Loans obtained and principal repaid (8; annexes; 2010–2026); Government contributions and duties paid (8; annexes, PDFs; 2016–2026); Depreciation and amortisation (4; annexes; 2009–2026); Interest paid (1; PDFs; 2016–2025).
-- **Debt and financial result**: 697 series · annexes, PDFs, SEC · 2009–2026 · verified 42 % (strong 38 %, annex-or-20F 4.0 %); 819 points not classified. Includes: Total financial debt (8; annexes, SEC; 2009–2026); Short-term and long-term debt (15; annexes, SEC; 2009–2026); Debt by instrument (39; PDFs; 2018–2025); Debt by currency (19; annexes, PDFs; 2013–2026); Debt by maturity (263; annexes, PDFs; 2015–2026); Interest and financial result (32; annexes, SEC; 2013–2026); Derivatives (notional, fair value, result) (307; annexes; 2009–2026); Debt movements and accrued interest (6; PDFs; 2017–2025); and 8 more in [the catalog](docs/catalog/debt-and-financial-result.md).
-- **Taxes and duties**: 134 series · annexes · 2012–2026 · verified 45 % (strong 24 %, annex-or-20F 21 %). Includes: Taxes and duties paid (124; annexes; 2012–2026); Extraction, exploration, profit-sharing and welfare duties (8; annexes; 2014–2026); Income tax (2; annexes; 2014–2026).
-- **Public finance (SHCP)**: 41 series · SHCP · 2011–2026 · verified 15 % (strong 15 %). Includes: Revenue of Pemex (own revenue, sales, transfers) (13; SHCP; 2011–2026); Petroleum revenue of the federal government and the public sector (4; SHCP; 2011–2026); Expenditure of Pemex (total, operating, capital, interest) (17; SHCP; 2011–2026); Financing and net borrowing (3; SHCP; 2011–2026); Financial and primary balance (3; SHCP; 2011–2026); and 1 more in [the catalog](docs/catalog/public-finance-shcp.md).
-- **Production and wells**: 1,305 series · annexes, BDI · 1960–2026 · verified 4.6 % (strong 3.3 %, annex-or-20F 1.2 %); weak only 37 % (another table of the same source). Includes: Crude oil and liquids production (188; annexes, BDI; 1990–2026); Natural gas production and distribution (464; annexes, BDI; 1990–2026); By field, asset and region (921; annexes, BDI; 1990–2026); Wells drilled and rigs (110; annexes, BDI; 1990–2026); Operating statistics (172; annexes, BDI; 1960–2026); Seismic surveys (2; annexes; 2012–2026).
-- **Refining, fuels and domestic sales**: 773 series · annexes, BDI · 1960–2026 · verified 6.0 % (strong 5.3 %, annex-or-20F 0.7 %); weak only 28 % (another table of the same source). Includes: Refined products output and crude processed (405; annexes, BDI; 1960–2026); Gasoline, diesel and jet-fuel price structure (87; BDI; 1994–2026); Petrochemicals output (157; BDI; 1990–2026); Gas processing and balance (66; annexes, BDI; 1960–2026); Domestic sales volume (74; annexes, BDI; 1960–2026); and 30 more in [the catalog](docs/catalog/refining-fuels-and-domestic-sales.md).
-- **Foreign trade**: 520 series · annexes, BDI · 1960–2026 · verified 8.3 % (strong 8.3 %); weak only 68 % (another table of the same source). Includes: Crude oil exports: volume, value and price (193; annexes, BDI; 1990–2026); Products, gas and petrochemicals trade (294; BDI; 1960–2026); Imports (18; annexes, BDI; 1960–2026); By geographic destination (144; BDI; 1990–2026); and 15 more in [the catalog](docs/catalog/foreign-trade.md).
-- **Reserves**: 233 series · BDI · 1990–2026 · no strong or annex-or-20F control; weak only 98 % (another table of the same source). Includes: Reserves by category (proved, probable, possible) and region (205; BDI; 1998–2025); Reserves and production (28; BDI; 1990–2026).
-- **Other operating data**: 112 series · annexes · 2012–2026 · verified 7.9 % (strong 6.2 %, annex-or-20F 1.7 %). Includes: Petrochemicals output (annexes) (57; annexes; 2012–2026); Deer Park refinery statistics (37; annexes; 2022–2026); Safety and environment (18; annexes; 2012–2026).
-- **Quarterly and monthly** (cuts across the topics above): 1,285 quarterly series (annexes, SEC; 2007–2026) and 41 monthly series (SHCP; 2011–2026); every row of the catalog lists its period types.
+| Topic | Series | Sources | Years | Cross-checked % |
+|---|---:|---|---|---:|
+| [Income statement, sales and segments](docs/catalog/income-statement-sales-and-segments.md) | 804 | annexes, BDI, SEC | 1990–2026 | 38 % |
+| [Balance sheet](docs/catalog/balance-sheet.md) | 235 | annexes, SEC | 2009–2026 | 14 % |
+| [Cash flow](docs/catalog/cash-flow.md) | 470 | annexes, PDFs, SEC | 2009–2026 | 14 % |
+| [Debt and financial result](docs/catalog/debt-and-financial-result.md) | 697 | annexes, PDFs, SEC | 2009–2026 | 42 % |
+| [Taxes and duties](docs/catalog/taxes-and-duties.md) | 134 | annexes | 2012–2026 | 45 % |
+| [Public finance (SHCP)](docs/catalog/public-finance-shcp.md) | 41 | SHCP | 2011–2026 | 15 % |
+| [Production and wells](docs/catalog/production-and-wells.md) | 1,305 | annexes, BDI | 1960–2026 | 4.6 % |
+| [Refining, fuels and domestic sales](docs/catalog/refining-fuels-and-domestic-sales.md) | 773 | annexes, BDI | 1960–2026 | 6.0 % |
+| [Foreign trade](docs/catalog/foreign-trade.md) | 520 | annexes, BDI | 1960–2026 | 8.3 % |
+| [Reserves](docs/catalog/reserves.md) | 233 | BDI | 1990–2026 | 0 % |
+| [Other operating data](docs/catalog/other-operating-data.md) | 112 | annexes | 2012–2026 | 7.9 % |
+
+A topic with 0 % has no data point checked against a published figure or another Pemex document; Reserves has only the weaker same-source check, which is not counted as cross-checked.
+
+Quarterly and monthly data cut across the topics above: 1,285 quarterly series (annexes, SEC; 2007–2026) and 41 monthly series (SHCP; 2011–2026); every row of the catalog lists its period types.
 
 <!-- AUTO:catalog-end -->
 
-Every series, one per row, by topic and by source, with its concept, its published name, unit, years, source and control: **[docs/catalog.md](docs/catalog.md)** (an index with one page per topic in [docs/catalog/](docs/catalog/)). It is generated from `docs/catalog_snapshot.json` (names, units, years and counts only, no figures); the commands to regenerate it are in [docs/maintenance.md](docs/maintenance.md).
+Every series, one per row, by topic and by source, with its concept, its published name, unit, years, source and kind of check: **[docs/catalog.md](docs/catalog.md)** (an index with one page per topic in [docs/catalog/](docs/catalog/)). It is generated from `docs/catalog_snapshot.json` (names, units, years and counts only, no figures); the commands to regenerate it are in [docs/maintenance.md](docs/maintenance.md).
 
 ## How we count
 
 - **Series**: a concept, its unit and its source (for example, one debt concept in MXN millions from the Pemex annexes). The same concept in another unit or another source is another series.
 - **Data point**: one published value cell that a series takes (a cell of an annex, a figure of a BDI table, an XBRL fact of the SEC, a monthly row of the SHCP, a figure of an audited PDF).
 - **Concept**: the identifier of what a cell measures. Curated concepts have English names; concepts made by a rule keep the Spanish words the source prints. The catalog pages in [docs/catalog/](docs/catalog/) give the published name next to each.
-- **Verified** has three levels, from the weakest to the strongest: another table of the **same source** reproduces the series (BDI against BDI, called *weak*); an **annex or the 20-F** reproduces it (the same figure printed in two documents of Pemex); a **published figure** (an official publication or a control figure of the project, tested one by one) reproduces it (*strong*). A series with no such test is "none"; for the audited PDFs and the SEC the library applies no control rule, so they are "not classified". In the headline numbers "verified" means strong or annex-or-20F only; weak is always shown apart.
+- **Cross-checked** is the headline of how much of the data has a real second look. It adds two kinds of check, from the stronger to the weaker: the series is reproduced by a **published figure** (an official publication or a control figure of the project, tested one by one), or by **another Pemex document** (the same figure printed in two documents of Pemex, for example two annexes, or an annex and the 20-F). A third kind, **same-source consistency only** (another table of the same source reproduces it, for example the BDI against the BDI), is a real but weak check, and it is never counted as cross-checked. A series with no such test has **no check**; for the audited PDFs and the SEC the library applies no check rule, so they are **not assessed**. The exact names and the identifiers of `pm.coverage()` are in [How it is verified](#how-it-is-verified).
 - The same figure can appear in several sources (the annexes and the 20-F print the same net result), so the rows of one source are not added to the rows of another to get distinct facts; a data point is counted once per source even if several concepts take its cell.
 - Limits: only the cells the library reads are counted (the rest stay in the raw layers); "has a concept" does not mean "verified"; the SEC counts every presentation of a fact (restated figures included); the current year of the BDI and the SHCP is partial; the figures are a measurement of the snapshot date and the BDI is a live site that can answer incompletely (the library warns).
 
@@ -103,7 +109,7 @@ Every figure takes the same path, and each layer is available on its own:
 - **Sources.** The five official public sources below. Data is downloaded when you call a function, once, into a local cache.
 - **raw.** The figures exactly as the source publishes them: `pm.pemex_annexes_raw_cells()`, `pm.pemex_bdi_raw_cells()`, `pm.pemex_statements_raw_cells()`, `pm.edgar_raw_facts()`.
 - **normalized.** Every cell gets a stable `cell_id` made by a rule. It says nothing about what the cell means ([docs/normalized_layer.md](docs/normalized_layer.md)).
-- **homologated.** A curated concept takes the cell, and the unit is corrected where it could be proved; the cell is marked as homologated, and a verification control (or the lack of one) is recorded for it.
+- **homologated.** A curated concept takes the cell, and the unit is corrected where it could be proved; the cell is marked as homologated, and the kind of check it has (or the lack of one) is recorded for it.
 - **pypemex tables.** The unified long table (`pm.financials()` and the other table functions): one row per datum, with its source, document, page or table and version.
 - **`pypemex.calculations`.** Optional derived values. Formulas are plain Python functions you can read and replace; derived rows use the `calc_` prefix and `derived=True` and record the formula, version and inputs. The core never imports this package.
 
@@ -129,6 +135,49 @@ What each source holds and what the library returns with its defaults (details a
 | BDI | tables print from 1960 or 1990 | from 1960 |
 | SHCP | monthly from 2011-01 | the whole file |
 
+## Calculations: how we compute, and how you make your own
+
+**The core extracts; it never calculates or adds.** Every figure in the core tables is what the source printed. Calculations live apart, in `pypemex.calculations`, and the core never imports that package: you get derived numbers only if you ask for them.
+
+**What the included formulas are.** They are the analytical definitions of the author of the project: a choice of method, not official Pemex metrics. Pemex does not publish them as such, and another analyst could define them differently. Each formula is a readable Python function over pandas Series (one Series per input, indexed by period). The rows it produces are marked so they can never be mistaken for published data: the `concept` starts with `calc_`, `derived` is `True`, and the row records the formula, its version and its inputs (`formula`, `formula_version`, `formula_origin`, `inputs`). All 71 formulas, with what each measures, its inputs, unit, visible formula, version and the test it has, are listed in **[docs/calculations.md](docs/calculations.md)** (generated from the code).
+
+**Use an included formula.** Pass the unified table and the name of a formula:
+
+```python
+import pypemex as pm
+from pypemex import calculations as calc
+
+df = pm.financials(sources=["pemex_annexes"])
+result = calc.calculate(df, names=["net_margin"])
+print(result[["period", "concept", "value", "unit", "derived", "formula_version"]].tail(3))
+print(calc.formula("net_margin").definition)    # net_result / revenue x 100
+```
+
+The result has the columns of the unified table plus `formula`, `formula_version`, `formula_origin`, `inputs`, `pypemex_version` and `note`; here the rows are `calc_net_margin`, in percent, `derived=True`, `formula_version` `1`. A formula whose inputs are missing gives no rows, and the reason is in `result.attrs["skipped"]`.
+
+**Write your own.** A formula is a plain Python function that takes one Series per input and returns a Series indexed by period. Give each input the name of a concept of the table and run it with `calculate_with` over the same table. There is no `eval` and no `exec`: your function is the code that runs.
+
+```python
+import pypemex as pm
+from pypemex import calculations as calc
+
+df = pm.financials(sources=["pemex_annexes"])
+
+def ebitda_to_sales_x100(ebitda, revenue):
+    """ebitda / revenue x 100, my own wording"""
+    return ebitda / revenue * 100
+
+mine = calc.calculate_with(
+    ebitda_to_sales_x100, df,
+    inputs={"ebitda": "ebitda", "revenue": "total_sales_and_services_income"},
+    name="my_ebitda_to_sales", unit="percent", version="user-1")
+print(mine[["period", "concept", "value", "unit", "derived", "formula_origin", "formula_version"]].tail(3))
+```
+
+Its rows are `calc_my_ebitda_to_sales`, `derived=True` and `formula_origin="user"` (the included formulas say `pypemex`), with the version you gave (`user-1`); change the version whenever you change the function. To replace an included formula under its own name, pass `replaces="net_margin"` instead of `inputs` and `name`: its inputs and its `calc_` concept are reused and your rows still say `formula_origin="user"`.
+
+**Changing an included formula is a new version of it.** A formula's version is part of its rows, and `tests/fixtures/calculations_formula_hashes.json` pins the hash of each function, so editing one without raising its `version` makes the tests fail. The versions of all formulas are in [docs/calculations.md](docs/calculations.md).
+
 ## What you can do
 
 Every use below starts from the same long table (`pm.financials()` and the raw layers) and uses only the data listed above; the optional formulas live in `pypemex.calculations` and are plain functions you can read and replace. The page rebuilt in [examples/replica_web](docs/replica_web.md) (built only from pypemex) shows several of them working together.
@@ -139,7 +188,7 @@ Every use below starts from the same long table (`pm.financials()` and the raw l
 - **Production against exports.** BDI production of crude and gas next to crude export volume, value and price (`crude_export_share`), by region, asset or destination.
 - **Cross-checking the SEC against the annexes.** Ask for both with `pm.financials(sources=["sec", "pemex_annexes"], ...)` and compare the same item; the known gaps are listed in [docs/known_differences.md](docs/known_differences.md).
 - **Building a Power BI model.** The unified table is one tidy fact table with `source`, `document` and `page_or_table` on every row, so it loads as it is; the catalog tells you which concepts and units to expect before you design the model.
-- **Teaching and research.** Each row says where it came from, the control level of each series is stated, and the guides ([docs/phase3_guide.md](docs/phase3_guide.md)) list the functions; the raw layers keep everything the library reads but does not map.
+- **Teaching and research.** Each row says where it came from, the kind of check of each series is stated, and the guides ([docs/phase3_guide.md](docs/phase3_guide.md)) list the functions; the raw layers keep everything the library reads but does not map.
 
 ## Get started
 
@@ -152,6 +201,8 @@ pip install git+https://github.com/ValenciaFCarlos/pypemex
 Or from a clone: `pip install .`. A release to PyPI is planned ([docs/release_checklist.md](docs/release_checklist.md)); this section will change when it happens.
 
 `import pypemex` prints and asks nothing. Data is downloaded when you call a function, once, into a local cache (`PYPEMEX_CACHE_DIR` or `cache_dir=`; default `~/.cache/pypemex`), with the url, date, SHA256 and version recorded in `manifest.jsonl`. Downloads are polite: `User-Agent` `pypemex/<version>`, at most 1 request per second, a `HEAD` before every `GET`.
+
+A second call to `pm.financials()` with the cache already filled reads the files from disk and makes no request to pemex.com, and `manifest.jsonl` does not change; to force a new download pass `refresh=True` (or delete the cache folder), and each download adds a line to `manifest.jsonl`.
 
 ### Five short examples
 
@@ -189,38 +240,40 @@ Files and manifest are written atomically (a temporary `.part` file, then a repl
 
 ## How it is verified
 
-Verified means that the series is reproduced by another published figure, with the rule of `pypemex.validate.homologation_control`: the same period and the same figure in at least three periods and in at least three quarters of the periods where the series has a figure other than a small one. It does not mean that we audited the figure, and it says nothing about what the series means beyond its printed name.
+A series is **cross-checked** when another published figure reproduces it, with the rule of `pypemex.validate.homologation_control`: the same period and the same figure in at least three periods and in at least three quarters of the periods where the series has a figure other than a small one. It does not mean that we audited the figure, and it says nothing about what the series means beyond its printed name.
 
-The controls differ in strength. In order, strongest first:
+The kinds of check differ in strength. In order, strongest first (the identifier in parentheses is the one that `pm.coverage()` and the catalog snapshot use):
 
-1. **Strong: published figure** (an official publication or a control figure of the project, tested one by one: SHCP Cuenta Pública, the audited annex, the 20-F).
-2. **Annex or 20-F** (another table of the annexes, or the 20-F, reproduces the series: the same figure printed in two documents of Pemex).
-3. **Weak: another table of the same source** (BDI against BDI): the weakest, because many BDI tables are views of the same data.
+1. **Checked against a published figure** (`strong`): an official publication or a control figure of the project, tested one by one (SHCP Cuenta Pública, the audited annex, the 20-F).
+2. **Checked against another Pemex document** (`annex-or-20F`): another table of the annexes, or the 20-F, reproduces the series: the same figure printed in two documents of Pemex.
+3. **Same-source consistency only** (`weak`): another table of the same source reproduces it (BDI against BDI). It is the weakest, because many BDI tables are views of the same data, and it **does not count as verified**.
+4. **No check** (`none`): no test reproduces the series.
+5. **Not assessed** (`not classified`): the library applies no check rule to that source (the audited PDFs and the SEC).
 
-**Verified** in the table below is **strong plus annex-or-20F** only. Weak is a real check but a weak one, so it is listed apart and never added to "verified".
+**Cross-checked** in the table below is the first two kinds only. Same-source consistency is a real check but a weak one, so it is listed apart and never added to "cross-checked".
 
 <!-- AUTO:verification-start -->
 <!-- Generated by tools/build_assets.py from docs/catalog_snapshot.json. Do not edit by hand; regenerate with: python tools/build_assets.py render -->
 
-Data points per source and type of control, snapshot of 2026-12-28. **Verified** is only the sum of the first two columns; **weak** is listed apart and is not counted as verified.
+Data points per source and kind of check, snapshot of 2026-12-28. **Cross-checked** is only the sum of the first two columns; **same-source consistency only** is listed apart and is not counted as cross-checked.
 
-| Source | Data points | Strong | Annex or 20-F | **Verified** (strong + annex or 20-F) | Weak (same source only) | None | Not classified |
+| Source | Data points | Checked against a published figure | Checked against another Pemex document | **Cross-checked** (first two) | Same-source consistency only | No check | Not assessed |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Pemex annexes | 42,383 | 7,704 (18 %) | 3,075 (7.3 %) | **10,779 (25 %)** | 0 | 31,604 (75 %) | 0 |
 | Pemex BDI | 67,264 | 2,721 (4.0 %) | 9 (<0.1 %) | **2,730 (4.1 %)** | 38,451 (57 %) | 26,083 (39 %) | 0 |
-| Audited financial statements | 616 | 0 | 0 | **not classified** | 0 | 0 | 616 (100 %) |
-| SEC EDGAR | 1,146 | 0 | 0 | **not classified** | 0 | 0 | 1,146 (100 %) |
+| Audited financial statements | 616 | 0 | 0 | **not assessed** | 0 | 0 | 616 (100 %) |
+| SEC EDGAR | 1,146 | 0 | 0 | **not assessed** | 0 | 0 | 1,146 (100 %) |
 | SHCP public finance | 7,790 | 1,140 (15 %) | 0 | **1,140 (15 %)** | 0 | 6,650 (85 %) | 0 |
 
 <!-- AUTO:verification-end -->
 
-For the annexes the annex-or-20F column holds 3,070 cells checked against another annex and 5 against the 20-F. The audited PDFs and the SEC are "not classified": the library applies no control rule to them (the SEC facts are the 20-F printed by Pemex; the duties paid and the exchange result of the PDFs are compared with the annexes). "Strong" counts the cells of the series that have a test against a published figure. The 12 reserve concepts that follow the Pemex total, probadas, probables and posibles (`HCSRSV`, `RSVANL`, `RSVREG`) are additionally verified for 2015-2020 against Pemex publications ([docs/control_figures.md](docs/control_figures.md)); they sit inside the BDI row above. The same thing by topic, annexes and BDI: `pm.coverage_by_topic()`; the by-topic lines of [What you get](#what-you-get) state the weak share apart too.
+For the annexes the "checked against another Pemex document" column holds 3,070 cells checked against another annex and 5 against the 20-F. The audited PDFs and the SEC are "not assessed": the library applies no check rule to them (the SEC facts are the 20-F printed by Pemex; the duties paid and the exchange result of the PDFs are compared with the annexes). "Checked against a published figure" counts the cells of the series that have a test against a published figure. The 12 reserve concepts that follow the Pemex total, probadas, probables and posibles (`HCSRSV`, `RSVANL`, `RSVREG`) are additionally cross-checked for 2015-2020 against Pemex publications ([docs/control_figures.md](docs/control_figures.md)); they sit inside the BDI row above. The same thing by topic, annexes and BDI: `pm.coverage_by_topic()`; the topic pages of the catalog list each kind of check by series.
 
-In short: everything is readable and traceable; a large part is mapped to named concepts; a smaller part has a strong or annex-level control, and the weak controls are labelled as such. The unmapped part stays in the raw layers. Of the 478 tables in the 14 annexes from 2019 on (audited annual 2019-2025 and the quarterly ones of 2025-2026), 473 are mapped to at least one row; of the 829 tables in the 24 annexes read by default (older annexes are read with gaps), 678. That is table-level, not cell-level.
+In short: everything is readable and traceable; a large part is mapped to named concepts; a smaller part is cross-checked, and the same-source checks are labelled as the weak ones they are. The unmapped part stays in the raw layers. Of the 478 tables in the 14 annexes from 2019 on (audited annual 2019-2025 and the quarterly ones of 2025-2026), 473 are mapped to at least one row; of the 829 tables in the 24 annexes read by default (older annexes are read with gaps), 678. That is table-level, not cell-level.
 
 ### Coverage, honestly
 
-"Cells" are the figures the library reads (raw layer). **Normalized** means a cell has an identifier made by a rule; it says nothing about what the cell means. **Homologated** means a curated concept takes the cell. **Verified** always names the control used; a homologated cell with no control is not counted as verified. Measured on 2026-12-25 with `pm.coverage()` and `pm.coverage_by_topic()` over the repository cache, and measured again on 2026-12-26 (F37) with the same figures in every row; the literal output is [docs/coverage_f32.txt](docs/coverage_f32.txt).
+"Cells" are the figures the library reads (raw layer). **Normalized** means a cell has an identifier made by a rule; it says nothing about what the cell means. **Homologated** means a curated concept takes the cell. A check always names its kind; a homologated cell with no check is not counted as cross-checked. Measured on 2026-12-25 with `pm.coverage()` and `pm.coverage_by_topic()` over the repository cache, and measured again on 2026-12-26 (F37) with the same figures in every row; the literal output is [docs/coverage_f32.txt](docs/coverage_f32.txt).
 
 | Source | Unit | Figures read | Normalized | With a concept |
 |---|---|---:|---:|---:|
@@ -245,8 +298,8 @@ A fresh download of everything on 2026-12-25 (clean environment, empty cache) ga
 
 ### Limitations
 
-- **Reserves have a weak control.** The Pemex total and its three categories are checked against official Pemex publications for 2015-2020 only: 2015 is weak (the column is read from magnitude and from equality with the BDI, not from a clear header), 2016-2020 strong. 2021-2026 have no strong control: the national figures of the CNH for 2021 and 2023 are not comparable with the BDI. The cut-off date of the 2016-2018 rows is not printed row by row (taken from the publication of 1 January 2019). The other reserve concepts (regions, crude, liquids, dry gas) keep only the control of other BDI tables.
-- **SHCP has no control against the annexes or the 20-F.** The SHCP file records cash payments ("efectivo"), the annexes and the 20-F record accruals ("devengado"), so the series do not reproduce each other. Of the 41 SHCP series (36 of the Pemex unit plus 5 sector-wide), six have a test against a published figure: the 5 sector-wide series and one Pemex series (own revenue, `XKC0104`). The other 35 series, all of the Pemex unit, are names from a rule with no control. What a series measures has no evidence beyond its printed name.
+- **Reserves have a weak check.** The Pemex total and its three categories are checked against official Pemex publications for 2015-2020 only: 2015 is weak (the column is read from magnitude and from equality with the BDI, not from a clear header), 2016-2020 strong. 2021-2026 have no check against a published figure: the national figures of the CNH for 2021 and 2023 are not comparable with the BDI. The cut-off date of the 2016-2018 rows is not printed row by row (taken from the publication of 1 January 2019). The other reserve concepts (regions, crude, liquids, dry gas) keep only the same-source check of other BDI tables.
+- **SHCP has no check against the annexes or the 20-F.** The SHCP file records cash payments ("efectivo"), the annexes and the 20-F record accruals ("devengado"), so the series do not reproduce each other. Of the 41 SHCP series (36 of the Pemex unit plus 5 sector-wide), six have a test against a published figure: the 5 sector-wide series and one Pemex series (own revenue, `XKC0104`). The other 35 series, all of the Pemex unit, are names from a rule with no check. What a series measures has no evidence beyond its printed name.
 - **The BDI answers wrongly now and then** (a web page or a redirect instead of the CSV). The library retries up to 3 times and warns when a table is still missing; see the note under the coverage table.
 - **440 cells say "unit to be confirmed".** Their rows sit under a heading whose unit could not be proved; they keep the unit of the table line and say so in `page_or_table`.
 - **1,610 cells in 4 unmapped BDI tables** (`AEPSPEP11`, `AEPSTRI10`, `AEPSTRI2`, `RPETROL`) keep the unit of the table line in the raw and normalized layers, which can differ from what a row prints; the proofs are listed in [docs/unit_audit_f30.md](docs/unit_audit_f30.md), not applied.
@@ -275,6 +328,7 @@ pypemex is **not official and not affiliated with, endorsed or approved by Petr�
 - How it is verified: [control figures](docs/control_figures.md), [known differences](docs/known_differences.md), [unit audit](docs/unit_audit_f30.md).
 - Licences and release: [data licenses](docs/data_licenses.md), [release checklist](docs/release_checklist.md), [maintenance](docs/maintenance.md).
 - The example page: [replica web](docs/replica_web.md).
+- Formulas: [calculations](docs/calculations.md) (generated from the code).
 - Project: [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md).
 
 ### Development

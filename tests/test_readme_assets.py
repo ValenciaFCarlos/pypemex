@@ -100,10 +100,13 @@ def test_stats_svg_figures_match_the_snapshot(snapshot):
     assert snapshot["snapshot_date"] in texts
     for key, source in snapshot["sources"].items():
         assert source["name"] in texts, f"stats.svg has no row for {source['name']}"
-        assert build_assets.verified_share(source["controls"]) in texts, f"{key}: verified share missing from stats.svg"
+        assert build_assets.cross_checked_share(source["controls"]) in texts, f"{key}: cross-checked share missing from stats.svg"
         assert sum(source["controls"].values()) == source["data_points"]
     assert snapshot["sources"]["pemex_bdi"]["controls"]["weak"] > 0
-    assert "weak (same source only)" in texts, "the legend must say that weak is not a strong check"
+    assert "Same-source consistency only (weak)" in texts, "the legend must say that weak is not a strong check"
+    for control, label in build_catalog.CONTROL_LABEL.items():
+        assert f"{label} ({build_catalog.CONTROL_ID[control]})" in texts, f"stats.svg legend lacks {label!r} with its identifier"
+    assert "cross-checked" in texts and not any(t == "verified" for t in texts)
 
 
 def test_stats_svg_is_what_the_tool_generates(snapshot):
@@ -158,7 +161,7 @@ def test_every_image_of_the_readme_has_alternative_text(readme):
 
 
 def test_readme_sections_come_in_the_planned_order(readme):
-    wanted = ["Why pypemex?", "What you get", "How it works", "What you can do", "Get started", "How it is verified",
+    wanted = ["Why pypemex?", "What you get", "How it works", "Calculations: how we compute, and how you make your own", "What you can do", "Get started", "How it is verified",
               "Known limitations", "Authorship and AI assistance", "Legal notice and data licenses", "Documentation"]
     headings = re.findall(r"^##\s+(.+)$", readme, flags=re.M)
     positions = [headings.index(w) for w in wanted]

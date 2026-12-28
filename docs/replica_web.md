@@ -1,6 +1,6 @@
 # Replica web page: pilot of page 1
 
-Pilot F18. One page of the Pemex dashboard rebuilt as a static web page whose numbers come only from pypemex. Nothing is published: the repository is private and no hosting is configured. The page is an unofficial replica; it shows "Information provided by PEMEX" and an unofficial notice.
+Pilot F18. One page of the Pemex dashboard rebuilt as a static web page whose numbers come only from pypemex. Nothing is hosted: the repository is public and holds only the code that builds the page, and no hosting is configured. The page is an unofficial replica; it shows "Information provided by PEMEX" and an unofficial notice.
 
 Folder: `examples/replica_web/`.
 

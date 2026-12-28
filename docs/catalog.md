@@ -6,7 +6,7 @@
 
 - **Concept**: the identifier pypemex gives the series. Curated concepts have English names; concepts made by a rule keep the words the source prints (snake case, Spanish) after the table key.
 - **Published name**: the label of the row as the source prints it (the SEC tag for the SEC).
-- **Control**: `strong` (a published figure), `annex-or-20F` (another table of the annexes, or the 20-F, reproduces it), `weak` (another table of the same source), `none`, or `not classified` (no control rule for that source). Details: [README, How it is verified](../README.md#how-it-is-verified).
+- **Check**: Kinds of check: Checked against a published figure (`strong`); Checked against another Pemex document (`annex-or-20F`); Same-source consistency only (`weak`); No check (`none`); Not assessed (`not classified`). **Cross-checked** is the first two kinds together; "Same-source consistency only" is never counted in it, and "Not assessed" means the library applies no check rule to that source. Details: [README, How it is verified](../README.md#how-it-is-verified).
 - **Points**: data points in the series. **Period**: `annual`, `quarter`, `cumulative` (year to date), `instant` (a closing date) or `month`.
 
 ## Topics

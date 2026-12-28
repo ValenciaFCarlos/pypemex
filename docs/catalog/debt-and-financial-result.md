@@ -4,714 +4,730 @@
 
 697 series, 5,052 data points, snapshot of 2026-12-28. One row per series. [Back to the catalog index](../catalog.md) · [how we count](../../README.md#how-we-count) · [how it is verified](../../README.md#how-it-is-verified).
 
+**Cross-checked: 42 %** of the data points of this topic. Kinds of check: Checked against a published figure (`strong`); Checked against another Pemex document (`annex-or-20F`); Same-source consistency only (`weak`); No check (`none`); Not assessed (`not classified`). **Cross-checked** is the first two kinds together; "Same-source consistency only" is never counted in it, and "Not assessed" means the library applies no check rule to that source.
+
+## Includes
+
+Each item gives its series, sources and years; an item can overlap another.
+
+- Total financial debt: 8 series · annexes, SEC · 2009–2026
+- Short-term and long-term debt: 15 series · annexes, SEC · 2009–2026
+- Debt by instrument: 39 series · PDFs · 2018–2025
+- Debt by currency: 19 series · annexes, PDFs · 2013–2026
+- Debt by maturity: 263 series · annexes, PDFs · 2015–2026
+- Interest and financial result: 32 series · annexes, SEC · 2013–2026
+- Derivatives (notional, fair value, result): 307 series · annexes · 2009–2026
+- Debt movements and accrued interest: 6 series · PDFs · 2017–2025
+- Other series of the topic: 8
+
 ## Pemex annexes
 
-| Concept | Published name | Table | Unit | Years | Period | Points | Control |
+| Concept | Published name | Table | Unit | Years | Period | Points | Check |
 |---|---|---|---|---|---|---:|---|
-| `consolidated_debt\|cash_and_cash_equivalents` | Efectivo y equivalentes de efectivo | Deuda financiera consolidada total | MXN millones | 2013–2026 | instant | 37 | annex-or-20F |
-| `consolidated_debt\|cash_and_cash_equivalents` | Efectivo y equivalentes de efectivo | Deuda financiera consolidada total | USD millones | 2014–2026 | instant | 19 | annex-or-20F |
-| `consolidated_debt\|cash_and_cash_equivalents` | Efectivo y equivalentes de efectivo | Deuda consolidada total | millions | 2009–2013 | instant | 8 | annex-or-20F |
-| `consolidated_debt\|cash_and_cash_equivalents` | Efectivo y equivalentes de efectivo | Deuda consolidada total | millions (USD) | 2010–2013 | instant | 4 | annex-or-20F |
-| `consolidated_debt\|corto_plazo` | Corto plazo | Deuda financiera consolidada total | MXN millones | 2013–2015 | instant | 4 | none |
-| `consolidated_debt\|corto_plazo` | Corto plazo | Deuda financiera consolidada total | USD millones | 2014–2015 | instant | 2 | none |
-| `consolidated_debt\|corto_plazo` | Corto plazo | Deuda consolidada total | millions | 2009–2013 | instant | 8 | none |
-| `consolidated_debt\|corto_plazo` | Corto plazo | Deuda consolidada total | millions (USD) | 2010–2013 | instant | 4 | none |
-| `consolidated_debt\|deuda_neta_total` | Deuda neta total | Deuda consolidada total | millions | 2009–2013 | instant | 8 | none |
-| `consolidated_debt\|deuda_neta_total` | Deuda neta total | Deuda consolidada total | millions (USD) | 2010–2013 | instant | 4 | none |
-| `consolidated_debt\|deuda_total` | Deuda total | Deuda consolidada total | millions | 2009–2013 | instant | 8 | none |
-| `consolidated_debt\|deuda_total` | Deuda total | Deuda consolidada total | millions (USD) | 2010–2013 | instant | 4 | none |
-| `consolidated_debt\|long_term_debt` | Largo plazo | Deuda consolidada total | millions | 2009–2013 | instant | 8 | annex-or-20F |
-| `consolidated_debt\|long_term_debt` | Largo plazo | Deuda consolidada total | millions (USD) | 2010–2013 | instant | 4 | annex-or-20F |
-| `consolidated_debt\|net_financial_debt` | Deuda financiera neta total | Deuda financiera consolidada total | MXN millones | 2013–2026 | instant | 37 | none |
-| `consolidated_debt\|net_financial_debt` | Deuda financiera neta total | Deuda financiera consolidada total | USD millones | 2014–2026 | instant | 19 | none |
-| `debt_derivatives_mark_to_market` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2026 | instant | 54 | strong |
-| `debt_derivatives_notional_amount` | Monto nominal (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2026 | instant | 54 | strong |
-| `debt_exposure\|by_currency\|chf` | CHF | Exposición del principal de la deuda financiera | percent | 2017–2018 | instant | 2 | strong |
-| `debt_exposure\|by_currency\|eur` | EUR | Exposición del principal de la deuda financiera | EUR | 2017–2018 | instant | 2 | strong |
-| `debt_exposure\|by_currency\|euros` | Euros | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 36 | strong |
-| `debt_exposure\|by_currency\|francs` | Francos | Exposición del principal de la deuda financiera | percent | 2018–2026 | instant | 28 | strong |
-| `debt_exposure\|by_currency\|gbp` | GBP | Exposición del principal de la deuda financiera | percent | 2017–2018 | instant | 2 | strong |
-| `debt_exposure\|by_currency\|jpy` | JPY | Exposición del principal de la deuda financiera | percent | 2017–2018 | instant | 2 | strong |
-| `debt_exposure\|by_currency\|mexican_pesos` | Pesos mexicanos | Exposición del principal de la deuda financiera | Pesos mexicanos (MXN) | 2013–2026 | instant | 36 | strong |
-| `debt_exposure\|by_currency\|mxn` | MXN | Exposición del principal de la deuda financiera | MXN | 2017–2018 | instant | 2 | strong |
-| `debt_exposure\|by_currency\|pounds` | Libras | Exposición del principal de la deuda financiera | percent | 2016–2026 | instant | 30 | strong |
-| `debt_exposure\|by_currency\|total` | Total | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 38 | strong |
-| `debt_exposure\|by_currency\|udis` | UDIs | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 38 | strong |
-| `debt_exposure\|by_currency\|us_dollars` | Dólares de E.U.A. | Exposición del principal de la deuda financiera | Dólares de E.U.A. (USD) | 2013–2026 | instant | 36 | strong |
-| `debt_exposure\|by_currency\|usd` | USD | Exposición del principal de la deuda financiera | USD | 2017–2018 | instant | 2 | strong |
-| `debt_exposure\|by_currency\|yen` | Yenes | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 36 | strong |
-| `debt_exposure\|fixed_rate\|total` | Total | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 38 | strong |
-| `debt_exposure\|floating_rate\|total` | Total | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 36 | strong |
-| `debt_maturity\|other_currencies\|2020-01_2020-12` | enero 2020 - diciembre 2020 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2020-01_2020-12` | enero 2020 - diciembre 2020 | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2021-01_2021-12` | enero 2021 - diciembre 2021 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2021-01_2021-12` | enero 2021 - diciembre 2021 | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2022-01_2022-12` | enero 2022 - diciembre 2022 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019–2021 | instant | 3 | strong |
-| `debt_maturity\|other_currencies\|2022-01_2022-12` | enero 2022 - diciembre 2022 | Perfil de vencimientos de la deuda financiera | USD millones | 2019–2021 | instant | 3 | strong |
-| `debt_maturity\|other_currencies\|2023-01_2023-12` | enero 2023 - diciembre 2023 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019–2021 | instant | 4 | strong |
-| `debt_maturity\|other_currencies\|2023-01_2023-12` | enero 2023 - diciembre 2023 | Perfil de vencimientos de la deuda financiera | USD millones | 2019–2021 | instant | 4 | strong |
-| `debt_maturity\|other_currencies\|2024-01_2024-12` | enero 2024 - diciembre 2024 | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 4 | strong |
-| `debt_maturity\|other_currencies\|2024-01_2024-12` | enero 2024 - diciembre 2024 | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 4 | strong |
-| `debt_maturity\|other_currencies\|2024-01_onward` | enero 2024 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2024-01_onward` | enero 2024 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2025-01_2025-12` | enero 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 4 | strong |
-| `debt_maturity\|other_currencies\|2025-01_2025-12` | enero 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 4 | strong |
-| `debt_maturity\|other_currencies\|2025-01_onward` | enero 2025 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2020 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2025-01_onward` | enero 2025 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2020 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2025-04_2025-12` | abril 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2025-04_2025-12` | abril 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2025-07_2025-12` | julio 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2025-07_2025-12` | julio 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2025-10_2025-12` | octubre 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2025-10_2025-12` | octubre 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-01_2026-03` | enero 2026 - marzo 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-01_2026-03` | enero 2026 - marzo 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-01_2026-06` | enero 2026 - junio 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-01_2026-06` | enero 2026 - junio 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-01_2026-09` | enero 2026 - septiembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-01_2026-09` | enero 2026 - septiembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-01_2026-12` | enero 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2022–2025 | instant | 4 | strong |
-| `debt_maturity\|other_currencies\|2026-01_2026-12` | enero 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2022–2025 | instant | 4 | strong |
-| `debt_maturity\|other_currencies\|2026-01_onward` | enero 2026 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-01_onward` | enero 2026 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-04_2026-12` | abril 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-04_2026-12` | abril 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-04_2027-03` | abril 2026 - marzo 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-04_2027-03` | abril 2026 - marzo 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-07_2026-12` | julio 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-07_2026-12` | julio 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-07_2027-06` | julio 2026 - junio 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-07_2027-06` | julio 2026 - junio 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-10_2026-12` | octubre 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-10_2026-12` | octubre 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-10_2027-09` | octubre 2026 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2026-10_2027-09` | octubre 2026 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2027-01_2027-03` | enero 2027 - marzo 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2027-01_2027-03` | enero 2027 - marzo 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2027-01_2027-06` | enero 2027 - junio 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2027-01_2027-06` | enero 2027 - junio 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2027-01_2027-09` | enero 2027 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2027-01_2027-09` | enero 2027 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2027-01_2027-12` | enero 2027 - diciembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2023–2025 | instant | 3 | strong |
-| `debt_maturity\|other_currencies\|2027-01_2027-12` | enero 2027 - diciembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2023–2025 | instant | 3 | strong |
-| `debt_maturity\|other_currencies\|2027-01_onward` | enero 2027 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2022 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2027-01_onward` | enero 2027 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2022 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2027-04_2028-03` | abril 2027 - marzo 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2027-04_2028-03` | abril 2027 - marzo 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2027-07_2028-06` | julio 2027 - junio 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2027-07_2028-06` | julio 2027 - junio 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2027-10_2028-09` | octubre 2027 - septiembre 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2027-10_2028-09` | octubre 2027 - septiembre 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2028-01_2028-12` | enero 2028 - diciembre 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2024–2025 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2028-01_2028-12` | enero 2028 - diciembre 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2024–2025 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2028-01_onward` | enero 2028 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2023 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2028-01_onward` | enero 2028 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2023 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2028-04_2029-03` | abril 2028 - marzo 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2028-04_2029-03` | abril 2028 - marzo 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2028-06_2029-07` | junio 2028 - julio 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2028-06_2029-07` | junio 2028 - julio 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2028-07_2029-06` | julio 2028 - junio 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2028-07_2029-06` | julio 2028 - junio 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2028-10_2029-09` | octubre 2028 - septiembre 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2028-10_2029-09` | octubre 2028 - septiembre 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|2029-01_2029-12` | enero 2029 - diciembre 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-01_2029-12` | enero 2029 - diciembre 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-01_onward` | enero 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2024 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-01_onward` | enero 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2024 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-04_2030-03` | abril 2029 - marzo 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-04_2030-03` | abril 2029 - marzo 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-04_onward` | abril 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-04_onward` | abril 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-07_2030-06` | julio 2029 - junio 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-07_2030-06` | julio 2029 - junio 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-07_onward` | julio 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-07_onward` | julio 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-10_2030-09` | octubre 2029 - septiembre 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-10_2030-09` | octubre 2029 - septiembre 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-10_onward` | octubre 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2029-10_onward` | octubre 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2030-01_onward` | enero 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2030-01_onward` | enero 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2030-04_onward` | abril 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2030-04_onward` | abril 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2030-07_onward` | julio 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2030-07_onward` | julio 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2030-10_onward` | octubre 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|2030-10_onward` | octubre 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|total` | En otras monedas | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2021 | instant | 16 | strong |
-| `debt_maturity\|other_currencies\|total` | En otras monedas | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2021 | instant | 16 | strong |
-| `debt_maturity\|other_currencies\|year_2015` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|year_2015` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|year_2016` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|year_2016` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|year_2017` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2017 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|year_2017` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2017 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|year_2018` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2018 | instant | 3 | strong |
-| `debt_maturity\|other_currencies\|year_2018` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2018 | instant | 3 | strong |
-| `debt_maturity\|other_currencies\|year_2019` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2019 | instant | 4 | strong |
-| `debt_maturity\|other_currencies\|year_2019` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2019 | instant | 4 | strong |
-| `debt_maturity\|other_currencies\|year_2020` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2017–2018 | instant | 3 | strong |
-| `debt_maturity\|other_currencies\|year_2020` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2017–2018 | instant | 3 | strong |
-| `debt_maturity\|other_currencies\|year_2021` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2017–2021 | instant | 3 | strong |
-| `debt_maturity\|other_currencies\|year_2021` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2017–2021 | instant | 3 | strong |
-| `debt_maturity\|other_currencies\|year_2022` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2018 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|year_2022` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2018 | instant | 2 | strong |
-| `debt_maturity\|other_currencies\|year_2023` | 2023 | Perfil de vencimientos de la deuda financiera | MXN millones | 2023 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|year_2023` | 2023 | Perfil de vencimientos de la deuda financiera | USD millones | 2023 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|year_2024` | 2024 | Perfil de vencimientos de la deuda financiera | MXN millones | 2024 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|year_2024` | 2024 | Perfil de vencimientos de la deuda financiera | USD millones | 2024 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|year_2025` | 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|other_currencies\|year_2025` | 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2020-01_2020-12` | enero 2020 - diciembre 2020 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2020-01_2020-12` | enero 2020 - diciembre 2020 | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2021-01_2021-12` | enero 2021 - diciembre 2021 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2021-01_2021-12` | enero 2021 - diciembre 2021 | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2022-01_2022-12` | enero 2022 - diciembre 2022 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019–2021 | instant | 3 | strong |
-| `debt_maturity\|pesos\|2022-01_2022-12` | enero 2022 - diciembre 2022 | Perfil de vencimientos de la deuda financiera | USD millones | 2019–2021 | instant | 3 | strong |
-| `debt_maturity\|pesos\|2023-01_2023-12` | enero 2023 - diciembre 2023 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019–2021 | instant | 4 | strong |
-| `debt_maturity\|pesos\|2023-01_2023-12` | enero 2023 - diciembre 2023 | Perfil de vencimientos de la deuda financiera | USD millones | 2019–2021 | instant | 4 | strong |
-| `debt_maturity\|pesos\|2024-01_2024-12` | enero 2024 - diciembre 2024 | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 4 | strong |
-| `debt_maturity\|pesos\|2024-01_2024-12` | enero 2024 - diciembre 2024 | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 4 | strong |
-| `debt_maturity\|pesos\|2024-01_onward` | enero 2024 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2024-01_onward` | enero 2024 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2025-01_2025-12` | enero 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 4 | strong |
-| `debt_maturity\|pesos\|2025-01_2025-12` | enero 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 4 | strong |
-| `debt_maturity\|pesos\|2025-01_onward` | enero 2025 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2020 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2025-01_onward` | enero 2025 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2020 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2025-04_2025-12` | abril 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2025-04_2025-12` | abril 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2025-07_2025-12` | julio 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2025-07_2025-12` | julio 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2025-10_2025-12` | octubre 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2025-10_2025-12` | octubre 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-01_2026-03` | enero 2026 - marzo 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-01_2026-03` | enero 2026 - marzo 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-01_2026-06` | enero 2026 - junio 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-01_2026-06` | enero 2026 - junio 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-01_2026-09` | enero 2026 - septiembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-01_2026-09` | enero 2026 - septiembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-01_2026-12` | enero 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2022–2025 | instant | 4 | strong |
-| `debt_maturity\|pesos\|2026-01_2026-12` | enero 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2022–2025 | instant | 4 | strong |
-| `debt_maturity\|pesos\|2026-01_onward` | enero 2026 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-01_onward` | enero 2026 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-04_2026-12` | abril 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-04_2026-12` | abril 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-04_2027-03` | abril 2026 - marzo 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-04_2027-03` | abril 2026 - marzo 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-07_2026-12` | julio 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-07_2026-12` | julio 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-07_2027-06` | julio 2026 - junio 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-07_2027-06` | julio 2026 - junio 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-10_2026-12` | octubre 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-10_2026-12` | octubre 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-10_2027-09` | octubre 2026 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2026-10_2027-09` | octubre 2026 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2027-01_2027-03` | enero 2027 - marzo 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2027-01_2027-03` | enero 2027 - marzo 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2027-01_2027-06` | enero 2027 - junio 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2027-01_2027-06` | enero 2027 - junio 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2027-01_2027-09` | enero 2027 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2027-01_2027-09` | enero 2027 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2027-01_2027-12` | enero 2027 - diciembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2023–2025 | instant | 3 | strong |
-| `debt_maturity\|pesos\|2027-01_2027-12` | enero 2027 - diciembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2023–2025 | instant | 3 | strong |
-| `debt_maturity\|pesos\|2027-01_onward` | enero 2027 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2022 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2027-01_onward` | enero 2027 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2022 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2027-04_2028-03` | abril 2027 - marzo 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2027-04_2028-03` | abril 2027 - marzo 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2027-07_2028-06` | julio 2027 - junio 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2027-07_2028-06` | julio 2027 - junio 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2027-10_2028-09` | octubre 2027 - septiembre 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2027-10_2028-09` | octubre 2027 - septiembre 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2028-01_2028-12` | enero 2028 - diciembre 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2024–2025 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2028-01_2028-12` | enero 2028 - diciembre 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2024–2025 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2028-01_onward` | enero 2028 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2023 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2028-01_onward` | enero 2028 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2023 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2028-04_2029-03` | abril 2028 - marzo 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2028-04_2029-03` | abril 2028 - marzo 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2028-06_2029-07` | junio 2028 - julio 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2028-06_2029-07` | junio 2028 - julio 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2028-07_2029-06` | julio 2028 - junio 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2028-07_2029-06` | julio 2028 - junio 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2028-10_2029-09` | octubre 2028 - septiembre 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2028-10_2029-09` | octubre 2028 - septiembre 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | strong |
-| `debt_maturity\|pesos\|2029-01_2029-12` | enero 2029 - diciembre 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-01_2029-12` | enero 2029 - diciembre 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-01_onward` | enero 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2024 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-01_onward` | enero 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2024 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-04_2030-03` | abril 2029 - marzo 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-04_2030-03` | abril 2029 - marzo 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-04_onward` | abril 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-04_onward` | abril 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-07_2030-06` | julio 2029 - junio 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-07_2030-06` | julio 2029 - junio 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-07_onward` | julio 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-07_onward` | julio 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-10_2030-09` | octubre 2029 - septiembre 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-10_2030-09` | octubre 2029 - septiembre 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-10_onward` | octubre 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2029-10_onward` | octubre 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2030-01_onward` | enero 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2030-01_onward` | enero 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2030-04_onward` | abril 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2030-04_onward` | abril 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2030-07_onward` | julio 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2030-07_onward` | julio 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2030-10_onward` | octubre 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|2030-10_onward` | octubre 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | strong |
-| `debt_maturity\|pesos\|total` | En pesos mexicanos | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2021 | instant | 16 | strong |
-| `debt_maturity\|pesos\|total` | En pesos mexicanos | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2021 | instant | 16 | strong |
-| `debt_maturity\|pesos\|year_2015` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015 | instant | 1 | strong |
-| `debt_maturity\|pesos\|year_2015` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015 | instant | 1 | strong |
-| `debt_maturity\|pesos\|year_2016` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015 | instant | 1 | strong |
-| `debt_maturity\|pesos\|year_2016` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015 | instant | 1 | strong |
-| `debt_maturity\|pesos\|year_2017` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2017 | instant | 2 | strong |
-| `debt_maturity\|pesos\|year_2017` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2017 | instant | 2 | strong |
-| `debt_maturity\|pesos\|year_2018` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2018 | instant | 3 | strong |
-| `debt_maturity\|pesos\|year_2018` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2018 | instant | 3 | strong |
-| `debt_maturity\|pesos\|year_2019` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2019 | instant | 4 | strong |
-| `debt_maturity\|pesos\|year_2019` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2019 | instant | 4 | strong |
-| `debt_maturity\|pesos\|year_2020` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2017–2018 | instant | 3 | strong |
-| `debt_maturity\|pesos\|year_2020` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2017–2018 | instant | 3 | strong |
-| `debt_maturity\|pesos\|year_2021` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2017–2021 | instant | 3 | strong |
-| `debt_maturity\|pesos\|year_2021` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2017–2021 | instant | 3 | strong |
-| `debt_maturity\|pesos\|year_2022` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2018 | instant | 2 | strong |
-| `debt_maturity\|pesos\|year_2022` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2018 | instant | 2 | strong |
-| `debt_maturity\|pesos\|year_2023` | 2023 | Perfil de vencimientos de la deuda financiera | MXN millones | 2023 | instant | 1 | strong |
-| `debt_maturity\|pesos\|year_2023` | 2023 | Perfil de vencimientos de la deuda financiera | USD millones | 2023 | instant | 1 | strong |
-| `debt_maturity\|pesos\|year_2024` | 2024 | Perfil de vencimientos de la deuda financiera | MXN millones | 2024 | instant | 1 | strong |
-| `debt_maturity\|pesos\|year_2024` | 2024 | Perfil de vencimientos de la deuda financiera | USD millones | 2024 | instant | 1 | strong |
-| `debt_maturity\|pesos\|year_2025` | 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|pesos\|year_2025` | 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | strong |
-| `debt_maturity\|total\|total` | Deuda financiera total | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2021 | instant | 16 | strong |
-| `debt_maturity\|total\|total` | Deuda financiera total | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2021 | instant | 16 | strong |
-| `derivative_instruments_result` | Rendimiento (Costo) en instrumentos financieros derivados - Neto | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | strong |
-| `derivative_instruments_result` | Rendimiento (Costo) en instrumentos financieros derivados - Neto | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | strong |
-| `derivative_instruments\|crack_spread\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 12 | none |
-| `derivative_instruments\|crack_spread\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2023–2026 | instant | 6 | none |
-| `derivative_instruments\|crack_spread\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 10 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_crack_spread` | Swaps de Crack Spread | Instrumentos financieros derivados | MXN millones | 2021–2023 | instant | 4 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_crack_spread` | Swaps de Crack Spread | Instrumentos financieros derivados | USD millones | 2022–2023 | instant | 2 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_diesel` | Swaps de Crack Spread Diesel | Instrumentos financieros derivados | MXN millones | 2023–2026 | instant | 14 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_diesel` | Swaps de Crack Spread Diesel | Instrumentos financieros derivados | USD millones | 2024–2026 | instant | 7 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_diesel\|2` | Swaps de Crack Spread Diesel | Instrumentos financieros derivados | MXN millones | 2023–2026 | instant | 14 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_gasolina` | Swaps de Crack Spread Gasolina | Instrumentos financieros derivados | MXN millones | 2023–2026 | instant | 12 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_gasolina` | Swaps de Crack Spread Gasolina | Instrumentos financieros derivados | USD millones | 2024–2026 | instant | 6 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_gasolina\|2` | Swaps de Crack Spread Gasolina | Instrumentos financieros derivados | MXN millones | 2023–2026 | instant | 12 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_crack_spread\|2` | Swaps de Crack Spread | Instrumentos financieros derivados | MXN millones | 2021–2023 | instant | 4 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 12 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2023–2026 | instant | 6 | none |
-| `derivative_instruments\|crack_spread\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 10 | none |
-| `derivative_instruments\|crack_spread\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 12 | none |
-| `derivative_instruments\|crack_spread\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | MXN millones | 2021–2026 | instant | 16 | none |
-| `derivative_instruments\|crack_spread\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | USD millones | 2022–2026 | instant | 8 | none |
-| `derivative_instruments\|crack_spread\|valuacion_a_mercado\|2` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2025–2026 | instant | 2 | none |
-| `derivative_instruments\|crack_spread\|volumen` | Volumen (MMBarriles) | Instrumentos financieros derivados | MMBarriles (MXN) | 2021–2026 | instant | 18 | none |
-| `derivative_instruments\|crack_spread\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2022–2026 | instant | 12 | none |
-| `derivative_instruments\|crude_and_products\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | none |
-| `derivative_instruments\|crude_and_products\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|crude_and_products\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2015–2020 | instant | 4 | none |
-| `derivative_instruments\|crude_and_products\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | none |
-| `derivative_instruments\|crude_and_products\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 2 | none |
-| `derivative_instruments\|crude_and_products\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | none |
-| `derivative_instruments\|crude_and_products\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|crude_and_products\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2015–2020 | instant | 4 | none |
-| `derivative_instruments\|crude_and_products\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | none |
-| `derivative_instruments\|crude_and_products\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 2 | none |
-| `derivative_instruments\|crude_and_products\|swaps_de_mercados_extrabursatiles` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 6 | none |
-| `derivative_instruments\|crude_and_products\|swaps_de_mercados_extrabursatiles` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2018–2020 | instant | 2 | none |
-| `derivative_instruments\|crude_and_products\|swaps_de_mercados_extrabursatiles\|2` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 5 | none |
-| `derivative_instruments\|crude_and_products\|swaps_de_mercados_extrabursatiles\|2` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2018–2020 | instant | 2 | none |
-| `derivative_instruments\|crude_and_products\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2020 | instant | 10 | none |
-| `derivative_instruments\|crude_and_products\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|crude_and_products\|valuacion_a_mercado\|2` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | none |
-| `derivative_instruments\|crude_and_products\|volumen_mm_barriles` | Volumen (MM barriles) | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | none |
-| `derivative_instruments\|crude_and_products\|volumen_mm_barriles` | Volumen (MM barriles) | Instrumentos financieros derivados | USD millones | 2018–2020 | instant | 2 | none |
-| `derivative_instruments\|crude_and_products\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2014–2020 | instant | 8 | none |
-| `derivative_instruments\|crude_and_products\|volumen_neto_mm_barriles` | Volumen neto (MM barriles) | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 2 | none |
-| `derivative_instruments\|crude\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | none |
-| `derivative_instruments\|crude\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2025 | instant | 1 | none |
-| `derivative_instruments\|crude\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | none |
-| `derivative_instruments\|crude\|instrumentos_financieros_derivados_de_propano` | Instrumentos financieros derivados de propano | Instrumentos financieros derivados | MXN millones | 2019–2020 | instant | 2 | none |
-| `derivative_instruments\|crude\|opciones_de_crudo` | Opciones de Crudo | Instrumentos financieros derivados | MXN millones | 2016–2026 | instant | 30 | none |
-| `derivative_instruments\|crude\|opciones_de_crudo` | Opciones de Crudo | Instrumentos financieros derivados | USD millones | 2017–2026 | instant | 15 | none |
-| `derivative_instruments\|crude\|opciones_de_crudo\|2` | Opciones de Crudo | Instrumentos financieros derivados | MXN millones | 2016–2026 | instant | 30 | none |
-| `derivative_instruments\|crude\|opciones_de_crudo\|2` | Opciones de Crudo | Instrumentos financieros derivados | USD millones | 2017–2019 | instant | 3 | none |
-| `derivative_instruments\|crude\|swaps` | Swaps | Instrumentos financieros derivados | MXN millones | 2019–2020 | instant | 2 | none |
-| `derivative_instruments\|crude\|swaps` | Swaps | Instrumentos financieros derivados | USD millones | 2020 | instant | 1 | none |
-| `derivative_instruments\|crude\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | none |
-| `derivative_instruments\|crude\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2025 | instant | 1 | none |
-| `derivative_instruments\|crude\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | none |
-| `derivative_instruments\|crude\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2019–2026 | instant | 6 | none |
-| `derivative_instruments\|crude\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | MXN millones | 2016–2026 | instant | 28 | none |
-| `derivative_instruments\|crude\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | USD millones | 2017–2026 | instant | 14 | none |
-| `derivative_instruments\|crude\|volumen` | Volumen (MMBarriles) | Instrumentos financieros derivados | MMBarriles (MXN) | 2016–2026 | instant | 30 | none |
-| `derivative_instruments\|crude\|volumen_galones` | Volumen (Galones) | Instrumentos financieros derivados | MXN millones | 2019–2020 | instant | 2 | none |
-| `derivative_instruments\|crude\|volumen_galones` | Volumen (Galones) | Instrumentos financieros derivados | USD millones | 2020 | instant | 1 | none |
-| `derivative_instruments\|crude\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2024–2025 | instant | 2 | none |
-| `derivative_instruments\|debt_and_assets\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 22 | none |
-| `derivative_instruments\|debt_and_assets\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 11 | none |
-| `derivative_instruments\|debt_and_assets\|forward_de_moneda\|2` | Forward de moneda | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 22 | none |
-| `derivative_instruments\|debt_and_assets\|forward_de_moneda\|2` | Forward de moneda | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 11 | none |
-| `derivative_instruments\|debt_and_assets\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | MXN millones | 2015–2026 | instant | 30 | none |
-| `derivative_instruments\|debt_and_assets\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | USD millones | 2016–2026 | instant | 15 | none |
-| `derivative_instruments\|debt_and_assets\|opciones_de_moneda\|2` | Opciones de moneda | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 28 | none |
-| `derivative_instruments\|debt_and_assets\|opciones_de_moneda\|2` | Opciones de moneda | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 14 | none |
-| `derivative_instruments\|debt_and_assets\|opciones_de_tasa_de_interes` | Opciones de tasa de interés | Instrumentos financieros derivados | MXN millones | 2019–2026 | instant | 18 | none |
-| `derivative_instruments\|debt_and_assets\|opciones_de_tasa_de_interes` | Opciones de tasa de interés | Instrumentos financieros derivados | USD millones | 2020–2026 | instant | 9 | none |
-| `derivative_instruments\|debt_and_assets\|opciones_de_tasa_de_interes\|2` | Opciones de tasa de interés | Instrumentos financieros derivados | MXN millones | 2019–2026 | instant | 18 | none |
-| `derivative_instruments\|debt_and_assets\|opciones_de_tasa_de_interes\|2` | Opciones de tasa de interés | Instrumentos financieros derivados | USD millones | 2020–2026 | instant | 9 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | MXN millones | 2015–2019 | instant | 6 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | USD millones | 2016–2019 | instant | 3 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_activos\|2` | Swaps de activos | Instrumentos financieros derivados | MXN millones | 2017–2019 | instant | 4 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_activos\|2` | Swaps de activos | Instrumentos financieros derivados | USD millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | MXN millones | 2015–2026 | instant | 30 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | USD millones | 2016–2026 | instant | 15 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | MXN millones | 2015–2019 | instant | 6 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | USD millones | 2016–2019 | instant | 3 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_extinguibles\|2` | Swaps de moneda extinguibles | Instrumentos financieros derivados | MXN millones | 2017–2019 | instant | 4 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_extinguibles\|2` | Swaps de moneda extinguibles | Instrumentos financieros derivados | USD millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_prepaid_swap` | Swaps de moneda (Prepaid Swap) | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 18 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_prepaid_swap` | Swaps de moneda (Prepaid Swap) | Instrumentos financieros derivados | USD millones | 2023–2026 | instant | 9 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_prepaid_swap\|2` | Swaps de moneda (Prepaid Swap) | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 18 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_prepaid_swap\|2` | Swaps de moneda (Prepaid Swap) | Instrumentos financieros derivados | USD millones | 2023–2026 | instant | 9 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | MXN millones | 2015–2026 | instant | 30 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | USD millones | 2016–2026 | instant | 15 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_sin_intercambio_de_nocional\|2` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 28 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_sin_intercambio_de_nocional\|2` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 14 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda\|2` | Swaps de moneda | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 28 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_moneda\|2` | Swaps de moneda | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 14 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | MXN millones | 2015–2026 | instant | 30 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | USD millones | 2016–2026 | instant | 15 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_tasa_de_interes\|2` | Swaps de tasa de interés | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 28 | none |
-| `derivative_instruments\|debt_and_assets\|swaps_de_tasa_de_interes\|2` | Swaps de tasa de interés | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 14 | none |
-| `derivative_instruments\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | none |
-| `derivative_instruments\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | none |
-| `derivative_instruments\|forward_de_moneda\|2` | Forward de moneda | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | none |
-| `derivative_instruments\|forward_de_moneda\|2` | Forward de moneda | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | none |
-| `derivative_instruments\|forward_de_moneda\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | none |
-| `derivative_instruments\|forward_de_moneda\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | none |
-| `derivative_instruments\|forward_de_moneda\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | none |
-| `derivative_instruments\|forward_de_moneda\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | none |
-| `derivative_instruments\|forward_de_moneda\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | none |
-| `derivative_instruments\|forward_de_moneda\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | none |
-| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | none |
-| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | none |
-| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | none |
-| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | none |
-| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | none |
-| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | none |
-| `derivative_instruments\|forward_de_moneda\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | none |
-| `derivative_instruments\|forward_de_moneda\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | none |
-| `derivative_instruments\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | MXN millones | 2019–2020 | instant | 2 | none |
-| `derivative_instruments\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | USD millones | 2020 | instant | 1 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_asociados_a_deuda_y_activos` | Instrumentos financieros derivados asociados a deuda y activos | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_asociados_a_deuda_y_activos` | Instrumentos financieros derivados asociados a deuda y activos | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_crudo_y_petroliferos` | Instrumentos financieros derivados de crudo y petrolíferos | Instrumentos financieros derivados | MXN millones | 2017–2020 | instant | 4 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_crudo_y_petroliferos` | Instrumentos financieros derivados de crudo y petrolíferos | Instrumentos financieros derivados | USD millones | 2018–2020 | instant | 2 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_otros_hidrocarburos\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2009–2010 | instant | 3 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_otros_hidrocarburos\|volumen` | Volumen (MMb) | Instrumentos financieros derivados | MMb | 2009–2010 | instant | 2 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_propano\|swaps` | Swaps | Instrumentos financieros derivados | MXN millones | 2014–2017 | instant | 4 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_propano\|swaps` | Swaps | Instrumentos financieros derivados | USD millones | 2015–2017 | instant | 2 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_propano\|swaps\|2` | Swaps | Instrumentos financieros derivados | MXN millones | 2014–2017 | instant | 4 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_propano\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_propano\|volumen_galones` | Volumen (Galones) | Instrumentos financieros derivados | MXN millones | 2014–2017 | instant | 4 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|2` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|monto_nominal_ps_mm` | Monto nominal (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|opciones_sobre_acciones` | Opciones sobre acciones | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|opciones_sobre_acciones\|2` | Opciones sobre acciones | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles\|2` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | none |
-| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | none |
-| `derivative_instruments\|long_swaps\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|long_swaps\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | none |
-| `derivative_instruments\|long_swaps\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|long_swaps\|mark_to_market_mxn_million` | Mark to market (MXN million) | Instrumentos financieros derivados | MXN million | 2018–2019 | instant | 3 | none |
-| `derivative_instruments\|long_swaps\|stock_market_futures` | Stock market futures | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|long_swaps\|stock_market_futures` | Stock market futures | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | none |
-| `derivative_instruments\|long_swaps\|stock_market_futures\|2` | Stock market futures | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|long_swaps\|stock_market_futures\|2` | Stock market futures | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | none |
-| `derivative_instruments\|long_swaps\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|long_swaps\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | none |
-| `derivative_instruments\|long_swaps\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|long_swaps\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|long_swaps\|volume_mm_barrels` | Volume (MM barrels) | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|long_swaps\|volume_mm_barrels` | Volume (MM barrels) | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | none |
-| `derivative_instruments\|long_swaps\|volume_of_petroleum_products_derivative_financial_instruments` | Volume of petroleum products derivative financial instruments | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|long_swaps\|volume_of_petroleum_products_derivative_financial_instruments` | Volume of petroleum products derivative financial instruments | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | none |
-| `derivative_instruments\|long_swaps\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|monto_nominal_mxn_millones\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2016–2023 | instant | 14 | none |
-| `derivative_instruments\|monto_nominal_mxn_millones\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2017–2023 | instant | 7 | none |
-| `derivative_instruments\|monto_nominal_ps_mm` | Monto nominal (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|natural_gas\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2015–2022 | instant | 4 | none |
-| `derivative_instruments\|natural_gas\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2016–2022 | instant | 2 | none |
-| `derivative_instruments\|natural_gas\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2015–2022 | instant | 4 | none |
-| `derivative_instruments\|natural_gas\|opciones_cortas` | Opciones cortas | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 20 | none |
-| `derivative_instruments\|natural_gas\|opciones_cortas` | Opciones cortas | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|natural_gas\|opciones_cortas` | Opciones cortas | Instrumentos financieros derivados | USD millones | 2014–2025 | instant | 10 | none |
-| `derivative_instruments\|natural_gas\|opciones_cortas\|2` | Opciones cortas | Instrumentos financieros derivados | MXN millones | 2013–2022 | instant | 10 | none |
-| `derivative_instruments\|natural_gas\|opciones_cortas\|2` | Opciones cortas | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 8 | none |
-| `derivative_instruments\|natural_gas\|opciones_largas` | Opciones largas | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 20 | none |
-| `derivative_instruments\|natural_gas\|opciones_largas` | Opciones largas | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|natural_gas\|opciones_largas` | Opciones largas | Instrumentos financieros derivados | USD millones | 2014–2025 | instant | 10 | none |
-| `derivative_instruments\|natural_gas\|opciones_largas\|2` | Opciones largas | Instrumentos financieros derivados | MXN millones | 2013–2022 | instant | 10 | none |
-| `derivative_instruments\|natural_gas\|opciones_largas\|2` | Opciones largas | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 8 | none |
-| `derivative_instruments\|natural_gas\|swaps_cortos` | Swaps cortos | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 20 | none |
-| `derivative_instruments\|natural_gas\|swaps_cortos` | Swaps cortos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|natural_gas\|swaps_cortos` | Swaps cortos | Instrumentos financieros derivados | USD millones | 2014–2025 | instant | 10 | none |
-| `derivative_instruments\|natural_gas\|swaps_cortos\|2` | Swaps cortos | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 14 | none |
-| `derivative_instruments\|natural_gas\|swaps_cortos\|2` | Swaps cortos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 8 | none |
-| `derivative_instruments\|natural_gas\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2015–2022 | instant | 4 | none |
-| `derivative_instruments\|natural_gas\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2016–2022 | instant | 2 | none |
-| `derivative_instruments\|natural_gas\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2015–2022 | instant | 4 | none |
-| `derivative_instruments\|natural_gas\|swaps_largos` | Swaps largos | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 20 | none |
-| `derivative_instruments\|natural_gas\|swaps_largos` | Swaps largos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|natural_gas\|swaps_largos` | Swaps largos | Instrumentos financieros derivados | USD millones | 2014–2025 | instant | 10 | none |
-| `derivative_instruments\|natural_gas\|swaps_largos\|2` | Swaps largos | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 14 | none |
-| `derivative_instruments\|natural_gas\|swaps_largos\|2` | Swaps largos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 8 | none |
-| `derivative_instruments\|natural_gas\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 20 | none |
-| `derivative_instruments\|natural_gas\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|natural_gas\|valuacion_a_mercado\|2` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2015–2022 | instant | 4 | none |
-| `derivative_instruments\|natural_gas\|volumen` | Volumen (MMBtu) | Instrumentos financieros derivados | MMBtu | 2009–2013 | instant | 8 | none |
-| `derivative_instruments\|natural_gas\|volumen` | Volumen (MMBtu) | Instrumentos financieros derivados | MMBtu (MXN) | 2013–2025 | instant | 14 | none |
-| `derivative_instruments\|natural_gas\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2015–2022 | instant | 4 | none |
-| `derivative_instruments\|opciones_cortas\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2023–2025 | instant | 4 | none |
-| `derivative_instruments\|opciones_cortas\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2024–2025 | instant | 2 | none |
-| `derivative_instruments\|opciones_cortas\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | none |
-| `derivative_instruments\|opciones_cortas\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2023–2025 | instant | 4 | none |
-| `derivative_instruments\|opciones_cortas\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2024–2025 | instant | 2 | none |
-| `derivative_instruments\|opciones_cortas\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | none |
-| `derivative_instruments\|opciones_cortas\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2023–2025 | instant | 4 | none |
-| `derivative_instruments\|opciones_cortas\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2023–2025 | instant | 4 | none |
-| `derivative_instruments\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | none |
-| `derivative_instruments\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | none |
-| `derivative_instruments\|opciones_de_moneda\|2` | Opciones de moneda | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | none |
-| `derivative_instruments\|opciones_de_moneda\|2` | Opciones de moneda | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | none |
-| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2013–2024 | instant | 8 | none |
-| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2014–2024 | instant | 4 | none |
-| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|2` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2013–2015 | instant | 4 | none |
-| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|2` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|2` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2014–2015 | instant | 2 | none |
-| `derivative_instruments\|pmi\|monto_nominal` | Monto nominal (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2016 | instant | 6 | none |
-| `derivative_instruments\|pmi\|monto_nominal_ps_mm` | Monto nominal (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | MXN millones | 2013–2024 | instant | 8 | none |
-| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | USD millones | 2014–2024 | instant | 4 | none |
-| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo\|2` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | MXN millones | 2013–2015 | instant | 4 | none |
-| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo\|2` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo\|2` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | USD millones | 2014–2015 | instant | 2 | none |
-| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2013–2024 | instant | 8 | none |
-| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2014–2024 | instant | 4 | none |
-| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles\|2` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2013–2016 | instant | 6 | none |
-| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles\|2` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles\|2` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2014–2016 | instant | 3 | none |
-| `derivative_instruments\|pmi\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2024 | instant | 8 | none |
-| `derivative_instruments\|pmi\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | none |
-| `derivative_instruments\|products\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | none |
-| `derivative_instruments\|products\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 4 | none |
-| `derivative_instruments\|products\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | none |
-| `derivative_instruments\|products\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 4 | none |
-| `derivative_instruments\|products\|swaps_de_mercados_extrabursatiles` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | none |
-| `derivative_instruments\|products\|swaps_de_mercados_extrabursatiles\|2` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 4 | none |
-| `derivative_instruments\|products\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | none |
-| `derivative_instruments\|products\|volumen_mm_barriles` | Volumen (MM barriles) | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 4 | none |
-| `derivative_instruments\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | none |
-| `derivative_instruments\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 6 | none |
-| `derivative_instruments\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | none |
-| `derivative_instruments\|swaps_de_activos1` | Swaps de activos1 | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | none |
-| `derivative_instruments\|swaps_de_activos1\|2` | Swaps de activos1 | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | none |
-| `derivative_instruments\|swaps_de_activos\|2` | Swaps de activos | Instrumentos financieros derivados | MXN millones | 2013–2015 | instant | 4 | none |
-| `derivative_instruments\|swaps_de_activos\|2` | Swaps de activos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 6 | none |
-| `derivative_instruments\|swaps_de_activos\|2` | Swaps de activos | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | none |
-| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | none |
-| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2014 | instant | 1 | none |
-| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | none |
-| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | none |
-| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2014 | instant | 1 | none |
-| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | none |
-| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | none |
-| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|volumen_mm_barriles` | Volumen (MM barriles) | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | none |
-| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2013–2014 | instant | 2 | none |
-| `derivative_instruments\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | none |
-| `derivative_instruments\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | none |
-| `derivative_instruments\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 5 | none |
-| `derivative_instruments\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | none |
-| `derivative_instruments\|swaps_de_moneda_extinguibles\|2` | Swaps de moneda extinguibles | Instrumentos financieros derivados | MXN millones | 2013–2015 | instant | 4 | none |
-| `derivative_instruments\|swaps_de_moneda_extinguibles\|2` | Swaps de moneda extinguibles | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|swaps_de_moneda_extinguibles\|2` | Swaps de moneda extinguibles | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | none |
-| `derivative_instruments\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | none |
-| `derivative_instruments\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | none |
-| `derivative_instruments\|swaps_de_moneda_sin_intercambio_de_nocional\|2` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | none |
-| `derivative_instruments\|swaps_de_moneda_sin_intercambio_de_nocional\|2` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | none |
-| `derivative_instruments\|swaps_de_moneda\|2` | Swaps de moneda | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | none |
-| `derivative_instruments\|swaps_de_moneda\|2` | Swaps de moneda | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|swaps_de_moneda\|2` | Swaps de moneda | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | none |
-| `derivative_instruments\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | none |
-| `derivative_instruments\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | none |
-| `derivative_instruments\|swaps_de_tasa_de_interes\|2` | Swaps de tasa de interés | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | none |
-| `derivative_instruments\|swaps_de_tasa_de_interes\|2` | Swaps de tasa de interés | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|swaps_de_tasa_de_interes\|2` | Swaps de tasa de interés | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | none |
-| `derivative_instruments\|swaps_largos\|volumen_galones` | Volumen (Galones) | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | none |
-| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2016–2022 | instant | 10 | none |
-| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2017–2021 | instant | 4 | none |
-| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | MXN millones | 2016–2022 | instant | 6 | none |
-| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | USD millones | 2017–2021 | instant | 2 | none |
-| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2016–2023 | instant | 14 | none |
-| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2017–2023 | instant | 7 | none |
-| `derivative_instruments\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | none |
-| `derivative_instruments\|volumen_mmbtu\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2020–2021 | instant | 2 | none |
-| `derivative_instruments\|volumen_mmbtu\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2021 | instant | 1 | none |
-| `derivative_instruments\|volumen_mmbtu\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2020–2021 | instant | 2 | none |
-| `derivative_instruments\|volumen_mmbtu\|instrumentos_financieros_derivados_de_propano` | Instrumentos financieros derivados de propano | Instrumentos financieros derivados | MXN millones | 2017–2018 | instant | 2 | none |
-| `derivative_instruments\|volumen_mmbtu\|instrumentos_financieros_derivados_de_propano` | Instrumentos financieros derivados de propano | Instrumentos financieros derivados | USD millones | 2018 | instant | 1 | none |
-| `derivative_instruments\|volumen_mmbtu\|long_swaps` | Long swaps | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|volumen_mmbtu\|mark_to_market_mxn_million` | Mark to market (MXN million) | Instrumentos financieros derivados | MXN million | 2018–2019 | instant | 3 | none |
-| `derivative_instruments\|volumen_mmbtu\|opciones_cortas` | Opciones cortas | Instrumentos financieros derivados | MXN millones | 2017–2021 | instant | 6 | none |
-| `derivative_instruments\|volumen_mmbtu\|opciones_largas` | Opciones largas | Instrumentos financieros derivados | MXN millones | 2017–2021 | instant | 6 | none |
-| `derivative_instruments\|volumen_mmbtu\|propane_derivative_financial_instruments` | Propane derivative financial instruments | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|volumen_mmbtu\|propane_derivative_financial_instruments` | Propane derivative financial instruments | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | none |
-| `derivative_instruments\|volumen_mmbtu\|swaps` | Swaps | Instrumentos financieros derivados | MXN millones | 2017–2018 | instant | 2 | none |
-| `derivative_instruments\|volumen_mmbtu\|swaps_cortos` | Swaps cortos | Instrumentos financieros derivados | MXN millones | 2017–2021 | instant | 6 | none |
-| `derivative_instruments\|volumen_mmbtu\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2020–2021 | instant | 2 | none |
-| `derivative_instruments\|volumen_mmbtu\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2021 | instant | 1 | none |
-| `derivative_instruments\|volumen_mmbtu\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2020–2021 | instant | 2 | none |
-| `derivative_instruments\|volumen_mmbtu\|swaps_largos` | Swaps largos | Instrumentos financieros derivados | MXN millones | 2017–2021 | instant | 6 | none |
-| `derivative_instruments\|volumen_mmbtu\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2017–2021 | instant | 4 | none |
-| `derivative_instruments\|volumen_mmbtu\|volume_gallons` | Volume (Gallons) | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | none |
-| `derivative_instruments\|volumen_mmbtu\|volumen_galones` | Volumen (Galones) | Instrumentos financieros derivados | MXN millones | 2017–2018 | instant | 2 | none |
-| `derivative_instruments\|volumen_mmbtu\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2020–2021 | instant | 2 | none |
-| `derivatives_cost` | Costo por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `derivatives_cost` | Costo por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `derivatives_income` | Ingreso por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `derivatives_income` | Ingreso por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `finance_costs_and_income\|foreign_exchange_result` | Utilidad (Pérdida) en cambios - Neta | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | annex-or-20F |
-| `finance_costs_and_income\|foreign_exchange_result` | Utilidad (Pérdida) en cambios - Neta | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | annex-or-20F |
-| `finance_costs_and_income\|intereses_a_cargo` | Intereses a cargo | Intereses a cargo e intereses a favor | MXN millones | 2013–2018 | annual/quarter | 20 | none |
-| `finance_costs_and_income\|intereses_a_cargo` | Intereses a cargo | Intereses a cargo e intereses a favor | USD millones | 2014–2018 | annual/quarter | 10 | none |
-| `finance_costs_and_income\|intereses_a_favor` | Intereses a favor | Intereses a cargo e intereses a favor | MXN millones | 2013–2016 | annual/quarter | 12 | none |
-| `finance_costs_and_income\|intereses_a_favor` | Intereses a favor | Intereses a cargo e intereses a favor | USD millones | 2014–2016 | annual/quarter | 6 | none |
-| `finance_costs_and_income\|intereses_a_nuestro_cargo` | Intereses a nuestro cargo | Intereses a cargo e intereses a favor | MXN millones | 2013–2016 | annual/quarter | 12 | annex-or-20F |
-| `finance_costs_and_income\|intereses_a_nuestro_cargo` | Intereses a nuestro cargo | Intereses a cargo e intereses a favor | USD millones | 2014–2016 | annual/quarter | 6 | none |
-| `finance_costs_and_income\|intereses_a_nuestro_favor` | Intereses a nuestro favor | Intereses a cargo e intereses a favor | MXN millones | 2013–2018 | annual/quarter | 20 | none |
-| `finance_costs_and_income\|intereses_a_nuestro_favor` | Intereses a nuestro favor | Intereses a cargo e intereses a favor | USD millones | 2014–2018 | annual/quarter | 10 | none |
-| `finance_costs_and_income\|perdida_en_cambios` | Pérdida en cambios | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | none |
-| `finance_costs_and_income\|perdida_en_cambios` | Pérdida en cambios | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | none |
-| `finance_costs_and_income\|producto_costo_por_derivados_financieros` | Producto (costo) por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2013–2014 | annual/quarter | 4 | none |
-| `finance_costs_and_income\|producto_costo_por_derivados_financieros` | Producto (costo) por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2014 | annual/quarter | 2 | none |
-| `finance_costs_and_income\|producto_costo_por_derivados_financieros\|2` | Producto (costo) por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2013–2014 | annual/quarter | 4 | none |
-| `finance_costs_and_income\|producto_costo_por_derivados_financieros\|2` | Producto (costo) por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2014 | annual/quarter | 2 | none |
-| `finance_costs_and_income\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2014–2016 | annual/quarter | 8 | none |
-| `finance_costs_and_income\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2015–2016 | annual/quarter | 4 | none |
-| `finance_costs_and_income\|rendimiento_costo_por_derivados_financieros\|2` | Rendimiento (costo) por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2014–2016 | annual/quarter | 8 | none |
-| `finance_costs_and_income\|rendimiento_costo_por_derivados_financieros\|2` | Rendimiento (costo) por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2015–2016 | annual/quarter | 4 | none |
-| `finance_costs_and_income\|total_de_costo_financiero` | Total de costo financiero | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | none |
-| `finance_costs_and_income\|total_de_costo_financiero` | Total de costo financiero | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | none |
-| `finance_costs_and_income\|utilidad_en_cambios` | Utilidad en cambios | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | none |
-| `finance_costs_and_income\|utilidad_en_cambios` | Utilidad en cambios | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | none |
-| `interest_expense` | Costo financiero | Intereses a cargo e intereses a favor | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `interest_expense` | Costo financiero | Intereses a cargo e intereses a favor | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `interest_income` | Ingreso financiero | Intereses a cargo e intereses a favor | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `interest_income` | Ingreso financiero | Intereses a cargo e intereses a favor | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `long_term_debt` | Largo plazo | Deuda financiera consolidada total | MXN millones | 2013–2026 | instant | 37 | strong |
-| `long_term_debt` | Largo plazo | Deuda financiera consolidada total | USD millones | 2014–2026 | instant | 19 | strong |
-| `net_finance_income_cost` | Ingreso (costo financiero) | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | strong |
-| `net_finance_income_cost` | Ingreso (costo financiero) | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | strong |
-| `short_term_debt` | Deuda Corto plazo | Deuda financiera consolidada total | MXN millones | 2015–2026 | instant | 33 | strong |
-| `short_term_debt` | Deuda Corto plazo | Deuda financiera consolidada total | USD millones | 2016–2026 | instant | 17 | strong |
-| `total_financial_debt` | Deuda financiera total | Deuda financiera consolidada total | MXN millones | 2013–2026 | instant | 37 | strong |
-| `total_financial_debt` | Deuda financiera total | Deuda financiera consolidada total | USD millones | 2014–2026 | instant | 19 | strong |
+| `consolidated_debt\|cash_and_cash_equivalents` | Efectivo y equivalentes de efectivo | Deuda financiera consolidada total | MXN millones | 2013–2026 | instant | 37 | Checked against another Pemex document |
+| `consolidated_debt\|cash_and_cash_equivalents` | Efectivo y equivalentes de efectivo | Deuda financiera consolidada total | USD millones | 2014–2026 | instant | 19 | Checked against another Pemex document |
+| `consolidated_debt\|cash_and_cash_equivalents` | Efectivo y equivalentes de efectivo | Deuda consolidada total | millions | 2009–2013 | instant | 8 | Checked against another Pemex document |
+| `consolidated_debt\|cash_and_cash_equivalents` | Efectivo y equivalentes de efectivo | Deuda consolidada total | millions (USD) | 2010–2013 | instant | 4 | Checked against another Pemex document |
+| `consolidated_debt\|corto_plazo` | Corto plazo | Deuda financiera consolidada total | MXN millones | 2013–2015 | instant | 4 | No check |
+| `consolidated_debt\|corto_plazo` | Corto plazo | Deuda financiera consolidada total | USD millones | 2014–2015 | instant | 2 | No check |
+| `consolidated_debt\|corto_plazo` | Corto plazo | Deuda consolidada total | millions | 2009–2013 | instant | 8 | No check |
+| `consolidated_debt\|corto_plazo` | Corto plazo | Deuda consolidada total | millions (USD) | 2010–2013 | instant | 4 | No check |
+| `consolidated_debt\|deuda_neta_total` | Deuda neta total | Deuda consolidada total | millions | 2009–2013 | instant | 8 | No check |
+| `consolidated_debt\|deuda_neta_total` | Deuda neta total | Deuda consolidada total | millions (USD) | 2010–2013 | instant | 4 | No check |
+| `consolidated_debt\|deuda_total` | Deuda total | Deuda consolidada total | millions | 2009–2013 | instant | 8 | No check |
+| `consolidated_debt\|deuda_total` | Deuda total | Deuda consolidada total | millions (USD) | 2010–2013 | instant | 4 | No check |
+| `consolidated_debt\|long_term_debt` | Largo plazo | Deuda consolidada total | millions | 2009–2013 | instant | 8 | Checked against another Pemex document |
+| `consolidated_debt\|long_term_debt` | Largo plazo | Deuda consolidada total | millions (USD) | 2010–2013 | instant | 4 | Checked against another Pemex document |
+| `consolidated_debt\|net_financial_debt` | Deuda financiera neta total | Deuda financiera consolidada total | MXN millones | 2013–2026 | instant | 37 | No check |
+| `consolidated_debt\|net_financial_debt` | Deuda financiera neta total | Deuda financiera consolidada total | USD millones | 2014–2026 | instant | 19 | No check |
+| `debt_derivatives_mark_to_market` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2026 | instant | 54 | Checked against a published figure |
+| `debt_derivatives_notional_amount` | Monto nominal (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2026 | instant | 54 | Checked against a published figure |
+| `debt_exposure\|by_currency\|chf` | CHF | Exposición del principal de la deuda financiera | percent | 2017–2018 | instant | 2 | Checked against a published figure |
+| `debt_exposure\|by_currency\|eur` | EUR | Exposición del principal de la deuda financiera | EUR | 2017–2018 | instant | 2 | Checked against a published figure |
+| `debt_exposure\|by_currency\|euros` | Euros | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 36 | Checked against a published figure |
+| `debt_exposure\|by_currency\|francs` | Francos | Exposición del principal de la deuda financiera | percent | 2018–2026 | instant | 28 | Checked against a published figure |
+| `debt_exposure\|by_currency\|gbp` | GBP | Exposición del principal de la deuda financiera | percent | 2017–2018 | instant | 2 | Checked against a published figure |
+| `debt_exposure\|by_currency\|jpy` | JPY | Exposición del principal de la deuda financiera | percent | 2017–2018 | instant | 2 | Checked against a published figure |
+| `debt_exposure\|by_currency\|mexican_pesos` | Pesos mexicanos | Exposición del principal de la deuda financiera | Pesos mexicanos (MXN) | 2013–2026 | instant | 36 | Checked against a published figure |
+| `debt_exposure\|by_currency\|mxn` | MXN | Exposición del principal de la deuda financiera | MXN | 2017–2018 | instant | 2 | Checked against a published figure |
+| `debt_exposure\|by_currency\|pounds` | Libras | Exposición del principal de la deuda financiera | percent | 2016–2026 | instant | 30 | Checked against a published figure |
+| `debt_exposure\|by_currency\|total` | Total | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 38 | Checked against a published figure |
+| `debt_exposure\|by_currency\|udis` | UDIs | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 38 | Checked against a published figure |
+| `debt_exposure\|by_currency\|us_dollars` | Dólares de E.U.A. | Exposición del principal de la deuda financiera | Dólares de E.U.A. (USD) | 2013–2026 | instant | 36 | Checked against a published figure |
+| `debt_exposure\|by_currency\|usd` | USD | Exposición del principal de la deuda financiera | USD | 2017–2018 | instant | 2 | Checked against a published figure |
+| `debt_exposure\|by_currency\|yen` | Yenes | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 36 | Checked against a published figure |
+| `debt_exposure\|fixed_rate\|total` | Total | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 38 | Checked against a published figure |
+| `debt_exposure\|floating_rate\|total` | Total | Exposición del principal de la deuda financiera | percent | 2013–2026 | instant | 36 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2020-01_2020-12` | enero 2020 - diciembre 2020 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2020-01_2020-12` | enero 2020 - diciembre 2020 | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2021-01_2021-12` | enero 2021 - diciembre 2021 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2021-01_2021-12` | enero 2021 - diciembre 2021 | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2022-01_2022-12` | enero 2022 - diciembre 2022 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019–2021 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2022-01_2022-12` | enero 2022 - diciembre 2022 | Perfil de vencimientos de la deuda financiera | USD millones | 2019–2021 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2023-01_2023-12` | enero 2023 - diciembre 2023 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019–2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2023-01_2023-12` | enero 2023 - diciembre 2023 | Perfil de vencimientos de la deuda financiera | USD millones | 2019–2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2024-01_2024-12` | enero 2024 - diciembre 2024 | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2024-01_2024-12` | enero 2024 - diciembre 2024 | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2024-01_onward` | enero 2024 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2024-01_onward` | enero 2024 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2025-01_2025-12` | enero 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2025-01_2025-12` | enero 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2025-01_onward` | enero 2025 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2020 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2025-01_onward` | enero 2025 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2020 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2025-04_2025-12` | abril 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2025-04_2025-12` | abril 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2025-07_2025-12` | julio 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2025-07_2025-12` | julio 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2025-10_2025-12` | octubre 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2025-10_2025-12` | octubre 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-01_2026-03` | enero 2026 - marzo 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-01_2026-03` | enero 2026 - marzo 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-01_2026-06` | enero 2026 - junio 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-01_2026-06` | enero 2026 - junio 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-01_2026-09` | enero 2026 - septiembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-01_2026-09` | enero 2026 - septiembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-01_2026-12` | enero 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2022–2025 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-01_2026-12` | enero 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2022–2025 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-01_onward` | enero 2026 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-01_onward` | enero 2026 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-04_2026-12` | abril 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-04_2026-12` | abril 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-04_2027-03` | abril 2026 - marzo 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-04_2027-03` | abril 2026 - marzo 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-07_2026-12` | julio 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-07_2026-12` | julio 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-07_2027-06` | julio 2026 - junio 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-07_2027-06` | julio 2026 - junio 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-10_2026-12` | octubre 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-10_2026-12` | octubre 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-10_2027-09` | octubre 2026 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2026-10_2027-09` | octubre 2026 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-01_2027-03` | enero 2027 - marzo 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-01_2027-03` | enero 2027 - marzo 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-01_2027-06` | enero 2027 - junio 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-01_2027-06` | enero 2027 - junio 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-01_2027-09` | enero 2027 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-01_2027-09` | enero 2027 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-01_2027-12` | enero 2027 - diciembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2023–2025 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-01_2027-12` | enero 2027 - diciembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2023–2025 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-01_onward` | enero 2027 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2022 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-01_onward` | enero 2027 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2022 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-04_2028-03` | abril 2027 - marzo 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-04_2028-03` | abril 2027 - marzo 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-07_2028-06` | julio 2027 - junio 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-07_2028-06` | julio 2027 - junio 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-10_2028-09` | octubre 2027 - septiembre 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2027-10_2028-09` | octubre 2027 - septiembre 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-01_2028-12` | enero 2028 - diciembre 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2024–2025 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-01_2028-12` | enero 2028 - diciembre 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2024–2025 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-01_onward` | enero 2028 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2023 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-01_onward` | enero 2028 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2023 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-04_2029-03` | abril 2028 - marzo 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-04_2029-03` | abril 2028 - marzo 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-06_2029-07` | junio 2028 - julio 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-06_2029-07` | junio 2028 - julio 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-07_2029-06` | julio 2028 - junio 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-07_2029-06` | julio 2028 - junio 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-10_2029-09` | octubre 2028 - septiembre 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2028-10_2029-09` | octubre 2028 - septiembre 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-01_2029-12` | enero 2029 - diciembre 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-01_2029-12` | enero 2029 - diciembre 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-01_onward` | enero 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2024 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-01_onward` | enero 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2024 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-04_2030-03` | abril 2029 - marzo 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-04_2030-03` | abril 2029 - marzo 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-04_onward` | abril 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-04_onward` | abril 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-07_2030-06` | julio 2029 - junio 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-07_2030-06` | julio 2029 - junio 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-07_onward` | julio 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-07_onward` | julio 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-10_2030-09` | octubre 2029 - septiembre 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-10_2030-09` | octubre 2029 - septiembre 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-10_onward` | octubre 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2029-10_onward` | octubre 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2030-01_onward` | enero 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2030-01_onward` | enero 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2030-04_onward` | abril 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2030-04_onward` | abril 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2030-07_onward` | julio 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2030-07_onward` | julio 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2030-10_onward` | octubre 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|2030-10_onward` | octubre 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|total` | En otras monedas | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2021 | instant | 16 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|total` | En otras monedas | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2021 | instant | 16 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2015` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2015` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2016` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2016` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2017` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2017 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2017` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2017 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2018` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2018 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2018` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2018 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2019` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2019 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2019` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2019 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2020` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2017–2018 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2020` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2017–2018 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2021` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2017–2021 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2021` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2017–2021 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2022` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2018 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2022` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2018 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2023` | 2023 | Perfil de vencimientos de la deuda financiera | MXN millones | 2023 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2023` | 2023 | Perfil de vencimientos de la deuda financiera | USD millones | 2023 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2024` | 2024 | Perfil de vencimientos de la deuda financiera | MXN millones | 2024 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2024` | 2024 | Perfil de vencimientos de la deuda financiera | USD millones | 2024 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2025` | 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|other_currencies\|year_2025` | 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2020-01_2020-12` | enero 2020 - diciembre 2020 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2020-01_2020-12` | enero 2020 - diciembre 2020 | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2021-01_2021-12` | enero 2021 - diciembre 2021 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2021-01_2021-12` | enero 2021 - diciembre 2021 | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2022-01_2022-12` | enero 2022 - diciembre 2022 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019–2021 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|pesos\|2022-01_2022-12` | enero 2022 - diciembre 2022 | Perfil de vencimientos de la deuda financiera | USD millones | 2019–2021 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|pesos\|2023-01_2023-12` | enero 2023 - diciembre 2023 | Perfil de vencimientos de la deuda financiera | MXN millones | 2019–2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|pesos\|2023-01_2023-12` | enero 2023 - diciembre 2023 | Perfil de vencimientos de la deuda financiera | USD millones | 2019–2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|pesos\|2024-01_2024-12` | enero 2024 - diciembre 2024 | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|pesos\|2024-01_2024-12` | enero 2024 - diciembre 2024 | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|pesos\|2024-01_onward` | enero 2024 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2019 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2024-01_onward` | enero 2024 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2019 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2025-01_2025-12` | enero 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|pesos\|2025-01_2025-12` | enero 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|pesos\|2025-01_onward` | enero 2025 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2020 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2025-01_onward` | enero 2025 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2020 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2025-04_2025-12` | abril 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2025-04_2025-12` | abril 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2025-07_2025-12` | julio 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2025-07_2025-12` | julio 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2025-10_2025-12` | octubre 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2025-10_2025-12` | octubre 2025 - diciembre 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-01_2026-03` | enero 2026 - marzo 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-01_2026-03` | enero 2026 - marzo 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-01_2026-06` | enero 2026 - junio 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-01_2026-06` | enero 2026 - junio 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-01_2026-09` | enero 2026 - septiembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-01_2026-09` | enero 2026 - septiembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-01_2026-12` | enero 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2022–2025 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-01_2026-12` | enero 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2022–2025 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-01_onward` | enero 2026 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2021 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-01_onward` | enero 2026 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2021 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-04_2026-12` | abril 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-04_2026-12` | abril 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-04_2027-03` | abril 2026 - marzo 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-04_2027-03` | abril 2026 - marzo 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-07_2026-12` | julio 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-07_2026-12` | julio 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-07_2027-06` | julio 2026 - junio 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-07_2027-06` | julio 2026 - junio 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-10_2026-12` | octubre 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-10_2026-12` | octubre 2026 - diciembre 2026 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-10_2027-09` | octubre 2026 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2026-10_2027-09` | octubre 2026 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-01_2027-03` | enero 2027 - marzo 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-01_2027-03` | enero 2027 - marzo 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-01_2027-06` | enero 2027 - junio 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-01_2027-06` | enero 2027 - junio 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-01_2027-09` | enero 2027 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-01_2027-09` | enero 2027 - septiembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-01_2027-12` | enero 2027 - diciembre 2027 | Perfil de vencimientos de la deuda financiera | MXN millones | 2023–2025 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-01_2027-12` | enero 2027 - diciembre 2027 | Perfil de vencimientos de la deuda financiera | USD millones | 2023–2025 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-01_onward` | enero 2027 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2022 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-01_onward` | enero 2027 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2022 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-04_2028-03` | abril 2027 - marzo 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-04_2028-03` | abril 2027 - marzo 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-07_2028-06` | julio 2027 - junio 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-07_2028-06` | julio 2027 - junio 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-10_2028-09` | octubre 2027 - septiembre 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2027-10_2028-09` | octubre 2027 - septiembre 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-01_2028-12` | enero 2028 - diciembre 2028 | Perfil de vencimientos de la deuda financiera | MXN millones | 2024–2025 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-01_2028-12` | enero 2028 - diciembre 2028 | Perfil de vencimientos de la deuda financiera | USD millones | 2024–2025 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-01_onward` | enero 2028 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2023 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-01_onward` | enero 2028 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2023 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-04_2029-03` | abril 2028 - marzo 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-04_2029-03` | abril 2028 - marzo 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-06_2029-07` | junio 2028 - julio 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-06_2029-07` | junio 2028 - julio 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-07_2029-06` | julio 2028 - junio 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-07_2029-06` | julio 2028 - junio 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-10_2029-09` | octubre 2028 - septiembre 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2028-10_2029-09` | octubre 2028 - septiembre 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025–2026 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-01_2029-12` | enero 2029 - diciembre 2029 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-01_2029-12` | enero 2029 - diciembre 2029 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-01_onward` | enero 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2024 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-01_onward` | enero 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2024 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-04_2030-03` | abril 2029 - marzo 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-04_2030-03` | abril 2029 - marzo 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-04_onward` | abril 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-04_onward` | abril 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-07_2030-06` | julio 2029 - junio 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-07_2030-06` | julio 2029 - junio 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-07_onward` | julio 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-07_onward` | julio 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-10_2030-09` | octubre 2029 - septiembre 2030 | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-10_2030-09` | octubre 2029 - septiembre 2030 | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-10_onward` | octubre 2029 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2029-10_onward` | octubre 2029 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2030-01_onward` | enero 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2030-01_onward` | enero 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2030-04_onward` | abril 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2030-04_onward` | abril 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2030-07_onward` | julio 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2030-07_onward` | julio 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2030-10_onward` | octubre 2030 en adelante | Perfil de vencimientos de la deuda financiera | MXN millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|2030-10_onward` | octubre 2030 en adelante | Perfil de vencimientos de la deuda financiera | USD millones | 2026 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|total` | En pesos mexicanos | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2021 | instant | 16 | Checked against a published figure |
+| `debt_maturity\|pesos\|total` | En pesos mexicanos | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2021 | instant | 16 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2015` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2015` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2016` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2016` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2017` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2017 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2017` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2017 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2018` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2018 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2018` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2018 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2019` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2019 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2019` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2019 | instant | 4 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2020` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2017–2018 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2020` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2017–2018 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2021` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2017–2021 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2021` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2017–2021 | instant | 3 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2022` |  | Perfil de vencimientos de la deuda financiera | MXN millones | 2018 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2022` |  | Perfil de vencimientos de la deuda financiera | USD millones | 2018 | instant | 2 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2023` | 2023 | Perfil de vencimientos de la deuda financiera | MXN millones | 2023 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2023` | 2023 | Perfil de vencimientos de la deuda financiera | USD millones | 2023 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2024` | 2024 | Perfil de vencimientos de la deuda financiera | MXN millones | 2024 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2024` | 2024 | Perfil de vencimientos de la deuda financiera | USD millones | 2024 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2025` | 2025 | Perfil de vencimientos de la deuda financiera | MXN millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|pesos\|year_2025` | 2025 | Perfil de vencimientos de la deuda financiera | USD millones | 2025 | instant | 1 | Checked against a published figure |
+| `debt_maturity\|total\|total` | Deuda financiera total | Perfil de vencimientos de la deuda financiera | MXN millones | 2015–2021 | instant | 16 | Checked against a published figure |
+| `debt_maturity\|total\|total` | Deuda financiera total | Perfil de vencimientos de la deuda financiera | USD millones | 2015–2021 | instant | 16 | Checked against a published figure |
+| `derivative_instruments_result` | Rendimiento (Costo) en instrumentos financieros derivados - Neto | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | Checked against a published figure |
+| `derivative_instruments_result` | Rendimiento (Costo) en instrumentos financieros derivados - Neto | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | Checked against a published figure |
+| `derivative_instruments\|crack_spread\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 12 | No check |
+| `derivative_instruments\|crack_spread\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2023–2026 | instant | 6 | No check |
+| `derivative_instruments\|crack_spread\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 10 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_crack_spread` | Swaps de Crack Spread | Instrumentos financieros derivados | MXN millones | 2021–2023 | instant | 4 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_crack_spread` | Swaps de Crack Spread | Instrumentos financieros derivados | USD millones | 2022–2023 | instant | 2 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_diesel` | Swaps de Crack Spread Diesel | Instrumentos financieros derivados | MXN millones | 2023–2026 | instant | 14 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_diesel` | Swaps de Crack Spread Diesel | Instrumentos financieros derivados | USD millones | 2024–2026 | instant | 7 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_diesel\|2` | Swaps de Crack Spread Diesel | Instrumentos financieros derivados | MXN millones | 2023–2026 | instant | 14 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_gasolina` | Swaps de Crack Spread Gasolina | Instrumentos financieros derivados | MXN millones | 2023–2026 | instant | 12 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_gasolina` | Swaps de Crack Spread Gasolina | Instrumentos financieros derivados | USD millones | 2024–2026 | instant | 6 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_crack_spread_gasolina\|2` | Swaps de Crack Spread Gasolina | Instrumentos financieros derivados | MXN millones | 2023–2026 | instant | 12 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_crack_spread\|2` | Swaps de Crack Spread | Instrumentos financieros derivados | MXN millones | 2021–2023 | instant | 4 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 12 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2023–2026 | instant | 6 | No check |
+| `derivative_instruments\|crack_spread\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 10 | No check |
+| `derivative_instruments\|crack_spread\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 12 | No check |
+| `derivative_instruments\|crack_spread\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | MXN millones | 2021–2026 | instant | 16 | No check |
+| `derivative_instruments\|crack_spread\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | USD millones | 2022–2026 | instant | 8 | No check |
+| `derivative_instruments\|crack_spread\|valuacion_a_mercado\|2` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2025–2026 | instant | 2 | No check |
+| `derivative_instruments\|crack_spread\|volumen` | Volumen (MMBarriles) | Instrumentos financieros derivados | MMBarriles (MXN) | 2021–2026 | instant | 18 | No check |
+| `derivative_instruments\|crack_spread\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2022–2026 | instant | 12 | No check |
+| `derivative_instruments\|crude_and_products\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | No check |
+| `derivative_instruments\|crude_and_products\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|crude_and_products\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2015–2020 | instant | 4 | No check |
+| `derivative_instruments\|crude_and_products\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | No check |
+| `derivative_instruments\|crude_and_products\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 2 | No check |
+| `derivative_instruments\|crude_and_products\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | No check |
+| `derivative_instruments\|crude_and_products\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|crude_and_products\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2015–2020 | instant | 4 | No check |
+| `derivative_instruments\|crude_and_products\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | No check |
+| `derivative_instruments\|crude_and_products\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 2 | No check |
+| `derivative_instruments\|crude_and_products\|swaps_de_mercados_extrabursatiles` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 6 | No check |
+| `derivative_instruments\|crude_and_products\|swaps_de_mercados_extrabursatiles` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2018–2020 | instant | 2 | No check |
+| `derivative_instruments\|crude_and_products\|swaps_de_mercados_extrabursatiles\|2` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 5 | No check |
+| `derivative_instruments\|crude_and_products\|swaps_de_mercados_extrabursatiles\|2` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2018–2020 | instant | 2 | No check |
+| `derivative_instruments\|crude_and_products\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2020 | instant | 10 | No check |
+| `derivative_instruments\|crude_and_products\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|crude_and_products\|valuacion_a_mercado\|2` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | No check |
+| `derivative_instruments\|crude_and_products\|volumen_mm_barriles` | Volumen (MM barriles) | Instrumentos financieros derivados | MXN millones | 2014–2020 | instant | 8 | No check |
+| `derivative_instruments\|crude_and_products\|volumen_mm_barriles` | Volumen (MM barriles) | Instrumentos financieros derivados | USD millones | 2018–2020 | instant | 2 | No check |
+| `derivative_instruments\|crude_and_products\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2014–2020 | instant | 8 | No check |
+| `derivative_instruments\|crude_and_products\|volumen_neto_mm_barriles` | Volumen neto (MM barriles) | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 2 | No check |
+| `derivative_instruments\|crude\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | No check |
+| `derivative_instruments\|crude\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2025 | instant | 1 | No check |
+| `derivative_instruments\|crude\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | No check |
+| `derivative_instruments\|crude\|instrumentos_financieros_derivados_de_propano` | Instrumentos financieros derivados de propano | Instrumentos financieros derivados | MXN millones | 2019–2020 | instant | 2 | No check |
+| `derivative_instruments\|crude\|opciones_de_crudo` | Opciones de Crudo | Instrumentos financieros derivados | MXN millones | 2016–2026 | instant | 30 | No check |
+| `derivative_instruments\|crude\|opciones_de_crudo` | Opciones de Crudo | Instrumentos financieros derivados | USD millones | 2017–2026 | instant | 15 | No check |
+| `derivative_instruments\|crude\|opciones_de_crudo\|2` | Opciones de Crudo | Instrumentos financieros derivados | MXN millones | 2016–2026 | instant | 30 | No check |
+| `derivative_instruments\|crude\|opciones_de_crudo\|2` | Opciones de Crudo | Instrumentos financieros derivados | USD millones | 2017–2019 | instant | 3 | No check |
+| `derivative_instruments\|crude\|swaps` | Swaps | Instrumentos financieros derivados | MXN millones | 2019–2020 | instant | 2 | No check |
+| `derivative_instruments\|crude\|swaps` | Swaps | Instrumentos financieros derivados | USD millones | 2020 | instant | 1 | No check |
+| `derivative_instruments\|crude\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | No check |
+| `derivative_instruments\|crude\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2025 | instant | 1 | No check |
+| `derivative_instruments\|crude\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | No check |
+| `derivative_instruments\|crude\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2019–2026 | instant | 6 | No check |
+| `derivative_instruments\|crude\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | MXN millones | 2016–2026 | instant | 28 | No check |
+| `derivative_instruments\|crude\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | USD millones | 2017–2026 | instant | 14 | No check |
+| `derivative_instruments\|crude\|volumen` | Volumen (MMBarriles) | Instrumentos financieros derivados | MMBarriles (MXN) | 2016–2026 | instant | 30 | No check |
+| `derivative_instruments\|crude\|volumen_galones` | Volumen (Galones) | Instrumentos financieros derivados | MXN millones | 2019–2020 | instant | 2 | No check |
+| `derivative_instruments\|crude\|volumen_galones` | Volumen (Galones) | Instrumentos financieros derivados | USD millones | 2020 | instant | 1 | No check |
+| `derivative_instruments\|crude\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2024–2025 | instant | 2 | No check |
+| `derivative_instruments\|debt_and_assets\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 22 | No check |
+| `derivative_instruments\|debt_and_assets\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 11 | No check |
+| `derivative_instruments\|debt_and_assets\|forward_de_moneda\|2` | Forward de moneda | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 22 | No check |
+| `derivative_instruments\|debt_and_assets\|forward_de_moneda\|2` | Forward de moneda | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 11 | No check |
+| `derivative_instruments\|debt_and_assets\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | MXN millones | 2015–2026 | instant | 30 | No check |
+| `derivative_instruments\|debt_and_assets\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | USD millones | 2016–2026 | instant | 15 | No check |
+| `derivative_instruments\|debt_and_assets\|opciones_de_moneda\|2` | Opciones de moneda | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 28 | No check |
+| `derivative_instruments\|debt_and_assets\|opciones_de_moneda\|2` | Opciones de moneda | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 14 | No check |
+| `derivative_instruments\|debt_and_assets\|opciones_de_tasa_de_interes` | Opciones de tasa de interés | Instrumentos financieros derivados | MXN millones | 2019–2026 | instant | 18 | No check |
+| `derivative_instruments\|debt_and_assets\|opciones_de_tasa_de_interes` | Opciones de tasa de interés | Instrumentos financieros derivados | USD millones | 2020–2026 | instant | 9 | No check |
+| `derivative_instruments\|debt_and_assets\|opciones_de_tasa_de_interes\|2` | Opciones de tasa de interés | Instrumentos financieros derivados | MXN millones | 2019–2026 | instant | 18 | No check |
+| `derivative_instruments\|debt_and_assets\|opciones_de_tasa_de_interes\|2` | Opciones de tasa de interés | Instrumentos financieros derivados | USD millones | 2020–2026 | instant | 9 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | MXN millones | 2015–2019 | instant | 6 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | USD millones | 2016–2019 | instant | 3 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_activos\|2` | Swaps de activos | Instrumentos financieros derivados | MXN millones | 2017–2019 | instant | 4 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_activos\|2` | Swaps de activos | Instrumentos financieros derivados | USD millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | MXN millones | 2015–2026 | instant | 30 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | USD millones | 2016–2026 | instant | 15 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | MXN millones | 2015–2019 | instant | 6 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | USD millones | 2016–2019 | instant | 3 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_extinguibles\|2` | Swaps de moneda extinguibles | Instrumentos financieros derivados | MXN millones | 2017–2019 | instant | 4 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_extinguibles\|2` | Swaps de moneda extinguibles | Instrumentos financieros derivados | USD millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_prepaid_swap` | Swaps de moneda (Prepaid Swap) | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 18 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_prepaid_swap` | Swaps de moneda (Prepaid Swap) | Instrumentos financieros derivados | USD millones | 2023–2026 | instant | 9 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_prepaid_swap\|2` | Swaps de moneda (Prepaid Swap) | Instrumentos financieros derivados | MXN millones | 2022–2026 | instant | 18 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_prepaid_swap\|2` | Swaps de moneda (Prepaid Swap) | Instrumentos financieros derivados | USD millones | 2023–2026 | instant | 9 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | MXN millones | 2015–2026 | instant | 30 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | USD millones | 2016–2026 | instant | 15 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_sin_intercambio_de_nocional\|2` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 28 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda_sin_intercambio_de_nocional\|2` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 14 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda\|2` | Swaps de moneda | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 28 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_moneda\|2` | Swaps de moneda | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 14 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | MXN millones | 2015–2026 | instant | 30 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | USD millones | 2016–2026 | instant | 15 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_tasa_de_interes\|2` | Swaps de tasa de interés | Instrumentos financieros derivados | MXN millones | 2017–2026 | instant | 28 | No check |
+| `derivative_instruments\|debt_and_assets\|swaps_de_tasa_de_interes\|2` | Swaps de tasa de interés | Instrumentos financieros derivados | USD millones | 2018–2026 | instant | 14 | No check |
+| `derivative_instruments\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | No check |
+| `derivative_instruments\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | No check |
+| `derivative_instruments\|forward_de_moneda\|2` | Forward de moneda | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | No check |
+| `derivative_instruments\|forward_de_moneda\|2` | Forward de moneda | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | No check |
+| `derivative_instruments\|forward_de_moneda\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | No check |
+| `derivative_instruments\|forward_de_moneda\|forward_de_moneda` | Forward de moneda | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | No check |
+| `derivative_instruments\|forward_de_moneda\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | No check |
+| `derivative_instruments\|forward_de_moneda\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | No check |
+| `derivative_instruments\|forward_de_moneda\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | No check |
+| `derivative_instruments\|forward_de_moneda\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | No check |
+| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | No check |
+| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | No check |
+| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | No check |
+| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | No check |
+| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | No check |
+| `derivative_instruments\|forward_de_moneda\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | No check |
+| `derivative_instruments\|forward_de_moneda\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | No check |
+| `derivative_instruments\|forward_de_moneda\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | No check |
+| `derivative_instruments\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | MXN millones | 2019–2020 | instant | 2 | No check |
+| `derivative_instruments\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | USD millones | 2020 | instant | 1 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_asociados_a_deuda_y_activos` | Instrumentos financieros derivados asociados a deuda y activos | Instrumentos financieros derivados | MXN millones | 2015–2016 | instant | 2 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_asociados_a_deuda_y_activos` | Instrumentos financieros derivados asociados a deuda y activos | Instrumentos financieros derivados | USD millones | 2016 | instant | 1 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_crudo_y_petroliferos` | Instrumentos financieros derivados de crudo y petrolíferos | Instrumentos financieros derivados | MXN millones | 2017–2020 | instant | 4 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_crudo_y_petroliferos` | Instrumentos financieros derivados de crudo y petrolíferos | Instrumentos financieros derivados | USD millones | 2018–2020 | instant | 2 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_otros_hidrocarburos\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2009–2010 | instant | 3 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_otros_hidrocarburos\|volumen` | Volumen (MMb) | Instrumentos financieros derivados | MMb | 2009–2010 | instant | 2 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_propano\|swaps` | Swaps | Instrumentos financieros derivados | MXN millones | 2014–2017 | instant | 4 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_propano\|swaps` | Swaps | Instrumentos financieros derivados | USD millones | 2015–2017 | instant | 2 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_propano\|swaps\|2` | Swaps | Instrumentos financieros derivados | MXN millones | 2014–2017 | instant | 4 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_propano\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_propano\|volumen_galones` | Volumen (Galones) | Instrumentos financieros derivados | MXN millones | 2014–2017 | instant | 4 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|2` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|monto_nominal_ps_mm` | Monto nominal (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|opciones_sobre_acciones` | Opciones sobre acciones | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|opciones_sobre_acciones\|2` | Opciones sobre acciones | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles\|2` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | No check |
+| `derivative_instruments\|instrumentos_financieros_derivados_de_tesoreria_de_pmi\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2011–2012 | instant | 5 | No check |
+| `derivative_instruments\|long_swaps\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|long_swaps\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | No check |
+| `derivative_instruments\|long_swaps\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|long_swaps\|mark_to_market_mxn_million` | Mark to market (MXN million) | Instrumentos financieros derivados | MXN million | 2018–2019 | instant | 3 | No check |
+| `derivative_instruments\|long_swaps\|stock_market_futures` | Stock market futures | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|long_swaps\|stock_market_futures` | Stock market futures | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | No check |
+| `derivative_instruments\|long_swaps\|stock_market_futures\|2` | Stock market futures | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|long_swaps\|stock_market_futures\|2` | Stock market futures | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | No check |
+| `derivative_instruments\|long_swaps\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|long_swaps\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | No check |
+| `derivative_instruments\|long_swaps\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|long_swaps\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|long_swaps\|volume_mm_barrels` | Volume (MM barrels) | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|long_swaps\|volume_mm_barrels` | Volume (MM barrels) | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | No check |
+| `derivative_instruments\|long_swaps\|volume_of_petroleum_products_derivative_financial_instruments` | Volume of petroleum products derivative financial instruments | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|long_swaps\|volume_of_petroleum_products_derivative_financial_instruments` | Volume of petroleum products derivative financial instruments | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | No check |
+| `derivative_instruments\|long_swaps\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|monto_nominal_mxn_millones\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2016–2023 | instant | 14 | No check |
+| `derivative_instruments\|monto_nominal_mxn_millones\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2017–2023 | instant | 7 | No check |
+| `derivative_instruments\|monto_nominal_ps_mm` | Monto nominal (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|natural_gas\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2015–2022 | instant | 4 | No check |
+| `derivative_instruments\|natural_gas\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2016–2022 | instant | 2 | No check |
+| `derivative_instruments\|natural_gas\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2015–2022 | instant | 4 | No check |
+| `derivative_instruments\|natural_gas\|opciones_cortas` | Opciones cortas | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 20 | No check |
+| `derivative_instruments\|natural_gas\|opciones_cortas` | Opciones cortas | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|natural_gas\|opciones_cortas` | Opciones cortas | Instrumentos financieros derivados | USD millones | 2014–2025 | instant | 10 | No check |
+| `derivative_instruments\|natural_gas\|opciones_cortas\|2` | Opciones cortas | Instrumentos financieros derivados | MXN millones | 2013–2022 | instant | 10 | No check |
+| `derivative_instruments\|natural_gas\|opciones_cortas\|2` | Opciones cortas | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 8 | No check |
+| `derivative_instruments\|natural_gas\|opciones_largas` | Opciones largas | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 20 | No check |
+| `derivative_instruments\|natural_gas\|opciones_largas` | Opciones largas | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|natural_gas\|opciones_largas` | Opciones largas | Instrumentos financieros derivados | USD millones | 2014–2025 | instant | 10 | No check |
+| `derivative_instruments\|natural_gas\|opciones_largas\|2` | Opciones largas | Instrumentos financieros derivados | MXN millones | 2013–2022 | instant | 10 | No check |
+| `derivative_instruments\|natural_gas\|opciones_largas\|2` | Opciones largas | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 8 | No check |
+| `derivative_instruments\|natural_gas\|swaps_cortos` | Swaps cortos | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 20 | No check |
+| `derivative_instruments\|natural_gas\|swaps_cortos` | Swaps cortos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|natural_gas\|swaps_cortos` | Swaps cortos | Instrumentos financieros derivados | USD millones | 2014–2025 | instant | 10 | No check |
+| `derivative_instruments\|natural_gas\|swaps_cortos\|2` | Swaps cortos | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 14 | No check |
+| `derivative_instruments\|natural_gas\|swaps_cortos\|2` | Swaps cortos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 8 | No check |
+| `derivative_instruments\|natural_gas\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2015–2022 | instant | 4 | No check |
+| `derivative_instruments\|natural_gas\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2016–2022 | instant | 2 | No check |
+| `derivative_instruments\|natural_gas\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2015–2022 | instant | 4 | No check |
+| `derivative_instruments\|natural_gas\|swaps_largos` | Swaps largos | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 20 | No check |
+| `derivative_instruments\|natural_gas\|swaps_largos` | Swaps largos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|natural_gas\|swaps_largos` | Swaps largos | Instrumentos financieros derivados | USD millones | 2014–2025 | instant | 10 | No check |
+| `derivative_instruments\|natural_gas\|swaps_largos\|2` | Swaps largos | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 14 | No check |
+| `derivative_instruments\|natural_gas\|swaps_largos\|2` | Swaps largos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 8 | No check |
+| `derivative_instruments\|natural_gas\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2025 | instant | 20 | No check |
+| `derivative_instruments\|natural_gas\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|natural_gas\|valuacion_a_mercado\|2` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2015–2022 | instant | 4 | No check |
+| `derivative_instruments\|natural_gas\|volumen` | Volumen (MMBtu) | Instrumentos financieros derivados | MMBtu | 2009–2013 | instant | 8 | No check |
+| `derivative_instruments\|natural_gas\|volumen` | Volumen (MMBtu) | Instrumentos financieros derivados | MMBtu (MXN) | 2013–2025 | instant | 14 | No check |
+| `derivative_instruments\|natural_gas\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2015–2022 | instant | 4 | No check |
+| `derivative_instruments\|opciones_cortas\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2023–2025 | instant | 4 | No check |
+| `derivative_instruments\|opciones_cortas\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2024–2025 | instant | 2 | No check |
+| `derivative_instruments\|opciones_cortas\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | No check |
+| `derivative_instruments\|opciones_cortas\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2023–2025 | instant | 4 | No check |
+| `derivative_instruments\|opciones_cortas\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2024–2025 | instant | 2 | No check |
+| `derivative_instruments\|opciones_cortas\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2024–2025 | instant | 2 | No check |
+| `derivative_instruments\|opciones_cortas\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2023–2025 | instant | 4 | No check |
+| `derivative_instruments\|opciones_cortas\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2023–2025 | instant | 4 | No check |
+| `derivative_instruments\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | No check |
+| `derivative_instruments\|opciones_de_moneda` | Opciones de moneda | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | No check |
+| `derivative_instruments\|opciones_de_moneda\|2` | Opciones de moneda | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | No check |
+| `derivative_instruments\|opciones_de_moneda\|2` | Opciones de moneda | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | No check |
+| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2013–2024 | instant | 8 | No check |
+| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2014–2024 | instant | 4 | No check |
+| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|2` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2013–2015 | instant | 4 | No check |
+| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|2` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|pmi\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles\|2` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2014–2015 | instant | 2 | No check |
+| `derivative_instruments\|pmi\|monto_nominal` | Monto nominal (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2016 | instant | 6 | No check |
+| `derivative_instruments\|pmi\|monto_nominal_ps_mm` | Monto nominal (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | MXN millones | 2013–2024 | instant | 8 | No check |
+| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | USD millones | 2014–2024 | instant | 4 | No check |
+| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo\|2` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | MXN millones | 2013–2015 | instant | 4 | No check |
+| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo\|2` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|pmi\|opciones_sobre_acciones_con_swap_de_dividendo\|2` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | USD millones | 2014–2015 | instant | 2 | No check |
+| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2013–2024 | instant | 8 | No check |
+| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2014–2024 | instant | 4 | No check |
+| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles\|2` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2013–2016 | instant | 6 | No check |
+| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles\|2` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|pmi\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles\|2` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2014–2016 | instant | 3 | No check |
+| `derivative_instruments\|pmi\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2024 | instant | 8 | No check |
+| `derivative_instruments\|pmi\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2012–2013 | instant | 3 | No check |
+| `derivative_instruments\|products\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | No check |
+| `derivative_instruments\|products\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 4 | No check |
+| `derivative_instruments\|products\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | No check |
+| `derivative_instruments\|products\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 4 | No check |
+| `derivative_instruments\|products\|swaps_de_mercados_extrabursatiles` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | No check |
+| `derivative_instruments\|products\|swaps_de_mercados_extrabursatiles\|2` | Swaps de mercados extrabursátiles | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 4 | No check |
+| `derivative_instruments\|products\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | No check |
+| `derivative_instruments\|products\|volumen_mm_barriles` | Volumen (MM barriles) | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 4 | No check |
+| `derivative_instruments\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | No check |
+| `derivative_instruments\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 6 | No check |
+| `derivative_instruments\|swaps_de_activos` | Swaps de activos | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | No check |
+| `derivative_instruments\|swaps_de_activos1` | Swaps de activos1 | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | No check |
+| `derivative_instruments\|swaps_de_activos1\|2` | Swaps de activos1 | Instrumentos financieros derivados | US$MM (USD) | 2010–2012 | instant | 6 | No check |
+| `derivative_instruments\|swaps_de_activos\|2` | Swaps de activos | Instrumentos financieros derivados | MXN millones | 2013–2015 | instant | 4 | No check |
+| `derivative_instruments\|swaps_de_activos\|2` | Swaps de activos | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 6 | No check |
+| `derivative_instruments\|swaps_de_activos\|2` | Swaps de activos | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | No check |
+| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | No check |
+| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2014 | instant | 1 | No check |
+| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | No check |
+| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | No check |
+| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2014 | instant | 1 | No check |
+| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | No check |
+| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | No check |
+| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|volumen_mm_barriles` | Volumen (MM barriles) | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | No check |
+| `derivative_instruments\|swaps_de_mercados_extrabursatiles\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2013–2014 | instant | 2 | No check |
+| `derivative_instruments\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | No check |
+| `derivative_instruments\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|swaps_de_moneda` | Swaps de moneda | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | No check |
+| `derivative_instruments\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 5 | No check |
+| `derivative_instruments\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|swaps_de_moneda_extinguibles` | Swaps de moneda extinguibles | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | No check |
+| `derivative_instruments\|swaps_de_moneda_extinguibles\|2` | Swaps de moneda extinguibles | Instrumentos financieros derivados | MXN millones | 2013–2015 | instant | 4 | No check |
+| `derivative_instruments\|swaps_de_moneda_extinguibles\|2` | Swaps de moneda extinguibles | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|swaps_de_moneda_extinguibles\|2` | Swaps de moneda extinguibles | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | No check |
+| `derivative_instruments\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | No check |
+| `derivative_instruments\|swaps_de_moneda_sin_intercambio_de_nocional` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | No check |
+| `derivative_instruments\|swaps_de_moneda_sin_intercambio_de_nocional\|2` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | MXN millones | 2016–2017 | instant | 2 | No check |
+| `derivative_instruments\|swaps_de_moneda_sin_intercambio_de_nocional\|2` | Swaps de moneda sin intercambio de nocional | Instrumentos financieros derivados | USD millones | 2017 | instant | 1 | No check |
+| `derivative_instruments\|swaps_de_moneda\|2` | Swaps de moneda | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | No check |
+| `derivative_instruments\|swaps_de_moneda\|2` | Swaps de moneda | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|swaps_de_moneda\|2` | Swaps de moneda | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | No check |
+| `derivative_instruments\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | No check |
+| `derivative_instruments\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|swaps_de_tasa_de_interes` | Swaps de tasa de interés | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | No check |
+| `derivative_instruments\|swaps_de_tasa_de_interes\|2` | Swaps de tasa de interés | Instrumentos financieros derivados | MXN millones | 2013–2017 | instant | 6 | No check |
+| `derivative_instruments\|swaps_de_tasa_de_interes\|2` | Swaps de tasa de interés | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|swaps_de_tasa_de_interes\|2` | Swaps de tasa de interés | Instrumentos financieros derivados | USD millones | 2014–2017 | instant | 3 | No check |
+| `derivative_instruments\|swaps_largos\|volumen_galones` | Volumen (Galones) | Instrumentos financieros derivados | MXN millones | 2013–2014 | instant | 2 | No check |
+| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2016–2022 | instant | 10 | No check |
+| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|forward_de_tipo_de_cambio_en_mercados_extrabursatiles` | Forward de tipo de cambio en mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2017–2021 | instant | 4 | No check |
+| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | MXN millones | 2016–2022 | instant | 6 | No check |
+| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|opciones_sobre_acciones_con_swap_de_dividendo` | Opciones sobre acciones con swap de dividendo | Instrumentos financieros derivados | USD millones | 2017–2021 | instant | 2 | No check |
+| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | MXN millones | 2016–2023 | instant | 14 | No check |
+| `derivative_instruments\|valuacion_a_mercado_mxn_millones\|swaps_de_tasa_de_interes_de_mercados_extrabursatiles` | Swaps de tasa de interés de mercados extrabursátiles | Instrumentos financieros derivados | USD millones | 2017–2023 | instant | 7 | No check |
+| `derivative_instruments\|valuacion_a_mercado_ps_mm` | Valuación a mercado (Ps. MM) | Instrumentos financieros derivados | US$MM (USD) | 2009–2013 | instant | 12 | No check |
+| `derivative_instruments\|volumen_mmbtu\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2020–2021 | instant | 2 | No check |
+| `derivative_instruments\|volumen_mmbtu\|futuros_de_mercados_bursatiles` | Futuros de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2021 | instant | 1 | No check |
+| `derivative_instruments\|volumen_mmbtu\|futuros_de_mercados_bursatiles\|2` | Futuros de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2020–2021 | instant | 2 | No check |
+| `derivative_instruments\|volumen_mmbtu\|instrumentos_financieros_derivados_de_propano` | Instrumentos financieros derivados de propano | Instrumentos financieros derivados | MXN millones | 2017–2018 | instant | 2 | No check |
+| `derivative_instruments\|volumen_mmbtu\|instrumentos_financieros_derivados_de_propano` | Instrumentos financieros derivados de propano | Instrumentos financieros derivados | USD millones | 2018 | instant | 1 | No check |
+| `derivative_instruments\|volumen_mmbtu\|long_swaps` | Long swaps | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|volumen_mmbtu\|mark_to_market_mxn_million` | Mark to market (MXN million) | Instrumentos financieros derivados | MXN million | 2018–2019 | instant | 3 | No check |
+| `derivative_instruments\|volumen_mmbtu\|opciones_cortas` | Opciones cortas | Instrumentos financieros derivados | MXN millones | 2017–2021 | instant | 6 | No check |
+| `derivative_instruments\|volumen_mmbtu\|opciones_largas` | Opciones largas | Instrumentos financieros derivados | MXN millones | 2017–2021 | instant | 6 | No check |
+| `derivative_instruments\|volumen_mmbtu\|propane_derivative_financial_instruments` | Propane derivative financial instruments | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|volumen_mmbtu\|propane_derivative_financial_instruments` | Propane derivative financial instruments | Instrumentos financieros derivados | USD millones | 2019 | instant | 1 | No check |
+| `derivative_instruments\|volumen_mmbtu\|swaps` | Swaps | Instrumentos financieros derivados | MXN millones | 2017–2018 | instant | 2 | No check |
+| `derivative_instruments\|volumen_mmbtu\|swaps_cortos` | Swaps cortos | Instrumentos financieros derivados | MXN millones | 2017–2021 | instant | 6 | No check |
+| `derivative_instruments\|volumen_mmbtu\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2020–2021 | instant | 2 | No check |
+| `derivative_instruments\|volumen_mmbtu\|swaps_de_mercados_bursatiles` | Swaps de mercados bursátiles | Instrumentos financieros derivados | USD millones | 2021 | instant | 1 | No check |
+| `derivative_instruments\|volumen_mmbtu\|swaps_de_mercados_bursatiles\|2` | Swaps de mercados bursátiles | Instrumentos financieros derivados | MXN millones | 2020–2021 | instant | 2 | No check |
+| `derivative_instruments\|volumen_mmbtu\|swaps_largos` | Swaps largos | Instrumentos financieros derivados | MXN millones | 2017–2021 | instant | 6 | No check |
+| `derivative_instruments\|volumen_mmbtu\|valuacion_a_mercado` | Valuación a mercado (MXN millones) | Instrumentos financieros derivados | MXN millones | 2017–2021 | instant | 4 | No check |
+| `derivative_instruments\|volumen_mmbtu\|volume_gallons` | Volume (Gallons) | Instrumentos financieros derivados | MXN millones | 2018–2019 | instant | 2 | No check |
+| `derivative_instruments\|volumen_mmbtu\|volumen_galones` | Volumen (Galones) | Instrumentos financieros derivados | MXN millones | 2017–2018 | instant | 2 | No check |
+| `derivative_instruments\|volumen_mmbtu\|volumen_neto` | Volumen neto (MMb) | Instrumentos financieros derivados | MMb (MXN) | 2020–2021 | instant | 2 | No check |
+| `derivatives_cost` | Costo por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `derivatives_cost` | Costo por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `derivatives_income` | Ingreso por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `derivatives_income` | Ingreso por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `finance_costs_and_income\|foreign_exchange_result` | Utilidad (Pérdida) en cambios - Neta | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | Checked against another Pemex document |
+| `finance_costs_and_income\|foreign_exchange_result` | Utilidad (Pérdida) en cambios - Neta | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | Checked against another Pemex document |
+| `finance_costs_and_income\|intereses_a_cargo` | Intereses a cargo | Intereses a cargo e intereses a favor | MXN millones | 2013–2018 | annual/quarter | 20 | No check |
+| `finance_costs_and_income\|intereses_a_cargo` | Intereses a cargo | Intereses a cargo e intereses a favor | USD millones | 2014–2018 | annual/quarter | 10 | No check |
+| `finance_costs_and_income\|intereses_a_favor` | Intereses a favor | Intereses a cargo e intereses a favor | MXN millones | 2013–2016 | annual/quarter | 12 | No check |
+| `finance_costs_and_income\|intereses_a_favor` | Intereses a favor | Intereses a cargo e intereses a favor | USD millones | 2014–2016 | annual/quarter | 6 | No check |
+| `finance_costs_and_income\|intereses_a_nuestro_cargo` | Intereses a nuestro cargo | Intereses a cargo e intereses a favor | MXN millones | 2013–2016 | annual/quarter | 12 | Checked against another Pemex document |
+| `finance_costs_and_income\|intereses_a_nuestro_cargo` | Intereses a nuestro cargo | Intereses a cargo e intereses a favor | USD millones | 2014–2016 | annual/quarter | 6 | No check |
+| `finance_costs_and_income\|intereses_a_nuestro_favor` | Intereses a nuestro favor | Intereses a cargo e intereses a favor | MXN millones | 2013–2018 | annual/quarter | 20 | No check |
+| `finance_costs_and_income\|intereses_a_nuestro_favor` | Intereses a nuestro favor | Intereses a cargo e intereses a favor | USD millones | 2014–2018 | annual/quarter | 10 | No check |
+| `finance_costs_and_income\|perdida_en_cambios` | Pérdida en cambios | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | No check |
+| `finance_costs_and_income\|perdida_en_cambios` | Pérdida en cambios | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | No check |
+| `finance_costs_and_income\|producto_costo_por_derivados_financieros` | Producto (costo) por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2013–2014 | annual/quarter | 4 | No check |
+| `finance_costs_and_income\|producto_costo_por_derivados_financieros` | Producto (costo) por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2014 | annual/quarter | 2 | No check |
+| `finance_costs_and_income\|producto_costo_por_derivados_financieros\|2` | Producto (costo) por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2013–2014 | annual/quarter | 4 | No check |
+| `finance_costs_and_income\|producto_costo_por_derivados_financieros\|2` | Producto (costo) por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2014 | annual/quarter | 2 | No check |
+| `finance_costs_and_income\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2014–2016 | annual/quarter | 8 | No check |
+| `finance_costs_and_income\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2015–2016 | annual/quarter | 4 | No check |
+| `finance_costs_and_income\|rendimiento_costo_por_derivados_financieros\|2` | Rendimiento (costo) por derivados financieros | Intereses a cargo e intereses a favor | MXN millones | 2014–2016 | annual/quarter | 8 | No check |
+| `finance_costs_and_income\|rendimiento_costo_por_derivados_financieros\|2` | Rendimiento (costo) por derivados financieros | Intereses a cargo e intereses a favor | USD millones | 2015–2016 | annual/quarter | 4 | No check |
+| `finance_costs_and_income\|total_de_costo_financiero` | Total de costo financiero | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | No check |
+| `finance_costs_and_income\|total_de_costo_financiero` | Total de costo financiero | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | No check |
+| `finance_costs_and_income\|utilidad_en_cambios` | Utilidad en cambios | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | No check |
+| `finance_costs_and_income\|utilidad_en_cambios` | Utilidad en cambios | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | No check |
+| `interest_expense` | Costo financiero | Intereses a cargo e intereses a favor | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `interest_expense` | Costo financiero | Intereses a cargo e intereses a favor | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `interest_income` | Ingreso financiero | Intereses a cargo e intereses a favor | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `interest_income` | Ingreso financiero | Intereses a cargo e intereses a favor | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `long_term_debt` | Largo plazo | Deuda financiera consolidada total | MXN millones | 2013–2026 | instant | 37 | Checked against a published figure |
+| `long_term_debt` | Largo plazo | Deuda financiera consolidada total | USD millones | 2014–2026 | instant | 19 | Checked against a published figure |
+| `net_finance_income_cost` | Ingreso (costo financiero) | Intereses a cargo e intereses a favor | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | Checked against a published figure |
+| `net_finance_income_cost` | Ingreso (costo financiero) | Intereses a cargo e intereses a favor | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | Checked against a published figure |
+| `short_term_debt` | Deuda Corto plazo | Deuda financiera consolidada total | MXN millones | 2015–2026 | instant | 33 | Checked against a published figure |
+| `short_term_debt` | Deuda Corto plazo | Deuda financiera consolidada total | USD millones | 2016–2026 | instant | 17 | Checked against a published figure |
+| `total_financial_debt` | Deuda financiera total | Deuda financiera consolidada total | MXN millones | 2013–2026 | instant | 37 | Checked against a published figure |
+| `total_financial_debt` | Deuda financiera total | Deuda financiera consolidada total | USD millones | 2014–2026 | instant | 19 | Checked against a published figure |
 
 ## Audited financial statements
 
-| Concept | Published name | Table | Unit | Years | Period | Points | Control |
+| Concept | Published name | Table | Unit | Years | Period | Points | Check |
 |---|---|---|---|---|---|---:|---|
-| `debt_by_currency\|eur\|total\|foreign` | Total en euros |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | not classified |
-| `debt_by_currency\|eur\|total\|mxn` | Total en euros |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | not classified |
-| `debt_by_currency\|mxn\|total\|mxn` | Total en pesos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_currency\|usd\|total\|foreign` | Total en dólares estadounidenses |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_currency\|usd\|total\|mxn` | Total en dólares estadounidenses |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|eur\|bonds\|foreign` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|eur\|bonds\|mxn` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|eur\|direct_credit\|foreign` | Crédito directo |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | not classified |
-| `debt_by_instrument\|eur\|direct_credit\|mxn` | Crédito directo |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | not classified |
-| `debt_by_instrument\|jpy\|bonds\|foreign` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|jpy\|bonds\|mxn` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|mxn\|direct_credit\|mxn` | Crédito directo |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|mxn\|factoring_plus\|mxn` | Factoraje plus |  | miles de pesos (MXN) | 2020–2023 | instant | 7 | not classified |
-| `debt_by_instrument\|mxn\|federal_government_bond_monetization\|mxn` | Federal |  | miles de pesos (MXN) | 2020–2023 | instant | 7 | not classified |
-| `debt_by_instrument\|mxn\|other\|mxn` | Otros |  | miles de pesos (MXN) | 2024–2025 | instant | 3 | not classified |
-| `debt_by_instrument\|mxn\|revolving_credit\|mxn` | Crédito revolvente |  | miles de pesos (MXN) | 2019–2024 | instant | 9 | not classified |
-| `debt_by_instrument\|mxn\|stock_exchange_certificates\|mxn` | Certificados bursátiles |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|mxn\|syndicated_credit\|mxn` | Crédito sindicado |  | miles de pesos (MXN) | 2018–2024 | instant | 13 | not classified |
-| `debt_by_instrument\|other_currencies\|bonds\|mxn` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2024 | instant | 13 | not classified |
-| `debt_by_instrument\|udi\|stock_exchange_certificates\|mxn` | Certificados bursátiles |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|usd\|bank_loans\|foreign` | Préstamos bancarios |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | not classified |
-| `debt_by_instrument\|usd\|bank_loans\|mxn` | Préstamos bancarios |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | not classified |
-| `debt_by_instrument\|usd\|bonds\|foreign` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|usd\|bonds\|mxn` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|usd\|buyer_credit\|foreign` | Crédito al comprador |  | miles de pesos (MXN) | 2018 | instant | 2 | not classified |
-| `debt_by_instrument\|usd\|buyer_credit\|mxn` | Crédito al comprador |  | miles de pesos (MXN) | 2018 | instant | 2 | not classified |
-| `debt_by_instrument\|usd\|direct_credit\|foreign` | Crédito directo |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|usd\|direct_credit\|mxn` | Crédito directo |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|usd\|factoring_plus\|foreign` | Factoraje plus |  | miles de pesos (MXN) | 2022–2023 | instant | 3 | not classified |
-| `debt_by_instrument\|usd\|factoring_plus\|mxn` | Factoraje plus |  | miles de pesos (MXN) | 2022–2023 | instant | 3 | not classified |
-| `debt_by_instrument\|usd\|finance_lease\|foreign` | Arrendamiento financiero |  | miles de pesos (MXN) | 2018 | instant | 2 | not classified |
-| `debt_by_instrument\|usd\|finance_lease\|mxn` | Arrendamiento financiero |  | miles de pesos (MXN) | 2018 | instant | 2 | not classified |
-| `debt_by_instrument\|usd\|infrastructure_asset_financing\|foreign` | infraestructura |  | miles de pesos (MXN) | 2019–2025 | instant | 12 | not classified |
-| `debt_by_instrument\|usd\|infrastructure_asset_financing\|mxn` | infraestructura |  | miles de pesos (MXN) | 2019–2025 | instant | 12 | not classified |
-| `debt_by_instrument\|usd\|project_financing_singular\|foreign` | Financiamiento de proyecto |  | miles de pesos (MXN) | 2018 | instant | 1 | not classified |
-| `debt_by_instrument\|usd\|project_financing_singular\|mxn` | Financiamiento de proyecto |  | miles de pesos (MXN) | 2018 | instant | 1 | not classified |
-| `debt_by_instrument\|usd\|project_financing\|foreign` | Financiamiento de proyectos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|usd\|project_financing\|mxn` | Financiamiento de proyectos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|usd\|revolving_credit\|foreign` | Crédito revolvente |  | miles de pesos (MXN) | 2019–2025 | instant | 12 | not classified |
-| `debt_by_instrument\|usd\|revolving_credit\|mxn` | Crédito revolvente |  | miles de pesos (MXN) | 2019–2025 | instant | 12 | not classified |
-| `debt_by_instrument\|usd\|sale_leaseback_financing\|foreign` | posterior arrendamiento (4) |  | miles de pesos (MXN) | 2018 | instant | 1 | not classified |
-| `debt_by_instrument\|usd\|sale_leaseback_financing\|mxn` | posterior arrendamiento (4) |  | miles de pesos (MXN) | 2018 | instant | 1 | not classified |
-| `debt_by_instrument\|usd\|syndicated_credit\|foreign` | Crédito sindicado |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_by_instrument\|usd\|syndicated_credit\|mxn` | Crédito sindicado |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_maturity_horizon\|2019` | nacional) |  | miles de pesos (MXN) | 2018 | instant | 1 | not classified |
-| `debt_maturity_horizon\|2020` | nacional) |  | miles de pesos (MXN) | 2018–2019 | instant | 2 | not classified |
-| `debt_maturity_horizon\|2021` | nacional) |  | miles de pesos (MXN) | 2018–2020 | instant | 3 | not classified |
-| `debt_maturity_horizon\|2022` | nacional) |  | miles de pesos (MXN) | 2018–2021 | instant | 4 | not classified |
-| `debt_maturity_horizon\|2023` | nacional) |  | miles de pesos (MXN) | 2018–2022 | instant | 5 | not classified |
-| `debt_maturity_horizon\|2024` | nacional) |  | miles de pesos (MXN) | 2019–2023 | instant | 5 | not classified |
-| `debt_maturity_horizon\|2024_onward` | nacional) |  | miles de pesos (MXN) | 2018 | instant | 1 | not classified |
-| `debt_maturity_horizon\|2025` | nacional) |  | miles de pesos (MXN) | 2020–2024 | instant | 5 | not classified |
-| `debt_maturity_horizon\|2025_onward` | nacional) |  | miles de pesos (MXN) | 2019 | instant | 1 | not classified |
-| `debt_maturity_horizon\|2026` | nacional) |  | miles de pesos (MXN) | 2021–2025 | instant | 5 | not classified |
-| `debt_maturity_horizon\|2026_onward` | nacional) |  | miles de pesos (MXN) | 2020 | instant | 1 | not classified |
-| `debt_maturity_horizon\|2027` | nacional) |  | miles de pesos (MXN) | 2022–2025 | instant | 4 | not classified |
-| `debt_maturity_horizon\|2027_onward` | nacional) |  | miles de pesos (MXN) | 2021 | instant | 1 | not classified |
-| `debt_maturity_horizon\|2028` | nacional) |  | miles de pesos (MXN) | 2023–2025 | instant | 3 | not classified |
-| `debt_maturity_horizon\|2028_onward` | nacional) |  | miles de pesos (MXN) | 2022 | instant | 1 | not classified |
-| `debt_maturity_horizon\|2029` | nacional) |  | miles de pesos (MXN) | 2024–2025 | instant | 2 | not classified |
-| `debt_maturity_horizon\|2029_onward` | nacional) |  | miles de pesos (MXN) | 2023 | instant | 1 | not classified |
-| `debt_maturity_horizon\|2030` | nacional) |  | miles de pesos (MXN) | 2025 | instant | 1 | not classified |
-| `debt_maturity_horizon\|2030_onward` | nacional) |  | miles de pesos (MXN) | 2024 | instant | 1 | not classified |
-| `debt_maturity_horizon\|2031_onward` | nacional) |  | miles de pesos (MXN) | 2025 | instant | 1 | not classified |
-| `debt_maturity_horizon\|total` | Saldo al final del año |  | miles de pesos (MXN) | 2018–2025 | instant | 8 | not classified |
-| `debt_movement\|interest_accrued` | Intereses devengados |  | miles de pesos (MXN) | 2017–2025 | annual | 16 | not classified |
-| `debt_movement\|interest_paid` | Intereses (pagados) |  | miles de pesos (MXN) | 2017–2025 | annual | 16 | not classified |
-| `debt_totals\|accrued_interest` | Intereses devengados |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_totals\|contractor_notes` | Documentos por pagar a contratistas (3) |  | miles de pesos (MXN) | 2018–2021 | instant | 8 | not classified |
-| `debt_totals\|principal` | Total del principal en moneda nacional (2) |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
-| `debt_totals\|principal_and_interest` | Total principal e intereses de la deuda |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | not classified |
+| `debt_by_currency\|eur\|total\|foreign` | Total en euros |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | Not assessed |
+| `debt_by_currency\|eur\|total\|mxn` | Total en euros |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | Not assessed |
+| `debt_by_currency\|mxn\|total\|mxn` | Total en pesos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_currency\|usd\|total\|foreign` | Total en dólares estadounidenses |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_currency\|usd\|total\|mxn` | Total en dólares estadounidenses |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|eur\|bonds\|foreign` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|eur\|bonds\|mxn` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|eur\|direct_credit\|foreign` | Crédito directo |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | Not assessed |
+| `debt_by_instrument\|eur\|direct_credit\|mxn` | Crédito directo |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | Not assessed |
+| `debt_by_instrument\|jpy\|bonds\|foreign` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|jpy\|bonds\|mxn` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|mxn\|direct_credit\|mxn` | Crédito directo |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|mxn\|factoring_plus\|mxn` | Factoraje plus |  | miles de pesos (MXN) | 2020–2023 | instant | 7 | Not assessed |
+| `debt_by_instrument\|mxn\|federal_government_bond_monetization\|mxn` | Federal |  | miles de pesos (MXN) | 2020–2023 | instant | 7 | Not assessed |
+| `debt_by_instrument\|mxn\|other\|mxn` | Otros |  | miles de pesos (MXN) | 2024–2025 | instant | 3 | Not assessed |
+| `debt_by_instrument\|mxn\|revolving_credit\|mxn` | Crédito revolvente |  | miles de pesos (MXN) | 2019–2024 | instant | 9 | Not assessed |
+| `debt_by_instrument\|mxn\|stock_exchange_certificates\|mxn` | Certificados bursátiles |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|mxn\|syndicated_credit\|mxn` | Crédito sindicado |  | miles de pesos (MXN) | 2018–2024 | instant | 13 | Not assessed |
+| `debt_by_instrument\|other_currencies\|bonds\|mxn` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2024 | instant | 13 | Not assessed |
+| `debt_by_instrument\|udi\|stock_exchange_certificates\|mxn` | Certificados bursátiles |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|usd\|bank_loans\|foreign` | Préstamos bancarios |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | Not assessed |
+| `debt_by_instrument\|usd\|bank_loans\|mxn` | Préstamos bancarios |  | miles de pesos (MXN) | 2018–2022 | instant | 10 | Not assessed |
+| `debt_by_instrument\|usd\|bonds\|foreign` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|usd\|bonds\|mxn` | Emisión de bonos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|usd\|buyer_credit\|foreign` | Crédito al comprador |  | miles de pesos (MXN) | 2018 | instant | 2 | Not assessed |
+| `debt_by_instrument\|usd\|buyer_credit\|mxn` | Crédito al comprador |  | miles de pesos (MXN) | 2018 | instant | 2 | Not assessed |
+| `debt_by_instrument\|usd\|direct_credit\|foreign` | Crédito directo |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|usd\|direct_credit\|mxn` | Crédito directo |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|usd\|factoring_plus\|foreign` | Factoraje plus |  | miles de pesos (MXN) | 2022–2023 | instant | 3 | Not assessed |
+| `debt_by_instrument\|usd\|factoring_plus\|mxn` | Factoraje plus |  | miles de pesos (MXN) | 2022–2023 | instant | 3 | Not assessed |
+| `debt_by_instrument\|usd\|finance_lease\|foreign` | Arrendamiento financiero |  | miles de pesos (MXN) | 2018 | instant | 2 | Not assessed |
+| `debt_by_instrument\|usd\|finance_lease\|mxn` | Arrendamiento financiero |  | miles de pesos (MXN) | 2018 | instant | 2 | Not assessed |
+| `debt_by_instrument\|usd\|infrastructure_asset_financing\|foreign` | infraestructura |  | miles de pesos (MXN) | 2019–2025 | instant | 12 | Not assessed |
+| `debt_by_instrument\|usd\|infrastructure_asset_financing\|mxn` | infraestructura |  | miles de pesos (MXN) | 2019–2025 | instant | 12 | Not assessed |
+| `debt_by_instrument\|usd\|project_financing_singular\|foreign` | Financiamiento de proyecto |  | miles de pesos (MXN) | 2018 | instant | 1 | Not assessed |
+| `debt_by_instrument\|usd\|project_financing_singular\|mxn` | Financiamiento de proyecto |  | miles de pesos (MXN) | 2018 | instant | 1 | Not assessed |
+| `debt_by_instrument\|usd\|project_financing\|foreign` | Financiamiento de proyectos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|usd\|project_financing\|mxn` | Financiamiento de proyectos |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|usd\|revolving_credit\|foreign` | Crédito revolvente |  | miles de pesos (MXN) | 2019–2025 | instant | 12 | Not assessed |
+| `debt_by_instrument\|usd\|revolving_credit\|mxn` | Crédito revolvente |  | miles de pesos (MXN) | 2019–2025 | instant | 12 | Not assessed |
+| `debt_by_instrument\|usd\|sale_leaseback_financing\|foreign` | posterior arrendamiento (4) |  | miles de pesos (MXN) | 2018 | instant | 1 | Not assessed |
+| `debt_by_instrument\|usd\|sale_leaseback_financing\|mxn` | posterior arrendamiento (4) |  | miles de pesos (MXN) | 2018 | instant | 1 | Not assessed |
+| `debt_by_instrument\|usd\|syndicated_credit\|foreign` | Crédito sindicado |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_by_instrument\|usd\|syndicated_credit\|mxn` | Crédito sindicado |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_maturity_horizon\|2019` | nacional) |  | miles de pesos (MXN) | 2018 | instant | 1 | Not assessed |
+| `debt_maturity_horizon\|2020` | nacional) |  | miles de pesos (MXN) | 2018–2019 | instant | 2 | Not assessed |
+| `debt_maturity_horizon\|2021` | nacional) |  | miles de pesos (MXN) | 2018–2020 | instant | 3 | Not assessed |
+| `debt_maturity_horizon\|2022` | nacional) |  | miles de pesos (MXN) | 2018–2021 | instant | 4 | Not assessed |
+| `debt_maturity_horizon\|2023` | nacional) |  | miles de pesos (MXN) | 2018–2022 | instant | 5 | Not assessed |
+| `debt_maturity_horizon\|2024` | nacional) |  | miles de pesos (MXN) | 2019–2023 | instant | 5 | Not assessed |
+| `debt_maturity_horizon\|2024_onward` | nacional) |  | miles de pesos (MXN) | 2018 | instant | 1 | Not assessed |
+| `debt_maturity_horizon\|2025` | nacional) |  | miles de pesos (MXN) | 2020–2024 | instant | 5 | Not assessed |
+| `debt_maturity_horizon\|2025_onward` | nacional) |  | miles de pesos (MXN) | 2019 | instant | 1 | Not assessed |
+| `debt_maturity_horizon\|2026` | nacional) |  | miles de pesos (MXN) | 2021–2025 | instant | 5 | Not assessed |
+| `debt_maturity_horizon\|2026_onward` | nacional) |  | miles de pesos (MXN) | 2020 | instant | 1 | Not assessed |
+| `debt_maturity_horizon\|2027` | nacional) |  | miles de pesos (MXN) | 2022–2025 | instant | 4 | Not assessed |
+| `debt_maturity_horizon\|2027_onward` | nacional) |  | miles de pesos (MXN) | 2021 | instant | 1 | Not assessed |
+| `debt_maturity_horizon\|2028` | nacional) |  | miles de pesos (MXN) | 2023–2025 | instant | 3 | Not assessed |
+| `debt_maturity_horizon\|2028_onward` | nacional) |  | miles de pesos (MXN) | 2022 | instant | 1 | Not assessed |
+| `debt_maturity_horizon\|2029` | nacional) |  | miles de pesos (MXN) | 2024–2025 | instant | 2 | Not assessed |
+| `debt_maturity_horizon\|2029_onward` | nacional) |  | miles de pesos (MXN) | 2023 | instant | 1 | Not assessed |
+| `debt_maturity_horizon\|2030` | nacional) |  | miles de pesos (MXN) | 2025 | instant | 1 | Not assessed |
+| `debt_maturity_horizon\|2030_onward` | nacional) |  | miles de pesos (MXN) | 2024 | instant | 1 | Not assessed |
+| `debt_maturity_horizon\|2031_onward` | nacional) |  | miles de pesos (MXN) | 2025 | instant | 1 | Not assessed |
+| `debt_maturity_horizon\|total` | Saldo al final del año |  | miles de pesos (MXN) | 2018–2025 | instant | 8 | Not assessed |
+| `debt_movement\|interest_accrued` | Intereses devengados |  | miles de pesos (MXN) | 2017–2025 | annual | 16 | Not assessed |
+| `debt_movement\|interest_paid` | Intereses (pagados) |  | miles de pesos (MXN) | 2017–2025 | annual | 16 | Not assessed |
+| `debt_totals\|accrued_interest` | Intereses devengados |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_totals\|contractor_notes` | Documentos por pagar a contratistas (3) |  | miles de pesos (MXN) | 2018–2021 | instant | 8 | Not assessed |
+| `debt_totals\|principal` | Total del principal en moneda nacional (2) |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
+| `debt_totals\|principal_and_interest` | Total principal e intereses de la deuda |  | miles de pesos (MXN) | 2018–2025 | instant | 14 | Not assessed |
 
 ## SEC EDGAR
 
-| Concept | Published name | Table | Unit | Years | Period | Points | Control |
+| Concept | Published name | Table | Unit | Years | Period | Points | Check |
 |---|---|---|---|---|---|---:|---|
-| `borrowings` | Borrowings |  | units (MXN) | 2015–2025 | instant | 50 | not classified |
-| `borrowings` | Borrowings |  | units (USD) | 2015–2022 | instant | 16 | not classified |
-| `current_portion_of_long_term_borrowings` | CurrentPortionOfLongtermBorrowings |  | units (MXN) | 2020–2021 | instant | 2 | not classified |
-| `finance_costs` | FinanceCosts |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 70 | not classified |
-| `finance_costs` | FinanceCosts |  | units (USD) | 2017–2024 | annual/cumulative | 9 | not classified |
-| `long_term_borrowings` | LongtermBorrowings |  | units (MXN) | 2015–2025 | instant | 43 | not classified |
-| `long_term_borrowings` | LongtermBorrowings |  | units (USD) | 2017–2024 | instant | 10 | not classified |
-| `short_term_borrowings` | ShorttermBorrowings |  | units (MXN) | 2016–2025 | instant | 42 | not classified |
-| `short_term_borrowings` | ShorttermBorrowings |  | units (USD) | 2017–2024 | instant | 9 | not classified |
+| `borrowings` | Borrowings |  | units (MXN) | 2015–2025 | instant | 50 | Not assessed |
+| `borrowings` | Borrowings |  | units (USD) | 2015–2022 | instant | 16 | Not assessed |
+| `current_portion_of_long_term_borrowings` | CurrentPortionOfLongtermBorrowings |  | units (MXN) | 2020–2021 | instant | 2 | Not assessed |
+| `finance_costs` | FinanceCosts |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 70 | Not assessed |
+| `finance_costs` | FinanceCosts |  | units (USD) | 2017–2024 | annual/cumulative | 9 | Not assessed |
+| `long_term_borrowings` | LongtermBorrowings |  | units (MXN) | 2015–2025 | instant | 43 | Not assessed |
+| `long_term_borrowings` | LongtermBorrowings |  | units (USD) | 2017–2024 | instant | 10 | Not assessed |
+| `short_term_borrowings` | ShorttermBorrowings |  | units (MXN) | 2016–2025 | instant | 42 | Not assessed |
+| `short_term_borrowings` | ShorttermBorrowings |  | units (USD) | 2017–2024 | instant | 9 | Not assessed |

@@ -34,9 +34,22 @@ REGENERATE = "python tools/build_catalog.py render"
 REGENERATE_SNAPSHOT = "python tools/build_catalog.py snapshot --cache-dir .cache"
 
 CONTROLS = ("strong", "annex_or_20f", "weak", "none", "unclassified")
-CONTROL_LABEL = {"strong": "strong", "annex_or_20f": "annex-or-20F", "weak": "weak", "none": "none",
-                 "unclassified": "not classified"}
-VERIFIED = ("strong", "annex_or_20f", "weak")
+# What the reader sees. The identifiers of the API and of the snapshot (strong, annex_or_20f, weak, none, unclassified) do not change.
+CONTROL_LABEL = {"strong": "Checked against a published figure", "annex_or_20f": "Checked against another Pemex document",
+                 "weak": "Same-source consistency only", "none": "No check", "unclassified": "Not assessed"}
+CONTROL_ID = {"strong": "strong", "annex_or_20f": "annex-or-20F", "weak": "weak", "none": "none", "unclassified": "not classified"}
+HEADLINE = "Cross-checked"   # the first two kinds together; "Same-source consistency only" is never part of it
+FIRM = ("strong", "annex_or_20f")
+
+
+def label_with_id(control: str) -> str:
+    """'Checked against a published figure (`strong`)': the name and, in parentheses, the identifier of pm.coverage()."""
+    return f"{CONTROL_LABEL[control]} (`{CONTROL_ID[control]}`)"
+
+
+CONTROL_LEGEND = ("Kinds of check: " + "; ".join(label_with_id(c) for c in CONTROLS) + ". "
+                  f"**{HEADLINE}** is the first two kinds together; \"Same-source consistency only\" is never counted in it, and "
+                  "\"Not assessed\" means the library applies no check rule to that source.")
 SERIES_FIELDS = ("source", "concept", "label", "table", "topic", "unit", "currency", "first_year", "last_year",
                  "period_types", "points", "control")
 SOURCE_FIELDS = ("name", "short", "covers", "count_unit", "cells_read", "documents", "data_points", "series",
@@ -174,27 +187,13 @@ def topic_page(topic: str) -> str:
     return f"docs/catalog/{topic_slug(topic)}.md"
 
 
-def verification_text(series: list[dict]) -> str:
-    """'verified 15 % (strong 12 %, annex-or-20F 3 %); weak only 23 % (...)' over the data points that can be classified.
-
-    "Verified" counts only the strong and annex-or-20F controls; the weak control (another table of the same source) is
-    always stated apart, never inside the headline.
-    """
+def cross_checked(series: list[dict]) -> str:
+    """The share of "Cross-checked" over the data points that can be assessed: strong plus annex_or_20f, never weak."""
     pts = control_points(series)
-    classified = sum(pts[c] for c in CONTROLS if c != "unclassified")
-    if not classified:
-        return "not classified"
-    firm = pts["strong"] + pts["annex_or_20f"]
-    if firm:
-        parts = ", ".join(f"{CONTROL_LABEL[c]} {pct(pts[c], classified)}" for c in ("strong", "annex_or_20f") if pts[c])
-        text = f"verified {pct(firm, classified)} ({parts})"
-    else:
-        text = "no strong or annex-or-20F control"
-    if pts["weak"]:
-        text += f"; weak only {pct(pts['weak'], classified)} (another table of the same source)"
-    if pts["unclassified"]:
-        text += f"; {num(pts['unclassified'])} points not classified"
-    return text
+    assessed = sum(pts[c] for c in CONTROLS if c != "unclassified")
+    if not assessed:
+        return "not assessed"
+    return pct(sum(pts[c] for c in FIRM), assessed)
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -212,7 +211,7 @@ def render_block(snapshot: dict, highlights: dict) -> str:
            "",
            "## What you get",
            "",
-           "![Panel with the number of series, data points and sources, and the share of data points by type of control, "
+           "![Panel with the number of series, data points and sources, and the share of data points by kind of check, "
            "per source](assets/stats.svg)",
            "",
            f"**{num(series_total)} series and {num(points_total)} data points** from 5 public sources, as of the snapshot of "
@@ -220,60 +219,53 @@ def render_block(snapshot: dict, highlights: dict) -> str:
            "several sources, so rows are not unique figures and the source rows do not add up to a number of distinct facts "
            "([how we count](#how-we-count)). The full list, one row per series: **[docs/catalog.md](docs/catalog.md)**.",
            "",
-           "| Source | What it covers | Years | Series | Data points | Strong | Annex or 20-F | Weak | None |",
+           "| Source | What it covers | Years | Series | Data points | " + " | ".join(label_with_id(c) for c in CONTROLS[:4]) + " |",
            "|---|---|---|---:|---:|---:|---:|---:|---:|"]
     for key in SOURCES:
         s = sources[key]
         c = s["controls"]
         classified = s["data_points"] - c["unclassified"]
         if classified:
-            cols = [pct(c[k], s["data_points"]) for k in ("strong", "annex_or_20f", "weak", "none")]
+            cols = [pct(c[k], s["data_points"]) for k in CONTROLS[:4]]
         else:
-            cols = ["not classified"] + ["—"] * 3
-        if classified and c["unclassified"]:
-            cols = [pct(c[k], s["data_points"]) for k in ("strong", "annex_or_20f", "weak", "none")]
+            cols = ["not assessed"] + ["—"] * 3
         out.append(f"| {s['name']} | {s['covers']} | {years(s['first_year'], s['last_year'])} | {num(s['series'])} | "
                    f"{num(s['data_points'])} | " + " | ".join(cols) + " |")
     out += ["",
-            "Data point: one published value cell that a series takes. The control columns are shares of the data points of the "
-            "source, by the strongest control each series has ([how it is verified](#how-it-is-verified)); "
-            "\"not classified\" means the library applies no control rule to that source.",
+            "Data point: one published value cell that a series takes. The check columns are shares of the data points of the "
+            "source, by the strongest check each series has ([how it is verified](#how-it-is-verified)). "
+            f"{CONTROL_LEGEND}",
             "",
             "## What data you get, by topic",
             "",
-            "One line per topic: series, sources, years and how verified (shares of the data points that have a control rule). "
-            "Each item under \"Includes\" gives its number of series, sources and years; an item can overlap another.",
-            ""]
+            f"One row per topic. **{HEADLINE} %** is the share of the data points of the topic that were checked against a "
+            "published figure or against another Pemex document; same-source consistency is never counted in it. The items "
+            "inside each topic, with their series, sources and years, are on the topic page of the catalog.",
+            "",
+            f"| Topic | Series | Sources | Years | {HEADLINE} % |",
+            "|---|---:|---|---|---:|"]
     for topic in TOPIC_ORDER:
         series = topic_series(snapshot, topic)
         if not series:
             continue
         first, last = _span(series)
-        head = (f"- **{TOPIC_NAME[topic]}**: {num(len(series))} series · {sources_of(snapshot, series)} · "
-                f"{years(first, last)} · {verification_text(series)}.")
-        used: set[int] = set()
-        items = []
-        for group in highlights["groups"]:
-            if group["topic"] != topic:
-                continue
-            found = group_series(snapshot, group)
-            if not found:
-                continue
-            used.update(id(s) for s in found)
-            g_first, g_last = _span(found)
-            items.append(f"{group['label']} ({num(len(found))}; {sources_of(snapshot, found)}; {years(g_first, g_last)})")
-        rest = len(series) - len(used)
-        text = head + " Includes: " + "; ".join(items) if items else head
-        if rest > 0:
-            text += f"; and {num(rest)} more in [the catalog]({topic_page(topic)})"
-        out.append(text + ("." if items else ""))
+        out.append(f"| [{TOPIC_NAME[topic]}]({topic_page(topic)}) | {num(len(series))} | {sources_of(snapshot, series)} | "
+                   f"{years(first, last)} | {cross_checked(series)} |")
+    out.append("")
+    weak_only = [TOPIC_NAME[t] for t in TOPIC_ORDER if topic_series(snapshot, t)
+                 and not sum(control_points(topic_series(snapshot, t))[c] for c in FIRM)
+                 and control_points(topic_series(snapshot, t))["weak"]]
+    if weak_only:
+        out += [f"A topic with 0 % has no data point checked against a published figure or another Pemex document; "
+                f"{', '.join(weak_only)} {'has' if len(weak_only) == 1 else 'have'} only the weaker same-source check, which is "
+                "not counted as cross-checked.", ""]
     cross = [s for s in snapshot["series"] if "quarter" in s["period_types"] or "month" in s["period_types"]]
     if cross:
         q = [s for s in cross if "quarter" in s["period_types"]]
         m = [s for s in cross if "month" in s["period_types"]]
         f1, l1 = _span(q)
         f2, l2 = _span(m)
-        out.append(f"- **Quarterly and monthly** (cuts across the topics above): {num(len(q))} quarterly series "
+        out.append(f"Quarterly and monthly data cut across the topics above: {num(len(q))} quarterly series "
                    f"({sources_of(snapshot, q)}; {years(f1, l1)}) and {num(len(m))} monthly series ({sources_of(snapshot, m)}; "
                    f"{years(f2, l2)}); every row of the catalog lists its period types.")
     out += ["", END]
@@ -283,20 +275,44 @@ def render_block(snapshot: dict, highlights: dict) -> str:
 GENERATED = f"<!-- Generated by tools/build_catalog.py from docs/catalog_snapshot.json. Do not edit by hand; regenerate with: {REGENERATE} -->"
 
 
-def render_topic_page(snapshot: dict, topic: str) -> str:
+def includes_lines(snapshot: dict, highlights: dict, topic: str) -> list[str]:
+    """The detail of a topic: its highlight groups with series, sources and years (kept off the README)."""
+    series = topic_series(snapshot, topic)
+    used: set[int] = set()
+    items = []
+    for group in highlights["groups"]:
+        if group["topic"] != topic:
+            continue
+        found = group_series(snapshot, group)
+        if not found:
+            continue
+        used.update(id(s) for s in found)
+        g_first, g_last = _span(found)
+        items.append(f"- {group['label']}: {num(len(found))} series · {sources_of(snapshot, found)} · {years(g_first, g_last)}")
+    rest = len(series) - len(used)
+    if rest > 0 and items:
+        items.append(f"- Other series of the topic: {num(rest)}")
+    return items
+
+
+def render_topic_page(snapshot: dict, topic: str, highlights: dict) -> str:
     """One page of docs/catalog/: every series of one topic, grouped by source."""
     sources = snapshot["sources"]
     series = topic_series(snapshot, topic)
     out = [f"# {TOPIC_NAME[topic]}", "", GENERATED, "",
            f"{num(len(series))} series, {num(sum(s['points'] for s in series))} data points, snapshot of "
            f"{snapshot['snapshot_date']}. One row per series. [Back to the catalog index](../catalog.md) · "
-           "[how we count](../../README.md#how-we-count) · [how it is verified](../../README.md#how-it-is-verified).", ""]
+           "[how we count](../../README.md#how-we-count) · [how it is verified](../../README.md#how-it-is-verified).", "",
+           f"**{HEADLINE}: {cross_checked(series)}** of the data points of this topic. {CONTROL_LEGEND}", ""]
+    items = includes_lines(snapshot, highlights, topic)
+    if items:
+        out += ["## Includes", "", "Each item gives its series, sources and years; an item can overlap another.", ""] + items + [""]
     for key in SOURCES:
         rows = sorted((s for s in series if s["source"] == key), key=lambda s: (s["concept"], s["unit"], s["currency"]))
         if not rows:
             continue
         out += [f"## {sources[key]['name']}", "",
-                "| Concept | Published name | Table | Unit | Years | Period | Points | Control |",
+                "| Concept | Published name | Table | Unit | Years | Period | Points | Check |",
                 "|---|---|---|---|---|---|---:|---|"]
         for s in rows:
             unit = s["unit"] + (f" ({s['currency']})" if s["currency"] and s["currency"] not in s["unit"] else "")
@@ -325,8 +341,7 @@ def render_catalog(snapshot: dict) -> str:
            "- **Concept**: the identifier pypemex gives the series. Curated concepts have English names; concepts made by a rule "
            "keep the words the source prints (snake case, Spanish) after the table key.",
            "- **Published name**: the label of the row as the source prints it (the SEC tag for the SEC).",
-           "- **Control**: `strong` (a published figure), `annex-or-20F` (another table of the annexes, or the 20-F, reproduces it), "
-           "`weak` (another table of the same source), `none`, or `not classified` (no control rule for that source). "
+           f"- **Check**: {CONTROL_LEGEND} "
            "Details: [README, How it is verified](../README.md#how-it-is-verified).",
            "- **Points**: data points in the series. **Period**: `annual`, `quarter`, `cumulative` (year to date), `instant` "
            "(a closing date) or `month`.",
@@ -342,11 +357,12 @@ def render_catalog(snapshot: dict) -> str:
     return "\n".join(out).rstrip("\n") + "\n"
 
 
-def catalog_files(snapshot: dict) -> dict[Path, str]:
+def catalog_files(snapshot: dict, highlights: dict | None = None) -> dict[Path, str]:
     """Every generated catalog file: the index and one page per topic."""
+    highlights = highlights or load_json(HIGHLIGHTS)
     files = {CATALOG_MD: render_catalog(snapshot)}
     for topic in (t for t in TOPIC_ORDER if topic_series(snapshot, t)):
-        files[ROOT / topic_page(topic)] = render_topic_page(snapshot, topic)
+        files[ROOT / topic_page(topic)] = render_topic_page(snapshot, topic, highlights)
     return files
 
 
@@ -362,7 +378,7 @@ def cmd_render(check: bool) -> int:
     snapshot, highlights = load_json(SNAPSHOT), load_json(HIGHLIGHTS)
     readme = README.read_text(encoding="utf-8")
     new_readme = readme_with_block(readme, render_block(snapshot, highlights))
-    files = catalog_files(snapshot)
+    files = catalog_files(snapshot, highlights)
     stale = sorted(p for p in CATALOG_DIR.glob("*.md") if p not in files) if CATALOG_DIR.exists() else []
     if check:
         bad = [] if readme == new_readme else ["README.md"]

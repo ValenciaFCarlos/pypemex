@@ -4,119 +4,129 @@
 
 112 series, 3,373 data points, snapshot of 2026-12-28. One row per series. [Back to the catalog index](../catalog.md) · [how we count](../../README.md#how-we-count) · [how it is verified](../../README.md#how-it-is-verified).
 
+**Cross-checked: 7.9 %** of the data points of this topic. Kinds of check: Checked against a published figure (`strong`); Checked against another Pemex document (`annex-or-20F`); Same-source consistency only (`weak`); No check (`none`); Not assessed (`not classified`). **Cross-checked** is the first two kinds together; "Same-source consistency only" is never counted in it, and "Not assessed" means the library applies no check rule to that source.
+
+## Includes
+
+Each item gives its series, sources and years; an item can overlap another.
+
+- Petrochemicals output (annexes): 57 series · annexes · 2012–2026
+- Deer Park refinery statistics: 37 series · annexes · 2022–2026
+- Safety and environment: 18 series · annexes · 2012–2026
+
 ## Pemex annexes
 
-| Concept | Published name | Table | Unit | Years | Period | Points | Control |
+| Concept | Published name | Table | Unit | Years | Period | Points | Check |
 |---|---|---|---|---|---|---:|---|
-| `deer_park_statistics\|aromaticos_y_derivados` | Aromáticos y derivados | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | none |
-| `deer_park_statistics\|benceno` | Benceno | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | none |
-| `deer_park_statistics\|capacidad_utilizada_de_destilacion_primaria` | Capacidad utilizada de destilación primaria | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|combustoleo` | Combustóleo | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|crudo_ligero` | Crudo ligero | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | none |
-| `deer_park_statistics\|crudo_pesado` | Crudo pesado | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | none |
-| `deer_park_statistics\|diesel` | Diésel | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|gas_licuado_de_petroleo_glp` | Gas licuado de petróleo (GLP) | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|gas_seco_de_plantas` | Gas seco de plantas | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | none |
-| `deer_park_statistics\|gasolinas_automotrices` | Gasolinas automotrices | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|otras_materias_primas` | Otras materias primas | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | annex-or-20F |
-| `deer_park_statistics\|otros` | Otros | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|petroquimicos` | Petroquímicos | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | none |
-| `deer_park_statistics\|proceso_de_crudo` | Proceso de crudo (Mbd)(1) | Principales estadísticas Deer Park | Mbd | 2022 | quarter | 1 | none |
-| `deer_park_statistics\|proceso_de_crudo_fresco_total` | Proceso de crudo fresco total(1) | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | annex-or-20F |
-| `deer_park_statistics\|produccion_de_petroliferos` | Producción de petrolíferos (Mbd) | Principales estadísticas Deer Park | Mbd | 2022 | quarter | 1 | none |
-| `deer_park_statistics\|produccion_de_petroquimicos` | Producción de petroquímicos (Mt) | Principales estadísticas Deer Park | Mt | 2022 | quarter | 1 | none |
-| `deer_park_statistics\|produccion_total` | Producción total (Mbd) | Principales estadísticas Deer Park | Mbd | 2022–2026 | cumulative/quarter | 22 | none |
-| `deer_park_statistics\|seguridad_industrial_y_proteccion_ambiental\|emisiones_de_oxidos_de_azufre` | Emisiones de óxidos de azufre (Mt) | Principales estadísticas Deer Park | Mt | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|seguridad_industrial_y_proteccion_ambiental\|indice_de_frecuencia` | Índice de frecuencia (2) | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|seguridad_industrial_y_proteccion_ambiental\|indice_de_gravedad` | Índice de gravedad (3) | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|seguridad_industrial_y_proteccion_ambiental\|reuso_de_agua_uso` | Reuso de agua / Uso | Principales estadísticas Deer Park | ratio | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|tolueno` | Tolueno | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | none |
-| `deer_park_statistics\|turbosina` | Turbosina | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|utilizacion_de_la_refineria` | Utilización de la refinería | Principales estadísticas Deer Park | unknown | 2024–2026 | cumulative/quarter | 12 | none |
-| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|combustoleo` | Combustóleo | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | none |
-| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|diesel` | Diesel | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|gasolinas_automotrices` | Gasolinas automotrices | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|glp` | GLP | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | none |
-| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|naftas` | Naftas | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | none |
-| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|otros` | Otros | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|petroliferos` | Petrolíferos (Mbd) | Principales estadísticas Deer Park | Mbd | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|petroquimicos` | Petroquímicos (Mt) | Principales estadísticas Deer Park | Mt | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|turbosina` | Turbosina | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | none |
-| `deer_park_statistics\|volumen_de_ventas_total\|petroliferos` | Petrolíferos (Mbd) | Principales estadísticas Deer Park | Mbd | 2024–2026 | cumulative/quarter | 12 | annex-or-20F |
-| `deer_park_statistics\|xilenos_meta_y_paraxileno\|azufre` | Azufre | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | none |
-| `deer_park_total_processed` | Total Procesado (Mbd) (1) | Principales estadísticas Deer Park | Mbd | 2022–2026 | cumulative/quarter | 22 | strong |
-| `greenhouse_gas_emissions` | Emisiones de dióxido de carbono equivalente (MMt) | Seguridad industrial y protección ambiental | MMt | 2021–2026 | annual/cumulative/quarter | 40 | strong |
-| `petrochemicals_output\|acido_cianhidrico` | Acido cianhídrico | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 24 | none |
-| `petrochemicals_output\|acido_muriatico` | Acido muriático | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | none |
-| `petrochemicals_output\|acrilonitrilo` | Acrilonitrilo | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 24 | none |
-| `petrochemicals_output\|amoniaco` | Amoniaco | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 69 | none |
-| `petrochemicals_output\|anhidrido_carbonico` | Anhídrido carbónico | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 68 | none |
-| `petrochemicals_output\|anhidrido_carbonico\|2` | Anhídrido carbónico | Producción de petroquímicos | Mt | 2022–2026 | annual/cumulative/quarter | 24 | none |
-| `petrochemicals_output\|aromaticos_pesados` | Aromáticos pesados | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | none |
-| `petrochemicals_output\|aromaticos_y_derivados` | Aromáticos y derivados | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|aromina_100` | Aromina 100 | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|azufre` | Azufre | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|basicos` | Básicos (Mt) | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | none |
-| `petrochemicals_output\|benceno` | Benceno | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|butadieno_crudo` | Butadieno crudo | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | none |
-| `petrochemicals_output\|butano` | Butano | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 24 | none |
-| `petrochemicals_output\|ceras_polietilenicas` | Ceras polietilénicas | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | none |
-| `petrochemicals_output\|cloruro_de_vinilo` | Cloruro de vinilo | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | none |
-| `petrochemicals_output\|cpdi` | CPDI | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | none |
-| `petrochemicals_output\|derivados_del_etano` | Derivados del etano | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|derivados_del_metano` | Derivados del metano | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|dicloroetano` | Dicloroetano | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | none |
-| `petrochemicals_output\|especialidades_petroquimicas` | Especialidades petroquímicas | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | none |
-| `petrochemicals_output\|estireno` | Estireno | Producción de petroquímicos | Mt | 2012–2017 | annual/quarter | 20 | none |
-| `petrochemicals_output\|etileno` | Etileno | Producción de petroquímicos | Mt | 2012–2017 | annual/quarter | 20 | none |
-| `petrochemicals_output\|fluxoil` | Fluxoil | Producción de petroquímicos | Mt | 2012–2017 | annual/quarter | 20 | none |
-| `petrochemicals_output\|gasolina_amorfa` | Gasolina amorfa | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | none |
-| `petrochemicals_output\|gasolina_base_octano` | Gasolina base octano | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | none |
-| `petrochemicals_output\|glicol_impuro` | Glicol impuro | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|glicoles_etilenicos` | Glicoles etilénicos | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|heptano` | Heptano | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 20 | none |
-| `petrochemicals_output\|hexano` | Hexano | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 24 | none |
-| `petrochemicals_output\|hidrocarburo_de_alto_octano` | Hidrocarburo de alto octano | Producción de petroquímicos | Mt | 2012–2026 | annual/quarter | 48 | none |
-| `petrochemicals_output\|hidrocarburos_licuables_de_btx` | Hidrocarburos licuables de BTX | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | none |
-| `petrochemicals_output\|hidrogeno` | Hidrogeno | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | none |
-| `petrochemicals_output\|isohexano` | Isohexano | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | none |
-| `petrochemicals_output\|isopropanol` | Isopropanol | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | none |
-| `petrochemicals_output\|liquidos_de_pirolisis` | Líquidos de pirolisis | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | none |
-| `petrochemicals_output\|materia_prima_para_negro_de_humo` | Materia prima para negro de humo | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 64 | none |
-| `petrochemicals_output\|metanol` | Metanol | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|monoetilenglicol_puro` | Monoetilenglicol puro | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|nafta_pesada` | Nafta pesada | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | none |
-| `petrochemicals_output\|nafta_pesada\|2` | Nafta pesada | Producción de petroquímicos | Mt | 2014–2015 | annual/quarter | 4 | none |
-| `petrochemicals_output\|ortoxileno` | Ortoxileno | Producción de petroquímicos | Mt | 2012–2016 | annual/quarter | 12 | none |
-| `petrochemicals_output\|other` | Otros | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|other\|2` | Otros | Producción de petroquímicos | Mt | 2014–2018 | annual/quarter | 16 | none |
-| `petrochemicals_output\|oxido_de_etileno` | Oxido de etileno | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|oxigeno` | Oxigeno | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | none |
-| `petrochemicals_output\|paraxileno` | Paraxileno | Producción de petroquímicos | Mt | 2012–2016 | annual/quarter | 12 | none |
-| `petrochemicals_output\|pentanos` | Pentanos | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 24 | none |
-| `petrochemicals_output\|polietileno_a_d` | Polietileno A.D. | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|polietileno_b_d` | Polietileno B.D. | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|polietileno_lineal_b_d` | Polietileno lineal B.D. | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|propileno` | Propileno | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|propileno_y_derivados` | Propileno y derivados | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `petrochemicals_output\|secundarios` | Secundarios (Mt) | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | none |
-| `petrochemicals_output\|tolueno` | Tolueno | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 71 | none |
-| `petrochemicals_output\|xilenos_meta_y_paraxileno` | Xilenos (meta y paraxileno) | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 71 | none |
-| `petrochemicals_production_total` | Producción Total (Mt) | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | strong |
-| `safety_and_environment\|ambiental\|aprovechamiento_de_gas_en_procesos_de_pep` | Aprovechamiento de gas (%) en procesos de PEP (1) | Seguridad industrial y protección ambiental | % | 2022–2024 | annual/quarter | 8 | none |
-| `safety_and_environment\|ambiental\|consumo_de_energia` | Consumo de energía (PJ) | Seguridad industrial y protección ambiental | PJ | 2024–2026 | annual/cumulative/quarter | 26 | none |
-| `safety_and_environment\|ambiental\|emisiones_de_metano` | Emisiones de metano (Mt) | Seguridad industrial y protección ambiental | Mt | 2024–2026 | annual/cumulative/quarter | 26 | none |
-| `safety_and_environment\|ambiental\|indice_de_aprovechamiento_de_gas` | Índice de aprovechamiento de gas (%) (1) | Seguridad industrial y protección ambiental | % | 2024–2026 | annual/cumulative/quarter | 28 | none |
-| `safety_and_environment\|ambiental\|reuso_de_agua_en_el_proceso_de_crudo_en_refinerias_2_mmm3` | Reúso de agua en el proceso de crudo en refinerías (2) (MMm3) | Seguridad industrial y protección ambiental | MMm3 | 2022–2026 | annual/cumulative/quarter | 36 | none |
-| `safety_and_environment\|ambiental\|reuso_de_agua_uso` | Reuso de agua / Uso | Seguridad industrial y protección ambiental | ratio | 2022–2026 | annual/cumulative/quarter | 36 | none |
-| `safety_and_environment\|gobernanza\|aplicacion_de_la_debida_diligencia_a_terceros_6` | Aplicación de la debida diligencia a terceros (6) (%) | Seguridad industrial y protección ambiental | % | 2023–2026 | annual/cumulative/quarter | 34 | none |
-| `safety_and_environment\|gobernanza\|cumplimiento_al_programa_de_capacitacion_integral_en_materia_de_pemex_cumple` | Cumplimiento al programa de capacitación integral en materia de Pemex Cumple (%) | Seguridad industrial y protección ambiental | % | 2023–2026 | annual/cumulative/quarter | 34 | none |
-| `safety_and_environment\|indice_de_frecuencia` | Índice de frecuencia (1) | Seguridad industrial y protección ambiental | unknown | 2012–2022 | annual/quarter | 40 | none |
-| `safety_and_environment\|indice_de_gravedad` | Índice de gravedad (2) | Seguridad industrial y protección ambiental | unknown | 2012–2022 | annual/quarter | 40 | none |
-| `safety_and_environment\|reuso_de_agua_uso` | Reuso de agua / Uso | Seguridad industrial y protección ambiental | ratio | 2012–2022 | annual/quarter | 40 | none |
-| `safety_and_environment\|social\|indice_de_frecuencia` | Índice de frecuencia (3) | Seguridad industrial y protección ambiental | unknown | 2022–2026 | annual/cumulative/quarter | 36 | none |
-| `safety_and_environment\|social\|indice_de_frecuencia_de_eventos_de_seguridad_de_los_procesos` | Índice de frecuencia de eventos de seguridad de los procesos (5) | Seguridad industrial y protección ambiental | unknown | 2022–2026 | annual/cumulative/quarter | 32 | none |
-| `safety_and_environment\|social\|indice_de_frecuencia_de_eventos_tier_1` | Índice de frecuencia de eventos Tier 1 (5) | Seguridad industrial y protección ambiental | unknown | 2025–2026 | cumulative/quarter | 4 | none |
-| `safety_and_environment\|social\|indice_de_gravedad` | Índice de gravedad (4) | Seguridad industrial y protección ambiental | unknown | 2022–2026 | annual/cumulative/quarter | 36 | none |
-| `safety_and_environment\|social\|inversion_social` | Inversión social (MXN millones) | Seguridad industrial y protección ambiental | MXN millones | 2022–2026 | annual/cumulative/quarter | 36 | none |
-| `sulfur_oxides_emissions` | Emisiones de óxidos de azufre (Mt) | Seguridad industrial y protección ambiental | Mt | 2012–2026 | annual/cumulative/quarter | 76 | strong |
+| `deer_park_statistics\|aromaticos_y_derivados` | Aromáticos y derivados | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | No check |
+| `deer_park_statistics\|benceno` | Benceno | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | No check |
+| `deer_park_statistics\|capacidad_utilizada_de_destilacion_primaria` | Capacidad utilizada de destilación primaria | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|combustoleo` | Combustóleo | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|crudo_ligero` | Crudo ligero | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | No check |
+| `deer_park_statistics\|crudo_pesado` | Crudo pesado | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | No check |
+| `deer_park_statistics\|diesel` | Diésel | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|gas_licuado_de_petroleo_glp` | Gas licuado de petróleo (GLP) | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|gas_seco_de_plantas` | Gas seco de plantas | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | No check |
+| `deer_park_statistics\|gasolinas_automotrices` | Gasolinas automotrices | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|otras_materias_primas` | Otras materias primas | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | Checked against another Pemex document |
+| `deer_park_statistics\|otros` | Otros | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|petroquimicos` | Petroquímicos | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | No check |
+| `deer_park_statistics\|proceso_de_crudo` | Proceso de crudo (Mbd)(1) | Principales estadísticas Deer Park | Mbd | 2022 | quarter | 1 | No check |
+| `deer_park_statistics\|proceso_de_crudo_fresco_total` | Proceso de crudo fresco total(1) | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | Checked against another Pemex document |
+| `deer_park_statistics\|produccion_de_petroliferos` | Producción de petrolíferos (Mbd) | Principales estadísticas Deer Park | Mbd | 2022 | quarter | 1 | No check |
+| `deer_park_statistics\|produccion_de_petroquimicos` | Producción de petroquímicos (Mt) | Principales estadísticas Deer Park | Mt | 2022 | quarter | 1 | No check |
+| `deer_park_statistics\|produccion_total` | Producción total (Mbd) | Principales estadísticas Deer Park | Mbd | 2022–2026 | cumulative/quarter | 22 | No check |
+| `deer_park_statistics\|seguridad_industrial_y_proteccion_ambiental\|emisiones_de_oxidos_de_azufre` | Emisiones de óxidos de azufre (Mt) | Principales estadísticas Deer Park | Mt | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|seguridad_industrial_y_proteccion_ambiental\|indice_de_frecuencia` | Índice de frecuencia (2) | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|seguridad_industrial_y_proteccion_ambiental\|indice_de_gravedad` | Índice de gravedad (3) | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|seguridad_industrial_y_proteccion_ambiental\|reuso_de_agua_uso` | Reuso de agua / Uso | Principales estadísticas Deer Park | ratio | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|tolueno` | Tolueno | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | No check |
+| `deer_park_statistics\|turbosina` | Turbosina | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|utilizacion_de_la_refineria` | Utilización de la refinería | Principales estadísticas Deer Park | unknown | 2024–2026 | cumulative/quarter | 12 | No check |
+| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|combustoleo` | Combustóleo | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | No check |
+| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|diesel` | Diesel | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|gasolinas_automotrices` | Gasolinas automotrices | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|glp` | GLP | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | No check |
+| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|naftas` | Naftas | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 22 | No check |
+| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|otros` | Otros | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|petroliferos` | Petrolíferos (Mbd) | Principales estadísticas Deer Park | Mbd | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|petroquimicos` | Petroquímicos (Mt) | Principales estadísticas Deer Park | Mt | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|volumen_de_ventas_en_el_exterior\|turbosina` | Turbosina | Principales estadísticas Deer Park | unknown | 2022–2026 | cumulative/quarter | 23 | No check |
+| `deer_park_statistics\|volumen_de_ventas_total\|petroliferos` | Petrolíferos (Mbd) | Principales estadísticas Deer Park | Mbd | 2024–2026 | cumulative/quarter | 12 | Checked against another Pemex document |
+| `deer_park_statistics\|xilenos_meta_y_paraxileno\|azufre` | Azufre | Principales estadísticas Deer Park | unknown | 2022 | quarter | 1 | No check |
+| `deer_park_total_processed` | Total Procesado (Mbd) (1) | Principales estadísticas Deer Park | Mbd | 2022–2026 | cumulative/quarter | 22 | Checked against a published figure |
+| `greenhouse_gas_emissions` | Emisiones de dióxido de carbono equivalente (MMt) | Seguridad industrial y protección ambiental | MMt | 2021–2026 | annual/cumulative/quarter | 40 | Checked against a published figure |
+| `petrochemicals_output\|acido_cianhidrico` | Acido cianhídrico | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 24 | No check |
+| `petrochemicals_output\|acido_muriatico` | Acido muriático | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | No check |
+| `petrochemicals_output\|acrilonitrilo` | Acrilonitrilo | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 24 | No check |
+| `petrochemicals_output\|amoniaco` | Amoniaco | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 69 | No check |
+| `petrochemicals_output\|anhidrido_carbonico` | Anhídrido carbónico | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 68 | No check |
+| `petrochemicals_output\|anhidrido_carbonico\|2` | Anhídrido carbónico | Producción de petroquímicos | Mt | 2022–2026 | annual/cumulative/quarter | 24 | No check |
+| `petrochemicals_output\|aromaticos_pesados` | Aromáticos pesados | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | No check |
+| `petrochemicals_output\|aromaticos_y_derivados` | Aromáticos y derivados | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|aromina_100` | Aromina 100 | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|azufre` | Azufre | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|basicos` | Básicos (Mt) | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | No check |
+| `petrochemicals_output\|benceno` | Benceno | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|butadieno_crudo` | Butadieno crudo | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|butano` | Butano | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 24 | No check |
+| `petrochemicals_output\|ceras_polietilenicas` | Ceras polietilénicas | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|cloruro_de_vinilo` | Cloruro de vinilo | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | No check |
+| `petrochemicals_output\|cpdi` | CPDI | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|derivados_del_etano` | Derivados del etano | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|derivados_del_metano` | Derivados del metano | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|dicloroetano` | Dicloroetano | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | No check |
+| `petrochemicals_output\|especialidades_petroquimicas` | Especialidades petroquímicas | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|estireno` | Estireno | Producción de petroquímicos | Mt | 2012–2017 | annual/quarter | 20 | No check |
+| `petrochemicals_output\|etileno` | Etileno | Producción de petroquímicos | Mt | 2012–2017 | annual/quarter | 20 | No check |
+| `petrochemicals_output\|fluxoil` | Fluxoil | Producción de petroquímicos | Mt | 2012–2017 | annual/quarter | 20 | No check |
+| `petrochemicals_output\|gasolina_amorfa` | Gasolina amorfa | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | No check |
+| `petrochemicals_output\|gasolina_base_octano` | Gasolina base octano | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|glicol_impuro` | Glicol impuro | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|glicoles_etilenicos` | Glicoles etilénicos | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|heptano` | Heptano | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 20 | No check |
+| `petrochemicals_output\|hexano` | Hexano | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 24 | No check |
+| `petrochemicals_output\|hidrocarburo_de_alto_octano` | Hidrocarburo de alto octano | Producción de petroquímicos | Mt | 2012–2026 | annual/quarter | 48 | No check |
+| `petrochemicals_output\|hidrocarburos_licuables_de_btx` | Hidrocarburos licuables de BTX | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|hidrogeno` | Hidrogeno | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | No check |
+| `petrochemicals_output\|isohexano` | Isohexano | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | No check |
+| `petrochemicals_output\|isopropanol` | Isopropanol | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|liquidos_de_pirolisis` | Líquidos de pirolisis | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | No check |
+| `petrochemicals_output\|materia_prima_para_negro_de_humo` | Materia prima para negro de humo | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 64 | No check |
+| `petrochemicals_output\|metanol` | Metanol | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|monoetilenglicol_puro` | Monoetilenglicol puro | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|nafta_pesada` | Nafta pesada | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|nafta_pesada\|2` | Nafta pesada | Producción de petroquímicos | Mt | 2014–2015 | annual/quarter | 4 | No check |
+| `petrochemicals_output\|ortoxileno` | Ortoxileno | Producción de petroquímicos | Mt | 2012–2016 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|other` | Otros | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|other\|2` | Otros | Producción de petroquímicos | Mt | 2014–2018 | annual/quarter | 16 | No check |
+| `petrochemicals_output\|oxido_de_etileno` | Oxido de etileno | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|oxigeno` | Oxigeno | Producción de petroquímicos | Mt | 2012–2015 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|paraxileno` | Paraxileno | Producción de petroquímicos | Mt | 2012–2016 | annual/quarter | 12 | No check |
+| `petrochemicals_output\|pentanos` | Pentanos | Producción de petroquímicos | Mt | 2012–2018 | annual/quarter | 24 | No check |
+| `petrochemicals_output\|polietileno_a_d` | Polietileno A.D. | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|polietileno_b_d` | Polietileno B.D. | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|polietileno_lineal_b_d` | Polietileno lineal B.D. | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|propileno` | Propileno | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|propileno_y_derivados` | Propileno y derivados | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `petrochemicals_output\|secundarios` | Secundarios (Mt) | Producción de petroquímicos | Mt | 2012–2014 | annual/quarter | 8 | No check |
+| `petrochemicals_output\|tolueno` | Tolueno | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 71 | No check |
+| `petrochemicals_output\|xilenos_meta_y_paraxileno` | Xilenos (meta y paraxileno) | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 71 | No check |
+| `petrochemicals_production_total` | Producción Total (Mt) | Producción de petroquímicos | Mt | 2012–2026 | annual/cumulative/quarter | 72 | Checked against a published figure |
+| `safety_and_environment\|ambiental\|aprovechamiento_de_gas_en_procesos_de_pep` | Aprovechamiento de gas (%) en procesos de PEP (1) | Seguridad industrial y protección ambiental | % | 2022–2024 | annual/quarter | 8 | No check |
+| `safety_and_environment\|ambiental\|consumo_de_energia` | Consumo de energía (PJ) | Seguridad industrial y protección ambiental | PJ | 2024–2026 | annual/cumulative/quarter | 26 | No check |
+| `safety_and_environment\|ambiental\|emisiones_de_metano` | Emisiones de metano (Mt) | Seguridad industrial y protección ambiental | Mt | 2024–2026 | annual/cumulative/quarter | 26 | No check |
+| `safety_and_environment\|ambiental\|indice_de_aprovechamiento_de_gas` | Índice de aprovechamiento de gas (%) (1) | Seguridad industrial y protección ambiental | % | 2024–2026 | annual/cumulative/quarter | 28 | No check |
+| `safety_and_environment\|ambiental\|reuso_de_agua_en_el_proceso_de_crudo_en_refinerias_2_mmm3` | Reúso de agua en el proceso de crudo en refinerías (2) (MMm3) | Seguridad industrial y protección ambiental | MMm3 | 2022–2026 | annual/cumulative/quarter | 36 | No check |
+| `safety_and_environment\|ambiental\|reuso_de_agua_uso` | Reuso de agua / Uso | Seguridad industrial y protección ambiental | ratio | 2022–2026 | annual/cumulative/quarter | 36 | No check |
+| `safety_and_environment\|gobernanza\|aplicacion_de_la_debida_diligencia_a_terceros_6` | Aplicación de la debida diligencia a terceros (6) (%) | Seguridad industrial y protección ambiental | % | 2023–2026 | annual/cumulative/quarter | 34 | No check |
+| `safety_and_environment\|gobernanza\|cumplimiento_al_programa_de_capacitacion_integral_en_materia_de_pemex_cumple` | Cumplimiento al programa de capacitación integral en materia de Pemex Cumple (%) | Seguridad industrial y protección ambiental | % | 2023–2026 | annual/cumulative/quarter | 34 | No check |
+| `safety_and_environment\|indice_de_frecuencia` | Índice de frecuencia (1) | Seguridad industrial y protección ambiental | unknown | 2012–2022 | annual/quarter | 40 | No check |
+| `safety_and_environment\|indice_de_gravedad` | Índice de gravedad (2) | Seguridad industrial y protección ambiental | unknown | 2012–2022 | annual/quarter | 40 | No check |
+| `safety_and_environment\|reuso_de_agua_uso` | Reuso de agua / Uso | Seguridad industrial y protección ambiental | ratio | 2012–2022 | annual/quarter | 40 | No check |
+| `safety_and_environment\|social\|indice_de_frecuencia` | Índice de frecuencia (3) | Seguridad industrial y protección ambiental | unknown | 2022–2026 | annual/cumulative/quarter | 36 | No check |
+| `safety_and_environment\|social\|indice_de_frecuencia_de_eventos_de_seguridad_de_los_procesos` | Índice de frecuencia de eventos de seguridad de los procesos (5) | Seguridad industrial y protección ambiental | unknown | 2022–2026 | annual/cumulative/quarter | 32 | No check |
+| `safety_and_environment\|social\|indice_de_frecuencia_de_eventos_tier_1` | Índice de frecuencia de eventos Tier 1 (5) | Seguridad industrial y protección ambiental | unknown | 2025–2026 | cumulative/quarter | 4 | No check |
+| `safety_and_environment\|social\|indice_de_gravedad` | Índice de gravedad (4) | Seguridad industrial y protección ambiental | unknown | 2022–2026 | annual/cumulative/quarter | 36 | No check |
+| `safety_and_environment\|social\|inversion_social` | Inversión social (MXN millones) | Seguridad industrial y protección ambiental | MXN millones | 2022–2026 | annual/cumulative/quarter | 36 | No check |
+| `sulfur_oxides_emissions` | Emisiones de óxidos de azufre (Mt) | Seguridad industrial y protección ambiental | Mt | 2012–2026 | annual/cumulative/quarter | 76 | Checked against a published figure |

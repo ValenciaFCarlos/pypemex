@@ -152,12 +152,54 @@ def test_the_tool_check_mode_agrees_with_the_tests(capsys):
     assert build_catalog.main(["check"]) == 0, f"README.md or the catalog (docs/catalog.md, docs/catalog/) out of date; regenerate with: {RENDER}"
 
 
-def test_verified_headline_never_includes_weak(snapshot):
-    """A topic whose only control is weak must not read as 'verified'; the weak share is always labelled as weak."""
-    reserves = build_catalog.verification_text(build_catalog.topic_series(snapshot, "reserves"))
-    assert reserves.startswith("no strong or annex-or-20F control"), reserves
-    assert "weak only" in reserves
+def test_cross_checked_headline_never_includes_weak(snapshot):
+    """'Cross-checked' is the first two kinds of check only; same-source consistency (weak) never enters it."""
+    assert build_catalog.cross_checked(build_catalog.topic_series(snapshot, "reserves")) == "0 %"
     for topic in build_catalog.TOPIC_ORDER:
-        text = build_catalog.verification_text(build_catalog.topic_series(snapshot, topic))
-        headline = text.split(";")[0]
-        assert "weak" not in headline.replace("no strong or annex-or-20F control", ""), f"{topic}: weak inside the headline: {text}"
+        series = build_catalog.topic_series(snapshot, topic)
+        if not series:
+            continue
+        pts = build_catalog.control_points(series)
+        assessed = sum(pts[c] for c in build_catalog.CONTROLS if c != "unclassified")
+        assert build_catalog.cross_checked(series) == build_catalog.pct(pts["strong"] + pts["annex_or_20f"], assessed)
+        with_weak = build_catalog.pct(pts["strong"] + pts["annex_or_20f"] + pts["weak"], assessed)
+        if pts["weak"] and with_weak != build_catalog.cross_checked(series):
+            assert build_catalog.cross_checked(series) != with_weak, f"{topic}: weak added to the headline"
+    assert set(build_catalog.FIRM) == {"strong", "annex_or_20f"}
+    for source in snapshot["sources"].values():
+        c = source["controls"]
+        assert build_assets_share(c) == build_catalog.pct(c["strong"] + c["annex_or_20f"], source["data_points"] - c["unclassified"]) or c["unclassified"] == source["data_points"]
+
+
+def build_assets_share(controls):
+    spec = importlib.util.spec_from_file_location("build_assets", ROOT / "tools" / "build_assets.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.cross_checked_share(controls)
+
+
+def test_readme_uses_the_plain_names_of_the_checks_and_keeps_the_api_identifiers():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for control, label in build_catalog.CONTROL_LABEL.items():
+        assert label in readme, f"README.md lacks the name {label!r}"
+        assert f"{label} (`{build_catalog.CONTROL_ID[control]}`)" in readme, f"{label!r} must carry its identifier in parentheses once"
+    assert "Cross-checked" in readme and "**Verified**" not in readme, "the headline is 'Cross-checked'"
+    for page in (ROOT / "docs" / "catalog").glob("*.md"):
+        text = page.read_text(encoding="utf-8")
+        assert not re.search(r"\| (strong|annex-or-20F|weak|none|not classified) \|$", text, flags=re.M), f"{page.name}: an identifier shows as the name"
+
+
+def test_the_identifiers_of_the_api_did_not_change(snapshot):
+    assert set(build_catalog.CONTROLS) == {"strong", "annex_or_20f", "weak", "none", "unclassified"}
+    assert {s["control"] for s in snapshot["series"]} <= set(build_catalog.CONTROLS)
+
+
+def test_topic_list_is_a_compact_table_and_the_detail_is_on_the_topic_pages(snapshot):
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    block = readme[readme.index(build_catalog.START): readme.index(build_catalog.END)]
+    assert "| Topic | Series | Sources | Years | Cross-checked % |" in block
+    assert "Includes:" not in block, "the detail of each topic belongs to docs/catalog/<topic>.md"
+    for topic in build_catalog.TOPIC_ORDER:
+        if build_catalog.topic_series(snapshot, topic):
+            page = (ROOT / build_catalog.topic_page(topic)).read_text(encoding="utf-8")
+            assert "## Includes" in page or not any(g["topic"] == topic for g in json.loads((ROOT / "docs" / "catalog_highlights.json").read_text(encoding="utf-8"))["groups"])

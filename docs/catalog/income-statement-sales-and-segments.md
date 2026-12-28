@@ -4,821 +4,837 @@
 
 804 series, 15,796 data points, snapshot of 2026-12-28. One row per series. [Back to the catalog index](../catalog.md) · [how we count](../../README.md#how-we-count) · [how it is verified](../../README.md#how-it-is-verified).
 
+**Cross-checked: 38 %** of the data points of this topic. Kinds of check: Checked against a published figure (`strong`); Checked against another Pemex document (`annex-or-20F`); Same-source consistency only (`weak`); No check (`none`); Not assessed (`not classified`). **Cross-checked** is the first two kinds together; "Same-source consistency only" is never counted in it, and "Not assessed" means the library applies no check rule to that source.
+
+## Includes
+
+Each item gives its series, sources and years; an item can overlap another.
+
+- Income statement lines: 266 series · annexes, SEC · 2012–2026
+- Sales by type: domestic, export, services: 118 series · annexes · 2012–2026
+- Sales and operating income by segment: 110 series · annexes · 2009–2026
+- Domestic sales value by product (BDI): 145 series · BDI · 1990–2026
+- EBITDA and its reconciliation: 65 series · annexes · 2012–2026
+- Operating costs and purchases: 56 series · annexes · 2012–2026
+- Financial ratios and indicators: 23 series · annexes · 2009–2026
+- Exchange rates and reference prices: 14 series · annexes · 2012–2026
+- Other series of the topic: 7
+
 ## Pemex annexes
 
-| Concept | Published name | Table | Unit | Years | Period | Points | Control |
+| Concept | Published name | Table | Unit | Years | Period | Points | Check |
 |---|---|---|---|---|---|---:|---|
-| `administrative_expenses` | Gastos de administración | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | strong |
-| `administrative_expenses` | Gastos de administración | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `administrative_expenses` | Gastos de administración | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | strong |
-| `administrative_expenses` | Gastos de administración | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | strong |
-| `direct_cost_of_sales` | Costo de ventas | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | strong |
-| `direct_cost_of_sales` | Costo de ventas | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `distribution_costs` | Gastos de distribución, transportación y venta | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | strong |
-| `distribution_costs` | Gastos de distribución, transportación y venta | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `domestic_gasoline_sales_income` | Gasolinas | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | strong |
-| `domestic_gasoline_sales_income` | Gasolinas | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | strong |
-| `domestic_gasoline_sales_income` | Gasolinas | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | strong |
-| `domestic_gasoline_sales_income` | Gasolinas | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | strong |
-| `domestic_sales` | Ventas en México | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `domestic_sales` | Ventas en México | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `ebitda` | Ingresos antes de intereses, impuestos, depreciación y amortización (EBITDA) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | strong |
-| `ebitda` | Ingresos antes de intereses, impuestos, depreciación y amortización (EBITDA) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `ebitda` | Ingresos antes de intereses, impuestos, depreciación y amortización (EBITDA) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/cumulative/quarter | 4 | strong |
-| `ebitda` | Ingresos antes de intereses, impuestos, depreciación y amortización (EBITDA) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/cumulative/quarter | 2 | strong |
-| `ebitda_reconciliation\|amortizacion` | + Amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | none |
-| `ebitda_reconciliation\|amortizacion` | + Amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | none |
-| `ebitda_reconciliation\|bajas_de_activos_sin_planes_de_desarrollo` | + Bajas de activos sin planes de desarrollo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2021–2026 | annual/cumulative/quarter | 18 | none |
-| `ebitda_reconciliation\|bajas_de_activos_sin_planes_de_desarrollo` | + Bajas de activos sin planes de desarrollo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2021–2026 | annual/cumulative/quarter | 12 | none |
-| `ebitda_reconciliation\|costo_financiero` | - Costo financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|costo_financiero` | - Costo financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2016 | annual/quarter | 2 | none |
-| `ebitda_reconciliation\|costo_neto_del_periodo_de_beneficios_a_empleados` | + Costo neto del periodo de beneficios a empleados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | none |
-| `ebitda_reconciliation\|costo_neto_del_periodo_de_beneficios_a_empleados` | + Costo neto del periodo de beneficios a empleados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | none |
-| `ebitda_reconciliation\|costo_neto_del_periodo_de_beneficios_a_empleados` | + Costo neto del periodo de beneficios a empleados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `ebitda_reconciliation\|costo_neto_del_periodo_de_beneficios_a_empleados` | + Costo neto del periodo de beneficios a empleados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `ebitda_reconciliation\|costo_rendimiento_en_instrumentos_financieros_derivados` | - (Costo) rendimiento en instrumentos financieros derivados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|costo_rendimiento_en_instrumentos_financieros_derivados` | - (Costo) rendimiento en instrumentos financieros derivados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2016 | annual/quarter | 2 | none |
-| `ebitda_reconciliation\|depreciacion` | + Depreciación | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | none |
-| `ebitda_reconciliation\|depreciacion` | + Depreciación | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | none |
-| `ebitda_reconciliation\|depreciacion_y_amortizacion` | + Depreciación y amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2016 | annual/quarter | 12 | annex-or-20F |
-| `ebitda_reconciliation\|depreciacion_y_amortizacion` | + Depreciación y amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2016 | annual/quarter | 6 | annex-or-20F |
-| `ebitda_reconciliation\|depreciacion_y_amortizacion` | + Depreciación y amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|depreciacion_y_amortizacion` | + Depreciación y amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/quarter | 2 | annex-or-20F |
-| `ebitda_reconciliation\|deterioro` | + Deterioro | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 52 | annex-or-20F |
-| `ebitda_reconciliation\|deterioro` | + Deterioro | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 26 | annex-or-20F |
-| `ebitda_reconciliation\|deterioro_de_activo_fijo` | + Deterioro de activo fijo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2025–2026 | cumulative/quarter | 8 | annex-or-20F |
-| `ebitda_reconciliation\|deterioro_de_activo_fijo` | + Deterioro de activo fijo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2026 | cumulative/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|deterioro_de_derechos_de_uso` | + Deterioro de derechos de uso | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2025–2026 | cumulative/quarter | 8 | none |
-| `ebitda_reconciliation\|deterioro_de_derechos_de_uso` | + Deterioro de derechos de uso | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2026 | cumulative/quarter | 4 | none |
-| `ebitda_reconciliation\|efecto_por_conversion_deer_park` | - Efecto por conversión Deer Park (1) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2022 | annual/quarter | 2 | none |
-| `ebitda_reconciliation\|efecto_por_conversion_deer_park` | - Efecto por conversión Deer Park (1) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2022–2023 | annual/quarter | 4 | none |
-| `ebitda_reconciliation\|impuestos_derechos_y_aprovechamientos` | + Impuestos, derechos y aprovechamientos | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2016 | annual/quarter | 12 | annex-or-20F |
-| `ebitda_reconciliation\|impuestos_derechos_y_aprovechamientos` | + Impuestos, derechos y aprovechamientos | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2016 | annual/quarter | 6 | none |
-| `ebitda_reconciliation\|impuestos_y_aprovechamientos` | + Impuestos y aprovechamientos | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|impuestos_y_aprovechamientos` | + Impuestos y aprovechamientos | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `ebitda_reconciliation\|ingreso_financiero` | - Ingreso financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|ingreso_financiero` | - Ingreso financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2016 | annual/quarter | 2 | none |
-| `ebitda_reconciliation\|intereses_a_cargo` | - Intereses a cargo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2015 | annual/quarter | 8 | annex-or-20F |
-| `ebitda_reconciliation\|intereses_a_cargo` | - Intereses a cargo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2015 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|intereses_a_favor` | - Intereses a favor | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2015 | annual/quarter | 8 | annex-or-20F |
-| `ebitda_reconciliation\|intereses_a_favor` | - Intereses a favor | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2015 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|net_result` | Rendimiento (pérdida) neto | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2016 | annual/quarter | 12 | none |
-| `ebitda_reconciliation\|net_result` | Rendimiento (pérdida) neto | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2016 | annual/quarter | 6 | none |
-| `ebitda_reconciliation\|net_result` | Rendimiento (pérdida) neto | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/quarter | 4 | none |
-| `ebitda_reconciliation\|net_result` | Rendimiento (pérdida) neto | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `ebitda_reconciliation\|operating_income` | Rendimiento (pérdida) de operación | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | annex-or-20F |
-| `ebitda_reconciliation\|operating_income` | Rendimiento (pérdida) de operación | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | annex-or-20F |
-| `ebitda_reconciliation\|pago_de_pensiones_y_prima_de_antiguedad` | - Pago de pensiones y prima de antigüedad | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | none |
-| `ebitda_reconciliation\|pago_de_pensiones_y_prima_de_antiguedad` | - Pago de pensiones y prima de antigüedad | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | none |
-| `ebitda_reconciliation\|perdida_rendimiento_en_cambios` | - Pérdida (rendimiento) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|perdida_rendimiento_en_cambios` | - Pérdida (rendimiento) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2016 | annual/quarter | 2 | none |
-| `ebitda_reconciliation\|pozos_no_desarrollados` | + Pozos no desarrollados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2018–2021 | annual/quarter | 14 | none |
-| `ebitda_reconciliation\|pozos_no_desarrollados` | + Pozos no desarrollados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2019–2022 | annual/quarter | 8 | none |
-| `ebitda_reconciliation\|rendimiento_costo_financiero` | - Rendimiento (costo) financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|rendimiento_costo_financiero` | - Rendimiento (costo) financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `ebitda_reconciliation\|rendimiento_costo_por_derivados_financieros` | - Rendimiento (costo) por derivados financieros | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2015 | annual/quarter | 8 | none |
-| `ebitda_reconciliation\|rendimiento_costo_por_derivados_financieros` | - Rendimiento (costo) por derivados financieros | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2015 | annual/quarter | 4 | none |
-| `ebitda_reconciliation\|servicio_medico` | - Servicio médico | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | none |
-| `ebitda_reconciliation\|servicio_medico` | - Servicio médico | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | none |
-| `ebitda_reconciliation\|utilidad_perdida_en_cambios` | - Utilidad (pérdida) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2015 | annual/quarter | 8 | annex-or-20F |
-| `ebitda_reconciliation\|utilidad_perdida_en_cambios` | - Utilidad (pérdida) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2015 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|utilidad_perdida_en_cambios` | - Utilidad (pérdida) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `ebitda_reconciliation\|utilidad_perdida_en_cambios` | - Utilidad (pérdida) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/quarter | 2 | annex-or-20F |
-| `ebitda_reconciliation\|utilidad_por_adquisicion_de_negocios` | - Utilidad por adquisición de negocios (1) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2022 | annual/quarter | 2 | none |
-| `ebitda_reconciliation\|utilidad_por_adquisicion_de_negocios` | - Utilidad por adquisición de negocios (1) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2022–2023 | annual/quarter | 4 | none |
-| `ebitda_to_sales_ratio` | EBITDA / Ventas totales | Indicadores financieros | ratio | 2016–2026 | annual/cumulative/quarter | 56 | strong |
-| `exchange_rates_and_prices\|gas_natural_henry_hub` | Gas natural (Henry Hub) (USD/MMBtu) (1) | Tipos de cambio y precios de referencias promedio | USD/MMBtu | 2018–2026 | annual/cumulative/quarter | 30 | none |
-| `exchange_rates_and_prices\|gas_natural_henry_hub_usd_mmbtu_1` | Gas natural (Henry Hub) (USD/MMBtu)1 | Tipos de cambio y precios de referencias promedio | USD/MMBtu | 2015–2021 | annual/quarter | 20 | none |
-| `exchange_rates_and_prices\|gasolina_regular_de_la_cngm_usd_gal` | Gasolina regular de la CNGM (USD¢/gal)(1) | Tipos de cambio y precios de referencias promedio | USD¢/gal | 2018–2023 | annual/quarter | 12 | none |
-| `exchange_rates_and_prices\|gasolina_regular_de_la_cngm_usd_gal_1` | Gasolina regular de la CNGM (USD¢/gal)1 | Tipos de cambio y precios de referencias promedio | USD¢/gal | 2015–2021 | annual/quarter | 20 | none |
-| `exchange_rates_and_prices\|mexican_pesos_per_u_s_dollar` | Mexican pesos per U.S. dollar (MXN / USD) | Tipos de cambio y precios de referencias promedio | MXN / USD | 2023 | annual | 1 | none |
-| `exchange_rates_and_prices\|mxn_por_usd_cierre` | MXN por USD - Cierre | Tipos de cambio y precios de referencias promedio | MXN por USD - Cierre | 2015–2026 | annual/cumulative/quarter | 48 | none |
-| `exchange_rates_and_prices\|precio_de_directiva_glp` | Precio de directiva GLP (MXN/kilo) | Tipos de cambio y precios de referencias promedio | MXN/kilo | 2016–2025 | annual/cumulative/quarter | 50 | none |
-| `exchange_rates_and_prices\|precio_de_referencia_diesel` | Precio de referencia diésel (USD/b) | Tipos de cambio y precios de referencias promedio | USD/b | 2023–2026 | annual/cumulative/quarter | 32 | none |
-| `exchange_rates_and_prices\|precio_de_referencia_gasolina` | Precio de referencia gasolina (USD/b) | Tipos de cambio y precios de referencias promedio | USD/b | 2023–2026 | annual/cumulative/quarter | 32 | none |
-| `exchange_rates_and_prices\|precio_por_decreto_glp` | Precio por decreto GLP (MXN/kilo) | Tipos de cambio y precios de referencias promedio | MXN/kilo | 2015–2016 | annual/quarter | 4 | none |
-| `exchange_rates_and_prices\|referencia_internacional_glp` | Referencia internacional GLP (MXN/kilo) | Tipos de cambio y precios de referencias promedio | MXN/kilo | 2015–2026 | annual/cumulative/quarter | 64 | none |
-| `exploration_production_sales_per_boe` | Ventas totales / Producción de hidrocarburos (Ps./bpce) | Indicadores seleccionados | MXN/boe | 2012–2013 | annual/cumulative/quarter | 2 | strong |
-| `exploration_production_sales_per_boe` | Ventas totales / Producción de hidrocarburos (MXN/bpce) | Indicadores seleccionados | MXN/bpce | 2013–2026 | annual/cumulative/quarter | 50 | strong |
-| `export_sales` | Ventas de exportación | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `export_sales` | Ventas de exportación | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `finance_cost` | Costo financiero | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `finance_cost` | Costo financiero | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `financial_indicators\|deuda_financiera_total_del_pasivo_y_patrimonio` | Deuda financiera / Total del pasivo y patrimonio | Indicadores financieros seleccionados | ratio | 2013–2026 | instant | 38 | none |
-| `financial_indicators\|deuda_total_del_pasivo_y_patrimonio` | Deuda / Total del pasivo y patrimonio | Indicadores financieros seleccionados | ratio | 2009–2013 | instant | 8 | none |
-| `financial_indicators\|pozos_ductos_inmuebles_y_equipo_activo` | Pozos, ductos, inmuebles y equipo / Activo | Indicadores financieros seleccionados | ratio | 2012–2026 | instant | 40 | none |
-| `financial_indicators\|propiedades_mobiliario_y_equipo_activo` | Propiedades, mobiliario y equipo / Activo | Indicadores financieros seleccionados | ratio | 2009–2012 | instant | 6 | none |
-| `financial_ratios\|costo_de_lo_vendido_ingresos_totales` | Costo de lo vendido / Ingresos totales | Indicadores financieros | ratio | 2016–2026 | annual/cumulative/quarter | 56 | none |
-| `financial_ratios\|costo_de_lo_vendido_ingresos_totales_incluye_recuperacion_ieps_negativo` | Costo de lo vendido / Ingresos totales (incluye recuperación IEPS negativo) | Indicadores financieros | ratio | 2012–2016 | annual/quarter | 16 | none |
-| `financial_ratios\|dep_y_amortiz_costos_y_gastos_de_operacion` | Dep. y amortiz. / Costos y gastos de operación | Indicadores financieros | ratio | 2012–2018 | annual/quarter | 22 | none |
-| `financial_ratios\|impuestos_y_derechos_ingresos_totales` | Impuestos y derechos / Ingresos totales | Indicadores financieros | ratio | 2016–2026 | annual/cumulative/quarter | 56 | none |
-| `financial_ratios\|impuestos_y_derechos_ingresos_totales_incluye_recuperacion_ieps_negativo` | Impuestos y derechos / Ingresos totales (incluye recuperación IEPS negativo) | Indicadores financieros | ratio | 2012–2016 | annual/quarter | 16 | none |
-| `financial_ratios\|ingresos_antes_de_intereses_impuestos_depreciacion_y_amortizacion_ebitda_intereses_a_cargo` | Ingresos antes de intereses, impuestos, depreciación y amortización (EBITDA) / Intereses a cargo | Indicadores financieros | ratio | 2012–2026 | annual/cumulative/quarter | 72 | none |
-| `financial_ratios\|rendimiento_de_operacion_ingresos_totales` | Rendimiento de operación / Ingresos totales | Indicadores financieros | ratio | 2016–2026 | annual/cumulative/quarter | 56 | none |
-| `financial_ratios\|rendimiento_de_operacion_ingresos_totales_incluye_recuperacion_ieps_negativo` | Rendimiento de operación / Ingresos totales (incluye recuperación IEPS negativo) | Indicadores financieros | ratio | 2012–2016 | annual/quarter | 16 | none |
-| `foreign_exchange_result` | Utilidad (pérdida) en cambios - neta | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 64 | strong |
-| `foreign_exchange_result` | Utilidad (pérdida) en cambios - neta | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 32 | strong |
-| `foreign_exchange_result` | Utilidad (pérdida) en cambios | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | strong |
-| `foreign_exchange_result` | Utilidad (pérdida) en cambios | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | strong |
-| `gross_profit` | Rendimiento (pérdida) bruto | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `gross_profit` | Rendimiento (pérdida) bruto | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `income_statement\|activos_financieros_disponibles_para_su_venta` | Activos financieros disponibles para su venta | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | none |
-| `income_statement\|activos_financieros_disponibles_para_su_venta` | Activos financieros disponibles para su venta | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|actuarial_gains_losses` | (Pérdidas) ganancias actuariales por beneficios a empleados | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 52 | none |
-| `income_statement\|actuarial_gains_losses` | (Pérdidas) ganancias actuariales por beneficios a empleados | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 26 | none |
-| `income_statement\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | none |
-| `income_statement\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | none |
-| `income_statement\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|costo_de_lo_vendido` | Costo de lo vendido | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|costo_de_lo_vendido` | Costo de lo vendido | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|current_taxes` | Impuestos corrientes | Estado de resultados consolidado | MXN millones | 2018–2026 | annual/cumulative/quarter | 44 | annex-or-20F |
-| `income_statement\|current_taxes` | Impuestos corrientes | Estado de resultados consolidado | USD millones | 2019–2026 | annual/cumulative/quarter | 22 | annex-or-20F |
-| `income_statement\|de_companias_asociadas_y_otras` | de compañías asociadas y otras | Estado de resultados consolidado | MXN millones | 2018–2024 | annual/quarter | 12 | none |
-| `income_statement\|de_companias_asociadas_y_otras` | de compañías asociadas y otras | Estado de resultados consolidado | USD millones | 2019–2024 | annual/quarter | 6 | none |
-| `income_statement\|de_exportacion` | De exportación | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|de_exportacion` | De exportación | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|de_exportacion` | De exportación | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|de_exportacion` | De exportación | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 56 | annex-or-20F |
-| `income_statement\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 28 | annex-or-20F |
-| `income_statement\|deferred_taxes\|2` | Impuestos diferidos | Estado de resultados consolidado | MXN millones | 2018–2019 | annual/quarter | 4 | none |
-| `income_statement\|deferred_taxes\|2` | Impuestos diferidos | Estado de resultados consolidado | USD millones | 2019 | annual/quarter | 2 | none |
-| `income_statement\|derechos_por_la_utilidad_compartida` | Derechos por la utilidad compartida | Estado de resultados consolidado | MXN millones | 2016–2018 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|derechos_por_la_utilidad_compartida` | Derechos por la utilidad compartida | Estado de resultados consolidado | USD millones | 2017–2018 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|derechos_sobre_extraccion_de_petroleo` | Derechos sobre extracción de petróleo | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|derechos_sobre_extraccion_de_petroleo` | Derechos sobre extracción de petróleo | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|derechos_sobre_extraccion_de_petroleo_y_otros` | Derechos sobre extracción de petróleo y otros | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|derechos_sobre_extraccion_de_petroleo_y_otros` | Derechos sobre extracción de petróleo y otros | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|derivative_instruments_result` | (Costo) rendimiento en instrumentos financieros derivados - Neto | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | annex-or-20F |
-| `income_statement\|derivative_instruments_result` | (Costo) rendimiento en instrumentos financieros derivados - Neto | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | annex-or-20F |
-| `income_statement\|deterioro_de_activos_financieros` | Deterioro de activos financieros | Estado de resultados consolidado | MXN millones | 2019–2024 | annual/quarter | 16 | none |
-| `income_statement\|deterioro_de_activos_financieros` | Deterioro de activos financieros | Estado de resultados consolidado | USD millones | 2020–2024 | annual/quarter | 8 | none |
-| `income_statement\|duties` | Derechos | Estado de resultados consolidado | MXN millones | 2018–2025 | annual/cumulative/quarter | 34 | annex-or-20F |
-| `income_statement\|duties` | Derechos | Estado de resultados consolidado | USD millones | 2019–2025 | annual/cumulative/quarter | 17 | annex-or-20F |
-| `income_statement\|efecto_de_asociadas_y_companias_subsidiarias_no_consolidadas` | Efecto de asociadas y compañías subsidiarias no consolidadas | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | none |
-| `income_statement\|efecto_de_asociadas_y_companias_subsidiarias_no_consolidadas` | Efecto de asociadas y compañías subsidiarias no consolidadas | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|en_mexico` | En México | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|en_mexico` | En México | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|en_mexico` | En México | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|en_mexico` | En México | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|finance_income` | Ingreso financiero | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | annex-or-20F |
-| `income_statement\|finance_income` | Ingreso financiero | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | annex-or-20F |
-| `income_statement\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | none |
-| `income_statement\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | none |
-| `income_statement\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|gastos_de_distribucion_y_transportacion` | Gastos de distribución y transportación | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|gastos_de_distribucion_y_transportacion` | Gastos de distribución y transportación | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | MXN millones | 2013–2018 | annual/quarter | 12 | annex-or-20F |
-| `income_statement\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | USD millones | 2014–2018 | annual/quarter | 6 | annex-or-20F |
-| `income_statement\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|impairment_of_operating_financial_assets` | Deterioro de activos financieros de operación | Estado de resultados consolidado | MXN millones | 2024–2026 | annual/cumulative/quarter | 28 | none |
-| `income_statement\|impairment_of_operating_financial_assets` | Deterioro de activos financieros de operación | Estado de resultados consolidado | USD millones | 2025–2026 | annual/cumulative/quarter | 14 | none |
-| `income_statement\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|impuesto_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos` | Impuesto por la actividad de exploración y extracción de hidrocarburos | Estado de resultados consolidado | MXN millones | 2016–2018 | annual/quarter | 8 | none |
-| `income_statement\|impuesto_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos` | Impuesto por la actividad de exploración y extracción de hidrocarburos | Estado de resultados consolidado | USD millones | 2017–2018 | annual/quarter | 2 | none |
-| `income_statement\|impuesto_sobre_la_renta` | Impuesto sobre la renta | Estado de resultados consolidado | MXN millones | 2016–2017 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|impuesto_sobre_la_renta` | Impuesto sobre la renta | Estado de resultados consolidado | USD millones | 2017 | annual/quarter | 2 | none |
-| `income_statement\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | MXN millones | 2013–2018 | annual/quarter | 8 | none |
-| `income_statement\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | USD millones | 2014–2018 | annual/quarter | 4 | none |
-| `income_statement\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | none |
-| `income_statement\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | none |
-| `income_statement\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|incentivo_a_los_combustibles_automotrices` | Incentivo a los combustibles automotrices | Estado de resultados consolidado | MXN millones | 2021–2024 | annual/quarter | 12 | annex-or-20F |
-| `income_statement\|incentivo_a_los_combustibles_automotrices` | Incentivo a los combustibles automotrices | Estado de resultados consolidado | USD millones | 2022–2024 | annual/quarter | 6 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|de_exportacion` | De exportación | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|de_exportacion` | De exportación | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|derechos_por_la_utilidad_compartida` | Derechos por la utilidad compartida | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|derechos_por_la_utilidad_compartida` | Derechos por la utilidad compartida | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|duties` | Derechos | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|duties` | Derechos | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|efecto_de_asociadas_y_companias_subsidiarias_no_consolidadas` | Efecto de asociadas y compañías subsidiarias no consolidadas | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|efecto_de_asociadas_y_companias_subsidiarias_no_consolidadas` | Efecto de asociadas y compañías subsidiarias no consolidadas | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|en_mexico` | En México | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|en_mexico` | En México | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 3 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos` | Impuestos por la actividad de exploración y extracción de hidrocarburos | Estado de resultados consolidado | MXN millones | 2014–2015 | quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos` | Impuestos por la actividad de exploración y extracción de hidrocarburos | Estado de resultados consolidado | USD millones | 2015 | quarter | 1 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|intereses_a_cargo` | Intereses a cargo | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|intereses_a_cargo` | Intereses a cargo | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|intereses_a_favor` | Intereses a favor | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|intereses_a_favor` | Intereses a favor | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|otros` | Otros | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|otros` | Otros | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | none |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ventas_totales` | Ventas totales | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ventas_totales` | Ventas totales | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|intereses_a_cargo` | Intereses a cargo | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|intereses_a_cargo` | Intereses a cargo | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|intereses_a_favor` | Intereses a favor | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|intereses_a_favor` | Intereses a favor | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|inversiones_disponibles_para_la_venta` | Inversiones disponibles para la venta | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | none |
-| `income_statement\|inversiones_disponibles_para_la_venta` | Inversiones disponibles para la venta | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | MXN millones | 2016–2025 | annual/cumulative/quarter | 20 | none |
-| `income_statement\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | USD millones | 2017–2025 | annual/cumulative/quarter | 10 | none |
-| `income_statement\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 56 | none |
-| `income_statement\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 28 | none |
-| `income_statement\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `income_statement\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `income_statement\|otros` | Otros | Estado de resultados consolidado | MXN millones | 2013–2018 | annual/quarter | 12 | none |
-| `income_statement\|otros` | Otros | Estado de resultados consolidado | USD millones | 2014–2018 | annual/quarter | 6 | none |
-| `income_statement\|otros` | Otros | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | none |
-| `income_statement\|otros` | Otros | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|perdida_rendimiento_en_cambios_neta` | Pérdida (rendimiento) en cambios - Neta | Estado de resultados consolidado | MXN millones | 2016–2018 | annual/quarter | 8 | none |
-| `income_statement\|perdida_rendimiento_en_cambios_neta` | Pérdida (rendimiento) en cambios - Neta | Estado de resultados consolidado | USD millones | 2017–2018 | annual/quarter | 4 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|actuarial_gains_losses` | (Pérdidas) ganancias actuariales por beneficios a empleados | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|actuarial_gains_losses` | (Pérdidas) ganancias actuariales por beneficios a empleados | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|current_taxes` | Impuestos corrientes | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|current_taxes` | Impuestos corrientes | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|de_companias_asociadas_y_otras` | de compañías asociadas y otras | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|de_companias_asociadas_y_otras` | de compañías asociadas y otras | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deferred_taxes\|2` | Impuestos diferidos | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deferred_taxes\|2` | Impuestos diferidos | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deterioro_de_negocios_conjuntos` | Deterioro de negocios conjuntos | Estado de resultados consolidado | MXN millones | 2020–2021 | annual/quarter | 4 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deterioro_de_negocios_conjuntos` | Deterioro de negocios conjuntos | Estado de resultados consolidado | USD millones | 2021 | annual/quarter | 2 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|duties` | Derechos | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|duties` | Derechos | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|rendimiento_antes_de_derechos_impuestos_y_otros` | Rendimiento antes de derechos, impuestos y otros | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|rendimiento_antes_de_derechos_impuestos_y_otros` | Rendimiento antes de derechos, impuestos y otros | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|total_comprehensive_income` | (Pérdida) utilidad integral total del periodo | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|total_comprehensive_income` | (Pérdida) utilidad integral total del periodo | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|total_de_derechos_impuestos_y_otros` | Total de derechos, impuestos y otros | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | annex-or-20F |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|total_de_derechos_impuestos_y_otros` | Total de derechos, impuestos y otros | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | none |
-| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | none |
-| `income_statement\|petroleum_welfare_duty` | Derecho petrolero del bienestar | Estado de resultados consolidado | MXN millones | 2024–2026 | annual/cumulative/quarter | 28 | annex-or-20F |
-| `income_statement\|petroleum_welfare_duty` | Derecho petrolero del bienestar | Estado de resultados consolidado | USD millones | 2025–2026 | annual/cumulative/quarter | 14 | annex-or-20F |
-| `income_statement\|rdto_perdida_en_participacion_resultados_cias_no_consolidadas_asociadas_y_otras` | Rdto. (pérdida) en participación resultados cías. no consolidadas, asociadas y otras | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | none |
-| `income_statement\|rdto_perdida_en_participacion_resultados_cias_no_consolidadas_asociadas_y_otras` | Rdto. (pérdida) en participación resultados cías. no consolidadas, asociadas y otras | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|rendimiento_antes_de_derechos_impuestos_y_otros` | Rendimiento antes de derechos, impuestos y otros | Estado de resultados consolidado | MXN millones | 2016–2024 | annual/quarter | 24 | none |
-| `income_statement\|rendimiento_antes_de_derechos_impuestos_y_otros` | Rendimiento antes de derechos, impuestos y otros | Estado de resultados consolidado | USD millones | 2017–2024 | annual/quarter | 12 | none |
-| `income_statement\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | none |
-| `income_statement\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | none |
-| `income_statement\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | none |
-| `income_statement\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | none |
-| `income_statement\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|rendimiento_costo_financiero` | Rendimiento (costo) financiero | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|rendimiento_costo_financiero` | Rendimiento (costo) financiero | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | none |
-| `income_statement\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | none |
-| `income_statement\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|result_after_petroleum_welfare_duty` | Rendimiento (pérdida) después del Derecho petrolero del bienestar | Estado de resultados consolidado | MXN millones | 2024–2026 | annual/cumulative/quarter | 18 | none |
-| `income_statement\|result_after_petroleum_welfare_duty` | Rendimiento (pérdida) después del Derecho petrolero del bienestar | Estado de resultados consolidado | USD millones | 2025–2026 | annual/cumulative/quarter | 9 | none |
-| `income_statement\|result_before_duties_and_taxes` | Rendimiento (Pérdida) antes de derechos e impuestos a la utilidad | Estado de resultados consolidado | MXN millones | 2024–2026 | annual/cumulative/quarter | 28 | none |
-| `income_statement\|result_before_duties_and_taxes` | Rendimiento (Pérdida) antes de derechos e impuestos a la utilidad | Estado de resultados consolidado | USD millones | 2025–2026 | annual/cumulative/quarter | 14 | none |
-| `income_statement\|share_of_associates_result` | (Pérdida) rendimiento en la participación en los resultados de compañías asociadas y otras | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 42 | none |
-| `income_statement\|share_of_associates_result` | (Pérdida) rendimiento en la participación en los resultados de compañías asociadas y otras | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 21 | none |
-| `income_statement\|total_comprehensive_income` | (Pérdida) utilidad integral total del periodo | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 52 | none |
-| `income_statement\|total_comprehensive_income` | (Pérdida) utilidad integral total del periodo | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 26 | none |
-| `income_statement\|total_de_derechos_impuestos_y_otros` | Total de derechos, impuestos y otros | Estado de resultados consolidado | MXN millones | 2016–2024 | annual/quarter | 24 | annex-or-20F |
-| `income_statement\|total_de_derechos_impuestos_y_otros` | Total de derechos, impuestos y otros | Estado de resultados consolidado | USD millones | 2017–2024 | annual/quarter | 12 | annex-or-20F |
-| `income_statement\|total_taxes_and_duties` | Total impuestos y derechos | Estado de resultados consolidado | MXN millones | 2024–2026 | annual/cumulative/quarter | 28 | annex-or-20F |
-| `income_statement\|total_taxes_and_duties` | Total impuestos y derechos | Estado de resultados consolidado | USD millones | 2025–2026 | annual/cumulative/quarter | 14 | annex-or-20F |
-| `income_statement\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 56 | none |
-| `income_statement\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 28 | none |
-| `income_statement\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `income_statement\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `income_statement\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | none |
-| `income_statement\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | none |
-| `income_statement\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | none |
-| `income_statement\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `income_statement\|ventas_totales` | Ventas totales | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ventas_totales` | Ventas totales | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | annex-or-20F |
-| `income_statement\|ventas_totales` | Ventas totales | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `income_statement\|ventas_totales` | Ventas totales | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | annex-or-20F |
-| `mexican_blend_price` | Mezcla mexicana (USD/b) | Tipos de cambio y precios de referencias promedio | USD/b | 2015–2026 | annual/cumulative/quarter | 64 | strong |
-| `net_result` | Rendimiento (pérdida) neta del ejercicio | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `net_result` | Rendimiento (pérdida) neta del ejercicio | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `operating_costs_and_expenses` | Costos y gastos de operación | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | strong |
-| `operating_costs_and_expenses` | Costos y gastos de operación | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `operating_costs_and_expenses` | Costos y gastos de operación | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | strong |
-| `operating_costs_and_expenses` | Costos y gastos de operación | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | strong |
-| `operating_costs\|administrative_expenses` | Gastos de administración | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | annex-or-20F |
-| `operating_costs\|administrative_expenses` | Gastos de administración | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | annex-or-20F |
-| `operating_costs\|administrative_expenses` | Gastos de administración | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | annex-or-20F |
-| `operating_costs\|administrative_expenses` | Gastos de administración | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | annex-or-20F |
-| `operating_costs\|cost_of_sales` | Costo de ventas | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | none |
-| `operating_costs\|cost_of_sales` | Costo de ventas | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | none |
-| `operating_costs\|costo_de_lo_vendido` | Costo de lo vendido | Costos y gastos de operación | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `operating_costs\|costo_de_lo_vendido` | Costo de lo vendido | Costos y gastos de operación | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `operating_costs\|depreciation_and_amortisation` | Depreciación y amortización | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | none |
-| `operating_costs\|depreciation_and_amortisation` | Depreciación y amortización | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | none |
-| `operating_costs\|depreciation_and_amortisation` | Depreciación y amortización | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `operating_costs\|depreciation_and_amortisation` | Depreciación y amortización | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `operating_costs\|distribution_costs` | Gastos de distribución, transportación y venta | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | annex-or-20F |
-| `operating_costs\|distribution_costs` | Gastos de distribución, transportación y venta | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | annex-or-20F |
-| `operating_costs\|exploration_duties` | Derechos a la exploración | Costos y gastos de operación | MXN millones | 2014–2026 | annual/cumulative/quarter | 68 | none |
-| `operating_costs\|exploration_duties` | Derechos a la exploración | Costos y gastos de operación | USD millones | 2015–2026 | annual/cumulative/quarter | 34 | none |
-| `operating_costs\|exploration_taxes` | Impuestos a la exploración | Costos y gastos de operación | MXN millones | 2014–2026 | annual/cumulative/quarter | 68 | none |
-| `operating_costs\|exploration_taxes` | Impuestos a la exploración | Costos y gastos de operación | USD millones | 2015–2026 | annual/cumulative/quarter | 34 | none |
-| `operating_costs\|extraction_duties` | Derechos a la extracción | Costos y gastos de operación | MXN millones | 2014–2025 | annual/cumulative/quarter | 58 | none |
-| `operating_costs\|extraction_duties` | Derechos a la extracción | Costos y gastos de operación | USD millones | 2015–2025 | annual/cumulative/quarter | 29 | none |
-| `operating_costs\|extraction_taxes` | Impuestos a la extracción | Costos y gastos de operación | MXN millones | 2014–2026 | annual/cumulative/quarter | 68 | none |
-| `operating_costs\|extraction_taxes` | Impuestos a la extracción | Costos y gastos de operación | USD millones | 2015–2026 | annual/cumulative/quarter | 34 | none |
-| `operating_costs\|fuel_theft_losses` | Pérdidas por sustracción de combustibles | Costos y gastos de operación | MXN millones | 2019–2026 | annual/cumulative/quarter | 48 | none |
-| `operating_costs\|fuel_theft_losses` | Pérdidas por sustracción de combustibles | Costos y gastos de operación | USD millones | 2020–2026 | annual/cumulative/quarter | 24 | none |
-| `operating_costs\|gastos_de_distribucion_y_transportacion` | Gastos de distribución y transportación | Costos y gastos de operación | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `operating_costs\|gastos_de_distribucion_y_transportacion` | Gastos de distribución y transportación | Costos y gastos de operación | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `operating_costs\|net_employee_benefits_cost` | Costo neto del periodo de beneficios a empleados | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | none |
-| `operating_costs\|net_employee_benefits_cost` | Costo neto del periodo de beneficios a empleados | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | none |
-| `operating_costs\|net_employee_benefits_cost` | Costo neto del periodo de beneficios a empleados | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `operating_costs\|net_employee_benefits_cost` | Costo neto del periodo de beneficios a empleados | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `operating_costs\|operating_expenses` | Gastos de operación | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | none |
-| `operating_costs\|operating_expenses` | Gastos de operación | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | none |
-| `operating_costs\|operating_expenses` | Gastos de operación | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `operating_costs\|operating_expenses` | Gastos de operación | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `operating_costs\|other` | Otros(1) | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 44 | none |
-| `operating_costs\|other` | Otros(1) | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 22 | none |
-| `operating_costs\|other` | Otros | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `operating_costs\|other` | Otros | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `operating_costs\|other_items` | Otros conceptos | Costos y gastos de operación | MXN millones | 2015–2026 | annual/cumulative/quarter | 64 | none |
-| `operating_costs\|other_items` | Otros conceptos | Costos y gastos de operación | USD millones | 2016–2026 | annual/cumulative/quarter | 32 | none |
-| `operating_costs\|otros` | Otros* | Costos y gastos de operación | MXN millones | 2015–2023 | annual/quarter | 28 | none |
-| `operating_costs\|otros` | Otros* | Costos y gastos de operación | USD millones | 2016–2023 | annual/quarter | 14 | none |
-| `operating_costs\|perdidas_no_operativas_desvio_de_combustibles` | Pérdidas no operativas (desvío de combustibles) | Costos y gastos de operación | MXN millones | 2018–2019 | annual/quarter | 4 | none |
-| `operating_costs\|perdidas_no_operativas_desvio_de_combustibles` | Pérdidas no operativas (desvío de combustibles) | Costos y gastos de operación | USD millones | 2019 | annual/quarter | 2 | none |
-| `operating_costs\|reversa_deterioro_de_pozos_ductos_propiedades_plantas_y_equipo` | (Reversa) deterioro de pozos, ductos, propiedades, plantas y equipo | Costos y gastos de operación | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `operating_costs\|reversa_deterioro_de_pozos_ductos_propiedades_plantas_y_equipo` | (Reversa) deterioro de pozos, ductos, propiedades, plantas y equipo | Costos y gastos de operación | USD millones | 2016 | annual/quarter | 2 | none |
-| `operating_costs\|wells_and_assets_impairment` | Deterioro (reversa) de pozos, ductos, propiedades, plantas y equipo | Costos y gastos de operación | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | annex-or-20F |
-| `operating_costs\|wells_and_assets_impairment` | Deterioro (reversa) de pozos, ductos, propiedades, plantas y equipo | Costos y gastos de operación | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | annex-or-20F |
-| `operating_income` | Rendimiento (pérdida) de operación | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `operating_income` | Rendimiento (pérdida) de operación | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `other_expenses` | Otros gastos | Estado de resultados consolidado | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | strong |
-| `other_expenses` | Otros gastos | Estado de resultados consolidado | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | strong |
-| `other_income` | Otros ingresos | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | strong |
-| `other_income` | Otros ingresos | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `other_income` | Otros ingresos (gastos) | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | strong |
-| `other_income` | Otros ingresos (gastos) | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | strong |
-| `products_for_resale_purchases` | Compra de productos para reventa | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | strong |
-| `products_for_resale_purchases` | Compra de productos para reventa | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `products_for_resale_purchases` | Compra de productos para reventa | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | strong |
-| `products_for_resale_purchases` | Compra de productos para reventa | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | strong |
-| `sales_revenue\|diesel` | Diesel | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `sales_revenue\|diesel` | Diesel | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|domestic_sales` | Ventas en México | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | annex-or-20F |
-| `sales_revenue\|domestic_sales` | Ventas en México | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | annex-or-20F |
-| `sales_revenue\|domestic_sales` | Ventas en México (incluye acreditación IEPS) | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | annex-or-20F |
-| `sales_revenue\|domestic_sales` | Ventas en México (incluye acreditación IEPS) | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | annex-or-20F |
-| `sales_revenue\|domestic\|automotive_fuel_incentive` | Incentivo a los combustibles automotrices | Ingresos por ventas y servicios | MXN millones | 2021–2026 | annual/cumulative/quarter | 24 | none |
-| `sales_revenue\|domestic\|automotive_fuel_incentive` | Incentivo a los combustibles automotrices | Ingresos por ventas y servicios | USD millones | 2022–2026 | annual/cumulative/quarter | 12 | none |
-| `sales_revenue\|domestic\|diesel` | Diesel | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | none |
-| `sales_revenue\|domestic\|diesel` | Diesel | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | none |
-| `sales_revenue\|domestic\|diesel` | Diesel | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|domestic\|diesel` | Diesel | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|domestic\|dry_gas` | Gas seco | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | none |
-| `sales_revenue\|domestic\|dry_gas` | Gas seco | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | none |
-| `sales_revenue\|domestic\|dry_gas` | Gas seco | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|domestic\|dry_gas` | Gas seco | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|domestic\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | none |
-| `sales_revenue\|domestic\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | none |
-| `sales_revenue\|domestic\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|domestic\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|domestic\|ieps` | IEPS | Ingresos por ventas y servicios | MXN millones | 2013–2015 | annual/quarter | 8 | annex-or-20F |
-| `sales_revenue\|domestic\|ieps` | IEPS | Ingresos por ventas y servicios | USD millones | 2014–2015 | annual/quarter | 4 | none |
-| `sales_revenue\|domestic\|ieps` | IEPS | Ingresos por ventas y servicios | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `sales_revenue\|domestic\|ieps` | IEPS | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `sales_revenue\|domestic\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | none |
-| `sales_revenue\|domestic\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | none |
-| `sales_revenue\|domestic\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|domestic\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|domestic\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | none |
-| `sales_revenue\|domestic\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | none |
-| `sales_revenue\|domestic\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|domestic\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|domestic\|other` | Otros (1) | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | none |
-| `sales_revenue\|domestic\|other` | Otros (1) | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | none |
-| `sales_revenue\|domestic\|other` | Otros | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|domestic\|other` | Otros | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|domestic\|petrochemicals` | Petroquímicos (2) | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | none |
-| `sales_revenue\|domestic\|petrochemicals` | Petroquímicos (2) | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | none |
-| `sales_revenue\|domestic\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|domestic\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|domestic\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | none |
-| `sales_revenue\|domestic\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | none |
-| `sales_revenue\|domestic\|petroleum_products` | Petrolíferos (incluye acreditación IEPS) | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|domestic\|petroleum_products` | Petrolíferos (incluye acreditación IEPS) | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|domestic\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | MXN millones | 2013–2015 | annual/quarter | 8 | none |
-| `sales_revenue\|domestic\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | USD millones | 2014–2015 | annual/quarter | 4 | none |
-| `sales_revenue\|domestic\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | millions | 2012–2013 | annual/quarter | 4 | none |
-| `sales_revenue\|domestic\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `sales_revenue\|domestic\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | MXN millones | 2013–2015 | annual/quarter | 8 | annex-or-20F |
-| `sales_revenue\|domestic\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | USD millones | 2014–2015 | annual/quarter | 4 | none |
-| `sales_revenue\|domestic\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | millions | 2012–2013 | annual/quarter | 4 | annex-or-20F |
-| `sales_revenue\|domestic\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `sales_revenue\|dry_gas` | Gas seco | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `sales_revenue\|dry_gas` | Gas seco | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|export_sales` | De exportación | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | annex-or-20F |
-| `sales_revenue\|export_sales` | De exportación | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | annex-or-20F |
-| `sales_revenue\|export_sales` | De exportación | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | annex-or-20F |
-| `sales_revenue\|export_sales` | De exportación | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | annex-or-20F |
-| `sales_revenue\|export\|azufre` | Azufre | Ingresos por ventas y servicios | MXN millones | 2013–2022 | annual/quarter | 36 | none |
-| `sales_revenue\|export\|azufre` | Azufre | Ingresos por ventas y servicios | USD millones | 2014–2022 | annual/quarter | 18 | none |
-| `sales_revenue\|export\|crude_and_condensates` | Crudo y condensados | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | none |
-| `sales_revenue\|export\|crude_and_condensates` | Crudo y condensados | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | none |
-| `sales_revenue\|export\|crude_and_condensates` | Crudo y condensados | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|export\|crude_and_condensates` | Crudo y condensados | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|export\|dry_gas` | Gas seco | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | none |
-| `sales_revenue\|export\|dry_gas` | Gas seco | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | none |
-| `sales_revenue\|export\|dry_gas` | Gas seco | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|export\|dry_gas` | Gas seco | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|export\|other` | Otros | Ingresos por ventas y servicios | millions | 2012–2013 | annual/quarter | 4 | none |
-| `sales_revenue\|export\|other` | Otros | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/quarter | 2 | none |
-| `sales_revenue\|export\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | none |
-| `sales_revenue\|export\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | none |
-| `sales_revenue\|export\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|export\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|export\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | none |
-| `sales_revenue\|export\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | none |
-| `sales_revenue\|export\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | none |
-| `sales_revenue\|export\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | none |
-| `sales_revenue\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `sales_revenue\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|gasoline` | Gasolinas | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `sales_revenue\|gasoline` | Gasolinas | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|ieps` | IEPS | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `sales_revenue\|ieps` | IEPS | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `sales_revenue\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `sales_revenue\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|other` | Otros (1) | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `sales_revenue\|other` | Otros (1) | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|petrochemicals` | Petroquímicos (2) | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `sales_revenue\|petrochemicals` | Petroquímicos (2) | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|petroleum_products` | Petrolíferos (incluye acreditación IEPS) | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `sales_revenue\|petroleum_products` | Petrolíferos (incluye acreditación IEPS) | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | none |
-| `sales_revenue\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `sales_revenue\|services_income` | Ingresos por servicios | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | annex-or-20F |
-| `sales_revenue\|services_income` | Ingresos por servicios | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | annex-or-20F |
-| `sales_revenue\|services_income` | Ingresos por servicios | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | annex-or-20F |
-| `sales_revenue\|services_income` | Ingresos por servicios | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | annex-or-20F |
-| `sales_revenue\|total_sales_and_services_income` | Ingresos totales por ventas y servicios | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | annex-or-20F |
-| `sales_revenue\|total_sales_and_services_income` | Ingresos totales por ventas y servicios | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | annex-or-20F |
-| `sales_revenue\|total_sales_and_services_income` | Ingresos totales por ventas y servicios | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | annex-or-20F |
-| `sales_revenue\|total_sales_and_services_income` | Ingresos totales por ventas y servicios | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | annex-or-20F |
-| `sales_revenue\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | annex-or-20F |
-| `sales_revenue\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | none |
-| `segment_external_sales\|cogeneracion` | Clientes externos | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | strong |
-| `segment_external_sales\|companias_subsidiarias` | Clientes externos | Información por segmentos | millions | 2012–2013 | annual | 2 | strong |
-| `segment_external_sales\|companias_subsidiarias_y_corporativo` | Clientes externos | Información por segmentos | millions | 2009–2012 | annual | 4 | strong |
-| `segment_external_sales\|corporate` | Clientes externos | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | strong |
-| `segment_external_sales\|corporativo_y_subsidiarias` | Clientes externos | Información por segmentos | MXN millones | 2018–2021 | annual | 6 | strong |
-| `segment_external_sales\|deer_park` | Clientes externos | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | strong |
-| `segment_external_sales\|eliminaciones_entre_entidades` | Clientes externos | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | strong |
-| `segment_external_sales\|eliminaciones_entre_entidades` | Clientes externos | Información por segmentos | millions | 2009–2018 | annual | 6 | strong |
-| `segment_external_sales\|eliminations` | Clientes externos | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | strong |
-| `segment_external_sales\|etileno` | Clientes externos | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | strong |
-| `segment_external_sales\|exploration_and_production` | Clientes externos | Información por segmentos | MXN millones | 2009–2026 | annual/cumulative/quarter | 38 | strong |
-| `segment_external_sales\|exploration_and_production` | Clientes externos | Información por segmentos | millions | 2009–2026 | annual/cumulative/quarter | 6 | strong |
-| `segment_external_sales\|fertilizantes` | Clientes externos | Información por segmentos | MXN millones | 2014–2020 | annual | 12 | strong |
-| `segment_external_sales\|gas_y_petroquimica_basica` | Clientes externos | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | strong |
-| `segment_external_sales\|gas_y_petroquimica_basica` | Clientes externos | Información por segmentos | millions | 2009–2018 | annual | 6 | strong |
-| `segment_external_sales\|industrial_transformation` | Clientes externos | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | strong |
-| `segment_external_sales\|logistics` | Clientes externos | Información por segmentos | MXN millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `segment_external_sales\|other_subsidiaries` | Clientes externos | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | strong |
-| `segment_external_sales\|otros_segmentos_de_apoyo_a_la_operacion` | Clientes externos | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | strong |
-| `segment_external_sales\|perforacion` | Clientes externos | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | strong |
-| `segment_external_sales\|petroleos_mexicanos` | Clientes externos | Información por segmentos | millions | 2012–2013 | annual | 2 | strong |
-| `segment_external_sales\|petroleos_mexicanos_y_companias_subsidiarias` | Clientes externos | Información por segmentos | MXN millones | 2013–2018 | annual | 10 | strong |
-| `segment_external_sales\|petroquimica` | Clientes externos | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | strong |
-| `segment_external_sales\|petroquimica` | Clientes externos | Información por segmentos | millions | 2009–2018 | annual | 6 | strong |
-| `segment_external_sales\|procesos_industriales` | Clientes externos | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | strong |
-| `segment_external_sales\|refinacion` | Clientes externos | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | strong |
-| `segment_external_sales\|refinacion` | Clientes externos | Información por segmentos | millions | 2009–2018 | annual | 6 | strong |
-| `segment_external_sales\|total` | Clientes externos | Información por segmentos | MXN millones | 2009–2026 | annual/cumulative/quarter | 38 | strong |
-| `segment_external_sales\|total` | Clientes externos | Información por segmentos | millions | 2009–2026 | annual/cumulative/quarter | 6 | strong |
-| `segment_external_sales\|trading_companies` | Clientes externos | Información por segmentos | MXN millones | 2012–2026 | annual/cumulative/quarter | 38 | strong |
-| `segment_external_sales\|trading_companies` | Clientes externos | Información por segmentos | millions | 2012–2026 | annual/cumulative/quarter | 2 | strong |
-| `segment_external_sales\|transformacion_energetica` | Clientes externos | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | strong |
-| `segment_external_sales\|transformacion_industrial_4` | Clientes externos | Información por Segmentos | MXN millones | 2015–2018 | annual | 4 | strong |
-| `segment_external_sales\|tri` | Clientes externos | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | strong |
-| `segment_fuel_incentive\|corporate` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | strong |
-| `segment_fuel_incentive\|deer_park` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | strong |
-| `segment_fuel_incentive\|eliminations` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | strong |
-| `segment_fuel_incentive\|exploration_and_production` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | strong |
-| `segment_fuel_incentive\|industrial_transformation` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | strong |
-| `segment_fuel_incentive\|logistics` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | strong |
-| `segment_fuel_incentive\|other_subsidiaries` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | strong |
-| `segment_fuel_incentive\|total` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | strong |
-| `segment_fuel_incentive\|trading_companies` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | strong |
-| `segment_operating_income\|cogeneracion` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | strong |
-| `segment_operating_income\|companias_subsidiarias` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2013 | annual | 2 | strong |
-| `segment_operating_income\|corporate` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | strong |
-| `segment_operating_income\|corporativo_y_subsidiarias` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2018–2021 | annual | 6 | strong |
-| `segment_operating_income\|deer_park` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | strong |
-| `segment_operating_income\|eliminaciones_entre_entidades` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2018 | annual | 10 | strong |
-| `segment_operating_income\|eliminaciones_entre_entidades` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2018 | annual | 2 | strong |
-| `segment_operating_income\|eliminations` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | strong |
-| `segment_operating_income\|etileno` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | strong |
-| `segment_operating_income\|exploration_and_production` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2026 | annual/cumulative/quarter | 38 | strong |
-| `segment_operating_income\|exploration_and_production` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2026 | annual/cumulative/quarter | 2 | strong |
-| `segment_operating_income\|fertilizantes` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2020 | annual | 12 | strong |
-| `segment_operating_income\|gas_y_petroquimica_basica` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2018 | annual | 10 | strong |
-| `segment_operating_income\|gas_y_petroquimica_basica` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2018 | annual | 2 | strong |
-| `segment_operating_income\|industrial_transformation` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | strong |
-| `segment_operating_income\|logistics` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `segment_operating_income\|other_subsidiaries` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | strong |
-| `segment_operating_income\|otros_segmentos_de_apoyo_a_la_operacion` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | strong |
-| `segment_operating_income\|perforacion` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | strong |
-| `segment_operating_income\|petroleos_mexicanos` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2013 | annual | 2 | strong |
-| `segment_operating_income\|petroleos_mexicanos_y_companias_subsidiarias` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2013–2018 | annual | 10 | strong |
-| `segment_operating_income\|petroquimica` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2018 | annual | 10 | strong |
-| `segment_operating_income\|petroquimica` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2018 | annual | 2 | strong |
-| `segment_operating_income\|procesos_industriales` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | strong |
-| `segment_operating_income\|refinacion` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2018 | annual | 10 | strong |
-| `segment_operating_income\|refinacion` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2018 | annual | 2 | strong |
-| `segment_operating_income\|total` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2026 | annual/cumulative/quarter | 38 | strong |
-| `segment_operating_income\|total` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2026 | annual/cumulative/quarter | 2 | strong |
-| `segment_operating_income\|trading_companies` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2026 | annual/cumulative/quarter | 38 | strong |
-| `segment_operating_income\|trading_companies` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2026 | annual/cumulative/quarter | 2 | strong |
-| `segment_operating_income\|transformacion_energetica` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | strong |
-| `segment_operating_income\|transformacion_industrial_4` | Rendimiento (pérdida) de operación | Información por Segmentos | MXN millones | 2015–2018 | annual | 4 | strong |
-| `segment_operating_income\|tri` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | strong |
-| `segment_sales\|cogeneracion` | Ventas totales | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | strong |
-| `segment_sales\|companias_subsidiarias` | Ventas totales | Información por segmentos | millions | 2012–2013 | annual | 2 | strong |
-| `segment_sales\|companias_subsidiarias_y_corporativo` | Ventas totales | Información por segmentos | millions | 2009–2012 | annual | 4 | strong |
-| `segment_sales\|corporate` | Ventas totales | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | strong |
-| `segment_sales\|corporativo_y_subsidiarias` | Ventas totales | Información por segmentos | MXN millones | 2018–2021 | annual | 6 | strong |
-| `segment_sales\|deer_park` | Ventas totales | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | strong |
-| `segment_sales\|eliminaciones_entre_entidades` | Ventas totales | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | strong |
-| `segment_sales\|eliminaciones_entre_entidades` | Ventas totales | Información por segmentos | millions | 2009–2018 | annual | 6 | strong |
-| `segment_sales\|eliminations` | Ventas totales | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | strong |
-| `segment_sales\|etileno` | Ventas totales | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | strong |
-| `segment_sales\|exploration_and_production` | Ventas totales | Información por segmentos | MXN millones | 2009–2026 | annual/cumulative/quarter | 38 | strong |
-| `segment_sales\|exploration_and_production` | Ventas totales | Información por segmentos | millions | 2009–2026 | annual/cumulative/quarter | 6 | strong |
-| `segment_sales\|fertilizantes` | Ventas totales | Información por segmentos | MXN millones | 2014–2020 | annual | 12 | strong |
-| `segment_sales\|gas_y_petroquimica_basica` | Ventas totales | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | strong |
-| `segment_sales\|gas_y_petroquimica_basica` | Ventas totales | Información por segmentos | millions | 2009–2018 | annual | 6 | strong |
-| `segment_sales\|industrial_transformation` | Ventas totales | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | strong |
-| `segment_sales\|logistics` | Ventas totales | Información por segmentos | MXN millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `segment_sales\|other_subsidiaries` | Ventas totales | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | strong |
-| `segment_sales\|otros_segmentos_de_apoyo_a_la_operacion` | Ventas totales | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | strong |
-| `segment_sales\|perforacion` | Ventas totales | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | strong |
-| `segment_sales\|petroleos_mexicanos` | Ventas totales | Información por segmentos | millions | 2012–2013 | annual | 2 | strong |
-| `segment_sales\|petroleos_mexicanos_y_companias_subsidiarias` | Ventas totales | Información por segmentos | MXN millones | 2013–2018 | annual | 10 | strong |
-| `segment_sales\|petroquimica` | Ventas totales | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | strong |
-| `segment_sales\|petroquimica` | Ventas totales | Información por segmentos | millions | 2009–2018 | annual | 6 | strong |
-| `segment_sales\|procesos_industriales` | Ventas totales | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | strong |
-| `segment_sales\|refinacion` | Ventas totales | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | strong |
-| `segment_sales\|refinacion` | Ventas totales | Información por segmentos | millions | 2009–2018 | annual | 6 | strong |
-| `segment_sales\|total` | Ventas totales | Información por segmentos | MXN millones | 2009–2026 | annual/cumulative/quarter | 38 | strong |
-| `segment_sales\|total` | Ventas totales | Información por segmentos | millions | 2009–2026 | annual/cumulative/quarter | 6 | strong |
-| `segment_sales\|trading_companies` | Ventas totales | Información por segmentos | MXN millones | 2012–2026 | annual/cumulative/quarter | 38 | strong |
-| `segment_sales\|trading_companies` | Ventas totales | Información por segmentos | millions | 2012–2026 | annual/cumulative/quarter | 2 | strong |
-| `segment_sales\|transformacion_energetica` | Ventas totales | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | strong |
-| `segment_sales\|transformacion_industrial_4` | Ventas totales | Información por Segmentos | MXN millones | 2015–2018 | annual | 4 | strong |
-| `segment_sales\|tri` | Ventas totales | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | strong |
-| `selected_indicators\|impuestos_derechos_y_aprovechamientos_rendimiento_de_operacion` | Impuestos, derechos y aprovechamientos / Rendimiento de operación | Indicadores seleccionados | USD/bpce | 2013–2014 | annual | 2 | none |
-| `selected_indicators\|impuestos_derechos_y_aprovechamientos_rendimiento_de_operacion` | Impuestos, derechos y aprovechamientos / Rendimiento de operación | Indicadores seleccionados | ratio | 2012–2013 | annual | 2 | none |
-| `selected_indicators\|impuestos_y_derechos_rendimiento_de_operacion` | Impuestos y derechos / Rendimiento de operación | Indicadores seleccionados | USD/boe | 2021–2026 | annual/cumulative/quarter | 15 | none |
-| `selected_indicators\|impuestos_y_derechos_rendimiento_de_operacion` | Impuestos y derechos / Rendimiento de operación | Indicadores seleccionados | USD/bpce | 2014–2021 | annual/cumulative/quarter | 14 | none |
-| `selected_indicators\|rendimiento_de_operacion_produccion_de_hidrocarburos` | Rendimiento de operación / Producción de hidrocarburos (MXN / bpce) | Indicadores seleccionados | MXN / bpce | 2016–2026 | annual/cumulative/quarter | 25 | none |
-| `selected_indicators\|rendimiento_de_operacion_produccion_de_hidrocarburos` | Rendimiento de operación / Producción de hidrocarburos (MXN/bpce) | Indicadores seleccionados | MXN/bpce | 2013–2016 | annual/cumulative/quarter | 6 | none |
-| `selected_indicators\|rendimiento_de_operacion_produccion_de_hidrocarburos_ps_bpce` | Rendimiento de operación / Producción de hidrocarburos (Ps./bpce) | Indicadores seleccionados | MXN/boe | 2012–2013 | annual | 2 | none |
-| `selected_indicators\|rendimiento_neto_produccion_de_hidrocarburos` | Rendimiento neto / Producción de hidrocarburos (MXN/bpce) | Indicadores seleccionados | MXN/bpce | 2013–2026 | annual/cumulative/quarter | 31 | none |
-| `selected_indicators\|rendimiento_neto_produccion_de_hidrocarburos_ps_bpce` | Rendimiento neto / Producción de hidrocarburos (Ps./bpce) | Indicadores seleccionados | MXN/boe | 2012–2013 | annual | 2 | none |
-| `services_income` | Ingresos por servicios | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | strong |
-| `services_income` | Ingresos por servicios | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | strong |
-| `services_income` | Ingresos por servicios | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | strong |
-| `services_income` | Ingresos por servicios | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | strong |
-| `total_sales_and_services_income` | Ingresos totales por ventas y servicios | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | strong |
-| `total_sales_and_services_income` | Ingresos totales por ventas y servicios | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | strong |
-| `wells_and_assets_impairment` | Deterioro (Reversa) de pozos, ductos, propiedades, plantas y equipo | Estado de resultados consolidado | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | strong |
-| `wells_and_assets_impairment` | Deterioro (Reversa) de pozos, ductos, propiedades, plantas y equipo | Estado de resultados consolidado | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | strong |
-| `working_capital` | Capital de trabajo (MXN millones) | Indicadores financieros seleccionados | MXN millones | 2013–2026 | instant | 38 | strong |
-| `working_capital` | Capital de trabajo (Ps. MM) | Indicadores financieros seleccionados | millions | 2009–2013 | instant | 8 | strong |
+| `administrative_expenses` | Gastos de administración | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against a published figure |
+| `administrative_expenses` | Gastos de administración | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `administrative_expenses` | Gastos de administración | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against a published figure |
+| `administrative_expenses` | Gastos de administración | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `direct_cost_of_sales` | Costo de ventas | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against a published figure |
+| `direct_cost_of_sales` | Costo de ventas | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `distribution_costs` | Gastos de distribución, transportación y venta | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against a published figure |
+| `distribution_costs` | Gastos de distribución, transportación y venta | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `domestic_gasoline_sales_income` | Gasolinas | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | Checked against a published figure |
+| `domestic_gasoline_sales_income` | Gasolinas | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | Checked against a published figure |
+| `domestic_gasoline_sales_income` | Gasolinas | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against a published figure |
+| `domestic_gasoline_sales_income` | Gasolinas | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `domestic_sales` | Ventas en México | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `domestic_sales` | Ventas en México | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `ebitda` | Ingresos antes de intereses, impuestos, depreciación y amortización (EBITDA) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against a published figure |
+| `ebitda` | Ingresos antes de intereses, impuestos, depreciación y amortización (EBITDA) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `ebitda` | Ingresos antes de intereses, impuestos, depreciación y amortización (EBITDA) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against a published figure |
+| `ebitda` | Ingresos antes de intereses, impuestos, depreciación y amortización (EBITDA) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `ebitda_reconciliation\|amortizacion` | + Amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | No check |
+| `ebitda_reconciliation\|amortizacion` | + Amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | No check |
+| `ebitda_reconciliation\|bajas_de_activos_sin_planes_de_desarrollo` | + Bajas de activos sin planes de desarrollo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2021–2026 | annual/cumulative/quarter | 18 | No check |
+| `ebitda_reconciliation\|bajas_de_activos_sin_planes_de_desarrollo` | + Bajas de activos sin planes de desarrollo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2021–2026 | annual/cumulative/quarter | 12 | No check |
+| `ebitda_reconciliation\|costo_financiero` | - Costo financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|costo_financiero` | - Costo financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2016 | annual/quarter | 2 | No check |
+| `ebitda_reconciliation\|costo_neto_del_periodo_de_beneficios_a_empleados` | + Costo neto del periodo de beneficios a empleados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | No check |
+| `ebitda_reconciliation\|costo_neto_del_periodo_de_beneficios_a_empleados` | + Costo neto del periodo de beneficios a empleados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | No check |
+| `ebitda_reconciliation\|costo_neto_del_periodo_de_beneficios_a_empleados` | + Costo neto del periodo de beneficios a empleados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `ebitda_reconciliation\|costo_neto_del_periodo_de_beneficios_a_empleados` | + Costo neto del periodo de beneficios a empleados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `ebitda_reconciliation\|costo_rendimiento_en_instrumentos_financieros_derivados` | - (Costo) rendimiento en instrumentos financieros derivados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|costo_rendimiento_en_instrumentos_financieros_derivados` | - (Costo) rendimiento en instrumentos financieros derivados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2016 | annual/quarter | 2 | No check |
+| `ebitda_reconciliation\|depreciacion` | + Depreciación | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | No check |
+| `ebitda_reconciliation\|depreciacion` | + Depreciación | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | No check |
+| `ebitda_reconciliation\|depreciacion_y_amortizacion` | + Depreciación y amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2016 | annual/quarter | 12 | Checked against another Pemex document |
+| `ebitda_reconciliation\|depreciacion_y_amortizacion` | + Depreciación y amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2016 | annual/quarter | 6 | Checked against another Pemex document |
+| `ebitda_reconciliation\|depreciacion_y_amortizacion` | + Depreciación y amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|depreciacion_y_amortizacion` | + Depreciación y amortización | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/quarter | 2 | Checked against another Pemex document |
+| `ebitda_reconciliation\|deterioro` | + Deterioro | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 52 | Checked against another Pemex document |
+| `ebitda_reconciliation\|deterioro` | + Deterioro | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 26 | Checked against another Pemex document |
+| `ebitda_reconciliation\|deterioro_de_activo_fijo` | + Deterioro de activo fijo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2025–2026 | cumulative/quarter | 8 | Checked against another Pemex document |
+| `ebitda_reconciliation\|deterioro_de_activo_fijo` | + Deterioro de activo fijo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2026 | cumulative/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|deterioro_de_derechos_de_uso` | + Deterioro de derechos de uso | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2025–2026 | cumulative/quarter | 8 | No check |
+| `ebitda_reconciliation\|deterioro_de_derechos_de_uso` | + Deterioro de derechos de uso | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2026 | cumulative/quarter | 4 | No check |
+| `ebitda_reconciliation\|efecto_por_conversion_deer_park` | - Efecto por conversión Deer Park (1) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2022 | annual/quarter | 2 | No check |
+| `ebitda_reconciliation\|efecto_por_conversion_deer_park` | - Efecto por conversión Deer Park (1) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2022–2023 | annual/quarter | 4 | No check |
+| `ebitda_reconciliation\|impuestos_derechos_y_aprovechamientos` | + Impuestos, derechos y aprovechamientos | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2016 | annual/quarter | 12 | Checked against another Pemex document |
+| `ebitda_reconciliation\|impuestos_derechos_y_aprovechamientos` | + Impuestos, derechos y aprovechamientos | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2016 | annual/quarter | 6 | No check |
+| `ebitda_reconciliation\|impuestos_y_aprovechamientos` | + Impuestos y aprovechamientos | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|impuestos_y_aprovechamientos` | + Impuestos y aprovechamientos | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `ebitda_reconciliation\|ingreso_financiero` | - Ingreso financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|ingreso_financiero` | - Ingreso financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2016 | annual/quarter | 2 | No check |
+| `ebitda_reconciliation\|intereses_a_cargo` | - Intereses a cargo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2015 | annual/quarter | 8 | Checked against another Pemex document |
+| `ebitda_reconciliation\|intereses_a_cargo` | - Intereses a cargo | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2015 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|intereses_a_favor` | - Intereses a favor | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2015 | annual/quarter | 8 | Checked against another Pemex document |
+| `ebitda_reconciliation\|intereses_a_favor` | - Intereses a favor | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2015 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|net_result` | Rendimiento (pérdida) neto | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2016 | annual/quarter | 12 | No check |
+| `ebitda_reconciliation\|net_result` | Rendimiento (pérdida) neto | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2016 | annual/quarter | 6 | No check |
+| `ebitda_reconciliation\|net_result` | Rendimiento (pérdida) neto | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `ebitda_reconciliation\|net_result` | Rendimiento (pérdida) neto | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `ebitda_reconciliation\|operating_income` | Rendimiento (pérdida) de operación | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against another Pemex document |
+| `ebitda_reconciliation\|operating_income` | Rendimiento (pérdida) de operación | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against another Pemex document |
+| `ebitda_reconciliation\|pago_de_pensiones_y_prima_de_antiguedad` | - Pago de pensiones y prima de antigüedad | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | No check |
+| `ebitda_reconciliation\|pago_de_pensiones_y_prima_de_antiguedad` | - Pago de pensiones y prima de antigüedad | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | No check |
+| `ebitda_reconciliation\|perdida_rendimiento_en_cambios` | - Pérdida (rendimiento) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|perdida_rendimiento_en_cambios` | - Pérdida (rendimiento) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2016 | annual/quarter | 2 | No check |
+| `ebitda_reconciliation\|pozos_no_desarrollados` | + Pozos no desarrollados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2018–2021 | annual/quarter | 14 | No check |
+| `ebitda_reconciliation\|pozos_no_desarrollados` | + Pozos no desarrollados | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2019–2022 | annual/quarter | 8 | No check |
+| `ebitda_reconciliation\|rendimiento_costo_financiero` | - Rendimiento (costo) financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|rendimiento_costo_financiero` | - Rendimiento (costo) financiero | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `ebitda_reconciliation\|rendimiento_costo_por_derivados_financieros` | - Rendimiento (costo) por derivados financieros | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2015 | annual/quarter | 8 | No check |
+| `ebitda_reconciliation\|rendimiento_costo_por_derivados_financieros` | - Rendimiento (costo) por derivados financieros | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2015 | annual/quarter | 4 | No check |
+| `ebitda_reconciliation\|servicio_medico` | - Servicio médico | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | No check |
+| `ebitda_reconciliation\|servicio_medico` | - Servicio médico | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | No check |
+| `ebitda_reconciliation\|utilidad_perdida_en_cambios` | - Utilidad (pérdida) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2013–2015 | annual/quarter | 8 | Checked against another Pemex document |
+| `ebitda_reconciliation\|utilidad_perdida_en_cambios` | - Utilidad (pérdida) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2014–2015 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|utilidad_perdida_en_cambios` | - Utilidad (pérdida) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `ebitda_reconciliation\|utilidad_perdida_en_cambios` | - Utilidad (pérdida) en cambios | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | millions (USD) | 2013 | annual/quarter | 2 | Checked against another Pemex document |
+| `ebitda_reconciliation\|utilidad_por_adquisicion_de_negocios` | - Utilidad por adquisición de negocios (1) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | MXN millones | 2022 | annual/quarter | 2 | No check |
+| `ebitda_reconciliation\|utilidad_por_adquisicion_de_negocios` | - Utilidad por adquisición de negocios (1) | Reconciliación de los ingresos antes de intereses, impuestos, depreciación y amortización | USD millones | 2022–2023 | annual/quarter | 4 | No check |
+| `ebitda_to_sales_ratio` | EBITDA / Ventas totales | Indicadores financieros | ratio | 2016–2026 | annual/cumulative/quarter | 56 | Checked against a published figure |
+| `exchange_rates_and_prices\|gas_natural_henry_hub` | Gas natural (Henry Hub) (USD/MMBtu) (1) | Tipos de cambio y precios de referencias promedio | USD/MMBtu | 2018–2026 | annual/cumulative/quarter | 30 | No check |
+| `exchange_rates_and_prices\|gas_natural_henry_hub_usd_mmbtu_1` | Gas natural (Henry Hub) (USD/MMBtu)1 | Tipos de cambio y precios de referencias promedio | USD/MMBtu | 2015–2021 | annual/quarter | 20 | No check |
+| `exchange_rates_and_prices\|gasolina_regular_de_la_cngm_usd_gal` | Gasolina regular de la CNGM (USD¢/gal)(1) | Tipos de cambio y precios de referencias promedio | USD¢/gal | 2018–2023 | annual/quarter | 12 | No check |
+| `exchange_rates_and_prices\|gasolina_regular_de_la_cngm_usd_gal_1` | Gasolina regular de la CNGM (USD¢/gal)1 | Tipos de cambio y precios de referencias promedio | USD¢/gal | 2015–2021 | annual/quarter | 20 | No check |
+| `exchange_rates_and_prices\|mexican_pesos_per_u_s_dollar` | Mexican pesos per U.S. dollar (MXN / USD) | Tipos de cambio y precios de referencias promedio | MXN / USD | 2023 | annual | 1 | No check |
+| `exchange_rates_and_prices\|mxn_por_usd_cierre` | MXN por USD - Cierre | Tipos de cambio y precios de referencias promedio | MXN por USD - Cierre | 2015–2026 | annual/cumulative/quarter | 48 | No check |
+| `exchange_rates_and_prices\|precio_de_directiva_glp` | Precio de directiva GLP (MXN/kilo) | Tipos de cambio y precios de referencias promedio | MXN/kilo | 2016–2025 | annual/cumulative/quarter | 50 | No check |
+| `exchange_rates_and_prices\|precio_de_referencia_diesel` | Precio de referencia diésel (USD/b) | Tipos de cambio y precios de referencias promedio | USD/b | 2023–2026 | annual/cumulative/quarter | 32 | No check |
+| `exchange_rates_and_prices\|precio_de_referencia_gasolina` | Precio de referencia gasolina (USD/b) | Tipos de cambio y precios de referencias promedio | USD/b | 2023–2026 | annual/cumulative/quarter | 32 | No check |
+| `exchange_rates_and_prices\|precio_por_decreto_glp` | Precio por decreto GLP (MXN/kilo) | Tipos de cambio y precios de referencias promedio | MXN/kilo | 2015–2016 | annual/quarter | 4 | No check |
+| `exchange_rates_and_prices\|referencia_internacional_glp` | Referencia internacional GLP (MXN/kilo) | Tipos de cambio y precios de referencias promedio | MXN/kilo | 2015–2026 | annual/cumulative/quarter | 64 | No check |
+| `exploration_production_sales_per_boe` | Ventas totales / Producción de hidrocarburos (Ps./bpce) | Indicadores seleccionados | MXN/boe | 2012–2013 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `exploration_production_sales_per_boe` | Ventas totales / Producción de hidrocarburos (MXN/bpce) | Indicadores seleccionados | MXN/bpce | 2013–2026 | annual/cumulative/quarter | 50 | Checked against a published figure |
+| `export_sales` | Ventas de exportación | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `export_sales` | Ventas de exportación | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `finance_cost` | Costo financiero | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `finance_cost` | Costo financiero | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `financial_indicators\|deuda_financiera_total_del_pasivo_y_patrimonio` | Deuda financiera / Total del pasivo y patrimonio | Indicadores financieros seleccionados | ratio | 2013–2026 | instant | 38 | No check |
+| `financial_indicators\|deuda_total_del_pasivo_y_patrimonio` | Deuda / Total del pasivo y patrimonio | Indicadores financieros seleccionados | ratio | 2009–2013 | instant | 8 | No check |
+| `financial_indicators\|pozos_ductos_inmuebles_y_equipo_activo` | Pozos, ductos, inmuebles y equipo / Activo | Indicadores financieros seleccionados | ratio | 2012–2026 | instant | 40 | No check |
+| `financial_indicators\|propiedades_mobiliario_y_equipo_activo` | Propiedades, mobiliario y equipo / Activo | Indicadores financieros seleccionados | ratio | 2009–2012 | instant | 6 | No check |
+| `financial_ratios\|costo_de_lo_vendido_ingresos_totales` | Costo de lo vendido / Ingresos totales | Indicadores financieros | ratio | 2016–2026 | annual/cumulative/quarter | 56 | No check |
+| `financial_ratios\|costo_de_lo_vendido_ingresos_totales_incluye_recuperacion_ieps_negativo` | Costo de lo vendido / Ingresos totales (incluye recuperación IEPS negativo) | Indicadores financieros | ratio | 2012–2016 | annual/quarter | 16 | No check |
+| `financial_ratios\|dep_y_amortiz_costos_y_gastos_de_operacion` | Dep. y amortiz. / Costos y gastos de operación | Indicadores financieros | ratio | 2012–2018 | annual/quarter | 22 | No check |
+| `financial_ratios\|impuestos_y_derechos_ingresos_totales` | Impuestos y derechos / Ingresos totales | Indicadores financieros | ratio | 2016–2026 | annual/cumulative/quarter | 56 | No check |
+| `financial_ratios\|impuestos_y_derechos_ingresos_totales_incluye_recuperacion_ieps_negativo` | Impuestos y derechos / Ingresos totales (incluye recuperación IEPS negativo) | Indicadores financieros | ratio | 2012–2016 | annual/quarter | 16 | No check |
+| `financial_ratios\|ingresos_antes_de_intereses_impuestos_depreciacion_y_amortizacion_ebitda_intereses_a_cargo` | Ingresos antes de intereses, impuestos, depreciación y amortización (EBITDA) / Intereses a cargo | Indicadores financieros | ratio | 2012–2026 | annual/cumulative/quarter | 72 | No check |
+| `financial_ratios\|rendimiento_de_operacion_ingresos_totales` | Rendimiento de operación / Ingresos totales | Indicadores financieros | ratio | 2016–2026 | annual/cumulative/quarter | 56 | No check |
+| `financial_ratios\|rendimiento_de_operacion_ingresos_totales_incluye_recuperacion_ieps_negativo` | Rendimiento de operación / Ingresos totales (incluye recuperación IEPS negativo) | Indicadores financieros | ratio | 2012–2016 | annual/quarter | 16 | No check |
+| `foreign_exchange_result` | Utilidad (pérdida) en cambios - neta | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 64 | Checked against a published figure |
+| `foreign_exchange_result` | Utilidad (pérdida) en cambios - neta | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 32 | Checked against a published figure |
+| `foreign_exchange_result` | Utilidad (pérdida) en cambios | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against a published figure |
+| `foreign_exchange_result` | Utilidad (pérdida) en cambios | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `gross_profit` | Rendimiento (pérdida) bruto | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `gross_profit` | Rendimiento (pérdida) bruto | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `income_statement\|activos_financieros_disponibles_para_su_venta` | Activos financieros disponibles para su venta | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `income_statement\|activos_financieros_disponibles_para_su_venta` | Activos financieros disponibles para su venta | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|actuarial_gains_losses` | (Pérdidas) ganancias actuariales por beneficios a empleados | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 52 | No check |
+| `income_statement\|actuarial_gains_losses` | (Pérdidas) ganancias actuariales por beneficios a empleados | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 26 | No check |
+| `income_statement\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | No check |
+| `income_statement\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `income_statement\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|costo_de_lo_vendido` | Costo de lo vendido | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|costo_de_lo_vendido` | Costo de lo vendido | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|current_taxes` | Impuestos corrientes | Estado de resultados consolidado | MXN millones | 2018–2026 | annual/cumulative/quarter | 44 | Checked against another Pemex document |
+| `income_statement\|current_taxes` | Impuestos corrientes | Estado de resultados consolidado | USD millones | 2019–2026 | annual/cumulative/quarter | 22 | Checked against another Pemex document |
+| `income_statement\|de_companias_asociadas_y_otras` | de compañías asociadas y otras | Estado de resultados consolidado | MXN millones | 2018–2024 | annual/quarter | 12 | No check |
+| `income_statement\|de_companias_asociadas_y_otras` | de compañías asociadas y otras | Estado de resultados consolidado | USD millones | 2019–2024 | annual/quarter | 6 | No check |
+| `income_statement\|de_exportacion` | De exportación | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|de_exportacion` | De exportación | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|de_exportacion` | De exportación | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|de_exportacion` | De exportación | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 56 | Checked against another Pemex document |
+| `income_statement\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 28 | Checked against another Pemex document |
+| `income_statement\|deferred_taxes\|2` | Impuestos diferidos | Estado de resultados consolidado | MXN millones | 2018–2019 | annual/quarter | 4 | No check |
+| `income_statement\|deferred_taxes\|2` | Impuestos diferidos | Estado de resultados consolidado | USD millones | 2019 | annual/quarter | 2 | No check |
+| `income_statement\|derechos_por_la_utilidad_compartida` | Derechos por la utilidad compartida | Estado de resultados consolidado | MXN millones | 2016–2018 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|derechos_por_la_utilidad_compartida` | Derechos por la utilidad compartida | Estado de resultados consolidado | USD millones | 2017–2018 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|derechos_sobre_extraccion_de_petroleo` | Derechos sobre extracción de petróleo | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|derechos_sobre_extraccion_de_petroleo` | Derechos sobre extracción de petróleo | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|derechos_sobre_extraccion_de_petroleo_y_otros` | Derechos sobre extracción de petróleo y otros | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|derechos_sobre_extraccion_de_petroleo_y_otros` | Derechos sobre extracción de petróleo y otros | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|derivative_instruments_result` | (Costo) rendimiento en instrumentos financieros derivados - Neto | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against another Pemex document |
+| `income_statement\|derivative_instruments_result` | (Costo) rendimiento en instrumentos financieros derivados - Neto | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against another Pemex document |
+| `income_statement\|deterioro_de_activos_financieros` | Deterioro de activos financieros | Estado de resultados consolidado | MXN millones | 2019–2024 | annual/quarter | 16 | No check |
+| `income_statement\|deterioro_de_activos_financieros` | Deterioro de activos financieros | Estado de resultados consolidado | USD millones | 2020–2024 | annual/quarter | 8 | No check |
+| `income_statement\|duties` | Derechos | Estado de resultados consolidado | MXN millones | 2018–2025 | annual/cumulative/quarter | 34 | Checked against another Pemex document |
+| `income_statement\|duties` | Derechos | Estado de resultados consolidado | USD millones | 2019–2025 | annual/cumulative/quarter | 17 | Checked against another Pemex document |
+| `income_statement\|efecto_de_asociadas_y_companias_subsidiarias_no_consolidadas` | Efecto de asociadas y compañías subsidiarias no consolidadas | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | No check |
+| `income_statement\|efecto_de_asociadas_y_companias_subsidiarias_no_consolidadas` | Efecto de asociadas y compañías subsidiarias no consolidadas | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|en_mexico` | En México | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|en_mexico` | En México | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|en_mexico` | En México | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|en_mexico` | En México | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|finance_income` | Ingreso financiero | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against another Pemex document |
+| `income_statement\|finance_income` | Ingreso financiero | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against another Pemex document |
+| `income_statement\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | No check |
+| `income_statement\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `income_statement\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|gastos_de_distribucion_y_transportacion` | Gastos de distribución y transportación | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|gastos_de_distribucion_y_transportacion` | Gastos de distribución y transportación | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | MXN millones | 2013–2018 | annual/quarter | 12 | Checked against another Pemex document |
+| `income_statement\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | USD millones | 2014–2018 | annual/quarter | 6 | Checked against another Pemex document |
+| `income_statement\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|impairment_of_operating_financial_assets` | Deterioro de activos financieros de operación | Estado de resultados consolidado | MXN millones | 2024–2026 | annual/cumulative/quarter | 28 | No check |
+| `income_statement\|impairment_of_operating_financial_assets` | Deterioro de activos financieros de operación | Estado de resultados consolidado | USD millones | 2025–2026 | annual/cumulative/quarter | 14 | No check |
+| `income_statement\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|impuesto_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos` | Impuesto por la actividad de exploración y extracción de hidrocarburos | Estado de resultados consolidado | MXN millones | 2016–2018 | annual/quarter | 8 | No check |
+| `income_statement\|impuesto_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos` | Impuesto por la actividad de exploración y extracción de hidrocarburos | Estado de resultados consolidado | USD millones | 2017–2018 | annual/quarter | 2 | No check |
+| `income_statement\|impuesto_sobre_la_renta` | Impuesto sobre la renta | Estado de resultados consolidado | MXN millones | 2016–2017 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|impuesto_sobre_la_renta` | Impuesto sobre la renta | Estado de resultados consolidado | USD millones | 2017 | annual/quarter | 2 | No check |
+| `income_statement\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | MXN millones | 2013–2018 | annual/quarter | 8 | No check |
+| `income_statement\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | USD millones | 2014–2018 | annual/quarter | 4 | No check |
+| `income_statement\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `income_statement\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | No check |
+| `income_statement\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|incentivo_a_los_combustibles_automotrices` | Incentivo a los combustibles automotrices | Estado de resultados consolidado | MXN millones | 2021–2024 | annual/quarter | 12 | Checked against another Pemex document |
+| `income_statement\|incentivo_a_los_combustibles_automotrices` | Incentivo a los combustibles automotrices | Estado de resultados consolidado | USD millones | 2022–2024 | annual/quarter | 6 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|concepto_adicional` | Concepto adicional | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|de_exportacion` | De exportación | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|de_exportacion` | De exportación | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|derechos_por_la_utilidad_compartida` | Derechos por la utilidad compartida | Estado de resultados consolidado | MXN millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|derechos_por_la_utilidad_compartida` | Derechos por la utilidad compartida | Estado de resultados consolidado | USD millones | 2016 | annual/quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|duties` | Derechos | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|duties` | Derechos | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|efecto_de_asociadas_y_companias_subsidiarias_no_consolidadas` | Efecto de asociadas y compañías subsidiarias no consolidadas | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|efecto_de_asociadas_y_companias_subsidiarias_no_consolidadas` | Efecto de asociadas y compañías subsidiarias no consolidadas | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|en_mexico` | En México | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|en_mexico` | En México | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ganancias_perdidas_actuariales_por_beneficios_a_empleados` | Ganancias (pérdidas) actuariales por beneficios a empleados | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ieps_devengado` | IEPS devengado | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuesto_a_los_rendimientos_petroleros` | Impuesto a los rendimientos petroleros | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 3 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuesto_sobre_la_renta_y_otros` | Impuesto sobre la renta y otros | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos` | Impuestos por la actividad de exploración y extracción de hidrocarburos | Estado de resultados consolidado | MXN millones | 2014–2015 | quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuestos_por_la_actividad_de_exploracion_y_extraccion_de_hidrocarburos` | Impuestos por la actividad de exploración y extracción de hidrocarburos | Estado de resultados consolidado | USD millones | 2015 | quarter | 1 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|impuestos_y_derechos` | Impuestos y derechos | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|intereses_a_cargo` | Intereses a cargo | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|intereses_a_cargo` | Intereses a cargo | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|intereses_a_favor` | Intereses a favor | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|intereses_a_favor` | Intereses a favor | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|otros` | Otros | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|otros` | Otros | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | MXN millones | 2014–2015 | annual/quarter | 4 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | USD millones | 2015 | annual/quarter | 2 | No check |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ventas_totales` | Ventas totales | Estado de resultados consolidado | MXN millones | 2014–2016 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|ingresos_totales_por_ventas_y_servicios\|ventas_totales` | Ventas totales | Estado de resultados consolidado | USD millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|intereses_a_cargo` | Intereses a cargo | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|intereses_a_cargo` | Intereses a cargo | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|intereses_a_favor` | Intereses a favor | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|intereses_a_favor` | Intereses a favor | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|inversiones_disponibles_para_la_venta` | Inversiones disponibles para la venta | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | No check |
+| `income_statement\|inversiones_disponibles_para_la_venta` | Inversiones disponibles para la venta | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | MXN millones | 2016–2025 | annual/cumulative/quarter | 20 | No check |
+| `income_statement\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | USD millones | 2017–2025 | annual/cumulative/quarter | 10 | No check |
+| `income_statement\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 56 | No check |
+| `income_statement\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 28 | No check |
+| `income_statement\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `income_statement\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `income_statement\|otros` | Otros | Estado de resultados consolidado | MXN millones | 2013–2018 | annual/quarter | 12 | No check |
+| `income_statement\|otros` | Otros | Estado de resultados consolidado | USD millones | 2014–2018 | annual/quarter | 6 | No check |
+| `income_statement\|otros` | Otros | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `income_statement\|otros` | Otros | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|perdida_rendimiento_en_cambios_neta` | Pérdida (rendimiento) en cambios - Neta | Estado de resultados consolidado | MXN millones | 2016–2018 | annual/quarter | 8 | No check |
+| `income_statement\|perdida_rendimiento_en_cambios_neta` | Pérdida (rendimiento) en cambios - Neta | Estado de resultados consolidado | USD millones | 2017–2018 | annual/quarter | 4 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|actuarial_gains_losses` | (Pérdidas) ganancias actuariales por beneficios a empleados | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|actuarial_gains_losses` | (Pérdidas) ganancias actuariales por beneficios a empleados | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|current_taxes` | Impuestos corrientes | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|current_taxes` | Impuestos corrientes | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|de_companias_asociadas_y_otras` | de compañías asociadas y otras | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|de_companias_asociadas_y_otras` | de compañías asociadas y otras | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deferred_taxes` | Impuestos diferidos | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deferred_taxes\|2` | Impuestos diferidos | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deferred_taxes\|2` | Impuestos diferidos | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deterioro_de_negocios_conjuntos` | Deterioro de negocios conjuntos | Estado de resultados consolidado | MXN millones | 2020–2021 | annual/quarter | 4 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|deterioro_de_negocios_conjuntos` | Deterioro de negocios conjuntos | Estado de resultados consolidado | USD millones | 2021 | annual/quarter | 2 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|duties` | Derechos | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|duties` | Derechos | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|inversiones_en_activos_disponibles_para_su_venta` | Inversiones en activos disponibles para su venta | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|other_comprehensive_income` | Otros resultados integrales | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|rendimiento_antes_de_derechos_impuestos_y_otros` | Rendimiento antes de derechos, impuestos y otros | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|rendimiento_antes_de_derechos_impuestos_y_otros` | Rendimiento antes de derechos, impuestos y otros | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|total_comprehensive_income` | (Pérdida) utilidad integral total del periodo | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|total_comprehensive_income` | (Pérdida) utilidad integral total del periodo | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|total_de_derechos_impuestos_y_otros` | Total de derechos, impuestos y otros | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | Checked against another Pemex document |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|total_de_derechos_impuestos_y_otros` | Total de derechos, impuestos y otros | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | MXN millones | 2020–2022 | annual/quarter | 8 | No check |
+| `income_statement\|perdida_rendimiento_en_la_participacion_en_los_resultados\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | USD millones | 2021–2022 | annual/quarter | 4 | No check |
+| `income_statement\|petroleum_welfare_duty` | Derecho petrolero del bienestar | Estado de resultados consolidado | MXN millones | 2024–2026 | annual/cumulative/quarter | 28 | Checked against another Pemex document |
+| `income_statement\|petroleum_welfare_duty` | Derecho petrolero del bienestar | Estado de resultados consolidado | USD millones | 2025–2026 | annual/cumulative/quarter | 14 | Checked against another Pemex document |
+| `income_statement\|rdto_perdida_en_participacion_resultados_cias_no_consolidadas_asociadas_y_otras` | Rdto. (pérdida) en participación resultados cías. no consolidadas, asociadas y otras | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `income_statement\|rdto_perdida_en_participacion_resultados_cias_no_consolidadas_asociadas_y_otras` | Rdto. (pérdida) en participación resultados cías. no consolidadas, asociadas y otras | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|rendimiento_antes_de_derechos_impuestos_y_otros` | Rendimiento antes de derechos, impuestos y otros | Estado de resultados consolidado | MXN millones | 2016–2024 | annual/quarter | 24 | No check |
+| `income_statement\|rendimiento_antes_de_derechos_impuestos_y_otros` | Rendimiento antes de derechos, impuestos y otros | Estado de resultados consolidado | USD millones | 2017–2024 | annual/quarter | 12 | No check |
+| `income_statement\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | No check |
+| `income_statement\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `income_statement\|rendimiento_antes_de_impuestos_y_derechos` | Rendimiento antes de impuestos y derechos | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | No check |
+| `income_statement\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `income_statement\|rendimiento_bruto` | Rendimiento bruto | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|rendimiento_costo_financiero` | Rendimiento (costo) financiero | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|rendimiento_costo_financiero` | Rendimiento (costo) financiero | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|rendimiento_costo_por_derivados_financieros` | Rendimiento (costo) por derivados financieros | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | No check |
+| `income_statement\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `income_statement\|rendimiento_de_operacion` | Rendimiento de operación | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|rendimiento_perdida_neto` | Rendimiento (pérdida) neto | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|result_after_petroleum_welfare_duty` | Rendimiento (pérdida) después del Derecho petrolero del bienestar | Estado de resultados consolidado | MXN millones | 2024–2026 | annual/cumulative/quarter | 18 | No check |
+| `income_statement\|result_after_petroleum_welfare_duty` | Rendimiento (pérdida) después del Derecho petrolero del bienestar | Estado de resultados consolidado | USD millones | 2025–2026 | annual/cumulative/quarter | 9 | No check |
+| `income_statement\|result_before_duties_and_taxes` | Rendimiento (Pérdida) antes de derechos e impuestos a la utilidad | Estado de resultados consolidado | MXN millones | 2024–2026 | annual/cumulative/quarter | 28 | No check |
+| `income_statement\|result_before_duties_and_taxes` | Rendimiento (Pérdida) antes de derechos e impuestos a la utilidad | Estado de resultados consolidado | USD millones | 2025–2026 | annual/cumulative/quarter | 14 | No check |
+| `income_statement\|share_of_associates_result` | (Pérdida) rendimiento en la participación en los resultados de compañías asociadas y otras | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 42 | No check |
+| `income_statement\|share_of_associates_result` | (Pérdida) rendimiento en la participación en los resultados de compañías asociadas y otras | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 21 | No check |
+| `income_statement\|total_comprehensive_income` | (Pérdida) utilidad integral total del periodo | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 52 | No check |
+| `income_statement\|total_comprehensive_income` | (Pérdida) utilidad integral total del periodo | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 26 | No check |
+| `income_statement\|total_de_derechos_impuestos_y_otros` | Total de derechos, impuestos y otros | Estado de resultados consolidado | MXN millones | 2016–2024 | annual/quarter | 24 | Checked against another Pemex document |
+| `income_statement\|total_de_derechos_impuestos_y_otros` | Total de derechos, impuestos y otros | Estado de resultados consolidado | USD millones | 2017–2024 | annual/quarter | 12 | Checked against another Pemex document |
+| `income_statement\|total_taxes_and_duties` | Total impuestos y derechos | Estado de resultados consolidado | MXN millones | 2024–2026 | annual/cumulative/quarter | 28 | Checked against another Pemex document |
+| `income_statement\|total_taxes_and_duties` | Total impuestos y derechos | Estado de resultados consolidado | USD millones | 2025–2026 | annual/cumulative/quarter | 14 | Checked against another Pemex document |
+| `income_statement\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 56 | No check |
+| `income_statement\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 28 | No check |
+| `income_statement\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `income_statement\|translation_effect` | Efecto por conversión | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `income_statement\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | No check |
+| `income_statement\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | No check |
+| `income_statement\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `income_statement\|utilidad_perdida_integral` | Utilidad (pérdida) integral | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `income_statement\|ventas_totales` | Ventas totales | Estado de resultados consolidado | MXN millones | 2013–2014 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ventas_totales` | Ventas totales | Estado de resultados consolidado | USD millones | 2014 | annual/quarter | 2 | Checked against another Pemex document |
+| `income_statement\|ventas_totales` | Ventas totales | Estado de resultados consolidado | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `income_statement\|ventas_totales` | Ventas totales | Estado de resultados consolidado | millions (USD) | 2013 | annual/quarter | 2 | Checked against another Pemex document |
+| `mexican_blend_price` | Mezcla mexicana (USD/b) | Tipos de cambio y precios de referencias promedio | USD/b | 2015–2026 | annual/cumulative/quarter | 64 | Checked against a published figure |
+| `net_result` | Rendimiento (pérdida) neta del ejercicio | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `net_result` | Rendimiento (pérdida) neta del ejercicio | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `operating_costs_and_expenses` | Costos y gastos de operación | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against a published figure |
+| `operating_costs_and_expenses` | Costos y gastos de operación | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `operating_costs_and_expenses` | Costos y gastos de operación | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against a published figure |
+| `operating_costs_and_expenses` | Costos y gastos de operación | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `operating_costs\|administrative_expenses` | Gastos de administración | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against another Pemex document |
+| `operating_costs\|administrative_expenses` | Gastos de administración | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against another Pemex document |
+| `operating_costs\|administrative_expenses` | Gastos de administración | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against another Pemex document |
+| `operating_costs\|administrative_expenses` | Gastos de administración | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against another Pemex document |
+| `operating_costs\|cost_of_sales` | Costo de ventas | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | No check |
+| `operating_costs\|cost_of_sales` | Costo de ventas | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | No check |
+| `operating_costs\|costo_de_lo_vendido` | Costo de lo vendido | Costos y gastos de operación | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `operating_costs\|costo_de_lo_vendido` | Costo de lo vendido | Costos y gastos de operación | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `operating_costs\|depreciation_and_amortisation` | Depreciación y amortización | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | No check |
+| `operating_costs\|depreciation_and_amortisation` | Depreciación y amortización | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | No check |
+| `operating_costs\|depreciation_and_amortisation` | Depreciación y amortización | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `operating_costs\|depreciation_and_amortisation` | Depreciación y amortización | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `operating_costs\|distribution_costs` | Gastos de distribución, transportación y venta | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against another Pemex document |
+| `operating_costs\|distribution_costs` | Gastos de distribución, transportación y venta | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against another Pemex document |
+| `operating_costs\|exploration_duties` | Derechos a la exploración | Costos y gastos de operación | MXN millones | 2014–2026 | annual/cumulative/quarter | 68 | No check |
+| `operating_costs\|exploration_duties` | Derechos a la exploración | Costos y gastos de operación | USD millones | 2015–2026 | annual/cumulative/quarter | 34 | No check |
+| `operating_costs\|exploration_taxes` | Impuestos a la exploración | Costos y gastos de operación | MXN millones | 2014–2026 | annual/cumulative/quarter | 68 | No check |
+| `operating_costs\|exploration_taxes` | Impuestos a la exploración | Costos y gastos de operación | USD millones | 2015–2026 | annual/cumulative/quarter | 34 | No check |
+| `operating_costs\|extraction_duties` | Derechos a la extracción | Costos y gastos de operación | MXN millones | 2014–2025 | annual/cumulative/quarter | 58 | No check |
+| `operating_costs\|extraction_duties` | Derechos a la extracción | Costos y gastos de operación | USD millones | 2015–2025 | annual/cumulative/quarter | 29 | No check |
+| `operating_costs\|extraction_taxes` | Impuestos a la extracción | Costos y gastos de operación | MXN millones | 2014–2026 | annual/cumulative/quarter | 68 | No check |
+| `operating_costs\|extraction_taxes` | Impuestos a la extracción | Costos y gastos de operación | USD millones | 2015–2026 | annual/cumulative/quarter | 34 | No check |
+| `operating_costs\|fuel_theft_losses` | Pérdidas por sustracción de combustibles | Costos y gastos de operación | MXN millones | 2019–2026 | annual/cumulative/quarter | 48 | No check |
+| `operating_costs\|fuel_theft_losses` | Pérdidas por sustracción de combustibles | Costos y gastos de operación | USD millones | 2020–2026 | annual/cumulative/quarter | 24 | No check |
+| `operating_costs\|gastos_de_distribucion_y_transportacion` | Gastos de distribución y transportación | Costos y gastos de operación | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `operating_costs\|gastos_de_distribucion_y_transportacion` | Gastos de distribución y transportación | Costos y gastos de operación | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `operating_costs\|net_employee_benefits_cost` | Costo neto del periodo de beneficios a empleados | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | No check |
+| `operating_costs\|net_employee_benefits_cost` | Costo neto del periodo de beneficios a empleados | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | No check |
+| `operating_costs\|net_employee_benefits_cost` | Costo neto del periodo de beneficios a empleados | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `operating_costs\|net_employee_benefits_cost` | Costo neto del periodo de beneficios a empleados | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `operating_costs\|operating_expenses` | Gastos de operación | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | No check |
+| `operating_costs\|operating_expenses` | Gastos de operación | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | No check |
+| `operating_costs\|operating_expenses` | Gastos de operación | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `operating_costs\|operating_expenses` | Gastos de operación | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `operating_costs\|other` | Otros(1) | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 44 | No check |
+| `operating_costs\|other` | Otros(1) | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 22 | No check |
+| `operating_costs\|other` | Otros | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `operating_costs\|other` | Otros | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `operating_costs\|other_items` | Otros conceptos | Costos y gastos de operación | MXN millones | 2015–2026 | annual/cumulative/quarter | 64 | No check |
+| `operating_costs\|other_items` | Otros conceptos | Costos y gastos de operación | USD millones | 2016–2026 | annual/cumulative/quarter | 32 | No check |
+| `operating_costs\|otros` | Otros* | Costos y gastos de operación | MXN millones | 2015–2023 | annual/quarter | 28 | No check |
+| `operating_costs\|otros` | Otros* | Costos y gastos de operación | USD millones | 2016–2023 | annual/quarter | 14 | No check |
+| `operating_costs\|perdidas_no_operativas_desvio_de_combustibles` | Pérdidas no operativas (desvío de combustibles) | Costos y gastos de operación | MXN millones | 2018–2019 | annual/quarter | 4 | No check |
+| `operating_costs\|perdidas_no_operativas_desvio_de_combustibles` | Pérdidas no operativas (desvío de combustibles) | Costos y gastos de operación | USD millones | 2019 | annual/quarter | 2 | No check |
+| `operating_costs\|reversa_deterioro_de_pozos_ductos_propiedades_plantas_y_equipo` | (Reversa) deterioro de pozos, ductos, propiedades, plantas y equipo | Costos y gastos de operación | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `operating_costs\|reversa_deterioro_de_pozos_ductos_propiedades_plantas_y_equipo` | (Reversa) deterioro de pozos, ductos, propiedades, plantas y equipo | Costos y gastos de operación | USD millones | 2016 | annual/quarter | 2 | No check |
+| `operating_costs\|wells_and_assets_impairment` | Deterioro (reversa) de pozos, ductos, propiedades, plantas y equipo | Costos y gastos de operación | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against another Pemex document |
+| `operating_costs\|wells_and_assets_impairment` | Deterioro (reversa) de pozos, ductos, propiedades, plantas y equipo | Costos y gastos de operación | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against another Pemex document |
+| `operating_income` | Rendimiento (pérdida) de operación | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `operating_income` | Rendimiento (pérdida) de operación | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `other_expenses` | Otros gastos | Estado de resultados consolidado | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | Checked against a published figure |
+| `other_expenses` | Otros gastos | Estado de resultados consolidado | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | Checked against a published figure |
+| `other_income` | Otros ingresos | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against a published figure |
+| `other_income` | Otros ingresos | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `other_income` | Otros ingresos (gastos) | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against a published figure |
+| `other_income` | Otros ingresos (gastos) | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `products_for_resale_purchases` | Compra de productos para reventa | Costos y gastos de operación | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against a published figure |
+| `products_for_resale_purchases` | Compra de productos para reventa | Costos y gastos de operación | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `products_for_resale_purchases` | Compra de productos para reventa | Costos y gastos de operación | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against a published figure |
+| `products_for_resale_purchases` | Compra de productos para reventa | Costos y gastos de operación | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `sales_revenue\|diesel` | Diesel | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `sales_revenue\|diesel` | Diesel | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|domestic_sales` | Ventas en México | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | Checked against another Pemex document |
+| `sales_revenue\|domestic_sales` | Ventas en México | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | Checked against another Pemex document |
+| `sales_revenue\|domestic_sales` | Ventas en México (incluye acreditación IEPS) | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against another Pemex document |
+| `sales_revenue\|domestic_sales` | Ventas en México (incluye acreditación IEPS) | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against another Pemex document |
+| `sales_revenue\|domestic\|automotive_fuel_incentive` | Incentivo a los combustibles automotrices | Ingresos por ventas y servicios | MXN millones | 2021–2026 | annual/cumulative/quarter | 24 | No check |
+| `sales_revenue\|domestic\|automotive_fuel_incentive` | Incentivo a los combustibles automotrices | Ingresos por ventas y servicios | USD millones | 2022–2026 | annual/cumulative/quarter | 12 | No check |
+| `sales_revenue\|domestic\|diesel` | Diesel | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | No check |
+| `sales_revenue\|domestic\|diesel` | Diesel | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | No check |
+| `sales_revenue\|domestic\|diesel` | Diesel | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|domestic\|diesel` | Diesel | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|domestic\|dry_gas` | Gas seco | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | No check |
+| `sales_revenue\|domestic\|dry_gas` | Gas seco | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | No check |
+| `sales_revenue\|domestic\|dry_gas` | Gas seco | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|domestic\|dry_gas` | Gas seco | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|domestic\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | No check |
+| `sales_revenue\|domestic\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | No check |
+| `sales_revenue\|domestic\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|domestic\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|domestic\|ieps` | IEPS | Ingresos por ventas y servicios | MXN millones | 2013–2015 | annual/quarter | 8 | Checked against another Pemex document |
+| `sales_revenue\|domestic\|ieps` | IEPS | Ingresos por ventas y servicios | USD millones | 2014–2015 | annual/quarter | 4 | No check |
+| `sales_revenue\|domestic\|ieps` | IEPS | Ingresos por ventas y servicios | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `sales_revenue\|domestic\|ieps` | IEPS | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `sales_revenue\|domestic\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | No check |
+| `sales_revenue\|domestic\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | No check |
+| `sales_revenue\|domestic\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|domestic\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|domestic\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | No check |
+| `sales_revenue\|domestic\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | No check |
+| `sales_revenue\|domestic\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|domestic\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|domestic\|other` | Otros (1) | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | No check |
+| `sales_revenue\|domestic\|other` | Otros (1) | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | No check |
+| `sales_revenue\|domestic\|other` | Otros | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|domestic\|other` | Otros | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|domestic\|petrochemicals` | Petroquímicos (2) | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | No check |
+| `sales_revenue\|domestic\|petrochemicals` | Petroquímicos (2) | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | No check |
+| `sales_revenue\|domestic\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|domestic\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|domestic\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 68 | No check |
+| `sales_revenue\|domestic\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 34 | No check |
+| `sales_revenue\|domestic\|petroleum_products` | Petrolíferos (incluye acreditación IEPS) | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|domestic\|petroleum_products` | Petrolíferos (incluye acreditación IEPS) | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|domestic\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | MXN millones | 2013–2015 | annual/quarter | 8 | No check |
+| `sales_revenue\|domestic\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | USD millones | 2014–2015 | annual/quarter | 4 | No check |
+| `sales_revenue\|domestic\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `sales_revenue\|domestic\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `sales_revenue\|domestic\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | MXN millones | 2013–2015 | annual/quarter | 8 | Checked against another Pemex document |
+| `sales_revenue\|domestic\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | USD millones | 2014–2015 | annual/quarter | 4 | No check |
+| `sales_revenue\|domestic\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | millions | 2012–2013 | annual/quarter | 4 | Checked against another Pemex document |
+| `sales_revenue\|domestic\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `sales_revenue\|dry_gas` | Gas seco | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `sales_revenue\|dry_gas` | Gas seco | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|export_sales` | De exportación | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against another Pemex document |
+| `sales_revenue\|export_sales` | De exportación | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against another Pemex document |
+| `sales_revenue\|export_sales` | De exportación | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against another Pemex document |
+| `sales_revenue\|export_sales` | De exportación | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against another Pemex document |
+| `sales_revenue\|export\|azufre` | Azufre | Ingresos por ventas y servicios | MXN millones | 2013–2022 | annual/quarter | 36 | No check |
+| `sales_revenue\|export\|azufre` | Azufre | Ingresos por ventas y servicios | USD millones | 2014–2022 | annual/quarter | 18 | No check |
+| `sales_revenue\|export\|crude_and_condensates` | Crudo y condensados | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | No check |
+| `sales_revenue\|export\|crude_and_condensates` | Crudo y condensados | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | No check |
+| `sales_revenue\|export\|crude_and_condensates` | Crudo y condensados | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|export\|crude_and_condensates` | Crudo y condensados | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|export\|dry_gas` | Gas seco | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | No check |
+| `sales_revenue\|export\|dry_gas` | Gas seco | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | No check |
+| `sales_revenue\|export\|dry_gas` | Gas seco | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|export\|dry_gas` | Gas seco | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|export\|other` | Otros | Ingresos por ventas y servicios | millions | 2012–2013 | annual/quarter | 4 | No check |
+| `sales_revenue\|export\|other` | Otros | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/quarter | 2 | No check |
+| `sales_revenue\|export\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | No check |
+| `sales_revenue\|export\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | No check |
+| `sales_revenue\|export\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|export\|petrochemicals` | Petroquímicos | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|export\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | No check |
+| `sales_revenue\|export\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | No check |
+| `sales_revenue\|export\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | No check |
+| `sales_revenue\|export\|petroleum_products` | Petrolíferos | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | No check |
+| `sales_revenue\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `sales_revenue\|fuel_oil` | Combustóleo | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|gasoline` | Gasolinas | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `sales_revenue\|gasoline` | Gasolinas | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|ieps` | IEPS | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `sales_revenue\|ieps` | IEPS | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `sales_revenue\|jet_fuel` | Turbosina | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `sales_revenue\|lpg` | Gas licuado de petróleo (GLP) | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|other` | Otros (1) | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `sales_revenue\|other` | Otros (1) | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|petrochemicals` | Petroquímicos (2) | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `sales_revenue\|petrochemicals` | Petroquímicos (2) | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|petroleum_products` | Petrolíferos (incluye acreditación IEPS) | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `sales_revenue\|petroleum_products` | Petrolíferos (incluye acreditación IEPS) | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | No check |
+| `sales_revenue\|petroleum_products\|2` | Petrolíferos | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `sales_revenue\|services_income` | Ingresos por servicios | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against another Pemex document |
+| `sales_revenue\|services_income` | Ingresos por servicios | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against another Pemex document |
+| `sales_revenue\|services_income` | Ingresos por servicios | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against another Pemex document |
+| `sales_revenue\|services_income` | Ingresos por servicios | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against another Pemex document |
+| `sales_revenue\|total_sales_and_services_income` | Ingresos totales por ventas y servicios | Ingresos por ventas y servicios | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against another Pemex document |
+| `sales_revenue\|total_sales_and_services_income` | Ingresos totales por ventas y servicios | Ingresos por ventas y servicios | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against another Pemex document |
+| `sales_revenue\|total_sales_and_services_income` | Ingresos totales por ventas y servicios | Ingresos por ventas y servicios | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against another Pemex document |
+| `sales_revenue\|total_sales_and_services_income` | Ingresos totales por ventas y servicios | Ingresos por ventas y servicios | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against another Pemex document |
+| `sales_revenue\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | MXN millones | 2015–2016 | annual/quarter | 4 | Checked against another Pemex document |
+| `sales_revenue\|ventas_mexico` | Ventas México | Ingresos por ventas y servicios | USD millones | 2016 | annual/quarter | 2 | No check |
+| `segment_external_sales\|cogeneracion` | Clientes externos | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | Checked against a published figure |
+| `segment_external_sales\|companias_subsidiarias` | Clientes externos | Información por segmentos | millions | 2012–2013 | annual | 2 | Checked against a published figure |
+| `segment_external_sales\|companias_subsidiarias_y_corporativo` | Clientes externos | Información por segmentos | millions | 2009–2012 | annual | 4 | Checked against a published figure |
+| `segment_external_sales\|corporate` | Clientes externos | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | Checked against a published figure |
+| `segment_external_sales\|corporativo_y_subsidiarias` | Clientes externos | Información por segmentos | MXN millones | 2018–2021 | annual | 6 | Checked against a published figure |
+| `segment_external_sales\|deer_park` | Clientes externos | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | Checked against a published figure |
+| `segment_external_sales\|eliminaciones_entre_entidades` | Clientes externos | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | Checked against a published figure |
+| `segment_external_sales\|eliminaciones_entre_entidades` | Clientes externos | Información por segmentos | millions | 2009–2018 | annual | 6 | Checked against a published figure |
+| `segment_external_sales\|eliminations` | Clientes externos | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | Checked against a published figure |
+| `segment_external_sales\|etileno` | Clientes externos | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | Checked against a published figure |
+| `segment_external_sales\|exploration_and_production` | Clientes externos | Información por segmentos | MXN millones | 2009–2026 | annual/cumulative/quarter | 38 | Checked against a published figure |
+| `segment_external_sales\|exploration_and_production` | Clientes externos | Información por segmentos | millions | 2009–2026 | annual/cumulative/quarter | 6 | Checked against a published figure |
+| `segment_external_sales\|fertilizantes` | Clientes externos | Información por segmentos | MXN millones | 2014–2020 | annual | 12 | Checked against a published figure |
+| `segment_external_sales\|gas_y_petroquimica_basica` | Clientes externos | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | Checked against a published figure |
+| `segment_external_sales\|gas_y_petroquimica_basica` | Clientes externos | Información por segmentos | millions | 2009–2018 | annual | 6 | Checked against a published figure |
+| `segment_external_sales\|industrial_transformation` | Clientes externos | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | Checked against a published figure |
+| `segment_external_sales\|logistics` | Clientes externos | Información por segmentos | MXN millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `segment_external_sales\|other_subsidiaries` | Clientes externos | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | Checked against a published figure |
+| `segment_external_sales\|otros_segmentos_de_apoyo_a_la_operacion` | Clientes externos | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | Checked against a published figure |
+| `segment_external_sales\|perforacion` | Clientes externos | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | Checked against a published figure |
+| `segment_external_sales\|petroleos_mexicanos` | Clientes externos | Información por segmentos | millions | 2012–2013 | annual | 2 | Checked against a published figure |
+| `segment_external_sales\|petroleos_mexicanos_y_companias_subsidiarias` | Clientes externos | Información por segmentos | MXN millones | 2013–2018 | annual | 10 | Checked against a published figure |
+| `segment_external_sales\|petroquimica` | Clientes externos | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | Checked against a published figure |
+| `segment_external_sales\|petroquimica` | Clientes externos | Información por segmentos | millions | 2009–2018 | annual | 6 | Checked against a published figure |
+| `segment_external_sales\|procesos_industriales` | Clientes externos | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | Checked against a published figure |
+| `segment_external_sales\|refinacion` | Clientes externos | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | Checked against a published figure |
+| `segment_external_sales\|refinacion` | Clientes externos | Información por segmentos | millions | 2009–2018 | annual | 6 | Checked against a published figure |
+| `segment_external_sales\|total` | Clientes externos | Información por segmentos | MXN millones | 2009–2026 | annual/cumulative/quarter | 38 | Checked against a published figure |
+| `segment_external_sales\|total` | Clientes externos | Información por segmentos | millions | 2009–2026 | annual/cumulative/quarter | 6 | Checked against a published figure |
+| `segment_external_sales\|trading_companies` | Clientes externos | Información por segmentos | MXN millones | 2012–2026 | annual/cumulative/quarter | 38 | Checked against a published figure |
+| `segment_external_sales\|trading_companies` | Clientes externos | Información por segmentos | millions | 2012–2026 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `segment_external_sales\|transformacion_energetica` | Clientes externos | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | Checked against a published figure |
+| `segment_external_sales\|transformacion_industrial_4` | Clientes externos | Información por Segmentos | MXN millones | 2015–2018 | annual | 4 | Checked against a published figure |
+| `segment_external_sales\|tri` | Clientes externos | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | Checked against a published figure |
+| `segment_fuel_incentive\|corporate` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | Checked against a published figure |
+| `segment_fuel_incentive\|deer_park` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | Checked against a published figure |
+| `segment_fuel_incentive\|eliminations` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | Checked against a published figure |
+| `segment_fuel_incentive\|exploration_and_production` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | Checked against a published figure |
+| `segment_fuel_incentive\|industrial_transformation` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | Checked against a published figure |
+| `segment_fuel_incentive\|logistics` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | Checked against a published figure |
+| `segment_fuel_incentive\|other_subsidiaries` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | Checked against a published figure |
+| `segment_fuel_incentive\|total` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | Checked against a published figure |
+| `segment_fuel_incentive\|trading_companies` | Incentivo a los combustibles automotrices | Business Segment Information | MXN millones | 2021–2024 | annual | 6 | Checked against a published figure |
+| `segment_operating_income\|cogeneracion` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | Checked against a published figure |
+| `segment_operating_income\|companias_subsidiarias` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2013 | annual | 2 | Checked against a published figure |
+| `segment_operating_income\|corporate` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | Checked against a published figure |
+| `segment_operating_income\|corporativo_y_subsidiarias` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2018–2021 | annual | 6 | Checked against a published figure |
+| `segment_operating_income\|deer_park` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | Checked against a published figure |
+| `segment_operating_income\|eliminaciones_entre_entidades` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2018 | annual | 10 | Checked against a published figure |
+| `segment_operating_income\|eliminaciones_entre_entidades` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2018 | annual | 2 | Checked against a published figure |
+| `segment_operating_income\|eliminations` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | Checked against a published figure |
+| `segment_operating_income\|etileno` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | Checked against a published figure |
+| `segment_operating_income\|exploration_and_production` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2026 | annual/cumulative/quarter | 38 | Checked against a published figure |
+| `segment_operating_income\|exploration_and_production` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2026 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `segment_operating_income\|fertilizantes` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2020 | annual | 12 | Checked against a published figure |
+| `segment_operating_income\|gas_y_petroquimica_basica` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2018 | annual | 10 | Checked against a published figure |
+| `segment_operating_income\|gas_y_petroquimica_basica` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2018 | annual | 2 | Checked against a published figure |
+| `segment_operating_income\|industrial_transformation` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | Checked against a published figure |
+| `segment_operating_income\|logistics` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `segment_operating_income\|other_subsidiaries` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | Checked against a published figure |
+| `segment_operating_income\|otros_segmentos_de_apoyo_a_la_operacion` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | Checked against a published figure |
+| `segment_operating_income\|perforacion` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | Checked against a published figure |
+| `segment_operating_income\|petroleos_mexicanos` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2013 | annual | 2 | Checked against a published figure |
+| `segment_operating_income\|petroleos_mexicanos_y_companias_subsidiarias` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2013–2018 | annual | 10 | Checked against a published figure |
+| `segment_operating_income\|petroquimica` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2018 | annual | 10 | Checked against a published figure |
+| `segment_operating_income\|petroquimica` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2018 | annual | 2 | Checked against a published figure |
+| `segment_operating_income\|procesos_industriales` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | Checked against a published figure |
+| `segment_operating_income\|refinacion` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2018 | annual | 10 | Checked against a published figure |
+| `segment_operating_income\|refinacion` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2018 | annual | 2 | Checked against a published figure |
+| `segment_operating_income\|total` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2026 | annual/cumulative/quarter | 38 | Checked against a published figure |
+| `segment_operating_income\|total` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2026 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `segment_operating_income\|trading_companies` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2012–2026 | annual/cumulative/quarter | 38 | Checked against a published figure |
+| `segment_operating_income\|trading_companies` | Rendimiento (pérdida) de operación | Información por segmentos | millions | 2012–2026 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `segment_operating_income\|transformacion_energetica` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | Checked against a published figure |
+| `segment_operating_income\|transformacion_industrial_4` | Rendimiento (pérdida) de operación | Información por Segmentos | MXN millones | 2015–2018 | annual | 4 | Checked against a published figure |
+| `segment_operating_income\|tri` | Rendimiento (pérdida) de operación | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | Checked against a published figure |
+| `segment_sales\|cogeneracion` | Ventas totales | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | Checked against a published figure |
+| `segment_sales\|companias_subsidiarias` | Ventas totales | Información por segmentos | millions | 2012–2013 | annual | 2 | Checked against a published figure |
+| `segment_sales\|companias_subsidiarias_y_corporativo` | Ventas totales | Información por segmentos | millions | 2009–2012 | annual | 4 | Checked against a published figure |
+| `segment_sales\|corporate` | Ventas totales | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | Checked against a published figure |
+| `segment_sales\|corporativo_y_subsidiarias` | Ventas totales | Información por segmentos | MXN millones | 2018–2021 | annual | 6 | Checked against a published figure |
+| `segment_sales\|deer_park` | Ventas totales | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | Checked against a published figure |
+| `segment_sales\|eliminaciones_entre_entidades` | Ventas totales | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | Checked against a published figure |
+| `segment_sales\|eliminaciones_entre_entidades` | Ventas totales | Información por segmentos | millions | 2009–2018 | annual | 6 | Checked against a published figure |
+| `segment_sales\|eliminations` | Ventas totales | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | Checked against a published figure |
+| `segment_sales\|etileno` | Ventas totales | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | Checked against a published figure |
+| `segment_sales\|exploration_and_production` | Ventas totales | Información por segmentos | MXN millones | 2009–2026 | annual/cumulative/quarter | 38 | Checked against a published figure |
+| `segment_sales\|exploration_and_production` | Ventas totales | Información por segmentos | millions | 2009–2026 | annual/cumulative/quarter | 6 | Checked against a published figure |
+| `segment_sales\|fertilizantes` | Ventas totales | Información por segmentos | MXN millones | 2014–2020 | annual | 12 | Checked against a published figure |
+| `segment_sales\|gas_y_petroquimica_basica` | Ventas totales | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | Checked against a published figure |
+| `segment_sales\|gas_y_petroquimica_basica` | Ventas totales | Información por segmentos | millions | 2009–2018 | annual | 6 | Checked against a published figure |
+| `segment_sales\|industrial_transformation` | Ventas totales | Información por segmentos | MXN millones | 2018–2026 | annual/cumulative/quarter | 28 | Checked against a published figure |
+| `segment_sales\|logistics` | Ventas totales | Información por segmentos | MXN millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `segment_sales\|other_subsidiaries` | Ventas totales | Información por segmentos | MXN millones | 2021–2026 | annual/cumulative/quarter | 22 | Checked against a published figure |
+| `segment_sales\|otros_segmentos_de_apoyo_a_la_operacion` | Ventas totales | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | Checked against a published figure |
+| `segment_sales\|perforacion` | Ventas totales | Información por segmentos | MXN millones | 2014–2019 | annual | 10 | Checked against a published figure |
+| `segment_sales\|petroleos_mexicanos` | Ventas totales | Información por segmentos | millions | 2012–2013 | annual | 2 | Checked against a published figure |
+| `segment_sales\|petroleos_mexicanos_y_companias_subsidiarias` | Ventas totales | Información por segmentos | MXN millones | 2013–2018 | annual | 10 | Checked against a published figure |
+| `segment_sales\|petroquimica` | Ventas totales | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | Checked against a published figure |
+| `segment_sales\|petroquimica` | Ventas totales | Información por segmentos | millions | 2009–2018 | annual | 6 | Checked against a published figure |
+| `segment_sales\|procesos_industriales` | Ventas totales | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | Checked against a published figure |
+| `segment_sales\|refinacion` | Ventas totales | Información por segmentos | MXN millones | 2009–2018 | annual | 10 | Checked against a published figure |
+| `segment_sales\|refinacion` | Ventas totales | Información por segmentos | millions | 2009–2018 | annual | 6 | Checked against a published figure |
+| `segment_sales\|total` | Ventas totales | Información por segmentos | MXN millones | 2009–2026 | annual/cumulative/quarter | 38 | Checked against a published figure |
+| `segment_sales\|total` | Ventas totales | Información por segmentos | millions | 2009–2026 | annual/cumulative/quarter | 6 | Checked against a published figure |
+| `segment_sales\|trading_companies` | Ventas totales | Información por segmentos | MXN millones | 2012–2026 | annual/cumulative/quarter | 38 | Checked against a published figure |
+| `segment_sales\|trading_companies` | Ventas totales | Información por segmentos | millions | 2012–2026 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `segment_sales\|transformacion_energetica` | Ventas totales | Información por segmentos | MXN millones | 2025–2026 | annual/cumulative/quarter | 7 | Checked against a published figure |
+| `segment_sales\|transformacion_industrial_4` | Ventas totales | Información por Segmentos | MXN millones | 2015–2018 | annual | 4 | Checked against a published figure |
+| `segment_sales\|tri` | Ventas totales | Información por segmentos | MXN millones | 2014–2018 | annual | 8 | Checked against a published figure |
+| `selected_indicators\|impuestos_derechos_y_aprovechamientos_rendimiento_de_operacion` | Impuestos, derechos y aprovechamientos / Rendimiento de operación | Indicadores seleccionados | USD/bpce | 2013–2014 | annual | 2 | No check |
+| `selected_indicators\|impuestos_derechos_y_aprovechamientos_rendimiento_de_operacion` | Impuestos, derechos y aprovechamientos / Rendimiento de operación | Indicadores seleccionados | ratio | 2012–2013 | annual | 2 | No check |
+| `selected_indicators\|impuestos_y_derechos_rendimiento_de_operacion` | Impuestos y derechos / Rendimiento de operación | Indicadores seleccionados | USD/boe | 2021–2026 | annual/cumulative/quarter | 15 | No check |
+| `selected_indicators\|impuestos_y_derechos_rendimiento_de_operacion` | Impuestos y derechos / Rendimiento de operación | Indicadores seleccionados | USD/bpce | 2014–2021 | annual/cumulative/quarter | 14 | No check |
+| `selected_indicators\|rendimiento_de_operacion_produccion_de_hidrocarburos` | Rendimiento de operación / Producción de hidrocarburos (MXN / bpce) | Indicadores seleccionados | MXN / bpce | 2016–2026 | annual/cumulative/quarter | 25 | No check |
+| `selected_indicators\|rendimiento_de_operacion_produccion_de_hidrocarburos` | Rendimiento de operación / Producción de hidrocarburos (MXN/bpce) | Indicadores seleccionados | MXN/bpce | 2013–2016 | annual/cumulative/quarter | 6 | No check |
+| `selected_indicators\|rendimiento_de_operacion_produccion_de_hidrocarburos_ps_bpce` | Rendimiento de operación / Producción de hidrocarburos (Ps./bpce) | Indicadores seleccionados | MXN/boe | 2012–2013 | annual | 2 | No check |
+| `selected_indicators\|rendimiento_neto_produccion_de_hidrocarburos` | Rendimiento neto / Producción de hidrocarburos (MXN/bpce) | Indicadores seleccionados | MXN/bpce | 2013–2026 | annual/cumulative/quarter | 31 | No check |
+| `selected_indicators\|rendimiento_neto_produccion_de_hidrocarburos_ps_bpce` | Rendimiento neto / Producción de hidrocarburos (Ps./bpce) | Indicadores seleccionados | MXN/boe | 2012–2013 | annual | 2 | No check |
+| `services_income` | Ingresos por servicios | Estado de resultados consolidado | MXN millones | 2013–2026 | annual/cumulative/quarter | 72 | Checked against a published figure |
+| `services_income` | Ingresos por servicios | Estado de resultados consolidado | USD millones | 2014–2026 | annual/cumulative/quarter | 36 | Checked against a published figure |
+| `services_income` | Ingresos por servicios | Estado de resultados consolidado | millions | 2012–2013 | annual/cumulative/quarter | 4 | Checked against a published figure |
+| `services_income` | Ingresos por servicios | Estado de resultados consolidado | millions (USD) | 2013 | annual/cumulative/quarter | 2 | Checked against a published figure |
+| `total_sales_and_services_income` | Ingresos totales por ventas y servicios | Estado de resultados consolidado | MXN millones | 2016–2026 | annual/cumulative/quarter | 60 | Checked against a published figure |
+| `total_sales_and_services_income` | Ingresos totales por ventas y servicios | Estado de resultados consolidado | USD millones | 2017–2026 | annual/cumulative/quarter | 30 | Checked against a published figure |
+| `wells_and_assets_impairment` | Deterioro (Reversa) de pozos, ductos, propiedades, plantas y equipo | Estado de resultados consolidado | MXN millones | 2018–2026 | annual/cumulative/quarter | 52 | Checked against a published figure |
+| `wells_and_assets_impairment` | Deterioro (Reversa) de pozos, ductos, propiedades, plantas y equipo | Estado de resultados consolidado | USD millones | 2019–2026 | annual/cumulative/quarter | 26 | Checked against a published figure |
+| `working_capital` | Capital de trabajo (MXN millones) | Indicadores financieros seleccionados | MXN millones | 2013–2026 | instant | 38 | Checked against a published figure |
+| `working_capital` | Capital de trabajo (Ps. MM) | Indicadores financieros seleccionados | millions | 2009–2013 | instant | 8 | Checked against a published figure |
 
 ## Pemex BDI
 
-| Concept | Published name | Table | Unit | Years | Period | Points | Control |
+| Concept | Published name | Table | Unit | Years | Period | Points | Check |
 |---|---|---|---|---|---|---:|---|
-| `bdi\|AEPSTRI11\|gas_natural_seco` | Gas natural seco | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado` | Petrolíferos y gas licuado | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|gas_licuado_c` | Gas licuado (C) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos` | Petrolíferos | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|asfaltos` | Asfaltos | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|combustoleo` | Combustóleo | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|diesel` | Diesel | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|diesel\|otros` | Otros | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|diesel\|pemex_diesel` | Pemex Diesel | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1993–2026 | annual | 34 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|gasolinas_automotrices` | Gasolinas automotrices | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|gasolinas_automotrices\|pemex_magna` | Pemex Magna | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|gasolinas_automotrices\|pemex_premium` | Pemex Premium | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1996–2026 | annual | 31 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|lubricantes` | Lubricantes | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|otros_d` | Otros  (d) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|parafinas` | Parafinas | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|querosenos` | Querosenos | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|querosenos\|otros` | Otros | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2017 | annual | 28 | weak |
-| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|querosenos\|turbosina` | Turbosina | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f` | Petroquímicos (e,f) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|amoniaco` | Amoniaco | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1993–2026 | annual | 34 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|anhidrido_carbonico_g` | Anhídrido carbónico (g) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1993–2026 | annual | 34 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|aromaticos_y_derivados_j` | Aromáticos y derivados (j) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|azufre` | Azufre | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|butano` | Butano | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1993–2026 | annual | 34 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|etano` | Etano | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 2013–2026 | annual | 14 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|glicoles` | Glicoles | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|materia_prima_para_negro_de_humo` | Materia prima para negro de humo | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|metanol` | Metanol | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|naftas_i` | Naftas (i) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 2013–2026 | annual | 14 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|otros_k` | Otros (k) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|oxido_de_etileno` | Óxido de etileno | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|polietilenos` | Polietilenos | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|polietilenos\|polietileno_alta_densidad` | Polietileno alta densidad | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 35 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|polietilenos\|polietileno_baja_densidad` | Polietileno baja densidad | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|propano` | Propano | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1991–2026 | annual | 36 | none |
-| `bdi\|AEPSTRI11\|petroquimicos_e_f\|propileno_h` | Propileno (h) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1993–2026 | annual | 33 | none |
-| `bdi\|AEPSTRI11\|total_b` | Total  (b) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|DAVAVIPGPB\|azufre` | AZUFRE | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPGPB\|de_plantas_de_gas` | DE PLANTAS DE GAS | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|DAVAVIPGPB\|gas_licuado` | GAS LICUADO | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPGPB\|gas_natural` | GAS NATURAL | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPGPB\|petroquimicos` | PETROQUIMICOS | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPGPB\|total` | TOTAL | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPGL\|combustoleo` | COMBUSTOLEO | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPGL\|diesel` | DIESEL | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPGL\|gas_licuado` | GAS LICUADO (2) | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPGL\|gasolinas_automotrices` | GASOLINAS AUTOMOTRICES | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPGL\|otros` | OTROS (3) | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|DAVAVIPPGL\|querosenos` | QUEROSENOS | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPGL\|total_productos_petroliferos` | TOTAL PRODUCTOS PETROLIFEROS | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPQ\|aromaticos_y_derivados` | AROMATICOS Y DERIVADOS | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPQ\|derivados_del_etano\|oxido_de_etileno_y_derivados` | OXIDO DE ETILENO Y DERIVADOS | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPQ\|derivados_del_etano\|polietilenos` | POLIETILENOS | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPQ\|derivados_del_metano\|amoniaco_y_metanol` | AMONIACO Y METANOL | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPQ\|derivados_del_metano\|otros` | OTROS | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPQ\|otros` | OTROS (1) | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPQ\|propileno_y_derivados\|acrilonitrilo_y_propileno` | ACRILONITRILO Y PROPILENO | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPPQ\|propileno_y_derivados\|otros` | OTROS | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2025 | annual | 31 | weak |
-| `bdi\|DAVAVIPPQ\|total` | TOTAL | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPR\|combustible_industrial` | COMBUSTIBLE INDUSTRIAL | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1991–2025 | annual | 27 | weak |
-| `bdi\|DAVAVIPR\|combustoleo` | COMBUSTOLEO | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPR\|diesel` | DIESEL (3) | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPR\|gasoleo_domestico` | GASOLEO DOMESTICO | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1997–2016 | annual | 20 | weak |
-| `bdi\|DAVAVIPR\|gasolinas` | GASOLINAS (2) | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPR\|otros` | OTROS | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|DAVAVIPR\|petroliferos` | PETROLIFEROS | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPR\|petroquimicos_4` | PETROQUIMICOS (4) | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPR\|querosenos` | QUEROSENOS | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|DAVAVIPR\|total` | TOTAL | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|GVALVIN_G\|basicos` | Basicos (1) | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|GVALVIN_G\|gas_licuado` | Gas licuado | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|GVALVIN_G\|gas_natural` | Gas natural | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|GVALVIN_G\|otros` | Otros (2) | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|GVALVIN_G\|petroqu_micos` | Petroqu■micos | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|GVALVIN_G\|total` | Total | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|INDI06\|asfaltos` | Asfaltos | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | strong |
-| `bdi\|INDI06\|combustoleo` | Combustóleo | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | strong |
-| `bdi\|INDI06\|diesel_desulfurado` | Diesel desulfurado | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | strong |
-| `bdi\|INDI06\|gas_licuado` | Gas licuado (2) | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | strong |
-| `bdi\|INDI06\|gas_natural` | Gas natural | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | strong |
-| `bdi\|INDI06\|gasolinas_automotrices` | Gasolinas automotrices | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | strong |
-| `bdi\|INDI06\|otros_petroliferos` | Otros petrolíferos (3) | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | strong |
-| `bdi\|INDI06\|pemex_diesel` | Pemex Diesel | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1993–2026 | annual | 34 | strong |
-| `bdi\|INDI06\|pemex_magna` | Pemex Magna | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | strong |
-| `bdi\|INDI06\|pemex_premium` | Pemex Premium | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1996–2026 | annual | 31 | strong |
-| `bdi\|INDI06\|total_productos_petroliferos` | Total productos petrolíferos | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | strong |
-| `bdi\|INDI06\|turbosina` | Turbosina | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | strong |
-| `bdi\|INDI15\|aromaticos_y_derivados` | Aromáticos y derivados | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|INDI15\|derivados_del_etano\|oxido_de_etileno_y_derivados` | Óxido de etileno y derivados | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|INDI15\|derivados_del_etano\|polietilenos` | Polietilenos | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|INDI15\|derivados_del_metano\|amoniaco_y_metanol` | Amoniaco y metanol | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|INDI15\|derivados_del_metano\|otros` | Otros | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|INDI15\|otros` | Otros (1) | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|INDI15\|propileno_y_derivados\|acrilonitrilo_y_propileno` | Acrilonitrilo y propileno | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|INDI15\|propileno_y_derivados\|otros` | Otros | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2025 | annual | 31 | weak |
-| `bdi\|INDI15\|total` | Total | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|QVALORI\|servicios\|agua_cruda_y_vapor_a_particulares` | Agua cruda y vapor a particulares | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1993–2006 | annual | 14 | none |
-| `bdi\|QVALORI\|servicios\|energia_electrica_a_c_f_e` | Energía eléctrica a C.F.E. | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1993–2011 | annual | 19 | none |
-| `bdi\|QVALORI\|total` | Total | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|QVALORI\|total\|aromaticos_y_derivados` | Aromáticos y derivados | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|QVALORI\|total\|derivados_del_etano` | Derivados del etano | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|QVALORI\|total\|derivados_del_etano\|etileno_y_derivados_1` | Etileno y Derivados (1) | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2015 | annual | 26 | none |
-| `bdi\|QVALORI\|total\|derivados_del_etano\|otros` | Otros | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 27 | none |
-| `bdi\|QVALORI\|total\|derivados_del_etano\|oxido_de_etileno_y_derivados_1` | Oxido de etileno y Derivados (1) | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|QVALORI\|total\|derivados_del_etano\|polietilenos` | Polietilenos | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|QVALORI\|total\|derivados_del_metano` | Derivados del metano | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|QVALORI\|total\|derivados_del_metano\|amoniaco_y_metanol` | Amoniaco y Metanol | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|QVALORI\|total\|derivados_del_metano\|otros` | Otros | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|QVALORI\|total\|otros` | Otros | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|QVALORI\|total\|propileno_y_derivados` | Propileno y derivados | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2021 | annual | 32 | none |
-| `bdi\|QVALORI\|total\|propileno_y_derivados\|acrilonitrilo_y_propileno` | Acrilonitrilo y Propileno | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2021 | annual | 32 | none |
-| `bdi\|QVALORI\|total\|propileno_y_derivados\|otros` | Otros | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2016 | annual | 22 | none |
-| `bdi\|RVALORI\|petroliferos` | Petrolíferos | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|petroliferos\|asfaltos` | Asfaltos | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|petroliferos\|combustible_industrial` | Combustible Industrial | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1991–2025 | annual | 27 | weak |
-| `bdi\|RVALORI\|petroliferos\|combustoleo` | Combustóleo | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|petroliferos\|combustoleo\|intermedios` | Intermedios | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1991–2026 | annual | 36 | none |
-| `bdi\|RVALORI\|petroliferos\|combustoleo\|panoles` | Pañoles | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1991–2004 | annual | 14 | none |
-| `bdi\|RVALORI\|petroliferos\|combustoleo\|pesado` | Pesado | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|RVALORI\|petroliferos\|coque` | Coque | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|RVALORI\|petroliferos\|diesel` | Diesel | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|petroliferos\|diesel\|desulfurado` | Desulfurado | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1997 | annual | 8 | none |
-| `bdi\|RVALORI\|petroliferos\|diesel\|diesel_ecologico` | Diesel Ecológico | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 2023–2026 | annual | 4 | none |
-| `bdi\|RVALORI\|petroliferos\|diesel\|industrial` | Industrial | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|RVALORI\|petroliferos\|diesel\|marino` | Marino | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1993–2026 | annual | 34 | none |
-| `bdi\|RVALORI\|petroliferos\|diesel\|panoles` | Pañoles | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1995 | annual | 6 | none |
-| `bdi\|RVALORI\|petroliferos\|diesel\|pemex_diesel_3` | Pemex Diesel (3) | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1993–2026 | annual | 34 | weak |
-| `bdi\|RVALORI\|petroliferos\|fondo_impex` | Fondo Impex | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1992 | annual | 3 | none |
-| `bdi\|RVALORI\|petroliferos\|gasoleo_domestico` | Gasóleo doméstico | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1997–2016 | annual | 20 | weak |
-| `bdi\|RVALORI\|petroliferos\|gasolinas` | Gasolinas | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|petroliferos\|gasolinas\|gasaviones` | Gasaviones | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|RVALORI\|petroliferos\|gasolinas\|nova` | Nova | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1998 | annual | 9 | none |
-| `bdi\|RVALORI\|petroliferos\|gasolinas\|otras_2` | Otras (2) | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | none |
-| `bdi\|RVALORI\|petroliferos\|gasolinas\|pemex_magna` | Pemex Magna | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|petroliferos\|gasolinas\|pemex_premium` | Pemex Premium | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1996–2026 | annual | 31 | weak |
-| `bdi\|RVALORI\|petroliferos\|grasas` | Grasas | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1995 | annual | 6 | none |
-| `bdi\|RVALORI\|petroliferos\|impregnante` | Impregnante | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1992–1997 | annual | 6 | none |
-| `bdi\|RVALORI\|petroliferos\|lubricantes` | Lubricantes | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|petroliferos\|nafta_pesada_catalitica` | Nafta pesada catalítica | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1996 | annual | 7 | none |
-| `bdi\|RVALORI\|petroliferos\|parafinas` | Parafinas | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|petroliferos\|querosenos` | Querosenos | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|petroliferos\|querosenos\|otros` | Otros | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2017 | annual | 28 | weak |
-| `bdi\|RVALORI\|petroliferos\|querosenos\|turbosina` | Turbosina | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|petroquimicos` | Petroquímicos | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
-| `bdi\|RVALORI\|total` | Total | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | weak |
+| `bdi\|AEPSTRI11\|gas_natural_seco` | Gas natural seco | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado` | Petrolíferos y gas licuado | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|gas_licuado_c` | Gas licuado (C) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos` | Petrolíferos | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|asfaltos` | Asfaltos | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|combustoleo` | Combustóleo | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|diesel` | Diesel | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|diesel\|otros` | Otros | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|diesel\|pemex_diesel` | Pemex Diesel | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1993–2026 | annual | 34 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|gasolinas_automotrices` | Gasolinas automotrices | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|gasolinas_automotrices\|pemex_magna` | Pemex Magna | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|gasolinas_automotrices\|pemex_premium` | Pemex Premium | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1996–2026 | annual | 31 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|lubricantes` | Lubricantes | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|otros_d` | Otros  (d) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|parafinas` | Parafinas | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|querosenos` | Querosenos | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|querosenos\|otros` | Otros | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2017 | annual | 28 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroliferos_y_gas_licuado\|petroliferos\|querosenos\|turbosina` | Turbosina | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f` | Petroquímicos (e,f) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|amoniaco` | Amoniaco | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1993–2026 | annual | 34 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|anhidrido_carbonico_g` | Anhídrido carbónico (g) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1993–2026 | annual | 34 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|aromaticos_y_derivados_j` | Aromáticos y derivados (j) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|azufre` | Azufre | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|butano` | Butano | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1993–2026 | annual | 34 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|etano` | Etano | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 2013–2026 | annual | 14 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|glicoles` | Glicoles | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|materia_prima_para_negro_de_humo` | Materia prima para negro de humo | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|metanol` | Metanol | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|naftas_i` | Naftas (i) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 2013–2026 | annual | 14 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|otros_k` | Otros (k) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|oxido_de_etileno` | Óxido de etileno | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|polietilenos` | Polietilenos | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|polietilenos\|polietileno_alta_densidad` | Polietileno alta densidad | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 35 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|polietilenos\|polietileno_baja_densidad` | Polietileno baja densidad | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|propano` | Propano | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1991–2026 | annual | 36 | No check |
+| `bdi\|AEPSTRI11\|petroquimicos_e_f\|propileno_h` | Propileno (h) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1993–2026 | annual | 33 | No check |
+| `bdi\|AEPSTRI11\|total_b` | Total  (b) | Valor de ventas internas (AEPSTRI11) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|DAVAVIPGPB\|azufre` | AZUFRE | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPGPB\|de_plantas_de_gas` | DE PLANTAS DE GAS | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|DAVAVIPGPB\|gas_licuado` | GAS LICUADO | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPGPB\|gas_natural` | GAS NATURAL | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPGPB\|petroquimicos` | PETROQUIMICOS | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPGPB\|total` | TOTAL | Valor de ventas internas de productos elaborados en los Complejos Procesadores de Gas (DAVAVIPGPB) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPGL\|combustoleo` | COMBUSTOLEO | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPGL\|diesel` | DIESEL | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPGL\|gas_licuado` | GAS LICUADO (2) | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPGL\|gasolinas_automotrices` | GASOLINAS AUTOMOTRICES | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPGL\|otros` | OTROS (3) | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|DAVAVIPPGL\|querosenos` | QUEROSENOS | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPGL\|total_productos_petroliferos` | TOTAL PRODUCTOS PETROLIFEROS | Valor de las ventas internas de productos petrolíferos y gas licuado (DAVAVIPPGL) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPQ\|aromaticos_y_derivados` | AROMATICOS Y DERIVADOS | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPQ\|derivados_del_etano\|oxido_de_etileno_y_derivados` | OXIDO DE ETILENO Y DERIVADOS | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPQ\|derivados_del_etano\|polietilenos` | POLIETILENOS | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPQ\|derivados_del_metano\|amoniaco_y_metanol` | AMONIACO Y METANOL | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPQ\|derivados_del_metano\|otros` | OTROS | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPQ\|otros` | OTROS (1) | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPQ\|propileno_y_derivados\|acrilonitrilo_y_propileno` | ACRILONITRILO Y PROPILENO | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPPQ\|propileno_y_derivados\|otros` | OTROS | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2025 | annual | 31 | Same-source consistency only |
+| `bdi\|DAVAVIPPQ\|total` | TOTAL | Valor de las ventas internas de productos petroquímicos (DAVAVIPPQ) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPR\|combustible_industrial` | COMBUSTIBLE INDUSTRIAL | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1991–2025 | annual | 27 | Same-source consistency only |
+| `bdi\|DAVAVIPR\|combustoleo` | COMBUSTOLEO | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPR\|diesel` | DIESEL (3) | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPR\|gasoleo_domestico` | GASOLEO DOMESTICO | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1997–2016 | annual | 20 | Same-source consistency only |
+| `bdi\|DAVAVIPR\|gasolinas` | GASOLINAS (2) | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPR\|otros` | OTROS | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|DAVAVIPR\|petroliferos` | PETROLIFEROS | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPR\|petroquimicos_4` | PETROQUIMICOS (4) | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPR\|querosenos` | QUEROSENOS | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|DAVAVIPR\|total` | TOTAL | Valor de las ventas internas de productos petrolíferos elaborados en el Sistema Nacional de Refinación (DAVAVIPR) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|GVALVIN_G\|basicos` | Basicos (1) | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|GVALVIN_G\|gas_licuado` | Gas licuado | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|GVALVIN_G\|gas_natural` | Gas natural | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|GVALVIN_G\|otros` | Otros (2) | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|GVALVIN_G\|petroqu_micos` | Petroqu■micos | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|GVALVIN_G\|total` | Total | Valor de ventas internas (GVALVIN_G) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|INDI06\|asfaltos` | Asfaltos | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Checked against a published figure |
+| `bdi\|INDI06\|combustoleo` | Combustóleo | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Checked against a published figure |
+| `bdi\|INDI06\|diesel_desulfurado` | Diesel desulfurado | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Checked against a published figure |
+| `bdi\|INDI06\|gas_licuado` | Gas licuado (2) | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Checked against a published figure |
+| `bdi\|INDI06\|gas_natural` | Gas natural | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Checked against a published figure |
+| `bdi\|INDI06\|gasolinas_automotrices` | Gasolinas automotrices | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Checked against a published figure |
+| `bdi\|INDI06\|otros_petroliferos` | Otros petrolíferos (3) | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Checked against a published figure |
+| `bdi\|INDI06\|pemex_diesel` | Pemex Diesel | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1993–2026 | annual | 34 | Checked against a published figure |
+| `bdi\|INDI06\|pemex_magna` | Pemex Magna | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Checked against a published figure |
+| `bdi\|INDI06\|pemex_premium` | Pemex Premium | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1996–2026 | annual | 31 | Checked against a published figure |
+| `bdi\|INDI06\|total_productos_petroliferos` | Total productos petrolíferos | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Checked against a published figure |
+| `bdi\|INDI06\|turbosina` | Turbosina | Valor de las ventas internas de productos petrolíferos y gas natural (INDI06) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Checked against a published figure |
+| `bdi\|INDI15\|aromaticos_y_derivados` | Aromáticos y derivados | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|INDI15\|derivados_del_etano\|oxido_de_etileno_y_derivados` | Óxido de etileno y derivados | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|INDI15\|derivados_del_etano\|polietilenos` | Polietilenos | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|INDI15\|derivados_del_metano\|amoniaco_y_metanol` | Amoniaco y metanol | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|INDI15\|derivados_del_metano\|otros` | Otros | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|INDI15\|otros` | Otros (1) | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|INDI15\|propileno_y_derivados\|acrilonitrilo_y_propileno` | Acrilonitrilo y propileno | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|INDI15\|propileno_y_derivados\|otros` | Otros | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2025 | annual | 31 | Same-source consistency only |
+| `bdi\|INDI15\|total` | Total | Valor de las ventas internas de productos petroquímicos (INDI15) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|QVALORI\|servicios\|agua_cruda_y_vapor_a_particulares` | Agua cruda y vapor a particulares | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1993–2006 | annual | 14 | No check |
+| `bdi\|QVALORI\|servicios\|energia_electrica_a_c_f_e` | Energía eléctrica a C.F.E. | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1993–2011 | annual | 19 | No check |
+| `bdi\|QVALORI\|total` | Total | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|QVALORI\|total\|aromaticos_y_derivados` | Aromáticos y derivados | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|QVALORI\|total\|derivados_del_etano` | Derivados del etano | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|QVALORI\|total\|derivados_del_etano\|etileno_y_derivados_1` | Etileno y Derivados (1) | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2015 | annual | 26 | No check |
+| `bdi\|QVALORI\|total\|derivados_del_etano\|otros` | Otros | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 27 | No check |
+| `bdi\|QVALORI\|total\|derivados_del_etano\|oxido_de_etileno_y_derivados_1` | Oxido de etileno y Derivados (1) | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|QVALORI\|total\|derivados_del_etano\|polietilenos` | Polietilenos | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|QVALORI\|total\|derivados_del_metano` | Derivados del metano | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|QVALORI\|total\|derivados_del_metano\|amoniaco_y_metanol` | Amoniaco y Metanol | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|QVALORI\|total\|derivados_del_metano\|otros` | Otros | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|QVALORI\|total\|otros` | Otros | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|QVALORI\|total\|propileno_y_derivados` | Propileno y derivados | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2021 | annual | 32 | No check |
+| `bdi\|QVALORI\|total\|propileno_y_derivados\|acrilonitrilo_y_propileno` | Acrilonitrilo y Propileno | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2021 | annual | 32 | No check |
+| `bdi\|QVALORI\|total\|propileno_y_derivados\|otros` | Otros | Valor de las ventas internas (QVALORI) | millones de pesos (MXN) | 1990–2016 | annual | 22 | No check |
+| `bdi\|RVALORI\|petroliferos` | Petrolíferos | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|asfaltos` | Asfaltos | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|combustible_industrial` | Combustible Industrial | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1991–2025 | annual | 27 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|combustoleo` | Combustóleo | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|combustoleo\|intermedios` | Intermedios | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1991–2026 | annual | 36 | No check |
+| `bdi\|RVALORI\|petroliferos\|combustoleo\|panoles` | Pañoles | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1991–2004 | annual | 14 | No check |
+| `bdi\|RVALORI\|petroliferos\|combustoleo\|pesado` | Pesado | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|RVALORI\|petroliferos\|coque` | Coque | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|RVALORI\|petroliferos\|diesel` | Diesel | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|diesel\|desulfurado` | Desulfurado | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1997 | annual | 8 | No check |
+| `bdi\|RVALORI\|petroliferos\|diesel\|diesel_ecologico` | Diesel Ecológico | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 2023–2026 | annual | 4 | No check |
+| `bdi\|RVALORI\|petroliferos\|diesel\|industrial` | Industrial | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|RVALORI\|petroliferos\|diesel\|marino` | Marino | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1993–2026 | annual | 34 | No check |
+| `bdi\|RVALORI\|petroliferos\|diesel\|panoles` | Pañoles | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1995 | annual | 6 | No check |
+| `bdi\|RVALORI\|petroliferos\|diesel\|pemex_diesel_3` | Pemex Diesel (3) | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1993–2026 | annual | 34 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|fondo_impex` | Fondo Impex | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1992 | annual | 3 | No check |
+| `bdi\|RVALORI\|petroliferos\|gasoleo_domestico` | Gasóleo doméstico | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1997–2016 | annual | 20 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|gasolinas` | Gasolinas | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|gasolinas\|gasaviones` | Gasaviones | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|RVALORI\|petroliferos\|gasolinas\|nova` | Nova | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1998 | annual | 9 | No check |
+| `bdi\|RVALORI\|petroliferos\|gasolinas\|otras_2` | Otras (2) | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | No check |
+| `bdi\|RVALORI\|petroliferos\|gasolinas\|pemex_magna` | Pemex Magna | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|gasolinas\|pemex_premium` | Pemex Premium | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1996–2026 | annual | 31 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|grasas` | Grasas | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1995 | annual | 6 | No check |
+| `bdi\|RVALORI\|petroliferos\|impregnante` | Impregnante | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1992–1997 | annual | 6 | No check |
+| `bdi\|RVALORI\|petroliferos\|lubricantes` | Lubricantes | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|nafta_pesada_catalitica` | Nafta pesada catalítica | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–1996 | annual | 7 | No check |
+| `bdi\|RVALORI\|petroliferos\|parafinas` | Parafinas | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|querosenos` | Querosenos | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|querosenos\|otros` | Otros | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2017 | annual | 28 | Same-source consistency only |
+| `bdi\|RVALORI\|petroliferos\|querosenos\|turbosina` | Turbosina | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|petroquimicos` | Petroquímicos | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
+| `bdi\|RVALORI\|total` | Total | Valor de las ventas internas (RVALORI) | millones de pesos (MXN) | 1990–2026 | annual | 37 | Same-source consistency only |
 
 ## SEC EDGAR
 
-| Concept | Published name | Table | Unit | Years | Period | Points | Control |
+| Concept | Published name | Table | Unit | Years | Period | Points | Check |
 |---|---|---|---|---|---|---:|---|
-| `administrative_expense` | AdministrativeExpense |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 68 | not classified |
-| `administrative_expense` | AdministrativeExpense |  | units (USD) | 2017–2024 | annual | 8 | not classified |
-| `depreciation_and_amortisation_expense` | DepreciationAndAmortisationExpense |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 46 | not classified |
-| `gross_profit` | GrossProfit |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 70 | not classified |
-| `gross_profit` | GrossProfit |  | units (USD) | 2017–2024 | annual/cumulative | 9 | not classified |
-| `net_profit_loss` | ProfitLoss |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 70 | not classified |
-| `net_profit_loss` | ProfitLoss |  | units (USD) | 2017–2024 | annual/cumulative | 9 | not classified |
-| `operating_profit_loss` | ProfitLossFromOperatingActivities |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 70 | not classified |
-| `operating_profit_loss` | ProfitLossFromOperatingActivities |  | units (USD) | 2017–2024 | annual/cumulative | 9 | not classified |
-| `revenue` | Revenue |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 70 | not classified |
-| `revenue` | Revenue |  | units (USD) | 2017–2024 | annual/cumulative | 9 | not classified |
+| `administrative_expense` | AdministrativeExpense |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 68 | Not assessed |
+| `administrative_expense` | AdministrativeExpense |  | units (USD) | 2017–2024 | annual | 8 | Not assessed |
+| `depreciation_and_amortisation_expense` | DepreciationAndAmortisationExpense |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 46 | Not assessed |
+| `gross_profit` | GrossProfit |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 70 | Not assessed |
+| `gross_profit` | GrossProfit |  | units (USD) | 2017–2024 | annual/cumulative | 9 | Not assessed |
+| `net_profit_loss` | ProfitLoss |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 70 | Not assessed |
+| `net_profit_loss` | ProfitLoss |  | units (USD) | 2017–2024 | annual/cumulative | 9 | Not assessed |
+| `operating_profit_loss` | ProfitLossFromOperatingActivities |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 70 | Not assessed |
+| `operating_profit_loss` | ProfitLossFromOperatingActivities |  | units (USD) | 2017–2024 | annual/cumulative | 9 | Not assessed |
+| `revenue` | Revenue |  | units (MXN) | 2015–2025 | annual/cumulative/quarter | 70 | Not assessed |
+| `revenue` | Revenue |  | units (USD) | 2017–2024 | annual/cumulative | 9 | Not assessed |

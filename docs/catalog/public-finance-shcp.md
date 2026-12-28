@@ -4,48 +4,61 @@
 
 41 series, 7,790 data points, snapshot of 2026-12-28. One row per series. [Back to the catalog index](../catalog.md) · [how we count](../../README.md#how-we-count) · [how it is verified](../../README.md#how-it-is-verified).
 
+**Cross-checked: 15 %** of the data points of this topic. Kinds of check: Checked against a published figure (`strong`); Checked against another Pemex document (`annex-or-20F`); Same-source consistency only (`weak`); No check (`none`); Not assessed (`not classified`). **Cross-checked** is the first two kinds together; "Same-source consistency only" is never counted in it, and "Not assessed" means the library applies no check rule to that source.
+
+## Includes
+
+Each item gives its series, sources and years; an item can overlap another.
+
+- Revenue of Pemex (own revenue, sales, transfers): 13 series · SHCP · 2011–2026
+- Petroleum revenue of the federal government and the public sector: 4 series · SHCP · 2011–2026
+- Expenditure of Pemex (total, operating, capital, interest): 17 series · SHCP · 2011–2026
+- Financing and net borrowing: 3 series · SHCP · 2011–2026
+- Financial and primary balance: 3 series · SHCP · 2011–2026
+- Other series of the topic: 1
+
 ## SHCP public finance
 
-| Concept | Published name | Table | Unit | Years | Period | Points | Control |
+| Concept | Published name | Table | Unit | Years | Period | Points | Check |
 |---|---|---|---|---|---|---:|---|
-| `shcp\|XAB` | Ingresos del Sector Público |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | strong |
-| `shcp\|XAB21` | Ingresos Petroleros del Sector Público |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | strong |
-| `shcp\|XAB2120` | Ingresos Petroleros del Gobierno Federal |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | strong |
-| `shcp\|XAC` | Gasto Neto Pagado del Sector Público |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | strong |
-| `shcp\|XKC0000` | Resultado de Finanzas Públicas Balance Financiero (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0101` | Resultado de Finanzas Públicas Balance Primario (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0102` | Resultado de Finanzas Públicas Balance antes de Transferencias (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0104` | Ingreso de Finanzas Públicas Ingreso Propio (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | strong |
-| `shcp\|XKC0105` | Ingreso de Finanzas Públicas Venta de Bienes y Servicios Neta (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0106` | Ingreso de Finanzas Públicas Venta de Bienes y Servicios (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0113` | Gasto de Finanzas Públicas Derechos y Enteros (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0114` | Ingreso de Finanzas Públicas Cuotas a la Seguridad Social |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0115` | Ingreso de Finanzas Públicas Cuotas a la Seguridad Social IMSS |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0116` | Ingreso de Finanzas Públicas Cuotas a la Seguridad Social ISSSTE |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0122` | Ingreso de Finanzas Públicas Transferencias Totales (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0123` | Ingreso de Finanzas Públicas Transferencias Corrientes (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0126` | Ingreso de Finanzas Públicas Transferencias de Capital (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0130` | Gasto de Finanzas Públicas Gasto Total (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0131` | Gasto de Finanzas Públicas Gasto Programable (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0133` | Gasto de Finanzas Públicas Gasto de Operación (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0134` | Gasto de Finanzas Públicas Servicios Personales (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0139` | Gasto de Finanzas Públicas Pensiones (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0143` | Gasto de Finanzas Públicas Otras Erogaciones (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0144` | Gasto de Finanzas Públicas Ajenas de Terceros Netas (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0145` | Gasto de Finanzas Públicas Gasto de Capital (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0146` | Gasto de Finanzas Públicas Inversión Física (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0154` | Gasto de Finanzas Públicas Inversión Financiera (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0155` | Gasto de Finanzas Públicas Ajenas Recuperables Netas (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0156` | Gasto de Finanzas Públicas Inversión Financiera Otros (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0157` | Gasto de Finanzas Públicas Costo Financiero Neto Intereses (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0160` | Financiamiento de Finanzas Públicas Financiamiento Neto (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0161` | Financiamiento de Finanzas Públicas Endeudamiento Neto (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0168` | Financiamiento de Finanzas Públicas Variación de Disponibilidades (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0171` | Ingreso de Finanzas Públicas Ingresos Propios sin Estatutarias (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0174` | Gasto de Finanzas Públicas Otros Gastos de Operación (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0177` | Ingreso de Finanzas Públicas Venta de Bienes y Servicios Interna (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0178` | Ingreso de Finanzas Públicas Venta de Bienes y Servicios Externa (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0179` | Ingreso de Finanzas Públicas Ingresos Diversos (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0180` | Gasto de Finanzas Públicas Materiales y Suministros c/Pidiregas (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XKC0181` | Gasto de Finanzas Públicas Servicios Generales c/Pidiregas (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | none |
-| `shcp\|XNA0101` | Ingresos Presupuestarios del Gobierno Federal |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | strong |
+| `shcp\|XAB` | Ingresos del Sector Público |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | Checked against a published figure |
+| `shcp\|XAB21` | Ingresos Petroleros del Sector Público |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | Checked against a published figure |
+| `shcp\|XAB2120` | Ingresos Petroleros del Gobierno Federal |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | Checked against a published figure |
+| `shcp\|XAC` | Gasto Neto Pagado del Sector Público |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | Checked against a published figure |
+| `shcp\|XKC0000` | Resultado de Finanzas Públicas Balance Financiero (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0101` | Resultado de Finanzas Públicas Balance Primario (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0102` | Resultado de Finanzas Públicas Balance antes de Transferencias (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0104` | Ingreso de Finanzas Públicas Ingreso Propio (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | Checked against a published figure |
+| `shcp\|XKC0105` | Ingreso de Finanzas Públicas Venta de Bienes y Servicios Neta (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0106` | Ingreso de Finanzas Públicas Venta de Bienes y Servicios (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0113` | Gasto de Finanzas Públicas Derechos y Enteros (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0114` | Ingreso de Finanzas Públicas Cuotas a la Seguridad Social |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0115` | Ingreso de Finanzas Públicas Cuotas a la Seguridad Social IMSS |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0116` | Ingreso de Finanzas Públicas Cuotas a la Seguridad Social ISSSTE |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0122` | Ingreso de Finanzas Públicas Transferencias Totales (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0123` | Ingreso de Finanzas Públicas Transferencias Corrientes (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0126` | Ingreso de Finanzas Públicas Transferencias de Capital (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0130` | Gasto de Finanzas Públicas Gasto Total (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0131` | Gasto de Finanzas Públicas Gasto Programable (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0133` | Gasto de Finanzas Públicas Gasto de Operación (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0134` | Gasto de Finanzas Públicas Servicios Personales (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0139` | Gasto de Finanzas Públicas Pensiones (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0143` | Gasto de Finanzas Públicas Otras Erogaciones (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0144` | Gasto de Finanzas Públicas Ajenas de Terceros Netas (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0145` | Gasto de Finanzas Públicas Gasto de Capital (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0146` | Gasto de Finanzas Públicas Inversión Física (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0154` | Gasto de Finanzas Públicas Inversión Financiera (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0155` | Gasto de Finanzas Públicas Ajenas Recuperables Netas (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0156` | Gasto de Finanzas Públicas Inversión Financiera Otros (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0157` | Gasto de Finanzas Públicas Costo Financiero Neto Intereses (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0160` | Financiamiento de Finanzas Públicas Financiamiento Neto (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0161` | Financiamiento de Finanzas Públicas Endeudamiento Neto (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0168` | Financiamiento de Finanzas Públicas Variación de Disponibilidades (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0171` | Ingreso de Finanzas Públicas Ingresos Propios sin Estatutarias (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0174` | Gasto de Finanzas Públicas Otros Gastos de Operación (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0177` | Ingreso de Finanzas Públicas Venta de Bienes y Servicios Interna (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0178` | Ingreso de Finanzas Públicas Venta de Bienes y Servicios Externa (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0179` | Ingreso de Finanzas Públicas Ingresos Diversos (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0180` | Gasto de Finanzas Públicas Materiales y Suministros c/Pidiregas (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XKC0181` | Gasto de Finanzas Públicas Servicios Generales c/Pidiregas (Pemex) |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | No check |
+| `shcp\|XNA0101` | Ingresos Presupuestarios del Gobierno Federal |  | Miles de Pesos (MXN) | 2011–2026 | month | 190 | Checked against a published figure |
