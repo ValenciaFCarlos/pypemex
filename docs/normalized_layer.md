@@ -9,7 +9,7 @@ cells = pm.normalized_cells(sources=["pemex_bdi"])        # one source
 pm.coverage(sources=["pemex_annexes"])                     # now with the columns `normalized` and `normalized_percent`
 ```
 
-The raw layers say *what is printed*. The homologated layer (the curated concepts of the mappers) says *what it means*, for a small part of it. This layer sits between them: **every cell with a figure gets an identifier made by a rule, without inventing a name and without interpreting a label.** The identifier says "this printed cell", never "this is the net result". The curated concepts do not change: a cell a mapper already homologates keeps its concept and is linked to the identifier.
+The raw layers say *what is printed*. The homologated layer (the curated concepts of the mappers) says *what it means*, for a small part of it. This layer is not a step between them: it is a branch from the raw layer, next to the mappers of the homologated layer. **Every cell with a figure gets an identifier made by a rule, without inventing a name and without interpreting a label.** The identifier says "this printed cell", never "this is the net result". The layer reads every cell with a figure of the raw layer (not only the homologated ones); the mapped rows are used only as a lookup by cell address, so a cell a mapper already homologates keeps its concept and is linked to the identifier, and the others have `concept` missing and `homologated=False`. The curated concepts do not change. The SEC and the SHCP are not in this layer.
 
 ## The rule
 

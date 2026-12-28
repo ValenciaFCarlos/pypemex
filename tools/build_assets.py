@@ -228,8 +228,9 @@ def render_flow(snapshot: dict) -> str:
            '<title id="t">How the data flows through pypemex</title>',
            '<desc id="d">Five official public sources (SHCP, SEC EDGAR, quarterly annexes, annual audited PDFs, BDI). SEC, annexes, PDFs and BDI '
            'have a raw layer and go from it straight to the homologated layer; the SHCP has no public raw layer and goes to the homologated layer directly. '
-           'From the raw layer of annexes, PDFs and BDI a separate normalized layer gives every cell a stable cell_id and links the concept of the '
-           'homologated layer; it is not a step of the tables. The homologated layer ends in the pypemex tables. Apart, with a dashed border, '
+           'A separate normalized layer reads every cell with a figure of the raw layer of annexes, PDFs and BDI and gives it a stable cell_id; '
+           'it also copies the concept of the cells a mapper takes, by cell address, and leaves the rest without concept. It is not a step of the tables. '
+           'The homologated layer, which covers only the cells a mapper takes, ends in the pypemex tables. Apart, with a dashed border, '
            f'pypemex.calculations holds {snapshot["formulas"]} formulas; the core never imports it. Everything is cached locally and every row keeps its source.</desc>',
            '<defs>',
            '<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/></marker>',
@@ -256,19 +257,19 @@ def render_flow(snapshot: dict) -> str:
         out += [_box(x, 170, 180, 160, colour, tint), _t(x + 90, 204, title, 18, colour, "700", "middle")]
         out += [_t(x + 90, 236 + j * 24, row, 14, "#e6edf3" if j < 2 else "#9da7b3", "400", "middle") for j, row in enumerate(rows)]
     out += [_box(520, 360, 180, 90, INDIGO, "#1a1c38"), _t(610, 390, "normalized", 18, INDIGO, "700", "middle"),
-            _t(610, 414, "Every cell gets a", 14, "#e6edf3", "400", "middle"), _t(610, 436, "stable cell_id", 14, "#e6edf3", "400", "middle"),
+            _t(610, 414, "Every cell with a figure", 14, "#e6edf3", "400", "middle"), _t(610, 436, "gets a stable cell_id", 14, "#e6edf3", "400", "middle"),
             # SHCP: no public raw layer, straight to homologated
             f'<path d="M262 135 L820 135 L820 168" fill="none" stroke="{AMBER}" stroke-width="2.5" marker-end="url(#s)"/>',
             _t(540, 126, "SHCP: no public raw layer, mapped directly", 13, "#fde68a", "400", "middle"),
             # raw -> homologated (SEC, annexes, PDFs, BDI)
             _t(610, 240, "SEC, annexes, PDFs, BDI", 12, "#9da7b3", "400", "middle"),
-            _t(610, 270, "mapped, not normalized", 12, "#9da7b3", "400", "middle"),
+            _t(610, 270, "only the cells a mapper takes", 12, "#9da7b3", "400", "middle"),
             # raw -> normalized (annexes, PDFs, BDI)
             f'<path d="M400 332 C 400 400, 450 405, 518 405" fill="none" stroke="{INDIGO}" stroke-width="2.5" marker-end="url(#i)"/>',
-            _t(412, 376, "annexes, PDFs, BDI", 12, "#a5b4fc"),
-            # homologated -> normalized: only the concept is linked
+            _t(412, 376, "all cells", 12, "#a5b4fc"),
+            # homologated -> normalized: the concept of the mapped cells is copied by cell address
             f'<path d="M820 332 C 820 400, 770 405, 702 405" fill="none" stroke="{INDIGO}" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#i)"/>',
-            _t(830, 374, "links the concept", 13, "#a5b4fc")]
+            _t(830, 374, "copies the concept", 13, "#a5b4fc")]
     out += [_box(960, 170, 210, 160, GREEN, "#0c2a22"), _t(1065, 204, "pypemex tables", 18, GREEN, "700", "middle"),
             _t(1065, 236, "pm.financials()", 14, "#e6edf3", "400", "middle"), _t(1065, 260, "and the other table", 14, "#e6edf3", "400", "middle"),
             _t(1065, 284, "functions", 14, "#e6edf3", "400", "middle"), _t(1065, 308, "one row per datum", 14, "#9da7b3", "400", "middle")]

@@ -108,12 +108,12 @@ Every series, one per row, by topic and by source, with its concept, its publish
 
 ![Flow from the five official sources through the raw, normalized and homologated layers to the pypemex tables; pypemex.calculations sits apart and the core never imports it.](assets/data-flow.svg)
 
-Every figure takes the same path, and each layer is available on its own:
+Each layer is available on its own. The raw layer feeds two branches: the normalized layer, which covers every cell with a figure, and the mappers of the homologated layer, which cover only the cells they take:
 
 - **Sources.** The five official public sources below. Data is downloaded when you call a function, once, into a local cache.
 - **raw.** The figures exactly as the source publishes them: `pm.pemex_annexes_raw_cells()`, `pm.pemex_bdi_raw_cells()`, `pm.pemex_statements_raw_cells()`, `pm.edgar_raw_facts()`.
-- **normalized.** Every cell gets a stable `cell_id` made by a rule. It says nothing about what the cell means ([docs/normalized_layer.md](docs/normalized_layer.md)).
-- **homologated.** A curated concept takes the cell, and the unit is corrected where it could be proved; the cell is marked as homologated, and the kind of check it has (or the lack of one) is recorded for it.
+- **normalized.** Annexes, BDI and audited PDFs only. It reads every cell with a figure of the raw layer and gives it a stable `cell_id` made by a rule; it says nothing about what the cell means. It also copies, by cell address, the concept of the cells a mapper takes (`concept`, `homologated`); the rest stay without concept. It is not a step of the tables ([docs/normalized_layer.md](docs/normalized_layer.md)).
+- **homologated.** A separate branch from the raw layer (the SEC reads its facts from its raw layer and is not normalized; the SHCP has no public raw layer). A curated concept takes a cell, and the unit is corrected where it could be proved; the cell is marked as homologated, and the kind of check it has (or the lack of one) is recorded for it.
 - **pypemex tables.** The unified long table (`pm.financials()` and the other table functions): one row per datum, with its source, document, page or table and version.
 - **`pypemex.calculations`.** Optional derived values. Formulas are plain Python functions you can read and replace; derived rows use the `calc_` prefix and `derived=True` and record the formula, version and inputs. The core never imports this package.
 

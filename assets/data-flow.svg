@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title id="t">How the data flows through pypemex</title>
-<desc id="d">Five official public sources (SHCP, SEC EDGAR, quarterly annexes, annual audited PDFs, BDI). SEC, annexes, PDFs and BDI have a raw layer and go from it straight to the homologated layer; the SHCP has no public raw layer and goes to the homologated layer directly. From the raw layer of annexes, PDFs and BDI a separate normalized layer gives every cell a stable cell_id and links the concept of the homologated layer; it is not a step of the tables. The homologated layer ends in the pypemex tables. Apart, with a dashed border, pypemex.calculations holds 71 formulas; the core never imports it. Everything is cached locally and every row keeps its source.</desc>
+<desc id="d">Five official public sources (SHCP, SEC EDGAR, quarterly annexes, annual audited PDFs, BDI). SEC, annexes, PDFs and BDI have a raw layer and go from it straight to the homologated layer; the SHCP has no public raw layer and goes to the homologated layer directly. A separate normalized layer reads every cell with a figure of the raw layer of annexes, PDFs and BDI and gives it a stable cell_id; it also copies the concept of the cells a mapper takes, by cell address, and leaves the rest without concept. It is not a step of the tables. The homologated layer, which covers only the cells a mapper takes, ends in the pypemex tables. Apart, with a dashed border, pypemex.calculations holds 71 formulas; the core never imports it. Everything is cached locally and every row keeps its source.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/></marker>
 <marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker>
@@ -44,16 +44,16 @@
 <text x="820" y="284" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="middle">check recorded</text>
 <rect x="520" y="360" width="180" height="90" rx="12" fill="#1a1c38" stroke="#818cf8" stroke-width="2"/>
 <text x="610" y="390" font-size="18" font-weight="700" fill="#818cf8" text-anchor="middle">normalized</text>
-<text x="610" y="414" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="middle">Every cell gets a</text>
-<text x="610" y="436" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="middle">stable cell_id</text>
+<text x="610" y="414" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="middle">Every cell with a figure</text>
+<text x="610" y="436" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="middle">gets a stable cell_id</text>
 <path d="M262 135 L820 135 L820 168" fill="none" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#s)"/>
 <text x="540" y="126" font-size="13" font-weight="400" fill="#fde68a" text-anchor="middle">SHCP: no public raw layer, mapped directly</text>
 <text x="610" y="240" font-size="12" font-weight="400" fill="#9da7b3" text-anchor="middle">SEC, annexes, PDFs, BDI</text>
-<text x="610" y="270" font-size="12" font-weight="400" fill="#9da7b3" text-anchor="middle">mapped, not normalized</text>
+<text x="610" y="270" font-size="12" font-weight="400" fill="#9da7b3" text-anchor="middle">only the cells a mapper takes</text>
 <path d="M400 332 C 400 400, 450 405, 518 405" fill="none" stroke="#818cf8" stroke-width="2.5" marker-end="url(#i)"/>
-<text x="412" y="376" font-size="12" font-weight="400" fill="#a5b4fc" text-anchor="start">annexes, PDFs, BDI</text>
+<text x="412" y="376" font-size="12" font-weight="400" fill="#a5b4fc" text-anchor="start">all cells</text>
 <path d="M820 332 C 820 400, 770 405, 702 405" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#i)"/>
-<text x="830" y="374" font-size="13" font-weight="400" fill="#a5b4fc" text-anchor="start">links the concept</text>
+<text x="830" y="374" font-size="13" font-weight="400" fill="#a5b4fc" text-anchor="start">copies the concept</text>
 <rect x="960" y="170" width="210" height="160" rx="12" fill="#0c2a22" stroke="#34d399" stroke-width="2"/>
 <text x="1065" y="204" font-size="18" font-weight="700" fill="#34d399" text-anchor="middle">pypemex tables</text>
 <text x="1065" y="236" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="middle">pm.financials()</text>
