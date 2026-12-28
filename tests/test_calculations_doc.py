@@ -21,7 +21,8 @@ def test_calculations_doc_is_what_the_tool_generates():
 def test_calculations_doc_counts_the_same_formulas_as_the_code():
     names = list(calc.list_formulas()["name"])
     rows = re.findall(r"^\| `([^`]+)` \|", DOC.read_text(encoding="utf-8"), flags=re.M)
-    assert rows == names, "the rows of docs/calculations.md are not the registered formulas, in order"
+    assert sorted(rows) == sorted(names), "the rows of docs/calculations.md are not the registered formulas"
+    assert rows == [n for group in tool.GROUPS.values() for n in group], "the rows are not in the order of the topic groups"
     assert len(rows) == len(set(rows)) == 71, f"expected 71 formulas, the code has {len(names)}"
     assert f"The {len(names)} formulas" in DOC.read_text(encoding="utf-8")
 
@@ -42,3 +43,66 @@ def test_calculations_doc_copies_no_figures_and_no_personal_data():
     assert not re.search(r"\d{1,3},\d{3}", text), "a thousands-grouped figure in docs/calculations.md: the figures stay in the tests"
     assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.-]+", text) and not re.search(r"[A-Za-z]:[\\/]Users[\\/]|/home/", text)
     assert "not official Pemex metrics" in text
+
+
+README = ROOT / "README.md"
+
+
+def readme_section() -> str:
+    readme = README.read_text(encoding="utf-8")
+    start = readme.index("\n## Calculations\n")
+    return readme[start + 1:readme.index("\n## ", start + 1)]
+
+
+def test_readme_calculations_is_short_with_the_highlighted_table_and_the_link():
+    section = readme_section()
+    assert "```" not in section, "no code example in the README Calculations section"
+    assert "(docs/calculations.md)" in section
+    assert tool.START in section and tool.END in section
+    rows = re.findall(r"^\| `([^`]+)` \|", section, flags=re.M)
+    assert rows == list(tool.HIGHLIGHTED) and len(rows) == 5
+    assert len(section.splitlines()) < 25
+    for header in ("Formula", "What it measures", "Formula text", "Tested against a published figure"):
+        assert header in section
+
+
+def test_readme_formula_table_is_what_the_tool_generates_from_the_code():
+    readme = README.read_text(encoding="utf-8")
+    assert tool.render_readme(readme) == readme, f"the README formula table is out of date. Regenerate with: {tool.REGENERATE}"
+
+
+def test_the_five_highlighted_formulas_exist_and_their_text_is_the_code_definition():
+    names = set(calc.list_formulas()["name"])
+    section = readme_section()
+    for name in tool.HIGHLIGHTED:
+        assert name in names
+        assert f"`{calc.formula(name).definition}`" in section, name
+
+
+def test_every_formula_is_in_exactly_one_topic_group():
+    listed = [n for group in tool.GROUPS.values() for n in group]
+    assert sorted(listed) == sorted(calc.list_formulas()["name"]) and len(listed) == len(set(listed)) == 71
+
+
+def test_calculations_doc_starts_with_the_moved_explanation():
+    text = DOC.read_text(encoding="utf-8")
+    for needle in ("The core extracts; it never calculates", "What the included formulas are", "Use an included formula",
+                   "Write your own", "Changing an included formula is a new version", "Who defines the formulas"):
+        assert needle in text, needle
+    assert text.index("Write your own") < text.index("### Sales and results")
+    assert "formula_hashes.json" in text and "calculate_with" in text
+
+
+def test_no_relative_link_of_the_readme_or_the_docs_points_to_a_missing_file():
+    pattern = re.compile(r"\]\(([^)\s]+)\)|(?:src|href)=\"([^\"]+)\"")
+    files = [README, *sorted((ROOT / "docs").rglob("*.md"))]
+    missing = []
+    for path in files:
+        for m in pattern.finditer(path.read_text(encoding="utf-8")):
+            target = m.group(1) or m.group(2)
+            if re.match(r"([a-z]+:|#|mailto:)", target):
+                continue
+            file_part = target.split("#", 1)[0]
+            if file_part and not (path.parent / file_part).exists():
+                missing.append(f"{path.relative_to(ROOT)} -> {target}")
+    assert not missing, missing

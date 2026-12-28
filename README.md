@@ -11,7 +11,7 @@
 <a href="#why-pypemex">Why</a> ·
 <a href="#what-you-get">What you get</a> ·
 <a href="#how-it-works">How it works</a> ·
-<a href="#calculations-how-we-compute-and-how-you-make-your-own">Calculations</a> ·
+<a href="#calculations">Calculations</a> ·
 <a href="#what-you-can-do">What you can do</a> ·
 <a href="#get-started">Get started</a> ·
 <a href="#how-it-is-verified">Verification</a> ·
@@ -135,48 +135,23 @@ What each source holds and what the library returns with its defaults (details a
 | BDI | tables print from 1960 or 1990 | from 1960 |
 | SHCP | monthly from 2011-01 | the whole file |
 
-## Calculations: how we compute, and how you make your own
+## Calculations
 
-**The core extracts; it never calculates or adds.** Every figure in the core tables is what the source printed. Calculations live apart, in `pypemex.calculations`, and the core never imports that package: you get derived numbers only if you ask for them.
+The core of pypemex never calculates: every figure in its tables is what the source printed. Calculations live apart, in `pypemex.calculations`, and you get derived numbers only if you ask for them. The included formulas are the analytical definitions of the author of the project, **not official Pemex metrics**; another analyst could define them differently. You can use them, change them, or write your own as plain Python functions.
 
-**What the included formulas are.** They are the analytical definitions of the author of the project: a choice of method, not official Pemex metrics. Pemex does not publish them as such, and another analyst could define them differently. Each formula is a readable Python function over pandas Series (one Series per input, indexed by period). The rows it produces are marked so they can never be mistaken for published data: the `concept` starts with `calc_`, `derived` is `True`, and the row records the formula, its version and its inputs (`formula`, `formula_version`, `formula_origin`, `inputs`). All 71 formulas, with what each measures, its inputs, unit, visible formula, version and the test it has, are listed in **[docs/calculations.md](docs/calculations.md)** (generated from the code).
+<!-- AUTO:calculations-start -->
 
-**Use an included formula.** Pass the unified table and the name of a formula:
+| Formula | What it measures | Formula text | Tested against a published figure |
+|---|---|---|---|
+| `net_margin` | Net margin | `net_result / revenue x 100` | no |
+| `debt_to_ebitda` | Debt / EBITDA | `total_financial_debt / ebitda` | no |
+| `net_flow_government` | Net flow Government to Pemex | `contributions - abs(duties_paid)` | no |
+| `duties_to_public_revenue_pct` | Duties paid as percent of public-sector revenue | `abs(duties_paid) / (sum of twelve months of XAB / 1000) x 100` | no |
+| `crude_export_share` | Share of PEP crude exported | `crude export volume (total) / PEP liquid hydrocarbons with partners x 100` | no |
 
-```python
-import pypemex as pm
-from pypemex import calculations as calc
+All 71 formulas, by topic, with their inputs, units and versions, and how to write your own: **[docs/calculations.md](docs/calculations.md)**.
 
-df = pm.financials(sources=["pemex_annexes"])
-result = calc.calculate(df, names=["net_margin"])
-print(result[["period", "concept", "value", "unit", "derived", "formula_version"]].tail(3))
-print(calc.formula("net_margin").definition)    # net_result / revenue x 100
-```
-
-The result has the columns of the unified table plus `formula`, `formula_version`, `formula_origin`, `inputs`, `pypemex_version` and `note`; here the rows are `calc_net_margin`, in percent, `derived=True`, `formula_version` `1`. A formula whose inputs are missing gives no rows, and the reason is in `result.attrs["skipped"]`.
-
-**Write your own.** A formula is a plain Python function that takes one Series per input and returns a Series indexed by period. Give each input the name of a concept of the table and run it with `calculate_with` over the same table. There is no `eval` and no `exec`: your function is the code that runs.
-
-```python
-import pypemex as pm
-from pypemex import calculations as calc
-
-df = pm.financials(sources=["pemex_annexes"])
-
-def ebitda_to_sales_x100(ebitda, revenue):
-    """ebitda / revenue x 100, my own wording"""
-    return ebitda / revenue * 100
-
-mine = calc.calculate_with(
-    ebitda_to_sales_x100, df,
-    inputs={"ebitda": "ebitda", "revenue": "total_sales_and_services_income"},
-    name="my_ebitda_to_sales", unit="percent", version="user-1")
-print(mine[["period", "concept", "value", "unit", "derived", "formula_origin", "formula_version"]].tail(3))
-```
-
-Its rows are `calc_my_ebitda_to_sales`, `derived=True` and `formula_origin="user"` (the included formulas say `pypemex`), with the version you gave (`user-1`); change the version whenever you change the function. To replace an included formula under its own name, pass `replaces="net_margin"` instead of `inputs` and `name`: its inputs and its `calc_` concept are reused and your rows still say `formula_origin="user"`.
-
-**Changing an included formula is a new version of it.** A formula's version is part of its rows, and `tests/fixtures/calculations_formula_hashes.json` pins the hash of each function, so editing one without raising its `version` makes the tests fail. The versions of all formulas are in [docs/calculations.md](docs/calculations.md).
+<!-- AUTO:calculations-end -->
 
 ## What you can do
 

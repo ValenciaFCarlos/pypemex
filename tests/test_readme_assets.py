@@ -161,7 +161,7 @@ def test_every_image_of_the_readme_has_alternative_text(readme):
 
 
 def test_readme_sections_come_in_the_planned_order(readme):
-    wanted = ["Why pypemex?", "What you get", "How it works", "Calculations: how we compute, and how you make your own", "What you can do", "Get started", "How it is verified",
+    wanted = ["Why pypemex?", "What you get", "How it works", "Calculations", "What you can do", "Get started", "How it is verified",
               "Known limitations", "Authorship and AI assistance", "Legal notice and data licenses", "Documentation"]
     headings = re.findall(r"^##\s+(.+)$", readme, flags=re.M)
     positions = [headings.index(w) for w in wanted]
