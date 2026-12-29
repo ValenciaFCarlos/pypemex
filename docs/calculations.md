@@ -165,6 +165,24 @@ A simple sum or count of published figures (years added, cells added, years coun
 | `petroleum_revenue_public_sector` | Petroleum revenue of the public sector (XAB21) | sum of the twelve monthly figures of the year (thousands of pesos) / 1000 | `monthly` (`shcp\|XAB21`) | millions | 1 | dashboard | Federal Government and public finance | tested against the published figures of the Cuenta Pública (SHCP) |
 | `public_sector_revenue` | Budgetary revenue of the public sector (XAB) | sum of the twelve monthly figures of the year (thousands of pesos) / 1000 | `monthly` (`shcp\|XAB`) | millions | 1 | dashboard | Federal Government and public finance | tested against the published figures of the Cuenta Pública (SHCP) |
 
+## Names that are easy to confuse
+
+The names of these formulas are not changed; the table says what each one is and what it is not.
+
+| Name | The name may suggest | What it is |
+|---|---|---|
+| `net_debt` | the same as net_debt_reduction | A balance: financial debt minus cash at the close of the year. |
+| `net_debt_reduction`, `net_debt_reduction_mean`, `net_debt_reduction_mean_without_gf` | a fall in the balance of the debt | A cash flow: principal paid minus loans obtained. It is not the change in the balance of the debt, and not `net_debt`. |
+| `debt_to_ebitda` | net debt over EBITDA | Gross financial debt over EBITDA. The net version is `net_debt_to_ebitda`. |
+| `interest_coverage` | EBITDA over the interest paid | EBITDA over the absolute value of `finance_cost` (the line 'Costo financiero' of the income statement). It is not the interest expense table and it is not EBIT coverage. |
+| `flow_after_investment`, `flow_after_investment_cumulative` | free cash flow | Operating cash flow plus the investing cash flow. The investing cash flow is not CAPEX, so this is not free cash flow. |
+| `cumulative_investment`, `investment_of_year`, `reinvestment`, `investment_pct_revenue` | capital expenditure | Built on the investing cash flow (with its sign changed, or in absolute value); it is not CAPEX. |
+| `cost_of_sales` | the annex line `direct_cost_of_sales` | Revenue minus gross profit, which includes impairment. |
+| `implied_cost_of_debt` | a published interest rate | `finance_cost` over the average debt of two closings; no rate is published for it. |
+| `years_to_repay_with_gf`, `years_to_repay_without_gf` | a forecast | Debt over a mean net reduction of the window; not a projection. |
+| `reserves_to_production` | a life of the reserves in force today | Proved reserves at 1 January over the production of the year that just ended. |
+| `implied_reserve_change_ratio` | the reserve replacement ratio | Implied additions assume all reserve change comes from additions; revisions, price effects and sales of fields are mixed in; it is not the standard reserve replacement ratio. |
+
 ## Assumptions and limits of the formulas added in version 0.1.0 (origin `standard`)
 
 Each formula states what it assumes and where it stops being informative. Equity of zero or below gives NaN and the note `negative or zero equity: ratio not interpretable` (`roe`, `financial_leverage`). Interest, where a formula needs it, is the annex line `finance_cost`; none of these formulas uses it.

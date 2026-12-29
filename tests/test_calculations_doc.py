@@ -21,7 +21,7 @@ def test_calculations_doc_is_what_the_tool_generates():
 def FORMULA_TABLES() -> str:
     """The part of the doc with the formula tables (before the table of assumptions of the added formulas)."""
     text = DOC.read_text(encoding="utf-8")
-    return text[:text.index("## Assumptions and limits")]
+    return text[:text.index("## Names that are easy to confuse")]
 
 
 def test_calculations_doc_counts_the_same_formulas_as_the_code():
@@ -135,3 +135,14 @@ def test_the_readme_calculations_section_carries_the_exact_statement():
                  "the author's own definition. pypemex is not endorsed by any professional body.")
     assert statement in readme_section()
     assert "CFA" not in README.read_text(encoding="utf-8")
+
+
+def test_confusable_names_are_explained_in_the_doc_without_renaming_any_formula():
+    text = DOC.read_text(encoding="utf-8")
+    assert "## Names that are easy to confuse" in text
+    listed = {n for names, _, _ in tool.NAME_WARNINGS for n in names.split(", ")}
+    assert listed <= set(calc.list_formulas()["name"]), "a warning names a formula that does not exist"
+    for name in ("net_debt", "net_debt_reduction", "debt_to_ebitda", "interest_coverage", "flow_after_investment",
+                 "implied_reserve_change_ratio"):
+        assert name in listed
+    assert len(calc.list_formulas()) == 81

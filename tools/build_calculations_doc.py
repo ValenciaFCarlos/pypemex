@@ -149,6 +149,30 @@ METHODOLOGY_TEXT = {
 }
 TOPIC_OF = {name: topic for topic, group in GROUPS.items() for name in group}
 
+# (names, what the name may suggest, what the formula is). Every statement restates the definition and limits written in the code.
+NAME_WARNINGS = (
+    ("net_debt", "the same as net_debt_reduction", "A balance: financial debt minus cash at the close of the year."),
+    ("net_debt_reduction, net_debt_reduction_mean, net_debt_reduction_mean_without_gf",
+     "a fall in the balance of the debt",
+     "A cash flow: principal paid minus loans obtained. It is not the change in the balance of the debt, and not `net_debt`."),
+    ("debt_to_ebitda", "net debt over EBITDA", "Gross financial debt over EBITDA. The net version is `net_debt_to_ebitda`."),
+    ("interest_coverage", "EBITDA over the interest paid",
+     "EBITDA over the absolute value of `finance_cost` (the line 'Costo financiero' of the income statement). It is not the interest "
+     "expense table and it is not EBIT coverage."),
+    ("flow_after_investment, flow_after_investment_cumulative", "free cash flow",
+     "Operating cash flow plus the investing cash flow. The investing cash flow is not CAPEX, so this is not free cash flow."),
+    ("cumulative_investment, investment_of_year, reinvestment, investment_pct_revenue", "capital expenditure",
+     "Built on the investing cash flow (with its sign changed, or in absolute value); it is not CAPEX."),
+    ("cost_of_sales", "the annex line `direct_cost_of_sales`", "Revenue minus gross profit, which includes impairment."),
+    ("implied_cost_of_debt", "a published interest rate", "`finance_cost` over the average debt of two closings; no rate is published for it."),
+    ("years_to_repay_with_gf, years_to_repay_without_gf", "a forecast", "Debt over a mean net reduction of the window; not a projection."),
+    ("reserves_to_production", "a life of the reserves in force today",
+     "Proved reserves at 1 January over the production of the year that just ended."),
+    ("implied_reserve_change_ratio", "the reserve replacement ratio",
+     "Implied additions assume all reserve change comes from additions; revisions, price effects and sales of fields are mixed in; it is "
+     "not the standard reserve replacement ratio."),
+)
+
 
 def grouped(names: list[str]) -> list[tuple[str, list[str]]]:
     """The registered names split by methodology (the topic stays a column). Every formula must be in exactly one topic group, so a
@@ -220,6 +244,13 @@ def render() -> str:
             f = calc.formula(name)
             out.append(f"| `{f.name}` | {cell(f.title)} | {cell(f.definition)} | {cell(inputs_text(f))} | {cell(f.unit)} | "
                        f"{cell(f.version)} | {cell(f.origin)} | {cell(TOPIC_OF[name])} | {cell(test_text(f.control))} |")
+    out += ["", "## Names that are easy to confuse", "",
+            "The names of these formulas are not changed; the table says what each one is and what it is not.", "",
+            "| Name | The name may suggest | What it is |", "|---|---|---|"]
+    for name, suggests, is_ in NAME_WARNINGS:
+        for part in name.split(", "):
+            calc.formula(part)        # a name that does not exist stops the build
+        out.append(f"| {', '.join(f'`{n}`' for n in name.split(', '))} | {cell(suggests)} | {cell(is_)} |")
     out += ["", "## Assumptions and limits of the formulas added in version 0.1.0 (origin `standard`)", "",
             "Each formula states what it assumes and where it stops being informative. Equity of zero or below gives NaN and the note "
             "`negative or zero equity: ratio not interpretable` (`roe`, `financial_leverage`). Interest, where a formula needs it, is the "
@@ -261,7 +292,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     DOC.write_text(text, encoding="utf-8", newline="\n")
     README.write_text(new_readme, encoding="utf-8", newline="\n")
-    rows = len(re.findall(r"^\| `", text.split("## Assumptions and limits")[0], flags=re.M))
+    rows = len(re.findall(r"^\| `", text.split("## Names that are easy to confuse")[0], flags=re.M))
     print(f"wrote docs/calculations.md ({rows} formulas) and the README formula table")
     return 0
 
