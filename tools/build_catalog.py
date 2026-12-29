@@ -34,12 +34,40 @@ REGENERATE = "python tools/build_catalog.py render"
 REGENERATE_SNAPSHOT = "python tools/build_catalog.py snapshot --cache-dir .cache"
 
 CONTROLS = ("strong", "annex_or_20f", "weak", "none", "unclassified")
-# What the reader sees. The identifiers of the API and of the snapshot (strong, annex_or_20f, weak, none, unclassified) do not change.
+# The identifiers of the API and of the snapshot (strong, annex_or_20f, weak, none, unclassified) do not change; these names
+# are for the pages that explain how pm.coverage() classifies a series.
 CONTROL_LABEL = {"strong": "Checked against a published figure", "annex_or_20f": "Checked against another Pemex document",
-                 "weak": "Same-source consistency only", "none": "No check", "unclassified": "Not assessed"}
+                 "weak": "Same-source consistency only", "none": "No other figure found", "unclassified": "Not assessed"}
 CONTROL_ID = {"strong": "strong", "annex_or_20f": "annex-or-20F", "weak": "weak", "none": "none", "unclassified": "not classified"}
-HEADLINE = "Cross-checked"   # the first two kinds together; "Same-source consistency only" is never part of it
 FIRM = ("strong", "annex_or_20f")
+
+# What the reader sees: one column, "Compared against another published figure", with four values per series.
+HEADLINE = "Compared against another published figure"
+COMPARISONS = ("yes", "single_source", "pending", "sources_differ")
+COMPARISON_LABEL = {"yes": "Yes", "single_source": "Single source", "pending": "Pending", "sources_differ": "Sources differ"}
+# "Single source": the series for which the repository writes down that Pemex prints no second figure (docs/homologation_f27.md:58
+# and :76; checks diagnostic, group A). Series of the annexes with no other figure found that are: every USD convenience column
+# (converted at a rate that no other document uses), and the tables that no other document prints.
+SINGLE_SOURCE_TABLES = re.compile(r"Producci.n de gas natural por activo integral|Producci.n de crudo por bloques|Deer Park|"
+                                  r"Seguridad industrial y protecci.n ambiental", re.I)
+
+
+def comparison_of(series: dict, differs: bool = False) -> str:
+    """The value of the column "Compared against another published figure" of one series.
+
+    ``yes``: another figure published by Pemex reproduces it (a published figure, another annex, the 20-F: ``strong`` or
+    ``annex_or_20f``). ``single_source``: no second published figure exists (group A, evidence above). ``sources_differ``:
+    two documents were compared and print different figures (``differs``; both are shown, none is chosen). ``pending``:
+    everything else, including the same-source checks and the sources to which no rule is applied.
+    """
+    if differs:
+        return "sources_differ"
+    if series["control"] in FIRM:
+        return "yes"
+    if (series["control"] == "none" and series["source"] == "pemex_annexes"
+            and (series["currency"] == "USD" or SINGLE_SOURCE_TABLES.search(series["table"]))):
+        return "single_source"
+    return "pending"
 
 
 def label_with_id(control: str) -> str:
@@ -47,13 +75,22 @@ def label_with_id(control: str) -> str:
     return f"{CONTROL_LABEL[control]} (`{CONTROL_ID[control]}`)"
 
 
-CONTROL_LEGEND = ("Kinds of check: " + "; ".join(label_with_id(c) for c in CONTROLS) + ". "
-                  f"**{HEADLINE}** is the first two kinds together; \"Same-source consistency only\" is never counted in it, and "
-                  "\"Not assessed\" means the library applies no check rule to that source.")
+COMPARISON_LEGEND = (f"**{HEADLINE}**: **Yes**, another figure published by Pemex (another table, annex, the 20-F or an official "
+                     "publication) reproduces the series; **Single source**, Pemex prints no second figure for it; **Pending**, the "
+                     "comparison has not been made (this includes the checks of one BDI table against another); **Sources differ**, two "
+                     "documents of Pemex print different figures, and both are shown, none is chosen. The comparison verifies that our "
+                     "extraction was faithful to what Pemex printed; it does not judge the quality of Pemex's figures.")
+COMPARISON_LEGEND_LINES = (
+    f"**{HEADLINE}.** **Yes**: another figure published by Pemex reproduces the series. **Single source**: Pemex prints no second figure for it.",
+    "**Pending**: the comparison has not been made (this includes the checks of one BDI table against another). **Sources differ**: "
+    "two documents of Pemex print different figures; both are shown, none is chosen.",
+    "The comparison verifies that our extraction was faithful to what Pemex printed; it does not judge the quality of Pemex's figures.")
+COMPARISON_LEGEND_BLOCK = "\n".join(f"> {line}  " if i < len(COMPARISON_LEGEND_LINES) - 1 else f"> {line}"
+                                    for i, line in enumerate(COMPARISON_LEGEND_LINES))
 SERIES_FIELDS = ("source", "concept", "label", "table", "topic", "unit", "currency", "first_year", "last_year",
-                 "period_types", "points", "control")
+                 "period_types", "points", "control", "comparison")
 SOURCE_FIELDS = ("name", "short", "covers", "count_unit", "cells_read", "documents", "data_points", "series",
-                 "first_year", "last_year", "controls")
+                 "first_year", "last_year", "controls", "comparisons")
 TOP_FIELDS = ("schema", "snapshot_date", "library_version", "formulas", "sources", "series")
 
 SOURCES = ("pemex_annexes", "pemex_bdi", "pemex_statements", "sec", "shcp")
@@ -187,13 +224,17 @@ def topic_page(topic: str) -> str:
     return f"docs/catalog/{topic_slug(topic)}.md"
 
 
-def cross_checked(series: list[dict]) -> str:
-    """The share of "Cross-checked" over the data points that can be assessed: strong plus annex_or_20f, never weak."""
-    pts = control_points(series)
-    assessed = sum(pts[c] for c in CONTROLS if c != "unclassified")
-    if not assessed:
-        return "not assessed"
-    return pct(sum(pts[c] for c in FIRM), assessed)
+def comparison_points(series: list[dict]) -> dict[str, int]:
+    total = dict.fromkeys(COMPARISONS, 0)
+    for s in series:
+        total[s["comparison"]] += s["points"]
+    return total
+
+
+def compared_share(series: list[dict]) -> str:
+    """The share of data points whose comparison is "Yes" (strong plus annex_or_20f; never weak, never a pending one)."""
+    pts = comparison_points(series)
+    return pct(pts["yes"], sum(pts.values()))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -211,38 +252,35 @@ def render_block(snapshot: dict, highlights: dict) -> str:
            "",
            "## What you get",
            "",
-           "![Panel with the number of series, data points and sources, and the share of data points by kind of check, "
-           "per source](assets/stats.svg)",
+           "![Panel with the number of series, data points and sources, and the share of data points compared against another "
+           "published figure, per source](assets/stats.svg)",
            "",
            f"**{num(series_total)} series and {num(points_total)} data points** from 5 public sources, as of the snapshot of "
            f"{snapshot['snapshot_date']} (pypemex {snapshot['library_version']}). Counts are per source: the same figure can appear in "
            "several sources, so rows are not unique figures and the source rows do not add up to a number of distinct facts "
            "([how we count](#how-we-count)). The full list, one row per series: **[docs/catalog.md](docs/catalog.md)**.",
            "",
-           "| Source | What it covers | Years | Series | Data points | " + " | ".join(label_with_id(c) for c in CONTROLS[:4]) + " |",
+           "| Source | What it covers | Years | Series | Data points | " + " | ".join(
+               COMPARISON_LABEL[c] for c in COMPARISONS) + " |",
            "|---|---|---|---:|---:|---:|---:|---:|---:|"]
     for key in SOURCES:
         s = sources[key]
-        c = s["controls"]
-        classified = s["data_points"] - c["unclassified"]
-        if classified:
-            cols = [pct(c[k], s["data_points"]) for k in CONTROLS[:4]]
-        else:
-            cols = ["not assessed"] + ["—"] * 3
+        c = s["comparisons"]
+        cols = [pct(c[k], s["data_points"]) for k in COMPARISONS]
         out.append(f"| {s['name']} | {s['covers']} | {years(s['first_year'], s['last_year'])} | {num(s['series'])} | "
                    f"{num(s['data_points'])} | " + " | ".join(cols) + " |")
     out += ["",
-            "Data point: one published value cell that a series takes. The check columns are shares of the data points of the "
-            "source, by the strongest check each series has ([how it is verified](#how-it-is-verified)). "
-            f"{CONTROL_LEGEND}",
+            "Data point: one published value cell that a series takes. The four right-hand columns are the values of the column "
+            f"*{HEADLINE}*, as shares of the data points of the source ([how it is verified](#how-it-is-verified)). "
+            f"{COMPARISON_LEGEND}",
             "",
             "## What data you get, by topic",
             "",
-            f"One row per topic. **{HEADLINE} %** is the share of the data points of the topic that were checked against a "
-            "published figure or against another Pemex document; same-source consistency is never counted in it. The items "
-            "inside each topic, with their series, sources and years, are on the topic page of the catalog.",
+            f"One row per topic. **Compared (Yes) %** is the share of the data points of the topic whose series is "
+            f"\"{COMPARISON_LABEL['yes']}\" in the column *{HEADLINE}*; a same-source check, or a comparison not yet made, is never counted "
+            "in it. The items inside each topic, with their series, sources and years, are on the topic page of the catalog.",
             "",
-            f"| Topic | Series | Sources | Years | {HEADLINE} % |",
+            "| Topic | Series | Sources | Years | Compared (Yes) % |",
             "|---|---:|---|---|---:|"]
     for topic in TOPIC_ORDER:
         series = topic_series(snapshot, topic)
@@ -250,15 +288,11 @@ def render_block(snapshot: dict, highlights: dict) -> str:
             continue
         first, last = _span(series)
         out.append(f"| [{TOPIC_NAME[topic]}]({topic_page(topic)}) | {num(len(series))} | {sources_of(snapshot, series)} | "
-                   f"{years(first, last)} | {cross_checked(series)} |")
+                   f"{years(first, last)} | {compared_share(series)} |")
     out.append("")
-    weak_only = [TOPIC_NAME[t] for t in TOPIC_ORDER if topic_series(snapshot, t)
-                 and not sum(control_points(topic_series(snapshot, t))[c] for c in FIRM)
-                 and control_points(topic_series(snapshot, t))["weak"]]
-    if weak_only:
-        out += [f"A topic with 0 % has no data point checked against a published figure or another Pemex document; "
-                f"{', '.join(weak_only)} {'has' if len(weak_only) == 1 else 'have'} only the weaker same-source check, which is "
-                "not counted as cross-checked.", ""]
+    none_yes = [TOPIC_NAME[t] for t in TOPIC_ORDER if topic_series(snapshot, t) and not comparison_points(topic_series(snapshot, t))["yes"]]
+    if none_yes:
+        out += [f"A topic with 0 % has no data point compared against another published figure ({', '.join(none_yes)}).", ""]
     cross = [s for s in snapshot["series"] if "quarter" in s["period_types"] or "month" in s["period_types"]]
     if cross:
         q = [s for s in cross if "quarter" in s["period_types"]]
@@ -299,11 +333,11 @@ def render_topic_page(snapshot: dict, topic: str, highlights: dict) -> str:
     """One page of docs/catalog/: every series of one topic, grouped by source."""
     sources = snapshot["sources"]
     series = topic_series(snapshot, topic)
-    out = [f"# {TOPIC_NAME[topic]}", "", GENERATED, "",
+    out = [f"# {TOPIC_NAME[topic]}", "", GENERATED, "", COMPARISON_LEGEND_BLOCK, "",
            f"{num(len(series))} series, {num(sum(s['points'] for s in series))} data points, snapshot of "
            f"{snapshot['snapshot_date']}. One row per series. [Back to the catalog index](../catalog.md) · "
            "[how we count](../../README.md#how-we-count) · [how it is verified](../../README.md#how-it-is-verified).", "",
-           f"**{HEADLINE}: {cross_checked(series)}** of the data points of this topic. {CONTROL_LEGEND}", ""]
+           f"Compared (Yes): **{compared_share(series)}** of the data points of this topic.", ""]
     items = includes_lines(snapshot, highlights, topic)
     if items:
         out += ["## Includes", "", "Each item gives its series, sources and years; an item can overlap another.", ""] + items + [""]
@@ -312,13 +346,13 @@ def render_topic_page(snapshot: dict, topic: str, highlights: dict) -> str:
         if not rows:
             continue
         out += [f"## {sources[key]['name']}", "",
-                "| Concept | Published name | Table | Unit | Years | Period | Points | Check |",
+                f"| Concept | Published name | Table | Unit | Years | Period | Points | {HEADLINE} |",
                 "|---|---|---|---|---|---|---:|---|"]
         for s in rows:
             unit = s["unit"] + (f" ({s['currency']})" if s["currency"] and s["currency"] not in s["unit"] else "")
             out.append(f"| `{cell(s['concept'])}` | {cell(s['label'])} | {cell(s['table'])} | {cell(unit)} | "
                        f"{years(s['first_year'], s['last_year'])} | {cell('/'.join(s['period_types']))} | {s['points']} | "
-                       f"{CONTROL_LABEL[s['control']]} |")
+                       f"{COMPARISON_LABEL[s['comparison']]} |")
         out.append("")
     return "\n".join(out).rstrip("\n") + "\n"
 
@@ -334,6 +368,8 @@ def render_catalog(snapshot: dict) -> str:
            "",
            GENERATED,
            "",
+           COMPARISON_LEGEND_BLOCK,
+           "",
            f"**{num(series_total)} series, {num(points_total)} data points**, snapshot of {snapshot['snapshot_date']} "
            f"(pypemex {snapshot['library_version']}). One row per series, one page per topic (in `docs/catalog/`), grouped by "
            "source inside each page. A series is a concept with its unit and its source; a data point is one published value "
@@ -343,7 +379,7 @@ def render_catalog(snapshot: dict) -> str:
            "- **Concept**: the identifier pypemex gives the series. Curated concepts have English names; concepts made by a rule "
            "keep the words the source prints (snake case, Spanish) after the table key.",
            "- **Published name**: the label of the row as the source prints it (the SEC tag for the SEC).",
-           f"- **Check**: {CONTROL_LEGEND} "
+           f"- **{HEADLINE}**: the last column of the topic pages (legend above). "
            "Details: [README, How it is verified](../README.md#how-it-is-verified).",
            "- **Points**: data points in the series. **Period**: `annual`, `quarter`, `cumulative` (year to date), `instant` "
            "(a closing date) or `month`.",
@@ -434,6 +470,8 @@ def build_snapshot(cache_dir: str) -> dict:
     from pypemex.sources.pemex_annexes import resolve_cache
     from pypemex.sources.pemex_bdi import BDI_TABLES
     from pypemex.sources.shcp import SHCP_KEYS, SHCP_MAPPED_KEYS
+    from pypemex.api import _control_inputs
+    from pypemex.validate import reserves_published
     from pypemex.validate.topic_coverage import _annex_status, _control_status
 
     highlights = load_json(HIGHLIGHTS)
@@ -461,10 +499,12 @@ def build_snapshot(cache_dir: str) -> dict:
 
     series: list[dict] = []
 
-    def add(source, concept, label, table, topic, unit, currency, period_types, rng, points, control):
-        series.append({"source": source, "concept": concept, "label": label, "table": table, "topic": topic, "unit": unit,
-                       "currency": currency, "first_year": rng[0], "last_year": rng[1], "period_types": list(period_types),
-                       "points": int(points), "control": control})
+    def add(source, concept, label, table, topic, unit, currency, period_types, rng, points, control, differs=False):
+        row = {"source": source, "concept": concept, "label": label, "table": table, "topic": topic, "unit": unit,
+               "currency": currency, "first_year": rng[0], "last_year": rng[1], "period_types": list(period_types),
+               "points": int(points), "control": control}
+        row["comparison"] = comparison_of(row, differs)
+        series.append(row)
 
     # annexes: control per cell, as coverage_by_topic does, so the totals are the same
     annex_period = by_concept(annex_rows)
@@ -485,15 +525,25 @@ def build_snapshot(cache_dir: str) -> dict:
 
     # BDI: control per concept (the curated tables are strong; the rest by the controls of F27)
     cstat = _control_status(controls)
+    # F31: the reserve concepts compared one by one with the official publications (reserves_published.py) are "strong"; the rule
+    # of the controls does not read that file. A concept with a year that differs would be "Sources differ" (none today).
+    official = reserves_published.control(_control_inputs(cache_dir, False, False)[3])
+    official_ok = set(official.loc[official["status"] == "verified_official", "concept"])
+    official_differ = set(official.loc[official["differing"] != "", "concept"])
+    moved = Counter()   # points that left their control of the library for "strong"
     b = done[done["source"] == "pemex_bdi"].copy()
     b["topic"] = b["table_title"].map(topic_of)
     for (concept, unit, currency), g in b.groupby(["concept", "unit", "currency"], dropna=False):
         code = g["table"].iloc[0]
         control = "strong" if code in BDI_TABLES else status_of_control[cstat.get(f"bdi|{concept}", "no_control")]
+        if concept in official_ok and control != "strong":
+            moved[control] += len(g)
+            control = "strong"
         if g["topic"].nunique() > 1:
             raise SystemExit(f"BDI series {concept} has cells in several topics")
         add("pemex_bdi", concept, _mode(g["row_label"]), f"{_mode(g['table_title'])} ({code})", g["topic"].iloc[0],
-            unit or "not stated", currency or "", ["annual"], _year_range(g["period"]), len(g), control)
+            unit or "not stated", currency or "", ["annual"], _year_range(g["period"]), len(g), control,
+            differs=concept in official_differ)
 
     # audited PDFs: topic by concept prefix, no control rule
     s_types = by_concept(statement_rows)
@@ -520,15 +570,17 @@ def build_snapshot(cache_dir: str) -> dict:
     for key in SOURCES:
         mine = [s for s in series if s["source"] == key]
         counts = dict.fromkeys(CONTROLS, 0)
+        comparisons = dict.fromkeys(COMPARISONS, 0)
         for s in mine:
             counts[s["control"]] += s["points"]
+            comparisons[s["comparison"]] += s["points"]
         documents = cov[(cov["source"] == key) & (cov["scope"] == "document")]
         first, last = _span(mine)
         name, short, covers = SOURCE_INFO[key]
         sources[key] = {"name": name, "short": short, "covers": covers, "count_unit": cov_source.loc[key, "unit"],
                         "cells_read": int(cov_source.loc[key, "cells"]), "documents": int(len(documents)),
                         "data_points": sum(s["points"] for s in mine), "series": len(mine), "first_year": first,
-                        "last_year": last, "controls": counts}
+                        "last_year": last, "controls": counts, "comparisons": comparisons}
         if sources[key]["data_points"] != int(cov_source.loc[key, "homologated"]):
             raise SystemExit(f"{key}: the series hold {sources[key]['data_points']} data points, coverage says "
                              f"{int(cov_source.loc[key, 'homologated'])}")
@@ -540,6 +592,10 @@ def build_snapshot(cache_dir: str) -> dict:
         got = sources[key]["controls"]
         want = {"strong": int(totals.loc[key, strong]), "annex_or_20f": int(totals.loc[key, annex] + totals.loc[key, "verified_sec"]),
                 "weak": int(totals.loc[key, weak] + totals.loc[key, "verified_shcp"]), "none": int(totals.loc[key, none])}
+        if key == "pemex_bdi":      # the reserve concepts moved to "strong" above; the library's own split does not know them
+            want["strong"] += sum(moved.values())
+            for control, n in moved.items():
+                want[control] -= n
         if {k: got[k] for k in want} != want:
             raise SystemExit(f"{key}: control split {got} differs from coverage_by_topic {want}")
     return {"schema": 1, "snapshot_date": datetime.date.today().isoformat(), "library_version": pm.__version__,

@@ -92,6 +92,11 @@ def control_kind(counterpart: str) -> str:
     return counterpart.split("|", 1)[0] if counterpart else ""
 
 
+def _kind_rank(counterpart: str) -> int:
+    """1 for a figure of another document (an annex, the 20-F), 0 for another table of the same publication (BDI, SHCP file)."""
+    return 1 if control_kind(counterpart) in ("annex", "sec") else 0
+
+
 def _close(a: float, b: float, same_source: bool) -> bool:
     if same_source:
         return abs(a - b) <= SAME_SOURCE_TOLERANCE * max(1.0, abs(a), abs(b))
@@ -126,11 +131,17 @@ def verify(series: dict, targets: set[str] | None = None) -> pd.DataFrame:
                         if other_table != table_id and _close(value, other_value, other_source == source):
                             counts[other].add((ptype, period))
         best, matched, status = "", set(), "no_control"
+        qualifying = []
         for other, found in sorted(counts.items(), key=lambda kv: -len(kv[1])):
             floor = MIN_POINTS if series[other][0] == source else MIN_POINTS_CROSS
             if len(evidence) >= floor and len(found) >= max(floor, math.ceil(MIN_SHARE * len(evidence))):
-                best, matched, status = other, found, "verified"
-                break
+                qualifying.append((other, found))
+        if qualifying:
+            # every counterpart that reproduces the row qualifies; the one kept is the strongest kind (another document
+            # before another table of the BDI), then the one with more periods. Before, only the most periods decided,
+            # and an annex that reproduced a BDI row was hidden by a BDI twin that matched in as many or more periods.
+            best, matched = max(qualifying, key=lambda kv: (_kind_rank(kv[0]), len(kv[1])))
+            status = "verified"
         if status == "no_control" and counts:
             best, matched = max(counts.items(), key=lambda kv: len(kv[1]))
         rows.append({"source": source, "row_id": row_id, "table_id": table_id, "points": len(evidence),

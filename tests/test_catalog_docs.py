@@ -132,6 +132,7 @@ def test_snapshot_counts_add_up(snapshot):
         assert source["series"] == len(mine), f"{key}: series count differs from the rows. Regenerate with: {SNAPSHOT_CMD}"
         assert source["data_points"] == sum(s["points"] for s in mine)
         assert sum(source["controls"].values()) == source["data_points"], f"{key}: the control split does not add up to the data points"
+        assert sum(source["comparisons"].values()) == source["data_points"]
 
 
 def test_every_highlight_label_matches_at_least_one_real_series(snapshot, highlights):
@@ -152,41 +153,67 @@ def test_the_tool_check_mode_agrees_with_the_tests(capsys):
     assert build_catalog.main(["check"]) == 0, f"README.md or the catalog (docs/catalog.md, docs/catalog/) out of date; regenerate with: {RENDER}"
 
 
-def test_cross_checked_headline_never_includes_weak(snapshot):
-    """'Cross-checked' is the first two kinds of check only; same-source consistency (weak) never enters it."""
-    assert build_catalog.cross_checked(build_catalog.topic_series(snapshot, "reserves")) == "0 %"
-    for topic in build_catalog.TOPIC_ORDER:
-        series = build_catalog.topic_series(snapshot, topic)
-        if not series:
-            continue
-        pts = build_catalog.control_points(series)
-        assessed = sum(pts[c] for c in build_catalog.CONTROLS if c != "unclassified")
-        assert build_catalog.cross_checked(series) == build_catalog.pct(pts["strong"] + pts["annex_or_20f"], assessed)
-        with_weak = build_catalog.pct(pts["strong"] + pts["annex_or_20f"] + pts["weak"], assessed)
-        if pts["weak"] and with_weak != build_catalog.cross_checked(series):
-            assert build_catalog.cross_checked(series) != with_weak, f"{topic}: weak added to the headline"
+def test_comparison_column_has_four_values_and_weak_is_never_yes(snapshot):
+    """Yes = strong + annex_or_20f; the same-source checks (weak), the unassessed sources and the rest are Pending."""
+    assert set(build_catalog.COMPARISONS) == {"yes", "single_source", "pending", "sources_differ"}
+    for s in snapshot["series"]:
+        assert s["comparison"] in build_catalog.COMPARISONS
+        if s["control"] in build_catalog.FIRM:
+            assert s["comparison"] in ("yes", "sources_differ")
+        if s["control"] in ("weak", "unclassified"):
+            assert s["comparison"] == "pending", f"{s['concept']}: {s['control']} must be pending"
+        if s["comparison"] == "single_source":
+            assert s["source"] == "pemex_annexes" and s["control"] == "none"
+        assert build_catalog.comparison_of(s, s["comparison"] == "sources_differ") == s["comparison"]
     assert set(build_catalog.FIRM) == {"strong", "annex_or_20f"}
-    for source in snapshot["sources"].values():
-        c = source["controls"]
-        assert build_assets_share(c) == build_catalog.pct(c["strong"] + c["annex_or_20f"], source["data_points"] - c["unclassified"]) or c["unclassified"] == source["data_points"]
+    for key, source in snapshot["sources"].items():
+        c = source["comparisons"]
+        assert sum(c.values()) == source["data_points"], f"{key}: the comparison split does not add up to the data points"
+        assert c["yes"] == source["controls"]["strong"] + source["controls"]["annex_or_20f"]
+        assert build_assets_share(c) == build_catalog.pct(c["yes"], source["data_points"])
+    assert sum(source["series"] for source in snapshot["sources"].values()) == 5324
 
 
-def build_assets_share(controls):
+def test_single_source_is_only_what_the_diagnostic_proved(snapshot):
+    """Group A of the diagnostic: annex series with no other figure found, in USD or in a table that no other document prints."""
+    single = [s for s in snapshot["series"] if s["comparison"] == "single_source"]
+    assert len(single) == 904
+    assert all(s["currency"] == "USD" or build_catalog.SINGLE_SOURCE_TABLES.search(s["table"]) for s in single)
+
+
+def test_the_twelve_published_reserve_series_are_compared(snapshot):
+    from pypemex.validate import reserves_published as rp
+    wanted = {c for concepts in rp.CONCEPTS.values() for c in concepts}
+    rows = [s for s in snapshot["series"] if s["concept"] in wanted]
+    assert len(rows) == 12 and {s["comparison"] for s in rows} == {"yes"}
+
+
+def test_a_difference_between_two_published_figures_is_shown_as_sources_differ():
+    series = {"source": "pemex_bdi", "control": "strong", "currency": "", "table": ""}
+    assert build_catalog.comparison_of(series) == "yes"
+    assert build_catalog.comparison_of(series, differs=True) == "sources_differ"
+
+
+def build_assets_share(comparisons):
     spec = importlib.util.spec_from_file_location("build_assets", ROOT / "tools" / "build_assets.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.cross_checked_share(controls)
+    return module.compared_share(comparisons)
 
 
-def test_readme_uses_the_plain_names_of_the_checks_and_keeps_the_api_identifiers():
+def test_readme_and_catalog_use_the_new_column_name_and_a_legend():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for control, label in build_catalog.CONTROL_LABEL.items():
-        assert label in readme, f"README.md lacks the name {label!r}"
-        assert f"{label} (`{build_catalog.CONTROL_ID[control]}`)" in readme, f"{label!r} must carry its identifier in parentheses once"
-    assert "Cross-checked" in readme and "**Verified**" not in readme, "the headline is 'Cross-checked'"
-    for page in (ROOT / "docs" / "catalog").glob("*.md"):
+    assert build_catalog.HEADLINE == "Compared against another published figure"
+    assert build_catalog.HEADLINE in readme
+    assert "No check" not in readme and "Cross-checked" not in readme and "cross-checked" not in readme
+    legend = build_catalog.COMPARISON_LEGEND_BLOCK
+    for value in build_catalog.COMPARISON_LABEL.values():
+        assert f"**{value}**" in legend
+    pages = [ROOT / "docs" / "catalog.md", *sorted((ROOT / "docs" / "catalog").glob("*.md"))]
+    for page in pages:
         text = page.read_text(encoding="utf-8")
-        assert not re.search(r"\| (strong|annex-or-20F|weak|none|not classified) \|$", text, flags=re.M), f"{page.name}: an identifier shows as the name"
+        assert legend in text[:1500 + (400 if page.name == "catalog.md" else 0)], f"{page.name}: legend not at the top"
+        assert "No check" not in text
 
 
 def test_the_identifiers_of_the_api_did_not_change(snapshot):
@@ -197,7 +224,7 @@ def test_the_identifiers_of_the_api_did_not_change(snapshot):
 def test_topic_list_is_a_compact_table_and_the_detail_is_on_the_topic_pages(snapshot):
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     block = readme[readme.index(build_catalog.START): readme.index(build_catalog.END)]
-    assert "| Topic | Series | Sources | Years | Cross-checked % |" in block
+    assert "| Topic | Series | Sources | Years | Compared (Yes) % |" in block
     assert "Includes:" not in block, "the detail of each topic belongs to docs/catalog/<topic>.md"
     for topic in build_catalog.TOPIC_ORDER:
         if build_catalog.topic_series(snapshot, topic):

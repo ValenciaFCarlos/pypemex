@@ -124,6 +124,18 @@ def test_a_series_reproduced_in_three_periods_by_another_table_is_verified_and_a
     assert set(only_own_table["status"]) == {"no_control"}
 
 
+def test_an_annex_that_reproduces_a_bdi_row_is_kept_even_when_a_bdi_twin_matches_in_more_periods():
+    """A row reproduced by a BDI twin (weak) and also by an annex (another document) is reported with the annex."""
+    base = {2018: 100.0, 2019: 200.0, 2020: 300.0, 2021: 400.0, 2022: 500.0}
+    data = {"bdi|a": series("bdi", "bdi|T1", base),
+            "bdi|twin": series("bdi", "bdi|T2", base),                                         # five periods
+            "annex|b": series("annex", "annex|B", {y: v for y, v in base.items() if y != 2018})}   # four periods
+    out = verify(data).set_index("row_id")
+    assert out.loc["bdi|a", "counterpart"] == "annex|b"
+    assert out.loc["bdi|twin", "counterpart"] == "annex|b"
+    assert out.loc["annex|b", "status"] == "verified"      # the annex is reproduced by the BDI rows, as before
+
+
 def test_two_matching_periods_across_sources_are_not_enough():
     data = {"bdi|a": series("bdi", "bdi|T1", {2020: 100.0, 2021: 200.0}),
             "annex|b": series("annex", "annex|B", {2020: 100.0, 2021: 200.0})}
