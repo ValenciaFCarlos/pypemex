@@ -76,12 +76,12 @@ def label_with_id(control: str) -> str:
 
 
 COMPARISON_LEGEND = (f"**{HEADLINE}**: **Yes**, another figure published by Pemex (another table, annex, the 20-F or an official "
-                     "publication) reproduces the series; **Single source**, Pemex prints no second figure for it; **Pending**, the "
+                     "publication) reproduces the series; **Single source**, no second published source identified by us; **Pending**, the "
                      "comparison has not been made (this includes the checks of one BDI table against another); **Sources differ**, two "
                      "documents of Pemex print different figures, and both are shown, none is chosen. The comparison verifies that our "
                      "extraction was faithful to what Pemex printed; it does not judge the quality of Pemex's figures.")
 COMPARISON_LEGEND_LINES = (
-    f"**{HEADLINE}.** **Yes**: another figure published by Pemex reproduces the series. **Single source**: Pemex prints no second figure for it.",
+    f"**{HEADLINE}.** **Yes**: another figure published by Pemex reproduces the series. **Single source**: no second published source identified by us.",
     "**Pending**: the comparison has not been made (this includes the checks of one BDI table against another). **Sources differ**: "
     "two documents of Pemex print different figures; both are shown, none is chosen.",
     "The comparison verifies that our extraction was faithful to what Pemex printed; it does not judge the quality of Pemex's figures.")
