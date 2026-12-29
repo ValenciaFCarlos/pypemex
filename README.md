@@ -298,7 +298,7 @@ pypemex is **not official and not affiliated with, endorsed or approved by Petr√
 **Attribution.** Data from Pemex: **Informaci√≥n proporcionada por PEMEX / Information provided by PEMEX**. Every row in the unified format carries this attribution in its `attribution` column. Keep it when you show the data.
 
 **License.** MIT. See [LICENSE](LICENSE). The licence covers the code of pypemex, not the data of the sources.
-<p align="center"><img src="assets/banner_down.jpeg" alt="pypemex banner: five public sources (SEC EDGAR, quarterly annexes, annual audited PDFs, BDI portal, SHCP) flow through extract, normalize and homologate steps into one table; footer: open-source Python library, MIT license, unofficial, not affiliated with Pemex." width="100%"></p>
+<p align="center"><img src="assets/banner_down.jpeg" alt="pypemex banner: five public sources (SEC EDGAR, quarterly annexes, annual audited PDFs, BDI portal, SHCP) flow through the steps extract, map, table into one table; footer: open-source Python library, MIT license, unofficial, not affiliated with Pemex." width="100%"></p>
 
 ## Documentation
 
