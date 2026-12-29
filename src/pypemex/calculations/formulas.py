@@ -87,12 +87,12 @@ def net_margin(net_result, revenue):
     return _ratio(net_result, revenue, 100)
 
 
-@register(name="cost_of_sales", version="1", title="Cost of sales (dashboard definition)", indicators=("I22",),
+@register(name="revenue_minus_gross_profit", version="1", title="Cost of sales (dashboard definition)", indicators=("I22",),
           definition="revenue - gross_profit", reference=GAP, unit="millions", currency="MXN",
           inputs=[REVENUE, GROSS_PROFIT],
           assumptions="Includes impairment; it is not the annex row 'direct_cost_of_sales' (I63).",
           control="2025 equals revenue minus the published gross profit (identity test).")
-def cost_of_sales(revenue, gross_profit):
+def revenue_minus_gross_profit(revenue, gross_profit):
     return revenue - gross_profit
 
 
@@ -204,11 +204,11 @@ def working_capital(current_assets, current_liabilities):
     return current_assets - current_liabilities
 
 
-@register(name="debt_to_ebitda", version="1", title="Debt / EBITDA", indicators=("I25",),
+@register(name="gross_debt_to_ebitda", version="1", title="Debt / EBITDA", indicators=("I25",),
           definition="total_financial_debt / ebitda", reference=INV7, unit="x", inputs=[DEBT, EBITDA],
           assumptions="Debt includes accrued interest; EBITDA is the one Pemex reports.",
           control="2025 = 5.39x (inventory section 8).")
-def debt_to_ebitda(debt, ebitda):
+def gross_debt_to_ebitda(debt, ebitda):
     return _ratio(debt, ebitda)
 
 
@@ -440,19 +440,19 @@ def current_ratio_min(current_assets, current_liabilities, first_year=2019, last
     return _extreme(_ratio(current_assets, current_liabilities), "min", first_year, last_year)
 
 
-@register(name="debt_to_ebitda_max", version="1", title="Debt / EBITDA: maximum over the window", indicators=("I38",),
-          definition="max of debt_to_ebitda over first_year..last_year; the period is the year it happened", reference=GAP,
+@register(name="gross_debt_to_ebitda_max", version="1", title="Debt / EBITDA: maximum over the window", indicators=("I38",),
+          definition="max of gross_debt_to_ebitda over first_year..last_year; the period is the year it happened", reference=GAP,
           unit="x", inputs=[DEBT, EBITDA], limitations=_EXTREME_LIMITS,
           control="Reproduces the extreme of the same series computed by the test.")
-def debt_to_ebitda_max(debt, ebitda, first_year=2019, last_year=2025):
+def gross_debt_to_ebitda_max(debt, ebitda, first_year=2019, last_year=2025):
     return _extreme(_ratio(debt, ebitda), "max", first_year, last_year)
 
 
-@register(name="debt_to_ebitda_min", version="1", title="Debt / EBITDA: minimum over the window", indicators=("I38",),
-          definition="min of debt_to_ebitda over first_year..last_year; the period is the year it happened", reference=GAP,
+@register(name="gross_debt_to_ebitda_min", version="1", title="Debt / EBITDA: minimum over the window", indicators=("I38",),
+          definition="min of gross_debt_to_ebitda over first_year..last_year; the period is the year it happened", reference=GAP,
           unit="x", inputs=[DEBT, EBITDA], limitations=_EXTREME_LIMITS,
           control="Reproduces the extreme of the same series computed by the test.")
-def debt_to_ebitda_min(debt, ebitda, first_year=2019, last_year=2025):
+def gross_debt_to_ebitda_min(debt, ebitda, first_year=2019, last_year=2025):
     return _extreme(_ratio(debt, ebitda), "min", first_year, last_year)
 
 
@@ -793,7 +793,7 @@ def net_debt(debt, cash):
 @register(name="net_debt_to_ebitda", version="1", title="Net debt / EBITDA", origin="standard", reference="", methodology="standard ratio",
           definition="(total_financial_debt - cash_and_cash_equivalents) / ebitda", unit="x", inputs=[DEBT, CASH, EBITDA],
           assumptions="Closing net debt over the EBITDA of the year; EBITDA is the one Pemex reports, never recomputed.",
-          limitations="The gross version is `debt_to_ebitda`. With a negative EBITDA the ratio has no meaning and is not "
+          limitations="The gross version is `gross_debt_to_ebitda`. With a negative EBITDA the ratio has no meaning and is not "
                       "treated specially; a zero EBITDA gives no value.",
           control="Arithmetic on its own inputs (test).")
 def net_debt_to_ebitda(debt, cash, ebitda):
@@ -880,8 +880,8 @@ def implied_reserve_change_ratio(reserves, production):
 
 # The key-indicators table (I37) and the annual KPI table (I45) need no new formula: each is these formulas by
 # year (the previous year is the previous row). Revenue, EBITDA and debt of I45 are core figures.
-KPI_TABLE_I37 = ("operating_margin", "ebitda_margin", "current_ratio", "debt_to_ebitda")
-KPI_TABLE_I45 = ("ebitda_margin", "net_margin", "debt_to_ebitda", "ebitda_to_finance_cost", "current_ratio",
+KPI_TABLE_I37 = ("operating_margin", "ebitda_margin", "current_ratio", "gross_debt_to_ebitda")
+KPI_TABLE_I45 = ("ebitda_margin", "net_margin", "gross_debt_to_ebitda", "ebitda_to_finance_cost", "current_ratio",
                  "ebitda_cash_conversion", "investing_cf_reinvestment")
 
 
@@ -895,7 +895,7 @@ PROVENANCE = {
     "operating_margin": ("dashboard", "standard ratio"),
     "ebitda_margin": ("dashboard", "standard ratio"),
     "net_margin": ("dashboard", "standard ratio"),
-    "cost_of_sales": ("dashboard", "author definition"),
+    "revenue_minus_gross_profit": ("dashboard", "author definition"),
     "cost_share_cost_of_sales": ("code-derived", "author definition"),
     "cost_share_distribution": ("code-derived", "author definition"),
     "cost_share_administration": ("code-derived", "author definition"),
@@ -907,7 +907,7 @@ PROVENANCE = {
     "ebitda_waterfall_residual": ("dashboard", "author definition"),
     "current_ratio": ("dashboard", "standard ratio"),
     "working_capital": ("dashboard", "standard ratio"),
-    "debt_to_ebitda": ("dashboard", "standard ratio"),
+    "gross_debt_to_ebitda": ("dashboard", "standard ratio"),
     "ebitda_to_finance_cost": ("dashboard", "standard ratio"),
     "finance_cost_to_avg_debt": ("dashboard", "author definition"),
     "ebitda_cash_conversion": ("dashboard", "standard ratio"),
@@ -931,8 +931,8 @@ PROVENANCE = {
     "debt_to_mean_net_repayment_without_gf": ("dashboard", "author definition"),
     "current_ratio_max": ("dashboard", "author definition"),
     "current_ratio_min": ("dashboard", "author definition"),
-    "debt_to_ebitda_max": ("dashboard", "author definition"),
-    "debt_to_ebitda_min": ("dashboard", "author definition"),
+    "gross_debt_to_ebitda_max": ("dashboard", "author definition"),
+    "gross_debt_to_ebitda_min": ("dashboard", "author definition"),
     "ebitda_to_finance_cost_max": ("dashboard", "author definition"),
     "ebitda_to_finance_cost_min": ("dashboard", "author definition"),
     "equity_max": ("dashboard", "author definition"),

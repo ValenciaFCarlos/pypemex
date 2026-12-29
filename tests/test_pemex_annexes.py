@@ -398,7 +398,7 @@ def test_control_figures_debt_2025(cells):
     assert value(frame, "total_financial_debt", "2025", "instant", "USD", BOOK_4T25) == [pytest.approx(85229.791)]
 
 
-def test_control_figures_debt_to_ebitda_and_net_flow_with_the_government_2025(cells):
+def test_control_figures_gross_debt_to_ebitda_and_net_flow_with_the_government_2025(cells):
     frame = normalize_annexes(cells, "all")
     (debt,) = value(frame, "total_financial_debt", "2025", "instant", document=BOOK_4T25)
     (ebitda,) = value(frame, "ebitda", "2025", "annual", document=BOOK_4T25)

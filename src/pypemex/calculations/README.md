@@ -34,9 +34,9 @@ import pypemex as pm
 from pypemex import calculations as calc
 
 frame = pm.financials(sources=["pemex_annexes"])
-result = calc.calculate(frame, ["debt_to_ebitda", "net_margin", "current_ratio"])
+result = calc.calculate(frame, ["gross_debt_to_ebitda", "net_margin", "current_ratio"])
 print(result[["period", "concept", "value", "unit", "formula_version"]])
-# 2025  calc_debt_to_ebitda  5.39  x
+# 2025  calc_gross_debt_to_ebitda  5.39  x
 # 2024  calc_net_margin     -46.7  percent
 ```
 

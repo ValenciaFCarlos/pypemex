@@ -138,7 +138,7 @@ def test_unknown_formula_is_an_error():
 
 def test_control_figures_of_the_inventory(annex_frame):
     result = calc.calculate(annex_frame)
-    assert round(got(result, "debt_to_ebitda", "2025"), 2) == 5.39           # Deuda / EBITDA 2025
+    assert round(got(result, "gross_debt_to_ebitda", "2025"), 2) == 5.39           # Deuda / EBITDA 2025
     assert round(got(result, "net_margin", "2024"), 1) == -46.7              # Margen neto 2024, percent
     assert round(got(result, "current_ratio", "2024"), 2) == 0.36            # Razon circulante
     assert round(got(result, "current_ratio", "2025"), 2) == 0.49
@@ -155,7 +155,7 @@ def test_margins_and_ratios_equal_the_published_cells(annex_frame):
     assert got(result, "operating_margin", "2025") == pytest.approx(op / rev * 100)
     assert got(result, "ebitda_margin", "2025") == pytest.approx(ebitda / rev * 100)
     assert got(result, "net_margin", "2025") == pytest.approx(net / rev * 100)
-    assert got(result, "cost_of_sales", "2025") == pytest.approx(rev - gross)
+    assert got(result, "revenue_minus_gross_profit", "2025") == pytest.approx(rev - gross)
     cf = cell(annex_frame, "operating_cash_flow", "2025")
     assert got(result, "ebitda_cash_conversion", "2025") == pytest.approx(cf / ebitda * 100)
     assert got(result, "ebitda_to_finance_cost", "2025") == pytest.approx(ebitda / 149980.62553500777)
@@ -411,7 +411,7 @@ def test_real_annexes_reproduce_the_seven_year_control_figures(tmp_path, real_ne
     assert round(got(result, "net_principal_repaid_mean", "2019-2025") / 1000, 1) == 66.1
     assert round(got(result, "net_principal_repaid_mean_without_gf", "2019-2025") / 1000, 1) == -132.6
     assert round(got(result, "contributions_cumulative", "2019-2025") / 1e6, 2) == 1.39
-    assert round(got(result, "debt_to_ebitda", "2025"), 2) == 5.39
+    assert round(got(result, "gross_debt_to_ebitda", "2025"), 2) == 5.39
     assert round(got(result, "net_margin", "2024"), 1) == -46.7
     assert "debt_to_mean_net_repayment_without_gf" in result.attrs["skipped"]                          # the mean is negative
     assert got(result, "debt_to_mean_net_repayment_with_gf", "2025") == pytest.approx(

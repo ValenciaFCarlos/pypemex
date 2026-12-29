@@ -24,7 +24,7 @@ REGENERATE = "python tools/build_calculations_doc.py render"
 NO_TEST = "no test against a published figure"
 README = ROOT / "README.md"
 START, END = "<!-- AUTO:calculations-start -->", "<!-- AUTO:calculations-end -->"
-HIGHLIGHTED = ("net_margin", "debt_to_ebitda", "net_flow_government", "duties_to_public_revenue_pct", "crude_export_share")
+HIGHLIGHTED = ("net_margin", "gross_debt_to_ebitda", "net_flow_government", "duties_to_public_revenue_pct", "crude_export_share")
 LINK = "docs/calculations.md"
 
 FIXED_TEXT = '''**The core extracts; it never calculates or adds.** Every figure in the core tables is what the source printed. Calculations live apart, in `pypemex.calculations`, and the core never imports that package: you get derived numbers only if you ask for them.
@@ -113,17 +113,17 @@ def inputs_text(formula) -> str:
 
 GROUPS = {
     "Sales and results": [
-        "gross_margin", "operating_margin", "ebitda_margin", "net_margin", "cost_of_sales", "cost_share_cost_of_sales",
+        "gross_margin", "operating_margin", "ebitda_margin", "net_margin", "revenue_minus_gross_profit", "cost_share_cost_of_sales",
         "cost_share_distribution", "cost_share_administration", "index_revenue", "index_cost_of_sales", "index_ebitda",
         "waterfall_other_operating", "waterfall_duties_and_other", "ebitda_waterfall_residual", "yoy_revenue",
         "yoy_operating_result", "yoy_net_result", "yoy_ebitda", "cumulative_net_result", "loss_years", "cagr_revenue",
         "cagr_ebitda", "ytd_variation_revenue", "ytd_variation_operating_result", "ytd_variation_ebitda",
         "ytd_variation_net_result", "roa", "roe"],
     "Debt and liquidity": [
-        "current_ratio", "working_capital", "debt_to_ebitda", "ebitda_to_finance_cost", "finance_cost_to_avg_debt", "yoy_debt",
+        "current_ratio", "working_capital", "gross_debt_to_ebitda", "ebitda_to_finance_cost", "finance_cost_to_avg_debt", "yoy_debt",
         "cagr_debt", "net_principal_repaid", "net_principal_repaid_mean", "net_principal_repaid_mean_without_gf",
         "conversion_efficiency", "debt_to_mean_net_repayment_with_gf", "debt_to_mean_net_repayment_without_gf", "simulated_debt",
-        "current_ratio_max", "current_ratio_min", "debt_to_ebitda_max", "debt_to_ebitda_min", "ebitda_to_finance_cost_max",
+        "current_ratio_max", "current_ratio_min", "gross_debt_to_ebitda_max", "gross_debt_to_ebitda_min", "ebitda_to_finance_cost_max",
         "ebitda_to_finance_cost_min", "debt_maturing_within_one_year", "debt_maturity_v2", "debt_maturity_v3",
         "debt_maturity_v4", "debt_maturity_v5_onward", "net_debt", "net_debt_to_ebitda", "cfo_to_debt", "debt_to_assets",
         "financial_leverage", "cash_ratio"],
@@ -155,7 +155,7 @@ NAME_WARNINGS = (
     ("net_principal_repaid, net_principal_repaid_mean, net_principal_repaid_mean_without_gf",
      "a fall in the balance of the debt",
      "A cash flow: principal paid minus loans obtained. It is not the change in the balance of the debt, and not `net_debt`."),
-    ("debt_to_ebitda", "net debt over EBITDA", "Gross financial debt over EBITDA. The net version is `net_debt_to_ebitda`."),
+    ("gross_debt_to_ebitda", "net debt over EBITDA", "Gross financial debt over EBITDA. The net version is `net_debt_to_ebitda`."),
     ("ebitda_to_finance_cost", "EBITDA over the interest paid",
      "EBITDA over the absolute value of `finance_cost` (the line 'Costo financiero' of the income statement). It is not the interest "
      "expense table and it is not EBIT coverage."),
@@ -163,7 +163,7 @@ NAME_WARNINGS = (
      "Operating cash flow plus the investing cash flow. The investing cash flow is not CAPEX, so this is not free cash flow."),
     ("investing_cf_cumulative, investing_cf_of_year, investing_cf_reinvestment, investing_cf_pct_revenue", "capital expenditure",
      "Built on the investing cash flow (with its sign changed, or in absolute value); it is not CAPEX."),
-    ("cost_of_sales", "the annex line `direct_cost_of_sales`", "Revenue minus gross profit, which includes impairment."),
+    ("revenue_minus_gross_profit", "the annex line `direct_cost_of_sales`", "Revenue minus gross profit, which includes impairment."),
     ("finance_cost_to_avg_debt", "a published interest rate", "`finance_cost` over the average debt of two closings; no rate is published for it."),
     ("debt_to_mean_net_repayment_with_gf, debt_to_mean_net_repayment_without_gf", "a forecast", "Debt over the mean net principal repaid of the window; not a projection."),
     ("reserves_to_production", "a life of the reserves in force today",

@@ -35,10 +35,6 @@
   "1",
   "a7cd9c9fdfacc07d2a1d5e2c31173c896438dc8ece30539a352fcbcd88844c84"
  ],
- "cost_of_sales": [
-  "1",
-  "c3fb6b50afb448cbdad0396b7f6b935f2662393585301d82e152fad17474d464"
- ],
  "cost_share_administration": [
   "1",
   "2c600a5a61c615a5ced546b16b80b415ece0c2414d5d61ee5214e73ef1e6a012"
@@ -95,18 +91,6 @@
   "1",
   "faa493b91e3008ec248b3ff63a301e69376600370eafdbaf7fe6273973abd964"
  ],
- "debt_to_ebitda": [
-  "1",
-  "0a451e539a2edff2b0f6f004d0066b331532077c3fd3464af20d55460b01a031"
- ],
- "debt_to_ebitda_max": [
-  "1",
-  "fcd281bf153dddbb2d2af4cf6c277bf490aab10e0e97f16647004300119f439c"
- ],
- "debt_to_ebitda_min": [
-  "1",
-  "7257d3c95ef6ec85655fe3bdec4255fbe0d3f841e44ec76b94cfda72eb1da065"
- ],
  "debt_to_mean_net_repayment_with_gf": [
   "1",
   "48a3a5fe7be976239d35d75ba353e98b65f075ced378a93e7029730600d9a850"
@@ -159,6 +143,18 @@
   "1",
   "a65359d89836a5df6904808d9a5c0ce041b4a8fe7b96b7268ab01d282515550b"
  ],
+ "gross_debt_to_ebitda": [
+  "1",
+  "cb90797e51b74087a660877534e687a7a5aa17cc66687584f71968276a84dc92"
+ ],
+ "gross_debt_to_ebitda_max": [
+  "1",
+  "ae68b534aa529a6dcfe4aa2c9766d8149219dcf61497452ada951d07cbb8a4e9"
+ ],
+ "gross_debt_to_ebitda_min": [
+  "1",
+  "11fc7c2c0390bdf6eb9e992532c3782217a6ea6235d7437e9e549273f321b1e4"
+ ],
  "gross_margin": [
   "1",
   "d95bc31be226ab85914db7b8a20b76e3814af07b852a96a3e96b225049c9efb0"
@@ -205,7 +201,7 @@
  ],
  "net_debt_to_ebitda": [
   "1",
-  "e42e12df6fc5ba81a5949c71e1a24be538fc29d83397238e3c0255ca435ebc78"
+  "4f7e75d481ea785e5386e3afa4781be29c8f1c390a9eba26117d630921255aff"
  ],
  "net_flow_government": [
   "1",
@@ -250,6 +246,10 @@
  "reserves_to_production": [
   "1",
   "fbc2d208657f17024190d75ef4f50c18b5c1878e14d3433341a16edca3377eda"
+ ],
+ "revenue_minus_gross_profit": [
+  "1",
+  "9f12ff429ce3730369a4df3f7036daee10fddc5dbdf06b80d155703e887c10e4"
  ],
  "roa": [
   "1",

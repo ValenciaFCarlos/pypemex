@@ -142,7 +142,7 @@ def test_confusable_names_are_explained_in_the_doc_without_renaming_any_formula(
     assert "## Names that are easy to confuse" in text
     listed = {n for names, _, _ in tool.NAME_WARNINGS for n in names.split(", ")}
     assert listed <= set(calc.list_formulas()["name"]), "a warning names a formula that does not exist"
-    for name in ("net_debt", "net_principal_repaid", "debt_to_ebitda", "ebitda_to_finance_cost", "operating_plus_investing_cf",
+    for name in ("net_debt", "net_principal_repaid", "gross_debt_to_ebitda", "ebitda_to_finance_cost", "operating_plus_investing_cf",
                  "implied_reserve_change_ratio"):
         assert name in listed
     assert len(calc.list_formulas()) == 81

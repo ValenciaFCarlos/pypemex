@@ -175,7 +175,7 @@ Every formula in pypemex.calculations states its definition, the type of method 
 | Formula | What it measures | Formula text | Tested against a published figure |
 |---|---|---|---|
 | `net_margin` | Net margin | `net_result / revenue x 100` | no |
-| `debt_to_ebitda` | Debt / EBITDA | `total_financial_debt / ebitda` | no |
+| `gross_debt_to_ebitda` | Debt / EBITDA | `total_financial_debt / ebitda` | no |
 | `net_flow_government` | Net flow Government to Pemex | `contributions - abs(duties_paid)` | no |
 | `duties_to_public_revenue_pct` | Duties paid as percent of public-sector revenue | `abs(duties_paid) / (sum of twelve months of XAB / 1000) x 100` | no |
 | `crude_export_share` | Share of PEP crude exported | `crude export volume (total) / PEP liquid hydrocarbons with partners x 100` | no |
@@ -188,7 +188,7 @@ All 81 formulas, by topic, with their inputs, units and versions, and how to wri
 
 Every use below starts from the same long table (`pm.financials()` and the raw layers) and uses only the data listed above; the optional formulas live in `pypemex.calculations` and are plain functions you can read and replace. The page rebuilt in [examples/replica_web](docs/replica_web.md) (built only from pypemex) shows several of them working together.
 
-- **Debt analysis.** Total, short-term and long-term debt, by instrument (audited PDFs), by currency and by maturity (annexes), and the relation to EBITDA with the `debt_to_ebitda` formula. The replica page shows debt and debt / EBITDA ([docs/replica_web.md](docs/replica_web.md)).
+- **Debt analysis.** Total, short-term and long-term debt, by instrument (audited PDFs), by currency and by maturity (annexes), and the relation to EBITDA with the `gross_debt_to_ebitda` formula. The replica page shows debt and debt / EBITDA ([docs/replica_web.md](docs/replica_web.md)).
 - **Sales analysis.** Total sales, by segment, and Mexico against export, from the annexes; the BDI adds domestic sales value and volume by product.
 - **Government support against rights and taxes.** Federal contributions and duties and taxes paid (annexes, cash flow and taxes topics) next to the SHCP public-finance series; formulas such as `net_flow_government` and `duties_to_public_revenue_pct` combine them, with the cash-versus-accrual caveat of the SHCP under [Known limitations](#known-limitations).
 - **Production against exports.** BDI production of crude and gas next to crude export volume, value and price (`crude_export_share`), by region, asset or destination.

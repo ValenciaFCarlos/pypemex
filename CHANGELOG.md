@@ -27,7 +27,15 @@ First release candidate. Unofficial; not affiliated with Petróleos Mexicanos.
   | `implied_cost_of_debt` | `finance_cost_to_avg_debt` |
   | `years_to_repay_with_gf / _without_gf` | `debt_to_mean_net_repayment_with_gf / _without_gf` |
 
-  Not renamed yet: `debt_to_ebitda` (-> `gross_debt_to_ebitda`) and `cost_of_sales` (-> `revenue_minus_gross_profit`), because the replica web (`examples/replica_web/build_data.py`) uses them.
+  F55 renames the two that were waiting for the replica web (also without alias; the replica web and its output are unchanged apart from the names):
+
+  | Old | New |
+  |---|---|
+  | `debt_to_ebitda` | `gross_debt_to_ebitda` |
+  | `debt_to_ebitda_max / _min` | `gross_debt_to_ebitda_max / _min` |
+  | `cost_of_sales` | `revenue_minus_gross_profit` |
+
+  The series concepts `direct_cost_of_sales`, `operating_costs|cost_of_sales` and `taxes_and_duties_in_cost_of_sales` are names of catalog series, not formulas, and do not change; neither do the formulas `cost_share_cost_of_sales` and `index_cost_of_sales`.
 
 - **F52-D, names that are easy to confuse**: `docs/calculations.md` has a table that says what formulas with a name that suggests something else are and are not (`net_debt` and `net_principal_repaid`, `debt_to_ebitda` and `net_debt_to_ebitda`, `ebitda_to_finance_cost`, `operating_plus_investing_cf`, `implied_reserve_change_ratio`, and others).
 - **F52-C, ten new formulas and `common_size`**: `roa`, `roe`, `net_debt`, `net_debt_to_ebitda`, `cfo_to_debt`, `debt_to_assets`, `financial_leverage`, `cash_ratio`, `reserves_to_production` and `implied_reserve_change_ratio` (version 1, origin `standard`, no reference), 81 formulas in all, plus the auxiliary `calc.common_size` (not a registered formula). `roe` and `financial_leverage` give NaN and the note `negative or zero equity: ratio not interpretable` when equity is negative or zero. The reserve formulas pair the proved reserves at 1 January of year t (the BDI date) with the production of the year t-1 that just ended (both in MMbpce; the annual production of the reserve table equals the daily production of the same year times its days). `implied_reserve_change_ratio` carries the warning that it is not the standard reserve replacement ratio. `docs/calculations.md` lists the assumptions and limits of each.

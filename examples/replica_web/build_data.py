@@ -51,10 +51,10 @@ CORE = {
 }
 CALC = {
     "I20": dict(name="EBITDA margin", formula="ebitda_margin", unit="percent"),
-    "I25": dict(name="Debt / EBITDA", formula="debt_to_ebitda", unit="x"),
+    "I25": dict(name="Debt / EBITDA", formula="gross_debt_to_ebitda", unit="x"),
     "I19": dict(name="Operating margin", formula="operating_margin", unit="percent"),
     "I23": dict(name="Current ratio", formula="current_ratio", unit="x"),
-    "I22": dict(name="Cost of sales (Costo de ventas)", formula="cost_of_sales", unit="millions"),
+    "I22": dict(name="Cost of sales (Costo de ventas)", formula="revenue_minus_gross_profit", unit="millions"),
     "I32a": dict(name="Cost of sales, share of the three costs", formula="cost_share_cost_of_sales", unit="percent"),
     "I32b": dict(name="Distribution costs, share of the three costs", formula="cost_share_distribution",
                  unit="percent"),
