@@ -93,6 +93,33 @@ Quarterly and monthly data cut across the topics above: 1,285 quarterly series (
 
 Every series, one per row, by topic and by source, with its concept, its published name, unit, years, source and kind of check: **[docs/catalog.md](docs/catalog.md)** (an index with one page per topic in [docs/catalog/](docs/catalog/)). It is generated from `docs/catalog_snapshot.json` (names, units, years and counts only, no figures); the commands to regenerate it are in [docs/maintenance.md](docs/maintenance.md).
 
+<!-- AUTO:concepts-start -->
+
+## What is a series? What is a data point?
+
+- **Series**: one timeline of one concept from one source (for example, one debt concept in MXN millions from the Pemex annexes). The same concept in another unit or another source is another series.
+- **Data point**: one value of a series at one date. One cell of an annex can give a data point.
+- **Concept**: the identifier of what a series measures; several series can share one concept ([concepts by topic](docs/concepts.md)).
+
+**5,324 series, 119,199 data points and 4,157 distinct concepts**, snapshot of 2026-12-29.
+
+### Series and concepts
+
+| Source | Series | Distinct concepts |
+|---|---:|---:|
+| Pemex annexes | 2,466 | 1,322 |
+| Pemex BDI | 2,709 | 2,709 |
+| Audited financial statements | 74 | 74 |
+| SEC EDGAR | 34 | 18 |
+| SHCP public finance | 41 | 41 |
+| **All sources** | **5,324** | **4,157** |
+
+A concept that appears in more than one source is counted once in each source row and once in the last row, so the source rows add up to 4,164, not to 4,157.
+
+Every concept, with its series, sources and years, by topic: [docs/concepts.md](docs/concepts.md).
+
+<!-- AUTO:concepts-end -->
+
 ## How we count
 
 - **Series**: a concept, its unit and its source (for example, one debt concept in MXN millions from the Pemex annexes). The same concept in another unit or another source is another series.
@@ -300,6 +327,7 @@ pypemex is **not official and not affiliated with, endorsed or approved by Petr√
 ## Documentation
 
 - [Catalog of series](docs/catalog.md): one page per topic in [docs/catalog/](docs/catalog/).
+- [Concepts](docs/concepts.md): the distinct concepts, one page per topic in [docs/concepts/](docs/concepts/).
 - Guides: [phase 1](docs/phase1_guide.md), [phase 2](docs/phase2_guide.md), [phase 3](docs/phase3_guide.md).
 - How the data is read: [normalized layer](docs/normalized_layer.md), [historical depth](docs/historical_depth.md), [BDI discovery](docs/bdi_discovery.md), [SHCP discovery](docs/shcp_discovery.md).
 - How it is verified: [control figures](docs/control_figures.md), [known differences](docs/known_differences.md), [unit audit](docs/unit_audit_f30.md).

@@ -52,3 +52,7 @@ The figures of the README ("What you get", "What data you get, by topic") and th
 - To refresh the snapshot from the library (every quarter, after Pemex publishes, and before a release): download the data (see "Every quarter" above) and run `python tools/build_catalog.py snapshot --cache-dir <cache folder>`, then `render`. It takes a few minutes: it runs `pm.coverage()`, `pm.coverage_by_topic()`, `pm.normalized_cells()`, `pm.homologation_controls()` and the mapped layers, and stops with a message if the series do not add up to the coverage (data points per source, split by control). The SEC is read from the cache; if the file is not there, run `pm.edgar_raw_facts(name=..., email=...)` once first.
 - `tests/test_catalog_docs.py` runs offline on every push: it fails, and prints the command above, if the README block or the catalog differ from what the tool generates, if the snapshot holds anything but the allowed metadata fields or an email, or if a highlight label matches no series.
 - A snapshot is a measurement of its date: a fresh download of the BDI can be incomplete (the library warns); do not regenerate from an incomplete cache.
+
+## Concept pages
+
+`docs/concepts.md`, `docs/concepts/<topic>.md` and the block "What is a series? What is a data point?" of the README are generated from the same snapshot by `tools/build_concepts.py` (`python tools/build_concepts.py render`; `check` reports what is out of date). `tests/test_concepts_docs.py` compares their numbers with `docs/catalog_snapshot.json`.
