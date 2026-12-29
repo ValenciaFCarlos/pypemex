@@ -158,14 +158,14 @@ def test_margins_and_ratios_equal_the_published_cells(annex_frame):
     assert got(result, "cost_of_sales", "2025") == pytest.approx(rev - gross)
     cf = cell(annex_frame, "operating_cash_flow", "2025")
     assert got(result, "ebitda_cash_conversion", "2025") == pytest.approx(cf / ebitda * 100)
-    assert got(result, "interest_coverage", "2025") == pytest.approx(ebitda / 149980.62553500777)
+    assert got(result, "ebitda_to_finance_cost", "2025") == pytest.approx(ebitda / 149980.62553500777)
 
 
-def test_implied_cost_of_debt_uses_the_average_of_both_closings_and_has_no_first_year(annex_frame):
-    result = calc.calculate(annex_frame, ["implied_cost_of_debt"])
+def test_finance_cost_to_avg_debt_uses_the_average_of_both_closings_and_has_no_first_year(annex_frame):
+    result = calc.calculate(annex_frame, ["finance_cost_to_avg_debt"])
     d24, d25 = (cell(annex_frame, "total_financial_debt", y, "instant") for y in ("2024", "2025"))
     cost = abs(cell(annex_frame, "finance_cost", "2025"))
-    assert got(result, "implied_cost_of_debt", "2025") == pytest.approx(cost / ((d24 + d25) / 2) * 100)
+    assert got(result, "finance_cost_to_avg_debt", "2025") == pytest.approx(cost / ((d24 + d25) / 2) * 100)
     assert "2024" not in set(result["period"])        # no 2023 closing in the frame: n/a, as on the dashboard
 
 
@@ -187,13 +187,13 @@ def test_investment_and_flows(annex_frame):
     result = calc.calculate(annex_frame)
     icf, da, ocf, rev = (cell(annex_frame, n, "2025") for n in (
         "investing_cash_flow", "depreciation_and_amortisation", "operating_cash_flow", "total_sales_and_services_income"))
-    assert got(result, "investment_of_year", "2025") == pytest.approx(235277.39, abs=0.01)
-    assert got(result, "reinvestment", "2025") == pytest.approx(abs(icf) / da * 100)
-    assert got(result, "investment_pct_revenue", "2025") == pytest.approx(abs(icf) / rev * 100)
-    assert got(result, "flow_after_investment", "2025") == pytest.approx(ocf + icf)
+    assert got(result, "investing_cf_of_year", "2025") == pytest.approx(235277.39, abs=0.01)
+    assert got(result, "investing_cf_reinvestment", "2025") == pytest.approx(abs(icf) / da * 100)
+    assert got(result, "investing_cf_pct_revenue", "2025") == pytest.approx(abs(icf) / rev * 100)
+    assert got(result, "operating_plus_investing_cf", "2025") == pytest.approx(ocf + icf)
     assert got(result, "contributions_to_principal_pct", "2025") == pytest.approx(
         cell(annex_frame, "federal_government_contributions", "2025") / abs(cell(annex_frame, "loan_principal_payments", "2025")) * 100)
-    assert got(result, "net_debt_reduction", "2025") == pytest.approx(
+    assert got(result, "net_principal_repaid", "2025") == pytest.approx(
         abs(cell(annex_frame, "loan_principal_payments", "2025")) - cell(annex_frame, "loans_obtained", "2025"))
 
 
@@ -241,8 +241,8 @@ def test_contributions_2019_2025_add_to_1_39_billones():
 
 
 def test_a_window_with_a_missing_year_gives_no_row_and_the_reason(annex_frame):
-    result = calc.calculate(annex_frame, ["cumulative_net_result", "loss_years", "years_to_repay_with_gf"])
-    assert result.empty and set(result.attrs["skipped"]) == {"cumulative_net_result", "loss_years", "years_to_repay_with_gf"}
+    result = calc.calculate(annex_frame, ["cumulative_net_result", "loss_years", "debt_to_mean_net_repayment_with_gf"])
+    assert result.empty and set(result.attrs["skipped"]) == {"cumulative_net_result", "loss_years", "debt_to_mean_net_repayment_with_gf"}
     assert "no period has every input" in result.attrs["skipped"]["cumulative_net_result"]
 
 
@@ -408,13 +408,13 @@ def test_real_annexes_reproduce_the_seven_year_control_figures(tmp_path, real_ne
     assert equity == {2020: -2.40, 2023: -1.65}
     series = {y: round(cell(frame, "total_equity", str(y), "instant") / 1e6, 2) for y in range(2019, 2026)}
     assert list(series.values()) == [-1.93, -2.40, -2.17, -1.77, -1.65, -1.98, -1.91]       # Patrimonio 2019-2025
-    assert round(got(result, "net_debt_reduction_mean", "2019-2025") / 1000, 1) == 66.1
-    assert round(got(result, "net_debt_reduction_mean_without_gf", "2019-2025") / 1000, 1) == -132.6
+    assert round(got(result, "net_principal_repaid_mean", "2019-2025") / 1000, 1) == 66.1
+    assert round(got(result, "net_principal_repaid_mean_without_gf", "2019-2025") / 1000, 1) == -132.6
     assert round(got(result, "contributions_cumulative", "2019-2025") / 1e6, 2) == 1.39
     assert round(got(result, "debt_to_ebitda", "2025"), 2) == 5.39
     assert round(got(result, "net_margin", "2024"), 1) == -46.7
-    assert "years_to_repay_without_gf" in result.attrs["skipped"]                          # the mean is negative
-    assert got(result, "years_to_repay_with_gf", "2025") == pytest.approx(
+    assert "debt_to_mean_net_repayment_without_gf" in result.attrs["skipped"]                          # the mean is negative
+    assert got(result, "debt_to_mean_net_repayment_with_gf", "2025") == pytest.approx(
         cell(frame, "total_financial_debt", "2025", "instant") / (66.1e3), rel=0.01)
     assert got(result, "conversion_efficiency", "2019-2025") == pytest.approx(7 * 66.1e3 / 1.39e6, rel=0.01)
 

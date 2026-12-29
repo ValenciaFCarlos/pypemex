@@ -212,21 +212,21 @@ def debt_to_ebitda(debt, ebitda):
     return _ratio(debt, ebitda)
 
 
-@register(name="interest_coverage", version="1", title="Interest coverage", indicators=("I26",),
+@register(name="ebitda_to_finance_cost", version="1", title="Interest coverage", indicators=("I26",),
           definition="ebitda / finance_cost (absolute value)", reference=INV7, unit="x", inputs=[EBITDA, FINANCE_COST],
           limitations="The inventory says the finance cost is the 20-F FinanceCosts line; the annex line `finance_cost` "
                       "is used when present.",
           control="2025 = 284,103.964 / 149,980.6 (published cells; no inventory figure).")
-def interest_coverage(ebitda, finance_cost):
+def ebitda_to_finance_cost(ebitda, finance_cost):
     return _ratio(ebitda, finance_cost)
 
 
-@register(name="implied_cost_of_debt", version="1", title="Implied cost of debt", indicators=("I27",),
+@register(name="finance_cost_to_avg_debt", version="1", title="Implied cost of debt", indicators=("I27",),
           definition="finance_cost / ((debt(t) + debt(t-1)) / 2) x 100", reference=INV7, unit="percent",
           inputs=[FINANCE_COST, DEBT], helpers=(previous_year,),
           limitations="Needs the previous closing: the first year of a series has no value.",
           control="2025 from the published debt of 2024 and 2025 and the finance cost (arithmetic test).")
-def implied_cost_of_debt(finance_cost, debt):
+def finance_cost_to_avg_debt(finance_cost, debt):
     return _ratio(finance_cost, (debt + previous_year(debt)) / 2, 100)
 
 
@@ -319,11 +319,11 @@ def loss_years(net_result, first_year=2019, last_year=2025):
     return pd.Series(dtype="float64") if window is None else _one(float((window < 0).sum()), first_year, last_year)
 
 
-@register(name="cumulative_investment", version="1", title="Cumulative investment", indicators=("I42",),
+@register(name="investing_cf_cumulative", version="1", title="Cumulative investment", indicators=("I42",),
           definition="sum over the window of -investing_cash_flow", reference=GAP, unit="millions", currency="MXN",
           inputs=[INVESTING_CF], limitations="Needs every year of the window.",
           control="Arithmetic on the published 2024 and 2025 cells (test).")
-def cumulative_investment(investing_cash_flow, first_year=2019, last_year=2025):
+def investing_cf_cumulative(investing_cash_flow, first_year=2019, last_year=2025):
     window = _window(-investing_cash_flow, first_year, last_year)
     return pd.Series(dtype="float64") if window is None else _one(window.sum(), first_year, last_year)
 
@@ -346,29 +346,29 @@ def contributions_mean(contributions, first_year=2019, last_year=2025):
     return pd.Series(dtype="float64") if window is None else _one(window.mean(), first_year, last_year)
 
 
-@register(name="net_debt_reduction", version="1", title="Net debt reduction (year)", indicators=("I55",),
+@register(name="net_principal_repaid", version="1", title="Net debt reduction (year)", indicators=("I55",),
           definition="abs(principal_payments) - loans_obtained", reference=INV7, unit="millions", currency="MXN",
           inputs=[PRINCIPAL, LOANS], assumptions="The annex prints principal payments negative: absolute value.",
           control="Its 2019-2025 mean is +66.1 mmdp (inventory section 8, network test).")
-def net_debt_reduction(principal_payments, loans_obtained):
+def net_principal_repaid(principal_payments, loans_obtained):
     return principal_payments - loans_obtained
 
 
-@register(name="net_debt_reduction_mean", version="1", title="Mean net debt reduction, with Federal Government",
+@register(name="net_principal_repaid_mean", version="1", title="Mean net debt reduction, with Federal Government",
           indicators=("I55",), definition="mean over the window of (abs(principal_payments) - loans_obtained)",
           reference=INV7, unit="millions", currency="MXN", inputs=[PRINCIPAL, LOANS],
           limitations="Needs every year of the window.", control="2019-2025 = +66.1 mmdp (network test).")
-def net_debt_reduction_mean(principal_payments, loans_obtained, first_year=2019, last_year=2025):
+def net_principal_repaid_mean(principal_payments, loans_obtained, first_year=2019, last_year=2025):
     window = _window(principal_payments - loans_obtained, first_year, last_year)
     return pd.Series(dtype="float64") if window is None else _one(window.mean(), first_year, last_year)
 
 
-@register(name="net_debt_reduction_mean_without_gf", version="1", title="Mean net debt reduction, without Federal Government",
+@register(name="net_principal_repaid_mean_without_gf", version="1", title="Mean net debt reduction, without Federal Government",
           indicators=("I55",),
           definition="mean over the window of (abs(principal_payments) - loans_obtained - contributions)",
           reference=INV7, unit="millions", currency="MXN", inputs=[PRINCIPAL, LOANS, CONTRIBUTIONS],
           limitations="Needs every year of the window.", control="2019-2025 = -132.6 mmdp (network test).")
-def net_debt_reduction_mean_without_gf(principal_payments, loans_obtained, contributions, first_year=2019, last_year=2025):
+def net_principal_repaid_mean_without_gf(principal_payments, loans_obtained, contributions, first_year=2019, last_year=2025):
     window = _window(principal_payments - loans_obtained - contributions, first_year, last_year)
     return pd.Series(dtype="float64") if window is None else _one(window.mean(), first_year, last_year)
 
@@ -386,24 +386,24 @@ def conversion_efficiency(principal_payments, loans_obtained, contributions, fir
     return _one(reduction.sum() / given.sum(), first_year, last_year)
 
 
-@register(name="years_to_repay_with_gf", version="1", title="Years to repay the debt, with Federal Government",
+@register(name="debt_to_mean_net_repayment_with_gf", version="1", title="Years to repay the debt, with Federal Government",
           indicators=("I57",), definition="debt(last_year) / mean net debt reduction over the window; empty if the mean <= 0",
           reference=GAP, unit="years", inputs=[DEBT, PRINCIPAL, LOANS],
           limitations="Needs every year of the window; a mean that is not positive gives no row.",
           control="1,531.3 mmdp / 66.1 mmdp (arithmetic test).")
-def years_to_repay_with_gf(debt, principal_payments, loans_obtained, first_year=2019, last_year=2025):
+def debt_to_mean_net_repayment_with_gf(debt, principal_payments, loans_obtained, first_year=2019, last_year=2025):
     window = _window(principal_payments - loans_obtained, first_year, last_year)
     if window is None or str(last_year) not in debt.index or window.mean() <= 0:
         return pd.Series(dtype="float64")
     return pd.Series({str(last_year): debt[str(last_year)] / window.mean()})
 
 
-@register(name="years_to_repay_without_gf", version="1", title="Years to repay the debt, without Federal Government",
+@register(name="debt_to_mean_net_repayment_without_gf", version="1", title="Years to repay the debt, without Federal Government",
           indicators=("I57",), definition="debt(last_year) / mean (net debt reduction - contributions); empty if the mean <= 0",
           reference=GAP, unit="years", inputs=[DEBT, PRINCIPAL, LOANS, CONTRIBUTIONS],
           limitations="Without contributions the mean is negative (-132.6 mmdp): no repayment horizon, no row.",
           control="With these inputs and the 2019-2025 data the result is empty (network test).")
-def years_to_repay_without_gf(debt, principal_payments, loans_obtained, contributions, first_year=2019, last_year=2025):
+def debt_to_mean_net_repayment_without_gf(debt, principal_payments, loans_obtained, contributions, first_year=2019, last_year=2025):
     window = _window(principal_payments - loans_obtained - contributions, first_year, last_year)
     if window is None or str(last_year) not in debt.index or window.mean() <= 0:
         return pd.Series(dtype="float64")
@@ -456,19 +456,19 @@ def debt_to_ebitda_min(debt, ebitda, first_year=2019, last_year=2025):
     return _extreme(_ratio(debt, ebitda), "min", first_year, last_year)
 
 
-@register(name="interest_coverage_max", version="1", title="Interest coverage: maximum over the window", indicators=("I38",),
-          definition="max of interest_coverage over first_year..last_year; the period is the year it happened", reference=GAP,
+@register(name="ebitda_to_finance_cost_max", version="1", title="Interest coverage: maximum over the window", indicators=("I38",),
+          definition="max of ebitda_to_finance_cost over first_year..last_year; the period is the year it happened", reference=GAP,
           unit="x", inputs=[EBITDA, FINANCE_COST], limitations=_EXTREME_LIMITS,
           control="Reproduces the extreme of the same series computed by the test.")
-def interest_coverage_max(ebitda, finance_cost, first_year=2019, last_year=2025):
+def ebitda_to_finance_cost_max(ebitda, finance_cost, first_year=2019, last_year=2025):
     return _extreme(_ratio(ebitda, finance_cost), "max", first_year, last_year)
 
 
-@register(name="interest_coverage_min", version="1", title="Interest coverage: minimum over the window", indicators=("I38",),
-          definition="min of interest_coverage over first_year..last_year; the period is the year it happened", reference=GAP,
+@register(name="ebitda_to_finance_cost_min", version="1", title="Interest coverage: minimum over the window", indicators=("I38",),
+          definition="min of ebitda_to_finance_cost over first_year..last_year; the period is the year it happened", reference=GAP,
           unit="x", inputs=[EBITDA, FINANCE_COST], limitations=_EXTREME_LIMITS,
           control="Reproduces the extreme of the same series computed by the test.")
-def interest_coverage_min(ebitda, finance_cost, first_year=2019, last_year=2025):
+def ebitda_to_finance_cost_min(ebitda, finance_cost, first_year=2019, last_year=2025):
     return _extreme(_ratio(ebitda, finance_cost), "min", first_year, last_year)
 
 
@@ -521,42 +521,42 @@ def _cagr(series: pd.Series, first_year: int, last_year: int) -> pd.Series:
 
 # ---- investment and flows ---------------------------------------------------------------------------------------
 
-@register(name="investment_of_year", version="1", title="Investment of the year", indicators=("I39",),
+@register(name="investing_cf_of_year", version="1", title="Investment of the year", indicators=("I39",),
           definition="-investing_cash_flow", reference=GAP, unit="millions", currency="MXN", inputs=[INVESTING_CF],
           control="2025 = 235,277.39 (the published investing flow, sign changed).")
-def investment_of_year(investing_cash_flow):
+def investing_cf_of_year(investing_cash_flow):
     return -investing_cash_flow
 
 
-@register(name="reinvestment", version="1", title="Reinvestment", indicators=("I40",),
+@register(name="investing_cf_reinvestment", version="1", title="Reinvestment", indicators=("I40",),
           definition="abs(investing_cash_flow) / depreciation x 100", reference=GAP, unit="percent",
           inputs=[INVESTING_CF, DEPRECIATION], control="2025 = 235,277.39 / 153,518.66 (published cells).")
-def reinvestment(investing_cash_flow, depreciation):
+def investing_cf_reinvestment(investing_cash_flow, depreciation):
     return _ratio(investing_cash_flow.abs(), depreciation, 100)
 
 
-@register(name="investment_pct_revenue", version="1", title="Investment as percent of revenue", indicators=("I41",),
+@register(name="investing_cf_pct_revenue", version="1", title="Investment as percent of revenue", indicators=("I41",),
           definition="abs(investing_cash_flow) / revenue x 100", reference=GAP, unit="percent",
           inputs=[INVESTING_CF, REVENUE], control="2025 = 235,277.39 / 1,528,516 (published cells).")
-def investment_pct_revenue(investing_cash_flow, revenue):
+def investing_cf_pct_revenue(investing_cash_flow, revenue):
     return _ratio(investing_cash_flow.abs(), revenue, 100)
 
 
-@register(name="flow_after_investment", version="1", title="Flow after investment", indicators=("I43",),
+@register(name="operating_plus_investing_cf", version="1", title="Flow after investment", indicators=("I43",),
           definition="operating_cash_flow + investing_cash_flow", reference=GAP, unit="millions", currency="MXN",
           inputs=[OPERATING_CF, INVESTING_CF],
           assumptions="The dashboard calls it its own calculation, not a Pemex figure.",
           control="2025 = 155,222.641 - 235,277.39 (published cells).")
-def flow_after_investment(operating_cash_flow, investing_cash_flow):
+def operating_plus_investing_cf(operating_cash_flow, investing_cash_flow):
     return operating_cash_flow + investing_cash_flow
 
 
-@register(name="flow_after_investment_cumulative", version="1", title="Flow after investment, running sum",
+@register(name="operating_plus_investing_cf_cumulative", version="1", title="Flow after investment, running sum",
           indicators=("I43",), definition="running sum of (operating_cash_flow + investing_cash_flow) from the first year with both",
           reference=GAP, unit="millions", currency="MXN", inputs=[OPERATING_CF, INVESTING_CF],
           limitations="Starts at the first year the frame holds; a gap in the years gives no running sum after the gap.",
           control="Last value equals the sum of the yearly flows (test).")
-def flow_after_investment_cumulative(operating_cash_flow, investing_cash_flow):
+def operating_plus_investing_cf_cumulative(operating_cash_flow, investing_cash_flow):
     flow = (operating_cash_flow + investing_cash_flow).dropna().sort_index()
     years = [int(p) for p in flow.index]
     if years != list(range(years[0], years[-1] + 1)):
@@ -784,7 +784,7 @@ def roe(net_result, equity):
                       "concept and is not deducted.",
           limitations="Pemex publishes its own 'Deuda financiera neta total' (concept `consolidated_debt|net_financial_debt`); this "
                       "formula does not read it and the repository holds no written definition of it. Not the flow "
-                      "`net_debt_reduction` (principal paid minus loans obtained).",
+                      "`net_principal_repaid` (principal paid minus loans obtained).",
           control="Subtraction of two published balances (test).")
 def net_debt(debt, cash):
     return debt - cash
@@ -881,8 +881,8 @@ def implied_reserve_change_ratio(reserves, production):
 # The key-indicators table (I37) and the annual KPI table (I45) need no new formula: each is these formulas by
 # year (the previous year is the previous row). Revenue, EBITDA and debt of I45 are core figures.
 KPI_TABLE_I37 = ("operating_margin", "ebitda_margin", "current_ratio", "debt_to_ebitda")
-KPI_TABLE_I45 = ("ebitda_margin", "net_margin", "debt_to_ebitda", "interest_coverage", "current_ratio",
-                 "ebitda_cash_conversion", "reinvestment")
+KPI_TABLE_I45 = ("ebitda_margin", "net_margin", "debt_to_ebitda", "ebitda_to_finance_cost", "current_ratio",
+                 "ebitda_cash_conversion", "investing_cf_reinvestment")
 
 
 # ---- origin and methodology of the first 71 formulas ---------------------------------------------------------------
@@ -908,8 +908,8 @@ PROVENANCE = {
     "current_ratio": ("dashboard", "standard ratio"),
     "working_capital": ("dashboard", "standard ratio"),
     "debt_to_ebitda": ("dashboard", "standard ratio"),
-    "interest_coverage": ("dashboard", "standard ratio"),
-    "implied_cost_of_debt": ("dashboard", "author definition"),
+    "ebitda_to_finance_cost": ("dashboard", "standard ratio"),
+    "finance_cost_to_avg_debt": ("dashboard", "author definition"),
     "ebitda_cash_conversion": ("dashboard", "standard ratio"),
     "yoy_revenue": ("dashboard", "author definition"),
     "yoy_operating_result": ("dashboard", "author definition"),
@@ -920,31 +920,31 @@ PROVENANCE = {
     "yoy_investing_cash_flow": ("dashboard", "author definition"),
     "cumulative_net_result": ("dashboard", "sum-count"),
     "loss_years": ("dashboard", "sum-count"),
-    "cumulative_investment": ("dashboard", "author definition"),
+    "investing_cf_cumulative": ("dashboard", "author definition"),
     "contributions_cumulative": ("dashboard", "sum-count"),
     "contributions_mean": ("dashboard", "author definition"),
-    "net_debt_reduction": ("dashboard", "author definition"),
-    "net_debt_reduction_mean": ("dashboard", "author definition"),
-    "net_debt_reduction_mean_without_gf": ("dashboard", "author definition"),
+    "net_principal_repaid": ("dashboard", "author definition"),
+    "net_principal_repaid_mean": ("dashboard", "author definition"),
+    "net_principal_repaid_mean_without_gf": ("dashboard", "author definition"),
     "conversion_efficiency": ("dashboard", "author definition"),
-    "years_to_repay_with_gf": ("dashboard", "author definition"),
-    "years_to_repay_without_gf": ("dashboard", "author definition"),
+    "debt_to_mean_net_repayment_with_gf": ("dashboard", "author definition"),
+    "debt_to_mean_net_repayment_without_gf": ("dashboard", "author definition"),
     "current_ratio_max": ("dashboard", "author definition"),
     "current_ratio_min": ("dashboard", "author definition"),
     "debt_to_ebitda_max": ("dashboard", "author definition"),
     "debt_to_ebitda_min": ("dashboard", "author definition"),
-    "interest_coverage_max": ("dashboard", "author definition"),
-    "interest_coverage_min": ("dashboard", "author definition"),
+    "ebitda_to_finance_cost_max": ("dashboard", "author definition"),
+    "ebitda_to_finance_cost_min": ("dashboard", "author definition"),
     "equity_max": ("dashboard", "author definition"),
     "equity_min": ("dashboard", "author definition"),
     "cagr_revenue": ("dashboard", "standard ratio"),
     "cagr_ebitda": ("dashboard", "standard ratio"),
     "cagr_debt": ("dashboard", "standard ratio"),
-    "investment_of_year": ("dashboard", "author definition"),
-    "reinvestment": ("dashboard", "author definition"),
-    "investment_pct_revenue": ("dashboard", "author definition"),
-    "flow_after_investment": ("dashboard", "author definition"),
-    "flow_after_investment_cumulative": ("dashboard", "author definition"),
+    "investing_cf_of_year": ("dashboard", "author definition"),
+    "investing_cf_reinvestment": ("dashboard", "author definition"),
+    "investing_cf_pct_revenue": ("dashboard", "author definition"),
+    "operating_plus_investing_cf": ("dashboard", "author definition"),
+    "operating_plus_investing_cf_cumulative": ("dashboard", "author definition"),
     "contributions_to_principal_pct": ("dashboard", "author definition"),
     "simulated_debt": ("dashboard", "author definition"),
     "net_flow_government": ("dashboard", "author definition"),

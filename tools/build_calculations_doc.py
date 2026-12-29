@@ -120,17 +120,17 @@ GROUPS = {
         "cagr_ebitda", "ytd_variation_revenue", "ytd_variation_operating_result", "ytd_variation_ebitda",
         "ytd_variation_net_result", "roa", "roe"],
     "Debt and liquidity": [
-        "current_ratio", "working_capital", "debt_to_ebitda", "interest_coverage", "implied_cost_of_debt", "yoy_debt",
-        "cagr_debt", "net_debt_reduction", "net_debt_reduction_mean", "net_debt_reduction_mean_without_gf",
-        "conversion_efficiency", "years_to_repay_with_gf", "years_to_repay_without_gf", "simulated_debt",
-        "current_ratio_max", "current_ratio_min", "debt_to_ebitda_max", "debt_to_ebitda_min", "interest_coverage_max",
-        "interest_coverage_min", "debt_maturing_within_one_year", "debt_maturity_v2", "debt_maturity_v3",
+        "current_ratio", "working_capital", "debt_to_ebitda", "ebitda_to_finance_cost", "finance_cost_to_avg_debt", "yoy_debt",
+        "cagr_debt", "net_principal_repaid", "net_principal_repaid_mean", "net_principal_repaid_mean_without_gf",
+        "conversion_efficiency", "debt_to_mean_net_repayment_with_gf", "debt_to_mean_net_repayment_without_gf", "simulated_debt",
+        "current_ratio_max", "current_ratio_min", "debt_to_ebitda_max", "debt_to_ebitda_min", "ebitda_to_finance_cost_max",
+        "ebitda_to_finance_cost_min", "debt_maturing_within_one_year", "debt_maturity_v2", "debt_maturity_v3",
         "debt_maturity_v4", "debt_maturity_v5_onward", "net_debt", "net_debt_to_ebitda", "cfo_to_debt", "debt_to_assets",
         "financial_leverage", "cash_ratio"],
     "Cash flow and investment": [
         "ebitda_cash_conversion", "yoy_operating_cash_flow", "yoy_investing_cash_flow", "ytd_variation_operating_cash_flow",
-        "cumulative_investment", "investment_of_year", "reinvestment", "investment_pct_revenue", "flow_after_investment",
-        "flow_after_investment_cumulative"],
+        "investing_cf_cumulative", "investing_cf_of_year", "investing_cf_reinvestment", "investing_cf_pct_revenue", "operating_plus_investing_cf",
+        "operating_plus_investing_cf_cumulative"],
     "Federal Government and public finance": [
         "contributions_cumulative", "contributions_mean", "contributions_to_principal_pct", "net_flow_government",
         "petroleum_revenue_public_sector", "public_sector_revenue", "duties_to_public_revenue_pct"],
@@ -151,21 +151,21 @@ TOPIC_OF = {name: topic for topic, group in GROUPS.items() for name in group}
 
 # (names, what the name may suggest, what the formula is). Every statement restates the definition and limits written in the code.
 NAME_WARNINGS = (
-    ("net_debt", "the same as net_debt_reduction", "A balance: financial debt minus cash at the close of the year."),
-    ("net_debt_reduction, net_debt_reduction_mean, net_debt_reduction_mean_without_gf",
+    ("net_debt", "the same as net_principal_repaid", "A balance: financial debt minus cash at the close of the year."),
+    ("net_principal_repaid, net_principal_repaid_mean, net_principal_repaid_mean_without_gf",
      "a fall in the balance of the debt",
      "A cash flow: principal paid minus loans obtained. It is not the change in the balance of the debt, and not `net_debt`."),
     ("debt_to_ebitda", "net debt over EBITDA", "Gross financial debt over EBITDA. The net version is `net_debt_to_ebitda`."),
-    ("interest_coverage", "EBITDA over the interest paid",
+    ("ebitda_to_finance_cost", "EBITDA over the interest paid",
      "EBITDA over the absolute value of `finance_cost` (the line 'Costo financiero' of the income statement). It is not the interest "
      "expense table and it is not EBIT coverage."),
-    ("flow_after_investment, flow_after_investment_cumulative", "free cash flow",
+    ("operating_plus_investing_cf, operating_plus_investing_cf_cumulative", "free cash flow",
      "Operating cash flow plus the investing cash flow. The investing cash flow is not CAPEX, so this is not free cash flow."),
-    ("cumulative_investment, investment_of_year, reinvestment, investment_pct_revenue", "capital expenditure",
+    ("investing_cf_cumulative, investing_cf_of_year, investing_cf_reinvestment, investing_cf_pct_revenue", "capital expenditure",
      "Built on the investing cash flow (with its sign changed, or in absolute value); it is not CAPEX."),
     ("cost_of_sales", "the annex line `direct_cost_of_sales`", "Revenue minus gross profit, which includes impairment."),
-    ("implied_cost_of_debt", "a published interest rate", "`finance_cost` over the average debt of two closings; no rate is published for it."),
-    ("years_to_repay_with_gf, years_to_repay_without_gf", "a forecast", "Debt over a mean net reduction of the window; not a projection."),
+    ("finance_cost_to_avg_debt", "a published interest rate", "`finance_cost` over the average debt of two closings; no rate is published for it."),
+    ("debt_to_mean_net_repayment_with_gf, debt_to_mean_net_repayment_without_gf", "a forecast", "Debt over the mean net principal repaid of the window; not a projection."),
     ("reserves_to_production", "a life of the reserves in force today",
      "Proved reserves at 1 January over the production of the year that just ended."),
     ("implied_reserve_change_ratio", "the reserve replacement ratio",
@@ -245,7 +245,7 @@ def render() -> str:
             out.append(f"| `{f.name}` | {cell(f.title)} | {cell(f.definition)} | {cell(inputs_text(f))} | {cell(f.unit)} | "
                        f"{cell(f.version)} | {cell(f.origin)} | {cell(TOPIC_OF[name])} | {cell(test_text(f.control))} |")
     out += ["", "## Names that are easy to confuse", "",
-            "The names of these formulas are not changed; the table says what each one is and what it is not.", "",
+            "The names below are the ones to read twice; the table says what each one is and what it is not.", "",
             "| Name | The name may suggest | What it is |", "|---|---|---|"]
     for name, suggests, is_ in NAME_WARNINGS:
         for part in name.split(", "):
