@@ -9,7 +9,27 @@ First release candidate. Unofficial; not affiliated with Petróleos Mexicanos.
 ### Added
 
 - **F52, "Compared against another published figure"**: the visible check column of the catalog is renamed (it replaces "No check" and the "Cross-checked" headline) and has four values per series: Yes, Single source, Pending, Sources differ (`comparison` in `docs/catalog_snapshot.json`; the identifiers of `pm.coverage()` do not change). The 12 reserve series compared with the official publications (F31) are now Yes; `verify()` in `homologation_control.py` keeps the strongest counterpart that reproduces a row (another document before another table of the BDI) instead of only the one with most periods, which moves 5 trade series from same-source to another-annex. Every catalog page opens with the legend of the four values. The comparison verifies our extraction, not the quality of the figures of Pemex.
-- **F52-D, names that are easy to confuse**: `docs/calculations.md` has a table that says what formulas with a name that suggests something else are and are not (`net_debt` and `net_debt_reduction`, `debt_to_ebitda` and `net_debt_to_ebitda`, `interest_coverage`, `flow_after_investment`, `implied_reserve_change_ratio`, and others). No formula is renamed and no function, version or hash changes.
+- **F54, clearer formula names** (renames before the first publication, so no aliases; definitions and logic unchanged, derived rows keep the `calc_` prefix). Old -> new:
+
+  | Old | New |
+  |---|---|
+  | `net_debt_reduction` | `net_principal_repaid` |
+  | `net_debt_reduction_mean` | `net_principal_repaid_mean` |
+  | `net_debt_reduction_mean_without_gf` | `net_principal_repaid_mean_without_gf` |
+  | `interest_coverage` | `ebitda_to_finance_cost` |
+  | `interest_coverage_max / _min` | `ebitda_to_finance_cost_max / _min` |
+  | `flow_after_investment` | `operating_plus_investing_cf` |
+  | `flow_after_investment_cumulative` | `operating_plus_investing_cf_cumulative` |
+  | `cumulative_investment` | `investing_cf_cumulative` |
+  | `investment_of_year` | `investing_cf_of_year` |
+  | `reinvestment` | `investing_cf_reinvestment` |
+  | `investment_pct_revenue` | `investing_cf_pct_revenue` |
+  | `implied_cost_of_debt` | `finance_cost_to_avg_debt` |
+  | `years_to_repay_with_gf / _without_gf` | `debt_to_mean_net_repayment_with_gf / _without_gf` |
+
+  Not renamed yet: `debt_to_ebitda` (-> `gross_debt_to_ebitda`) and `cost_of_sales` (-> `revenue_minus_gross_profit`), because the replica web (`examples/replica_web/build_data.py`) uses them.
+
+- **F52-D, names that are easy to confuse**: `docs/calculations.md` has a table that says what formulas with a name that suggests something else are and are not (`net_debt` and `net_principal_repaid`, `debt_to_ebitda` and `net_debt_to_ebitda`, `ebitda_to_finance_cost`, `operating_plus_investing_cf`, `implied_reserve_change_ratio`, and others).
 - **F52-C, ten new formulas and `common_size`**: `roa`, `roe`, `net_debt`, `net_debt_to_ebitda`, `cfo_to_debt`, `debt_to_assets`, `financial_leverage`, `cash_ratio`, `reserves_to_production` and `implied_reserve_change_ratio` (version 1, origin `standard`, no reference), 81 formulas in all, plus the auxiliary `calc.common_size` (not a registered formula). `roe` and `financial_leverage` give NaN and the note `negative or zero equity: ratio not interpretable` when equity is negative or zero. The reserve formulas pair the proved reserves at 1 January of year t (the BDI date) with the production of the year t-1 that just ended (both in MMbpce; the annual production of the reserve table equals the daily production of the same year times its days). `implied_reserve_change_ratio` carries the warning that it is not the standard reserve replacement ratio. `docs/calculations.md` lists the assumptions and limits of each.
 - **F52-B, origin and methodology of every formula**: `calc.formula(name)` and `calc.list_formulas()` carry `origin` (dashboard, code-derived, standard) and `methodology` (standard ratio, author definition, published figure, sum-count); the 71 formulas keep their definition, name, version and source hash (the labels are applied from a table, not written in the decorators), and `docs/calculations.md` groups them by methodology. The former `Formula.origin` (`pypemex` or `user`, the `formula_origin` column) is now `Formula.author`; the column keeps its name and values.
 - **F39, internal mentions removed and authorship note**: tests that compared with an earlier hand-downloaded project read its location from `PYPEMEX_REFERENCE_DIR` and skip with a message without it (`docs/reference_data.md`); maintainer steps written without names; README section "Authorship and AI assistance".
