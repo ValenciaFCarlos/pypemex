@@ -18,17 +18,23 @@ def test_calculations_doc_is_what_the_tool_generates():
     assert tool.main(["check"]) == 0
 
 
+def FORMULA_TABLES() -> str:
+    """The part of the doc with the formula tables (before the table of assumptions of the added formulas)."""
+    text = DOC.read_text(encoding="utf-8")
+    return text[:text.index("## Assumptions and limits")]
+
+
 def test_calculations_doc_counts_the_same_formulas_as_the_code():
     names = list(calc.list_formulas()["name"])
-    rows = re.findall(r"^\| `([^`]+)` \|", DOC.read_text(encoding="utf-8"), flags=re.M)
+    rows = re.findall(r"^\| `([^`]+)` \|", FORMULA_TABLES(), flags=re.M)
     assert sorted(rows) == sorted(names), "the rows of docs/calculations.md are not the registered formulas"
     assert rows == [n for _, group in tool.grouped(names) for n in group], "the rows are not in the order of the methodology groups"
-    assert len(rows) == len(set(rows)) == 71, f"expected 71 formulas, the code has {len(names)}"
+    assert len(rows) == len(set(rows)) == 81, f"expected 81 formulas, the code has {len(names)}"
     assert f"The {len(names)} formulas" in DOC.read_text(encoding="utf-8")
 
 
 def test_every_row_has_a_test_column_and_only_cuenta_publica_counts_as_published():
-    text = DOC.read_text(encoding="utf-8")
+    text = FORMULA_TABLES()
     for line in (l for l in text.splitlines() if re.match(r"\| `", l)):
         last = line.rstrip(" |").rsplit("|", 1)[1].strip()
         assert last.startswith(tool.NO_TEST) or last.startswith("tested against the published"), line[:80]
@@ -81,7 +87,7 @@ def test_the_five_highlighted_formulas_exist_and_their_text_is_the_code_definiti
 
 def test_every_formula_is_in_exactly_one_topic_group():
     listed = [n for group in tool.GROUPS.values() for n in group]
-    assert sorted(listed) == sorted(calc.list_formulas()["name"]) and len(listed) == len(set(listed)) == 71
+    assert sorted(listed) == sorted(calc.list_formulas()["name"]) and len(listed) == len(set(listed)) == 81
 
 
 def test_calculations_doc_starts_with_the_moved_explanation():

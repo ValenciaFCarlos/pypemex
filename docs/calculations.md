@@ -46,7 +46,7 @@ Its rows are `calc_my_ebitda_to_sales`, `derived=True` and `formula_origin="user
 
 ## Who defines the formulas
 
-The 71 formulas of `pypemex.calculations`, read from the code (pypemex 0.1.0), are the analytical definitions of the author of the project: a choice of method, **not official Pemex metrics**. Neither Pemex nor any official source publishes them as such. Nobody has to accept them: anyone can replace an included formula with their own Python function (`replaces=`) or add a new one (`calculate_with`), as shown above, and the rows say who defined it (`formula_origin`).
+The 81 formulas of `pypemex.calculations`, read from the code (pypemex 0.1.0), are the analytical definitions of the author of the project: a choice of method, **not official Pemex metrics**. Neither Pemex nor any official source publishes them as such. Nobody has to accept them: anyone can replace an included formula with their own Python function (`replaces=`) or add a new one (`calculate_with`), as shown above, and the rows say who defined it (`formula_origin`).
 
 ## The formulas, by methodology
 
@@ -57,7 +57,7 @@ Each formula states the type of method it uses, one of four (`methodology`), and
 - **Version**: changing a formula is a new version of it; the tests pin the version and the hash of every function.
 - **Test**: "no test against a published figure" means that no figure published by an official source is compared with the result. Some formulas are checked against a reference figure of the project's own inventory (kept outside the repository, so it is not an official publication) or against their own inputs; the column says which. No figure is copied here.
 
-### Standard ratio (12)
+### Standard ratio (20)
 
 Common definitions of financial analysis (a margin, a ratio of two balances, a compound growth rate), applied to the figures Pemex publishes. They carry no attribution to any body.
 
@@ -69,14 +69,22 @@ Common definitions of financial analysis (a margin, a ratio of two balances, a c
 | `net_margin` | Net margin | net_result / revenue x 100 | `net_result` (`net_result` / `net_profit_loss`), `revenue` (`total_sales_and_services_income` / `revenue`) | percent | 1 | dashboard | Sales and results | no test against a published figure; checked against a reference figure of the project's inventory |
 | `cagr_revenue` | Compound annual growth of revenue | (revenue(last_year) / revenue(first_year)) ^ (1 / (last_year - first_year)) - 1, in percent | `revenue` (`total_sales_and_services_income` / `revenue`) | percent | 1 | dashboard | Sales and results | no test against a published figure; arithmetic test on published input cells |
 | `cagr_ebitda` | Compound annual growth of EBITDA | (ebitda(last_year) / ebitda(first_year)) ^ (1 / (last_year - first_year)) - 1, in percent | `ebitda` (`ebitda`) | percent | 1 | dashboard | Sales and results | no test against a published figure; arithmetic test on published input cells |
+| `roa` | Return on assets | net_result / ((total_assets(t) + total_assets(t-1)) / 2) x 100 | `net_result` (`net_result` / `net_profit_loss`), `total_assets` (`balance_sheet\|total_assets`) | percent | 1 | standard | Sales and results | no test against a published figure; arithmetic test on published input cells |
+| `roe` | Return on equity | net_result / ((equity(t) + equity(t-1)) / 2) x 100; NaN with a note if either closing equity is negative or zero | `net_result` (`net_result` / `net_profit_loss`), `equity` (`total_equity` / `equity`) | percent | 1 | standard | Sales and results | no test against a published figure; arithmetic test on published input cells |
 | `current_ratio` | Current ratio | current_assets / current_liabilities | `current_assets` (`current_assets`), `current_liabilities` (`current_liabilities`) | x | 1 | dashboard | Debt and liquidity | no test against a published figure; checked against a reference figure of the project's inventory |
 | `working_capital` | Working capital | current_assets - current_liabilities | `current_assets` (`current_assets`), `current_liabilities` (`current_liabilities`) | millions | 1 | dashboard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
 | `debt_to_ebitda` | Debt / EBITDA | total_financial_debt / ebitda | `debt` (`total_financial_debt`), `ebitda` (`ebitda`) | x | 1 | dashboard | Debt and liquidity | no test against a published figure; checked against a reference figure of the project's inventory |
 | `interest_coverage` | Interest coverage | ebitda / finance_cost (absolute value) | `ebitda` (`ebitda`), `finance_cost` (`finance_cost` / `finance_costs`) | x | 1 | dashboard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
 | `cagr_debt` | Compound annual growth of financial debt | (debt(last_year) / debt(first_year)) ^ (1 / (last_year - first_year)) - 1, in percent | `debt` (`total_financial_debt`) | percent | 1 | dashboard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
+| `net_debt_to_ebitda` | Net debt / EBITDA | (total_financial_debt - cash_and_cash_equivalents) / ebitda | `debt` (`total_financial_debt`), `cash` (`cash_and_cash_equivalents`), `ebitda` (`ebitda`) | x | 1 | standard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
+| `cfo_to_debt` | Operating cash flow / debt | operating_cash_flow / total_financial_debt x 100 | `operating_cash_flow` (`operating_cash_flow`), `debt` (`total_financial_debt`) | percent | 1 | standard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
+| `debt_to_assets` | Financial debt / total assets | total_financial_debt / total_assets | `debt` (`total_financial_debt`), `total_assets` (`balance_sheet\|total_assets`) | x | 1 | standard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
+| `financial_leverage` | Financial leverage (equity multiplier) | total_assets / total_equity; NaN with a note if equity is negative or zero | `total_assets` (`balance_sheet\|total_assets`), `equity` (`total_equity` / `equity`) | x | 1 | standard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
+| `cash_ratio` | Cash ratio | cash_and_cash_equivalents / current_liabilities | `cash` (`cash_and_cash_equivalents`), `current_liabilities` (`current_liabilities`) | x | 1 | standard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
 | `ebitda_cash_conversion` | EBITDA to cash conversion | operating_cash_flow / ebitda x 100 | `operating_cash_flow` (`operating_cash_flow`), `ebitda` (`ebitda`) | percent | 1 | dashboard | Cash flow and investment | no test against a published figure; arithmetic test on published input cells |
+| `reserves_to_production` | Reserves to production (proved reserves) | proved_reserves(1 Jan t) / production(calendar year t-1) | `reserves` (`bdi\|HCSRSV\|probadas\|total_mmbpce`), `production` (`bdi\|RSVREG\|produccion_de_hidrocarburos_d_mmbpce`) | years | 1 | standard | Production and exports | no test against a published figure; arithmetic test on published input cells |
 
-### Author definition (49)
+### Author definition (50)
 
 Definitions specific to this project or to Pemex's analysis: the rule is the author's own choice, and another analyst could define it differently.
 
@@ -129,6 +137,7 @@ Definitions specific to this project or to Pemex's analysis: the rule is the aut
 | `net_flow_government` | Net flow Government to Pemex | contributions - abs(duties_paid) | `contributions` (`federal_government_contributions`), `duties_paid` (`profit_duties_and_welfare_duty_paid` / `shared_profit_duty_paid`) | millions | 1 | dashboard | Federal Government and public finance | no test against a published figure; checked against a reference figure of the project's inventory |
 | `duties_to_public_revenue_pct` | Duties paid as percent of public-sector revenue | abs(duties_paid) / (sum of twelve months of XAB / 1000) x 100 | `duties_paid` (`profit_duties_and_welfare_duty_paid` / `shared_profit_duty_paid`), `monthly` (`shcp\|XAB`) | percent | 1 | code-derived | Federal Government and public finance | no test against a published figure; arithmetic test on published input cells |
 | `crude_export_share` | Share of PEP crude exported | crude export volume (total) / PEP liquid hydrocarbons with partners x 100 | `export_volume` (`bdi\|INDI07\|total`), `production` (`bdi\|INDI01\|total_hidrocarburos_liquidos_de_pep_con_socios`) | percent | 1 | dashboard | Production and exports | no test against a published figure; checked against a reference figure of the project's inventory |
+| `implied_reserve_change_ratio` | Implied reserve change ratio (proved reserves) | (proved_reserves(1 Jan t) - proved_reserves(1 Jan t-1) + production(t-1)) / production(t-1) x 100 | `reserves` (`bdi\|HCSRSV\|probadas\|total_mmbpce`), `production` (`bdi\|RSVREG\|produccion_de_hidrocarburos_d_mmbpce`) | percent | 1 | standard | Production and exports | no test against a published figure; arithmetic test on published input cells |
 | `equity_max` | Equity: maximum over the window | max of equity over first_year..last_year; the period is the year it happened | `equity` (`total_equity` / `equity`) | millions | 1 | dashboard | Other | no test against a published figure; reproduces the extreme of its own series |
 | `equity_min` | Equity: minimum over the window | min of equity over first_year..last_year; the period is the year it happened | `equity` (`total_equity` / `equity`) | millions | 1 | dashboard | Other | no test against a published figure; reproduces the extreme of its own series |
 
@@ -138,7 +147,7 @@ A figure Pemex or an official source publishes, taken as printed.
 
 No formula of this type yet.
 
-### Sum-count (10)
+### Sum-count (11)
 
 A simple sum or count of published figures (years added, cells added, years counted).
 
@@ -151,6 +160,28 @@ A simple sum or count of published figures (years added, cells added, years coun
 | `debt_maturity_v3` | Debt maturing in the third year (V3) | pesos bucket + other-currencies bucket of the third year after the closing | `pesos` (by year), `other_currencies` (by year) | millions | 1 | dashboard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
 | `debt_maturity_v4` | Debt maturing in the fourth year (V4) | pesos bucket + other-currencies bucket of the fourth year after the closing | `pesos` (by year), `other_currencies` (by year) | millions | 1 | dashboard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
 | `debt_maturity_v5_onward` | Debt maturing from the fifth year on (V5 + V6) | pesos 'onward' bucket + other-currencies 'onward' bucket | `pesos` (by year), `other_currencies` (by year) | millions | 1 | dashboard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
+| `net_debt` | Net financial debt | total_financial_debt - cash_and_cash_equivalents | `debt` (`total_financial_debt`), `cash` (`cash_and_cash_equivalents`) | millions | 1 | standard | Debt and liquidity | no test against a published figure; arithmetic test on published input cells |
 | `contributions_cumulative` | Cumulative Federal Government contributions | sum of contributions over the window | `contributions` (`federal_government_contributions`) | millions | 1 | dashboard | Federal Government and public finance | no test against a published figure; checked against a reference figure of the project's inventory |
 | `petroleum_revenue_public_sector` | Petroleum revenue of the public sector (XAB21) | sum of the twelve monthly figures of the year (thousands of pesos) / 1000 | `monthly` (`shcp\|XAB21`) | millions | 1 | dashboard | Federal Government and public finance | tested against the published figures of the Cuenta Pública (SHCP) |
 | `public_sector_revenue` | Budgetary revenue of the public sector (XAB) | sum of the twelve monthly figures of the year (thousands of pesos) / 1000 | `monthly` (`shcp\|XAB`) | millions | 1 | dashboard | Federal Government and public finance | tested against the published figures of the Cuenta Pública (SHCP) |
+
+## Assumptions and limits of the formulas added in version 0.1.0 (origin `standard`)
+
+Each formula states what it assumes and where it stops being informative. Equity of zero or below gives NaN and the note `negative or zero equity: ratio not interpretable` (`roe`, `financial_leverage`). Interest, where a formula needs it, is the annex line `finance_cost`; none of these formulas uses it.
+
+| Name | Assumptions | Limitations |
+|---|---|---|
+| `roa` | Net result is the consolidated result of the year (a flow, annual); total assets are the closing balance of each year (instant), so both are aligned to the close of the year. | Needs the previous closing: the first year of a series has no value. The net result is the whole result of the year, including the share of non-controlling interests, over the whole assets. |
+| `roe` | Equity is total equity (`total_equity`), a closing balance. | With negative or zero equity the ratio is not interpretable (a loss over negative equity looks like a profit): the value is NaN and the note says 'negative or zero equity: ratio not interpretable'. Needs the previous closing: the first year has no value. |
+| `net_debt` | Closing balances. Cash is `cash_and_cash_equivalents`; restricted cash (`efectivo_restringido`) is a separate concept and is not deducted. | Pemex publishes its own 'Deuda financiera neta total' (concept `consolidated_debt\|net_financial_debt`); this formula does not read it and the repository holds no written definition of it. Not the flow `net_debt_reduction` (principal paid minus loans obtained). |
+| `net_debt_to_ebitda` | Closing net debt over the EBITDA of the year; EBITDA is the one Pemex reports, never recomputed. | The gross version is `debt_to_ebitda`. With a negative EBITDA the ratio has no meaning and is not treated specially; a zero EBITDA gives no value. |
+| `cfo_to_debt` | The cash flow of the year over the closing financial debt of the same year. | Debt is the gross financial debt (it includes accrued interest), not the net debt. |
+| `debt_to_assets` | Closing balances. Total assets equal total liabilities and equity, so the ratio is the one Pemex publishes as 'Deuda financiera / Total del pasivo y patrimonio' (a ratio printed as a fraction or as a percent: compare the scale first). | Gross financial debt, not the net debt. |
+| `financial_leverage` | Closing balances of the same year. | With negative or zero equity the ratio is not interpretable: the value is NaN and the note says 'negative or zero equity: ratio not interpretable'. |
+| `cash_ratio` | Closing balances; current liabilities are the line the annex prints as 'Pasivo a corto plazo'. | Restricted cash (`efectivo_restringido`) is a separate concept and is not included. |
+| `reserves_to_production` | Reserves are the proved reserves (`probadas`, MMbpce) of the BDI table HCSRSV, at the evaluation date (1 January of the year the BDI prints); production is the annual hydrocarbons production in MMbpce of the BDI table RSVREG. Both are in MMbpce, so no conversion is applied. The period t of the result is the reserve date: the reserves at 1 January t are divided by the production of the year that just ended (t-1). | Proved reserves only (1P); the value is a number of years at the production of that year, not a forecast. The first year of a series has no value (it needs the previous year's production). |
+| `implied_reserve_change_ratio` | Implied additions assume all reserve change comes from additions; revisions, price effects and sales of fields are mixed in; it is not the standard reserve replacement ratio. Reserves are proved (`probadas`, MMbpce, HCSRSV) at 1 January, production is the annual hydrocarbons production in MMbpce (RSVREG), both in the same unit. The period t is the reserve date; the production is that of the year between the two dates (t-1). | Implied additions assume all reserve change comes from additions; revisions, price effects and sales of fields are mixed in; it is not the standard reserve replacement ratio. The first year has no value. |
+
+## Auxiliary function: `common_size`
+
+`calc.common_size(frame, concept, base="revenue", period_type="annual")` gives any line of the tables as a percent of revenue or of total assets, year by year. It is not a registered formula (a formula has its inputs fixed by name and this one takes the concept you choose), so it is not in `list_formulas()`. A closing balance over revenue, or an annual flow over total assets, mixes a stock with a flow: the rows are returned with the note `balance over annual flow` or `annual flow over balance`.

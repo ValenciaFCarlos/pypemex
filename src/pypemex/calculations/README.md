@@ -57,6 +57,6 @@ For a new calculation, give `name=` and `inputs={"debt": calc.Input("debt", ("to
 
 ## Formulas
 
-`calc.list_formulas()` lists 71 formulas with their definition, unit, the indicators of docs/replica_gap_analysis.md they serve and their reference. Each one states its assumptions, limitations and the published figure that a test reproduces. Definitions that come from inventory section 7 or 8 say so; the others come from the dashboard reading in the gap analysis and say that too.
+`calc.list_formulas()` lists 81 formulas with their definition, unit, the indicators of docs/replica_gap_analysis.md they serve and their reference. Each one states its assumptions, limitations and the published figure that a test reproduces. Definitions that come from inventory section 7 or 8 say so; the others come from the dashboard reading in the gap analysis and say that too.
 
 Not implemented, on purpose: I31 (the four text bullets: presentation, no definition in the sources), the up / down / n-a labels of I30 (no threshold), and I44 (best and worst year: which one is "best" for debt or coverage is not defined). I37 and I45 are tables of formulas by year: `calc.KPI_TABLE_I37` and `calc.KPI_TABLE_I45`.

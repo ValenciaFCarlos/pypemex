@@ -221,7 +221,7 @@ def test_glance_svg_figures_match_the_snapshot_and_the_formulas(snapshot):
     assert snapshot["formulas"] == formulas, "docs/catalog_snapshot.json is out of date: the formulas of the code differ"
     for figure in (str(len(snapshot["sources"])), f"{series:,}", f"{points:,}", str(formulas)):
         assert figure in texts, f"glance.svg does not show {figure}; regenerate with: {build_assets.REGENERATE}"
-    assert (len(snapshot["sources"]), series, points, formulas) == (5, 5324, 119199, 71)
+    assert (len(snapshot["sources"]), series, points, formulas) == (5, 5324, 119199, 81)
 
 
 def test_data_flow_svg_shows_the_five_sources_the_layers_and_the_formula_count(snapshot):

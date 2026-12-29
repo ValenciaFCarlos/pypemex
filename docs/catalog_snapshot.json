@@ -2,7 +2,7 @@
 "schema": 1,
 "snapshot_date": "2026-12-29",
 "library_version": "0.1.0",
-"formulas": 71,
+"formulas": 81,
 "sources": {
  "pemex_annexes": {
   "name": "Pemex annexes",

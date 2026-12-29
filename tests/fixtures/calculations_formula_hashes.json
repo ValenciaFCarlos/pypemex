@@ -11,6 +11,14 @@
   "1",
   "47ddcdc3ff5eb77237fe397a318052cc0a2798c1308e58de2348d50b417ee987"
  ],
+ "cash_ratio": [
+  "1",
+  "09e6a68e51ce983a2d278fcebd92b349ca120c80145c71c818d1fd88b871e174"
+ ],
+ "cfo_to_debt": [
+  "1",
+  "b07b5ea29736a1c2b3f69a7df00d5af8b251052a4e91d2973d0428aa4e23c979"
+ ],
  "contributions_cumulative": [
   "1",
   "af93d1f12d4991563c169af3f9e6e54bb85db26e88a83ccf5859e174cc36cb93"
@@ -87,6 +95,10 @@
   "1",
   "c9a7d9b9e222eff539fa2bd878cf96f3fcecfa6745f33aeb8e83d4504951de8a"
  ],
+ "debt_to_assets": [
+  "1",
+  "faa493b91e3008ec248b3ff63a301e69376600370eafdbaf7fe6273973abd964"
+ ],
  "debt_to_ebitda": [
   "1",
   "0a451e539a2edff2b0f6f004d0066b331532077c3fd3464af20d55460b01a031"
@@ -123,6 +135,10 @@
   "1",
   "ec896ad10902ce3c32ca51f642151e4da2fc84d9f56dc779eaedacfd6777fe05"
  ],
+ "financial_leverage": [
+  "1",
+  "a65359d89836a5df6904808d9a5c0ce041b4a8fe7b96b7268ab01d282515550b"
+ ],
  "flow_after_investment": [
   "1",
   "6944a5f627db3a70ae9eb0ecb82c0653ff54119f473e020c71cc3007701883ff"
@@ -138,6 +154,10 @@
  "implied_cost_of_debt": [
   "1",
   "b9a480392f498ca986f7a53be66b3c21122236610f3ea8ba275502ad3edb2a74"
+ ],
+ "implied_reserve_change_ratio": [
+  "1",
+  "6aab3c6376b0cd9ca957e6766d7f59002dd2dd829e93fa0cffd833442aeaa9cb"
  ],
  "index_cost_of_sales": [
   "1",
@@ -175,6 +195,10 @@
   "1",
   "5e102cf7ad4950cbdf32fbbe71090ce1ec47b17295337fa1c9304e8420328f4b"
  ],
+ "net_debt": [
+  "1",
+  "3af26554bd3e482f139e2a575fbfacb39f7111e8edaba2daf7a09169d192ddfa"
+ ],
  "net_debt_reduction": [
   "1",
   "01e02dd70437e57392ca47a8c6a21e56fa317ddd5d9e80bb214780b83512b811"
@@ -186,6 +210,10 @@
  "net_debt_reduction_mean_without_gf": [
   "1",
   "2594ef95e2341f78e01b7c583f1ceea5c6fe1f6f28ed2a2157a16b09e701cc11"
+ ],
+ "net_debt_to_ebitda": [
+  "1",
+  "e42e12df6fc5ba81a5949c71e1a24be538fc29d83397238e3c0255ca435ebc78"
  ],
  "net_flow_government": [
   "1",
@@ -210,6 +238,18 @@
  "reinvestment": [
   "1",
   "482cefbcd0dd871ec0763e67139879f521dfbcc594f63c6bd10b20376976cfb5"
+ ],
+ "reserves_to_production": [
+  "1",
+  "fbc2d208657f17024190d75ef4f50c18b5c1878e14d3433341a16edca3377eda"
+ ],
+ "roa": [
+  "1",
+  "49971c48733f3d091d36a5da7059d7bffb45dc4fc405db2e3a769729a6dcf3d5"
+ ],
+ "roe": [
+  "1",
+  "2cd2c87ebcbc32d62c11c086ae132941a58d4ff60c25e2ffb5ad3f40aece51a7"
  ],
  "simulated_debt": [
   "1",

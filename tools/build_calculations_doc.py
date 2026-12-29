@@ -118,14 +118,15 @@ GROUPS = {
         "waterfall_other_operating", "waterfall_duties_and_other", "ebitda_waterfall_residual", "yoy_revenue",
         "yoy_operating_result", "yoy_net_result", "yoy_ebitda", "cumulative_net_result", "loss_years", "cagr_revenue",
         "cagr_ebitda", "ytd_variation_revenue", "ytd_variation_operating_result", "ytd_variation_ebitda",
-        "ytd_variation_net_result"],
+        "ytd_variation_net_result", "roa", "roe"],
     "Debt and liquidity": [
         "current_ratio", "working_capital", "debt_to_ebitda", "interest_coverage", "implied_cost_of_debt", "yoy_debt",
         "cagr_debt", "net_debt_reduction", "net_debt_reduction_mean", "net_debt_reduction_mean_without_gf",
         "conversion_efficiency", "years_to_repay_with_gf", "years_to_repay_without_gf", "simulated_debt",
         "current_ratio_max", "current_ratio_min", "debt_to_ebitda_max", "debt_to_ebitda_min", "interest_coverage_max",
         "interest_coverage_min", "debt_maturing_within_one_year", "debt_maturity_v2", "debt_maturity_v3",
-        "debt_maturity_v4", "debt_maturity_v5_onward"],
+        "debt_maturity_v4", "debt_maturity_v5_onward", "net_debt", "net_debt_to_ebitda", "cfo_to_debt", "debt_to_assets",
+        "financial_leverage", "cash_ratio"],
     "Cash flow and investment": [
         "ebitda_cash_conversion", "yoy_operating_cash_flow", "yoy_investing_cash_flow", "ytd_variation_operating_cash_flow",
         "cumulative_investment", "investment_of_year", "reinvestment", "investment_pct_revenue", "flow_after_investment",
@@ -133,7 +134,7 @@ GROUPS = {
     "Federal Government and public finance": [
         "contributions_cumulative", "contributions_mean", "contributions_to_principal_pct", "net_flow_government",
         "petroleum_revenue_public_sector", "public_sector_revenue", "duties_to_public_revenue_pct"],
-    "Production and exports": ["crude_export_share"],
+    "Production and exports": ["crude_export_share", "reserves_to_production", "implied_reserve_change_ratio"],
     "Other": ["equity_max", "equity_min"],
 }
 
@@ -219,6 +220,21 @@ def render() -> str:
             f = calc.formula(name)
             out.append(f"| `{f.name}` | {cell(f.title)} | {cell(f.definition)} | {cell(inputs_text(f))} | {cell(f.unit)} | "
                        f"{cell(f.version)} | {cell(f.origin)} | {cell(TOPIC_OF[name])} | {cell(test_text(f.control))} |")
+    out += ["", "## Assumptions and limits of the formulas added in version 0.1.0 (origin `standard`)", "",
+            "Each formula states what it assumes and where it stops being informative. Equity of zero or below gives NaN and the note "
+            "`negative or zero equity: ratio not interpretable` (`roe`, `financial_leverage`). Interest, where a formula needs it, is the "
+            "annex line `finance_cost`; none of these formulas uses it.", "",
+            "| Name | Assumptions | Limitations |", "|---|---|---|"]
+    for name in names:
+        f = calc.formula(name)
+        if f.origin == "standard":
+            out.append(f"| `{f.name}` | {cell(f.assumptions)} | {cell(f.limitations)} |")
+    out += ["", "## Auxiliary function: `common_size`", "",
+            "`calc.common_size(frame, concept, base=\"revenue\", period_type=\"annual\")` gives any line of the tables as a percent of "
+            "revenue or of total assets, year by year. It is not a registered formula (a formula has its inputs fixed by name and this one "
+            "takes the concept you choose), so it is not in `list_formulas()`. A closing balance over revenue, or an annual flow over total "
+            "assets, mixes a stock with a flow: the rows are returned with the note `balance over annual flow` or `annual flow over "
+            "balance`."]
     return "\n".join(out) + "\n"
 
 
@@ -245,7 +261,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     DOC.write_text(text, encoding="utf-8", newline="\n")
     README.write_text(new_readme, encoding="utf-8", newline="\n")
-    rows = len(re.findall(r"^\| `", text, flags=re.M))
+    rows = len(re.findall(r"^\| `", text.split("## Assumptions and limits")[0], flags=re.M))
     print(f"wrote docs/calculations.md ({rows} formulas) and the README formula table")
     return 0
 

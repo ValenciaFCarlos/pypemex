@@ -26,7 +26,7 @@
 
 <p align="center"><img src="assets/terminal.svg" alt="A terminal window with a Python session: pip install from GitHub, import pypemex, load the Pemex annexes with pm.financials, print the table columns, build an annual net result series and print the coverage counts of the annexes." width="100%"></p>
 
-<p align="center"><img src="assets/glance.svg" alt="Four cards: 5 sources, 5,324 series, 119,199 data points and 71 formulas, from the snapshot of 2026-12-29." width="100%"></p>
+<p align="center"><img src="assets/glance.svg" alt="Four cards: 5 sources, 5,324 series, 119,199 data points and 81 formulas, from the snapshot of 2026-12-29." width="100%"></p>
 
 ## Why pypemex?
 
@@ -153,7 +153,7 @@ Every formula in pypemex.calculations states its definition, the type of method 
 | `duties_to_public_revenue_pct` | Duties paid as percent of public-sector revenue | `abs(duties_paid) / (sum of twelve months of XAB / 1000) x 100` | no |
 | `crude_export_share` | Share of PEP crude exported | `crude export volume (total) / PEP liquid hydrocarbons with partners x 100` | no |
 
-All 71 formulas, by topic, with their inputs, units and versions, and how to write your own: **[docs/calculations.md](docs/calculations.md)**.
+All 81 formulas, by topic, with their inputs, units and versions, and how to write your own: **[docs/calculations.md](docs/calculations.md)**.
 
 <!-- AUTO:calculations-end -->
 

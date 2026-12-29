@@ -728,6 +728,156 @@ def crude_export_share(export_volume, production):
     return _ratio(export_volume, production, 100)
 
 
+# ---- Group 1 (F52): returns, net debt, leverage and reserves --------------------------------------------------------------
+# New formulas: origin "standard", reference empty (no external citation has been verified). Interest, where a formula needs it,
+# is the annex line ``finance_cost`` ("Costo financiero" of the income statement); none of the formulas below uses it.
+
+TOTAL_ASSETS = Input("total_assets", ("balance_sheet|total_assets",), "instant")
+CASH = Input("cash", ("cash_and_cash_equivalents",), "instant")
+NEGATIVE_EQUITY = "negative or zero equity: ratio not interpretable"
+# BDI, million barrels of oil equivalent (MMbpce). The year of a reserve figure is the date of the evaluation (1 January of that
+# year: docs/control_figures.md, section "Reserves"); the production (d) of a year is the calendar year (it equals the daily
+# production of the same table, Mbpced, times the days of the year).
+RESERVES_P1 = Input("reserves", ("bdi|HCSRSV|probadas|total_mmbpce",), "annual", "", False)
+PRODUCTION_MMBPCE = Input("production", ("bdi|RSVREG|produccion_de_hidrocarburos_d_mmbpce",), "annual", "", False)
+
+
+def _average_with_previous(balance: pd.Series) -> pd.Series:
+    """(closing(t) + closing(t-1)) / 2; the first year of a series has no value."""
+    return (balance + previous_year(balance)) / 2
+
+
+@register(name="roa", version="1", title="Return on assets", origin="standard", reference="", methodology="standard ratio",
+          definition="net_result / ((total_assets(t) + total_assets(t-1)) / 2) x 100", unit="percent",
+          inputs=[NET, TOTAL_ASSETS], helpers=(previous_year, _average_with_previous),
+          assumptions="Net result is the consolidated result of the year (a flow, annual); total assets are the closing balance "
+                      "of each year (instant), so both are aligned to the close of the year.",
+          limitations="Needs the previous closing: the first year of a series has no value. The net result is the whole result of "
+                      "the year, including the share of non-controlling interests, over the whole assets.",
+          control="Arithmetic on its own inputs (test).")
+def roa(net_result, total_assets):
+    return _ratio(net_result, _average_with_previous(total_assets), 100)
+
+
+@register(name="roe", version="1", title="Return on equity", origin="standard", reference="", methodology="standard ratio",
+          definition="net_result / ((equity(t) + equity(t-1)) / 2) x 100; NaN with a note if either closing equity is negative or zero",
+          unit="percent", inputs=[NET, EQUITY], helpers=(previous_year, _average_with_previous, ("NEGATIVE_EQUITY", NEGATIVE_EQUITY)),
+          assumptions="Equity is total equity (`total_equity`), a closing balance.",
+          limitations="With negative or zero equity the ratio is not interpretable (a loss over negative equity looks like a profit): "
+                      "the value is NaN and the note says 'negative or zero equity: ratio not interpretable'. Needs the previous "
+                      "closing: the first year has no value.",
+          control="Arithmetic on its own inputs, and the NaN rule on a negative equity (test).")
+def roe(net_result, equity):
+    net = net_result.reindex(equity.index)
+    previous = previous_year(equity).reindex(equity.index)
+    both = equity.notna() & previous.notna() & net.notna()
+    bad = both & ((equity <= 0) | (previous <= 0))
+    value = _ratio(net, _average_with_previous(equity).reindex(equity.index), 100).where(~bad)
+    note = pd.Series("", index=equity.index, dtype="object")
+    note[bad] = NEGATIVE_EQUITY
+    return pd.DataFrame({"value": value[both], "note": note[both]})
+
+
+@register(name="net_debt", version="1", title="Net financial debt", origin="standard", reference="", methodology="sum-count",
+          definition="total_financial_debt - cash_and_cash_equivalents", unit="millions", currency="MXN", inputs=[DEBT, CASH],
+          assumptions="Closing balances. Cash is `cash_and_cash_equivalents`; restricted cash (`efectivo_restringido`) is a separate "
+                      "concept and is not deducted.",
+          limitations="Pemex publishes its own 'Deuda financiera neta total' (concept `consolidated_debt|net_financial_debt`); this "
+                      "formula does not read it and the repository holds no written definition of it. Not the flow "
+                      "`net_debt_reduction` (principal paid minus loans obtained).",
+          control="Subtraction of two published balances (test).")
+def net_debt(debt, cash):
+    return debt - cash
+
+
+@register(name="net_debt_to_ebitda", version="1", title="Net debt / EBITDA", origin="standard", reference="", methodology="standard ratio",
+          definition="(total_financial_debt - cash_and_cash_equivalents) / ebitda", unit="x", inputs=[DEBT, CASH, EBITDA],
+          assumptions="Closing net debt over the EBITDA of the year; EBITDA is the one Pemex reports, never recomputed.",
+          limitations="The gross version is `debt_to_ebitda`. With a negative EBITDA the ratio has no meaning and is not "
+                      "treated specially; a zero EBITDA gives no value.",
+          control="Arithmetic on its own inputs (test).")
+def net_debt_to_ebitda(debt, cash, ebitda):
+    return _ratio(debt - cash, ebitda)
+
+
+@register(name="cfo_to_debt", version="1", title="Operating cash flow / debt", origin="standard", reference="", methodology="standard ratio",
+          definition="operating_cash_flow / total_financial_debt x 100", unit="percent", inputs=[OPERATING_CF, DEBT],
+          assumptions="The cash flow of the year over the closing financial debt of the same year.",
+          limitations="Debt is the gross financial debt (it includes accrued interest), not the net debt.",
+          control="Arithmetic on its own inputs (test).")
+def cfo_to_debt(operating_cash_flow, debt):
+    return _ratio(operating_cash_flow, debt, 100)
+
+
+@register(name="debt_to_assets", version="1", title="Financial debt / total assets", origin="standard", reference="", methodology="standard ratio",
+          definition="total_financial_debt / total_assets", unit="x", inputs=[DEBT, TOTAL_ASSETS],
+          assumptions="Closing balances. Total assets equal total liabilities and equity, so the ratio is the one Pemex publishes "
+                      "as 'Deuda financiera / Total del pasivo y patrimonio' (a ratio printed as a fraction or as a percent: "
+                      "compare the scale first).",
+          limitations="Gross financial debt, not the net debt.",
+          control="Arithmetic on its own inputs (test).")
+def debt_to_assets(debt, total_assets):
+    return _ratio(debt, total_assets)
+
+
+@register(name="financial_leverage", version="1", title="Financial leverage (equity multiplier)", origin="standard", reference="",
+          methodology="standard ratio",
+          definition="total_assets / total_equity; NaN with a note if equity is negative or zero", unit="x",
+          inputs=[TOTAL_ASSETS, EQUITY], helpers=(("NEGATIVE_EQUITY", NEGATIVE_EQUITY),),
+          assumptions="Closing balances of the same year.",
+          limitations="With negative or zero equity the ratio is not interpretable: the value is NaN and the note says "
+                      "'negative or zero equity: ratio not interpretable'.",
+          control="Arithmetic on its own inputs, and the NaN rule on a negative equity (test).")
+def financial_leverage(total_assets, equity):
+    equity = equity.reindex(total_assets.index)
+    both = total_assets.notna() & equity.notna()
+    bad = both & (equity <= 0)
+    value = _ratio(total_assets, equity).where(~bad)
+    note = pd.Series("", index=total_assets.index, dtype="object")
+    note[bad] = NEGATIVE_EQUITY
+    return pd.DataFrame({"value": value[both], "note": note[both]})
+
+
+@register(name="cash_ratio", version="1", title="Cash ratio", origin="standard", reference="", methodology="standard ratio",
+          definition="cash_and_cash_equivalents / current_liabilities", unit="x", inputs=[CASH, CURRENT_LIABILITIES],
+          assumptions="Closing balances; current liabilities are the line the annex prints as 'Pasivo a corto plazo'.",
+          limitations="Restricted cash (`efectivo_restringido`) is a separate concept and is not included.",
+          control="Arithmetic on its own inputs (test).")
+def cash_ratio(cash, current_liabilities):
+    return _ratio(cash, current_liabilities)
+
+
+@register(name="reserves_to_production", version="1", title="Reserves to production (proved reserves)", origin="standard", reference="",
+          methodology="standard ratio",
+          definition="proved_reserves(1 Jan t) / production(calendar year t-1)", unit="years",
+          inputs=[RESERVES_P1, PRODUCTION_MMBPCE], helpers=(previous_year,),
+          assumptions="Reserves are the proved reserves (`probadas`, MMbpce) of the BDI table HCSRSV, at the evaluation date (1 January "
+                      "of the year the BDI prints); production is the annual hydrocarbons production in MMbpce of the BDI table RSVREG. "
+                      "Both are in MMbpce, so no conversion is applied. The period t of the result is the reserve date: the reserves "
+                      "at 1 January t are divided by the production of the year that just ended (t-1).",
+          limitations="Proved reserves only (1P); the value is a number of years at the production of that year, not a forecast. "
+                      "The first year of a series has no value (it needs the previous year's production).",
+          control="Arithmetic on its own inputs, and the alignment rule (test).")
+def reserves_to_production(reserves, production):
+    return _ratio(reserves, previous_year(production))
+
+
+@register(name="implied_reserve_change_ratio", version="1", title="Implied reserve change ratio (proved reserves)", origin="standard", reference="",
+          methodology="author definition",
+          definition="(proved_reserves(1 Jan t) - proved_reserves(1 Jan t-1) + production(t-1)) / production(t-1) x 100",
+          unit="percent", inputs=[RESERVES_P1, PRODUCTION_MMBPCE], helpers=(previous_year,),
+          assumptions="Implied additions assume all reserve change comes from additions; revisions, price effects and sales of fields "
+                      "are mixed in; it is not the standard reserve replacement ratio. Reserves are proved (`probadas`, MMbpce, "
+                      "HCSRSV) at 1 January, production is the annual hydrocarbons production in MMbpce (RSVREG), both in the same "
+                      "unit. The period t is the reserve date; the production is that of the year between the two dates (t-1).",
+          limitations="Implied additions assume all reserve change comes from additions; revisions, price effects and sales of fields "
+                      "are mixed in; it is not the standard reserve replacement ratio. The first year has no value.",
+          control="Arithmetic on its own inputs, and the alignment rule (test).")
+def implied_reserve_change_ratio(reserves, production):
+    produced = previous_year(production)
+    return _ratio(reserves - previous_year(reserves) + produced, produced, 100)
+
+
 # The key-indicators table (I37) and the annual KPI table (I45) need no new formula: each is these formulas by
 # year (the previous year is the previous row). Revenue, EBITDA and debt of I45 are core figures.
 KPI_TABLE_I37 = ("operating_margin", "ebitda_margin", "current_ratio", "debt_to_ebitda")
