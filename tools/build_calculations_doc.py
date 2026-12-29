@@ -138,13 +138,28 @@ GROUPS = {
 }
 
 
+METHODOLOGY_TEXT = {
+    "standard ratio": "Common definitions of financial analysis (a margin, a ratio of two balances, a compound growth rate), applied to "
+                      "the figures Pemex publishes. They carry no attribution to any body.",
+    "author definition": "Definitions specific to this project or to Pemex's analysis: the rule is the author's own choice, and another "
+                         "analyst could define it differently.",
+    "published figure": "A figure Pemex or an official source publishes, taken as printed.",
+    "sum-count": "A simple sum or count of published figures (years added, cells added, years counted).",
+}
+TOPIC_OF = {name: topic for topic, group in GROUPS.items() for name in group}
+
+
 def grouped(names: list[str]) -> list[tuple[str, list[str]]]:
-    """The registered names split by topic. Every formula must be in exactly one group, so a new formula cannot go unlisted."""
+    """The registered names split by methodology (the topic stays a column). Every formula must be in exactly one topic group, so a
+    new formula cannot go unlisted; inside a methodology the order is the one of the topic groups."""
+    from pypemex import calculations as calc
+
     listed = [n for group in GROUPS.values() for n in group]
     if sorted(listed) != sorted(names) or len(listed) != len(set(listed)):
         raise SystemExit("GROUPS in tools/build_calculations_doc.py does not match the registered formulas: "
                          f"missing {sorted(set(names) - set(listed))}, unknown or repeated {sorted(set(listed) - set(names))}")
-    return list(GROUPS.items())
+    from pypemex.calculations.engine import METHODOLOGIES
+    return [(m, [n for n in listed if calc.formula(n).methodology == m]) for m in METHODOLOGIES]
 
 
 def tested_yes_no(control: str) -> str:
@@ -181,7 +196,11 @@ def render() -> str:
            "official source publishes them as such. Nobody has to accept them: anyone can replace an included formula with their own "
            "Python function (`replaces=`) or add a new one (`calculate_with`), as shown above, and the rows say who defined it "
            "(`formula_origin`).", "",
-           "## The formulas, by topic", "",
+           "## The formulas, by methodology", "",
+           "Each formula states the type of method it uses, one of four (`methodology`), and where its definition comes from "
+           "(`origin`: `dashboard`, `code-derived` or `standard`). Both are fields of `calc.formula(name)` and columns of "
+           "`calc.list_formulas()`. A formula carries a reference only when the repository holds one; none cites an external "
+           "source.", "",
            "- **Formula**: written in plain words; the code is the function of the same name in `pypemex.calculations`.",
            "- **Inputs**: the name the function takes, with the concepts of the core table it reads (the first one found for each "
            "period is used).",
@@ -190,13 +209,16 @@ def render() -> str:
            "formulas are checked against a reference figure of the project's own inventory (kept outside the repository, so it is "
            "not an official publication) or against their own inputs; the column says which. No figure is copied here."]
     for title, group in grouped(names):
-        out += ["", f"### {title} ({len(group)})", "",
-                "| Name | What it measures | Formula | Inputs | Unit | Version | Test against a published figure |",
-                "|---|---|---|---|---|---|---|"]
+        out += ["", f"### {title[0].upper() + title[1:]} ({len(group)})", "", METHODOLOGY_TEXT[title], ""]
+        if not group:
+            out.append("No formula of this type yet.")
+            continue
+        out += ["| Name | What it measures | Formula | Inputs | Unit | Version | Origin | Topic | Test against a published figure |",
+                "|---|---|---|---|---|---|---|---|---|"]
         for name in group:
             f = calc.formula(name)
             out.append(f"| `{f.name}` | {cell(f.title)} | {cell(f.definition)} | {cell(inputs_text(f))} | {cell(f.unit)} | "
-                       f"{cell(f.version)} | {cell(test_text(f.control))} |")
+                       f"{cell(f.version)} | {cell(f.origin)} | {cell(TOPIC_OF[name])} | {cell(test_text(f.control))} |")
     return "\n".join(out) + "\n"
 
 

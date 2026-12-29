@@ -11,7 +11,7 @@ import json
 import re
 import warnings
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import pandas as pd
 
@@ -61,7 +61,9 @@ class Formula:
     control: str = ""
     indicators: tuple = ()
     currency: str = ""
-    origin: str = "pypemex"
+    author: str = "pypemex"   # who wrote the function: "pypemex" for the included ones, "user" for calculate_with; column ``formula_origin``
+    origin: str = ""          # where the definition comes from (ORIGINS); empty for a formula of the user
+    methodology: str = ""     # what kind of method it is (METHODOLOGIES); empty for a formula of the user
     helpers: tuple = ()  # functions (or (name, value) constants) the formula calls; part of its source hash
 
     @property
@@ -81,6 +83,11 @@ class Formula:
 
 _REGISTRY: dict[str, Formula] = {}
 
+# ``origin``: "dashboard" (the definition was read from the dashboard the project replicates), "code-derived" (written in the
+# code of that replica) or "standard" (a common definition of financial analysis). ``methodology`` says what kind of method it is.
+ORIGINS = ("dashboard", "code-derived", "standard")
+METHODOLOGIES = ("standard ratio", "author definition", "published figure", "sum-count")
+
 
 def function_source(function: Callable) -> str:
     try:
@@ -93,6 +100,9 @@ def register(**meta):
     """Decorator: register a formula under ``name``. Changing the function means a new ``version``."""
     def wrap(function):
         formula = Formula(function=function, inputs=tuple(meta.pop("inputs")), **meta)
+        if formula.origin and formula.origin not in ORIGINS or formula.methodology and formula.methodology not in METHODOLOGIES:
+            raise ValueError(f"formula '{formula.name}': origin {formula.origin!r} or methodology {formula.methodology!r} is not one of "
+                             f"{ORIGINS} / {METHODOLOGIES}")
         if formula.name in _REGISTRY:
             raise ValueError(f"formula '{formula.name}' is registered twice")
         names = [i.name for i in formula.inputs]
@@ -104,11 +114,24 @@ def register(**meta):
     return wrap
 
 
+def set_provenance(table: dict[str, tuple[str, str]]) -> None:
+    """Give registered formulas their ``origin`` and ``methodology`` (``{name: (origin, methodology)}``) without touching their code:
+    the source hash of a function includes its decorator, so a label written there would change the hash and the version."""
+    for name, (origin, methodology) in table.items():
+        if origin not in ORIGINS or methodology not in METHODOLOGIES:
+            raise ValueError(f"formula '{name}': origin {origin!r} / methodology {methodology!r} not allowed")
+        _REGISTRY[name] = replace(formula(name), origin=origin, methodology=methodology)
+
+
+LIST_COLUMNS = ["name", "version", "unit", "indicators", "definition", "reference", "origin", "methodology"]
+
+
 def list_formulas() -> pd.DataFrame:
-    """One row per formula: name, version, unit, indicators, definition and reference."""
+    """One row per formula: name, version, unit, indicators, definition, reference, origin and methodology."""
     rows = [{"name": f.name, "version": f.version, "unit": f.unit, "indicators": ", ".join(f.indicators),
-             "definition": f.definition, "reference": f.reference} for f in _REGISTRY.values()]
-    return pd.DataFrame(rows, columns=["name", "version", "unit", "indicators", "definition", "reference"])
+             "definition": f.definition, "reference": f.reference, "origin": f.origin, "methodology": f.methodology}
+            for f in _REGISTRY.values()]
+    return pd.DataFrame(rows, columns=LIST_COLUMNS)
 
 
 def formula(name: str) -> Formula:
@@ -256,7 +279,7 @@ def _rows(formula_: Formula, frame: pd.DataFrame, params: dict | None) -> tuple[
             "source": SOURCE, "document": "", "page_or_table": f"{formula_.name} v{formula_.version}",
             "version": formula_.version, "derived": True, "attribution": attributions,
             "formula": formula_.definition, "formula_version": formula_.version,
-            "formula_origin": formula_.origin, "inputs": inputs_text, "pypemex_version": pypemex.__version__,
+            "formula_origin": formula_.author, "inputs": inputs_text, "pypemex_version": pypemex.__version__,
             "note": notes.get(period, ""),
         })
     return _frame(rows), ""
@@ -336,7 +359,7 @@ def calculate_with(
     own = Formula(name=name, version=version, title=title,
                   definition=definition or (function.__doc__ or function_source(function)).strip(),
                   reference="user function", unit=unit, function=function, inputs=tuple(items),
-                  currency=currency, origin="user")
+                  currency=currency, author="user")
     rows, reason = _rows(own, frame, params)
     return _combine([] if reason else [rows], {name: reason} if reason else {})
 

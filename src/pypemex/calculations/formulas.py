@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from pypemex.calculations.engine import Input, previous_year, register
+from pypemex.calculations.engine import Input, previous_year, register, set_provenance
 
 INV7 = "inventory section 7"
 INV8 = "inventory section 8"
@@ -733,3 +733,84 @@ def crude_export_share(export_volume, production):
 KPI_TABLE_I37 = ("operating_margin", "ebitda_margin", "current_ratio", "debt_to_ebitda")
 KPI_TABLE_I45 = ("ebitda_margin", "net_margin", "debt_to_ebitda", "interest_coverage", "current_ratio",
                  "ebitda_cash_conversion", "reinvestment")
+
+
+# ---- origin and methodology of the first 71 formulas ---------------------------------------------------------------
+# Kept apart from the decorators: the source hash of a function includes its decorator, and a label is not a change of formula.
+# origin: where the definition was taken from; methodology: the kind of method (standard ratio, author definition, published figure,
+# sum-count). "standard ratio" is a common definition of financial analysis (stated with no attribution to any body); a formula that
+# follows a rule of the analyst of the dashboard, or of the author, is "author definition".
+PROVENANCE = {
+    "gross_margin": ("dashboard", "standard ratio"),
+    "operating_margin": ("dashboard", "standard ratio"),
+    "ebitda_margin": ("dashboard", "standard ratio"),
+    "net_margin": ("dashboard", "standard ratio"),
+    "cost_of_sales": ("dashboard", "author definition"),
+    "cost_share_cost_of_sales": ("code-derived", "author definition"),
+    "cost_share_distribution": ("code-derived", "author definition"),
+    "cost_share_administration": ("code-derived", "author definition"),
+    "index_revenue": ("dashboard", "author definition"),
+    "index_cost_of_sales": ("dashboard", "author definition"),
+    "index_ebitda": ("dashboard", "author definition"),
+    "waterfall_other_operating": ("dashboard", "author definition"),
+    "waterfall_duties_and_other": ("dashboard", "author definition"),
+    "ebitda_waterfall_residual": ("dashboard", "author definition"),
+    "current_ratio": ("dashboard", "standard ratio"),
+    "working_capital": ("dashboard", "standard ratio"),
+    "debt_to_ebitda": ("dashboard", "standard ratio"),
+    "interest_coverage": ("dashboard", "standard ratio"),
+    "implied_cost_of_debt": ("dashboard", "author definition"),
+    "ebitda_cash_conversion": ("dashboard", "standard ratio"),
+    "yoy_revenue": ("dashboard", "author definition"),
+    "yoy_operating_result": ("dashboard", "author definition"),
+    "yoy_net_result": ("dashboard", "author definition"),
+    "yoy_ebitda": ("dashboard", "author definition"),
+    "yoy_debt": ("dashboard", "author definition"),
+    "yoy_operating_cash_flow": ("dashboard", "author definition"),
+    "yoy_investing_cash_flow": ("dashboard", "author definition"),
+    "cumulative_net_result": ("dashboard", "sum-count"),
+    "loss_years": ("dashboard", "sum-count"),
+    "cumulative_investment": ("dashboard", "author definition"),
+    "contributions_cumulative": ("dashboard", "sum-count"),
+    "contributions_mean": ("dashboard", "author definition"),
+    "net_debt_reduction": ("dashboard", "author definition"),
+    "net_debt_reduction_mean": ("dashboard", "author definition"),
+    "net_debt_reduction_mean_without_gf": ("dashboard", "author definition"),
+    "conversion_efficiency": ("dashboard", "author definition"),
+    "years_to_repay_with_gf": ("dashboard", "author definition"),
+    "years_to_repay_without_gf": ("dashboard", "author definition"),
+    "current_ratio_max": ("dashboard", "author definition"),
+    "current_ratio_min": ("dashboard", "author definition"),
+    "debt_to_ebitda_max": ("dashboard", "author definition"),
+    "debt_to_ebitda_min": ("dashboard", "author definition"),
+    "interest_coverage_max": ("dashboard", "author definition"),
+    "interest_coverage_min": ("dashboard", "author definition"),
+    "equity_max": ("dashboard", "author definition"),
+    "equity_min": ("dashboard", "author definition"),
+    "cagr_revenue": ("dashboard", "standard ratio"),
+    "cagr_ebitda": ("dashboard", "standard ratio"),
+    "cagr_debt": ("dashboard", "standard ratio"),
+    "investment_of_year": ("dashboard", "author definition"),
+    "reinvestment": ("dashboard", "author definition"),
+    "investment_pct_revenue": ("dashboard", "author definition"),
+    "flow_after_investment": ("dashboard", "author definition"),
+    "flow_after_investment_cumulative": ("dashboard", "author definition"),
+    "contributions_to_principal_pct": ("dashboard", "author definition"),
+    "simulated_debt": ("dashboard", "author definition"),
+    "net_flow_government": ("dashboard", "author definition"),
+    "ytd_variation_revenue": ("dashboard", "author definition"),
+    "ytd_variation_operating_result": ("dashboard", "author definition"),
+    "ytd_variation_ebitda": ("dashboard", "author definition"),
+    "ytd_variation_net_result": ("dashboard", "author definition"),
+    "ytd_variation_operating_cash_flow": ("dashboard", "author definition"),
+    "debt_maturing_within_one_year": ("dashboard", "sum-count"),
+    "debt_maturity_v2": ("dashboard", "sum-count"),
+    "debt_maturity_v3": ("dashboard", "sum-count"),
+    "debt_maturity_v4": ("dashboard", "sum-count"),
+    "debt_maturity_v5_onward": ("dashboard", "sum-count"),
+    "petroleum_revenue_public_sector": ("dashboard", "sum-count"),
+    "public_sector_revenue": ("dashboard", "sum-count"),
+    "duties_to_public_revenue_pct": ("code-derived", "author definition"),
+    "crude_export_share": ("dashboard", "author definition"),
+}
+set_provenance(PROVENANCE)

@@ -141,6 +141,8 @@ What each source holds and what the library returns with its defaults (details a
 
 The core of pypemex never calculates: every figure in its tables is what the source printed. Calculations live apart, in `pypemex.calculations`, and you get derived numbers only if you ask for them. The included formulas are the analytical definitions of the author of the project, **not official Pemex metrics**; another analyst could define them differently. You can use them, change them, or write your own as plain Python functions.
 
+Every formula in pypemex.calculations states its definition, the type of method it uses (standard ratio, author's own definition, published figure, or simple sum), its assumptions and whether it has been tested against a published figure. Standard ratios use common definitions from financial analysis; formulas specific to Pemex are marked as the author's own definition. pypemex is not endorsed by any professional body.
+
 <!-- AUTO:calculations-start -->
 
 | Formula | What it measures | Formula text | Tested against a published figure |

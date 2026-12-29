@@ -22,7 +22,7 @@ def test_calculations_doc_counts_the_same_formulas_as_the_code():
     names = list(calc.list_formulas()["name"])
     rows = re.findall(r"^\| `([^`]+)` \|", DOC.read_text(encoding="utf-8"), flags=re.M)
     assert sorted(rows) == sorted(names), "the rows of docs/calculations.md are not the registered formulas"
-    assert rows == [n for group in tool.GROUPS.values() for n in group], "the rows are not in the order of the topic groups"
+    assert rows == [n for _, group in tool.grouped(names) for n in group], "the rows are not in the order of the methodology groups"
     assert len(rows) == len(set(rows)) == 71, f"expected 71 formulas, the code has {len(names)}"
     assert f"The {len(names)} formulas" in DOC.read_text(encoding="utf-8")
 
@@ -89,7 +89,7 @@ def test_calculations_doc_starts_with_the_moved_explanation():
     for needle in ("The core extracts; it never calculates", "What the included formulas are", "Use an included formula",
                    "Write your own", "Changing an included formula is a new version", "Who defines the formulas"):
         assert needle in text, needle
-    assert text.index("Write your own") < text.index("### Sales and results")
+    assert text.index("Write your own") < text.index("### Standard ratio")
     assert "formula_hashes.json" in text and "calculate_with" in text
 
 
@@ -106,3 +106,26 @@ def test_no_relative_link_of_the_readme_or_the_docs_points_to_a_missing_file():
             if file_part and not (path.parent / file_part).exists():
                 missing.append(f"{path.relative_to(ROOT)} -> {target}")
     assert not missing, missing
+
+
+def test_every_formula_states_origin_and_methodology_and_the_doc_groups_by_methodology():
+    from pypemex.calculations.engine import METHODOLOGIES, ORIGINS
+    listing = calc.list_formulas()
+    assert {"origin", "methodology"} <= set(listing.columns)
+    assert set(listing["methodology"]) <= set(METHODOLOGIES) and set(listing["origin"]) <= set(ORIGINS)
+    assert not (listing["methodology"] == "").any() and not (listing["origin"] == "").any()
+    text = DOC.read_text(encoding="utf-8")
+    for methodology in METHODOLOGIES:
+        assert f"### {methodology[0].upper() + methodology[1:]} (" in text
+    for name in listing["name"]:
+        f = calc.formula(name)
+        assert (f.origin, f.methodology) == (listing.set_index("name").loc[name, "origin"], listing.set_index("name").loc[name, "methodology"])
+
+
+def test_the_readme_calculations_section_carries_the_exact_statement():
+    statement = ("Every formula in pypemex.calculations states its definition, the type of method it uses (standard ratio, author's own "
+                 "definition, published figure, or simple sum), its assumptions and whether it has been tested against a published "
+                 "figure. Standard ratios use common definitions from financial analysis; formulas specific to Pemex are marked as "
+                 "the author's own definition. pypemex is not endorsed by any professional body.")
+    assert statement in readme_section()
+    assert "CFA" not in README.read_text(encoding="utf-8")
