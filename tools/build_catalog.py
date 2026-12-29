@@ -56,7 +56,7 @@ def comparison_of(series: dict, differs: bool = False) -> str:
     """The value of the column "Compared against another published figure" of one series.
 
     ``yes``: another figure published by Pemex reproduces it (a published figure, another annex, the 20-F: ``strong`` or
-    ``annex_or_20f``). ``single_source``: no second published figure exists (group A, evidence above). ``sources_differ``:
+    ``annex_or_20f``). ``single_source``: no second published source identified by us (group A, evidence above). ``sources_differ``:
     two documents were compared and print different figures (``differs``; both are shown, none is chosen). ``pending``:
     everything else, including the same-source checks and the sources to which no rule is applied.
     """
