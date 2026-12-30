@@ -98,16 +98,20 @@ def _unreadable(document: str, reason: str) -> tuple[pd.DataFrame, pd.DataFrame]
 def read_workbook(path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Read EVERY sheet of a workbook: ``(cells, sheets)``.
 
-    The reader is chosen by extension: ``.xls`` with xlrd, ``.xlsx`` with
-    openpyxl. ``cells`` has one row per cell with a value (book, sheet name and
+    The reader is chosen by the file signature (a ZIP container is read with
+    openpyxl, anything else with xlrd), so a workbook published under the wrong
+    extension (Anexo_1T16.xls is an xlsx) is read all the same. ``cells`` has one row per cell with a value (book, sheet name and
     number, row, column, raw value). ``sheets`` has one row per sheet with what
     was read, or the reason it could not be. A workbook that cannot be opened
     gives no cells and a single ``sheets`` row with the reason.
     """
     path = Path(path)
-    if path.suffix.lower() == ".xlsx":
-        return _read_xlsx(path)
-    return _read_xls(path)
+    try:
+        with open(path, "rb") as handle:
+            zipped = handle.read(2) == b"PK"
+    except OSError:
+        zipped = path.suffix.lower() == ".xlsx"  # unreadable: the reader below reports why
+    return _read_xlsx(path) if zipped else _read_xls(path)
 
 
 def _cell_row(document, number, name, r, c, cell_type, raw) -> dict:
@@ -172,7 +176,8 @@ def _read_xlsx(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
 
     document = path.name
     try:
-        book = openpyxl.load_workbook(str(path), data_only=True)
+        with open(path, "rb") as handle:  # a file object: openpyxl refuses a ".xls" name
+            book = openpyxl.load_workbook(handle, data_only=True)
     except Exception as error:  # BadZipFile, InvalidFileException, OSError...
         return _unreadable(document, f"could not open the workbook: {type(error).__name__}: {error}")
 

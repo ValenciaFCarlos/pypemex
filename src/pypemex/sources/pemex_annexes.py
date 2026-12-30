@@ -36,7 +36,8 @@ ALLOWED_CONTENT_TYPES = (
     "application/octet-stream",
 )
 # First bytes of a real workbook: an OLE2 container or a bare BIFF8 stream (.xls), a ZIP container (.xlsx).
-_MAGIC = {".xls": (b"\xd0\xcf\x11\xe0", b"\x09\x08"), ".xlsx": (b"PK",)}
+# Anexo_1T16.xls is published as a ZIP (xlsx) workbook under an .xls name, so .xls accepts both families.
+_MAGIC = {".xls": (b"\xd0\xcf\x11\xe0", b"\x09\x08", b"PK"), ".xlsx": (b"PK",)}
 
 _LIMITER = RateLimiter()
 

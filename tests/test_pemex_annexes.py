@@ -229,6 +229,39 @@ def test_wrong_type_or_a_file_that_is_not_a_workbook_is_refused(tmp_path, no_wai
     assert not list(tmp_path.rglob("*.xls"))
 
 
+def _zip_workbook_bytes(tmp_path):
+    """A small xlsx (ZIP container) with invented labels, to be served under an .xls name."""
+    import openpyxl
+
+    workbook = openpyxl.Workbook()
+    sheet = workbook.active
+    sheet.title = "1"
+    sheet["B3"], sheet["B4"], sheet["C8"] = "PEMEX", "Title of a table", 1.5
+    path = tmp_path / "zip.xlsx"
+    workbook.save(path)
+    return path.read_bytes()
+
+
+def test_a_zip_workbook_published_under_an_xls_name_is_downloaded_and_read(tmp_path, no_wait):
+    """Anexo_1T16.xls is a ZIP (xlsx) container under an .xls name: the signature decides, not the extension."""
+    body = _zip_workbook_bytes(tmp_path)
+    url = "https://www.pemex.com/ri/finanzas/Reporte%20de%20Resultados%20no%20Dictaminados/Anexo_1T16.xls"
+    page = PAGE.replace("</script>", "RESULTS_ARRAY.push({type:'anexo_xls', year:2016, quarter:1,url:"
+                        "'/ri/finanzas/Reporte de Resultados no Dictaminados/Anexo_1T16.xls' });</script>")
+    site = FakeSite({url: body, "https://www.pemex.com/ri/finanzas/Paginas/resultados.aspx": page.encode()})
+    link = next(l for l in parse_annex_links(page) if l.filename == "Anexo_1T16.xls")
+    path = fetch_annex(link, tmp_path / "cache", opener=site, limiter=no_wait)
+    cells, sheets = read_workbook(path)
+    assert path.suffix == ".xls" and sheets["read"].all() and len(cells) == 3
+    assert find_tables(cells)["title"].tolist() == ["Title of a table"]
+
+
+def test_a_zip_workbook_is_still_refused_when_it_is_not_a_workbook(tmp_path, no_wait):
+    link = next(l for l in parse_annex_links(PAGE) if l.filename == BOOK_4T25)
+    with pytest.raises(AnnexDownloadError, match="signature"):
+        fetch_annex(link, tmp_path, opener=FakeSite({URL_4T25: b"MZ not a workbook"}), limiter=no_wait)
+
+
 def test_page_is_cached_and_listed(tmp_path, no_wait):
     page_url = "https://www.pemex.com/ri/finanzas/Paginas/resultados.aspx"
     site = FakeSite({page_url: PAGE.encode("utf-8")})
