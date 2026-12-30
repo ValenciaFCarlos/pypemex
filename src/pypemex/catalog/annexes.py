@@ -15,17 +15,18 @@ SOURCE_ANNEXES = "Pemex annexes (pemex.com, Excel)"
 
 _INCOME = r"estado de resultados consolidado"
 _CASH_FLOW = r"estados consolidados de flujo de efectivo"
-_DEBT = r"deuda financiera consolidada total"
+_DEBT = r"(deuda financiera consolidada total|consolidated total financial debt)"  # 2T19 prints it in English
 _EBITDA = r"reconciliacion de los ingresos antes de intereses"
 _BALANCE = r"(estado de situacion financiera|balance general consolidado)"
 _DUTIES = r"impuestos y derechos"
-_INTEREST = r"intereses a cargo e intereses a favor"
+_INTEREST = (r"(intereses a cargo e intereses a favor|rendimiento \(costo\) financiero|\(costo\) rendimiento financiero)")
+# EXP-1: the 2013 annexes call this table 'Rendimiento (costo) financiero' (units "(Ps. MM)", "(U.S.$MM)")
 _DERIVATIVES = r"instrumentos financieros derivados$"
 # F22: operations, ratios and cost tables. Units are given by the concept because these tables print none.
 _PRODUCTION_STATS = r"principales estadisticas de produccion"
 _CRUDE_BY_TYPE = r"produccion de (crudo|hidrocarburos liquidos) por tipo"  # renamed in the 2025 annexes, same figures
 _CRUDE_BY_BLOCK = r"produccion de (crudo|hidrocarburos liquidos) por (bloques|subdireccion y activos)"
-_GAS_BY_ASSET = r"produccion de gas (natural )?por (activo integral|subdireccion y activos)"
+_GAS_BY_ASSET = r"produccion de gas (natural )?por (activo integral|bloques?|subdireccion y activos)"  # 1T18 and 3T19 print "por bloque"
 _GAS_PRODUCTION = r"produccion de gas natural y envio de gas a la atmosfera"
 _SEISMIC = r"informacion sismica"
 _WELLS = r"pozos terminados y en operacion"
@@ -45,6 +46,11 @@ _SELECTED_FINANCIAL = r"indicadores financieros seleccionados"
 _REVENUE = r"ingresos por ventas y servicios"
 _COSTS = r"costos y gastos de operacion"
 _SELECTED = r"indicadores seleccionados"
+# EXP-1: tables of the 2013-2018 annexes that later annexes print under another title or not at all.
+_CRUDE_BY_ASSET = r"(pemex )?produccion de crudo por activo"   # the 2013-2017 title of the table later called "por bloques"
+_PLATFORMS = r"(plataformas en operacion|operating offshore platforms)"
+_REFERENCE = r"informacion de referencia"                      # the 2013-2015 table of reference prices
+_EBITDA_ANNUAL = r"ebitda anual"                               # 4T17: "EBITDA anual 2012-2017"
 
 
 @dataclass(frozen=True)
@@ -244,19 +250,24 @@ SEGMENT_KEYS = {
 
 # F7: two table shapes that are not "one concept per row" (see docs/maturities_exposure_design.md).
 # Maturities: closing balance, two unit columns, rows in blocks by denomination; the year is not in the table.
-MATURITY_TABLE_TITLE = r"perfil de vencimientos de la deuda financiera"
+MATURITY_TABLE_TITLE = r"perfil de vencimientos de la deuda( financiera)?"   # without "financiera" in the 2013 annexes
 MATURITY_CONCEPT = "debt_maturity"
 MATURITY_INVENTORY_NAME = "VencimientosDeuda"
 MATURITY_DENOMINATIONS = {"en pesos mexicanos": "pesos", "en otras monedas": "other_currencies"}
-MATURITY_TOTAL_LABEL = r"deuda financiera total"
+MATURITY_TOTAL_LABEL = r"deuda (financiera )?total"
 # Exposure: shares per column group (by currency, fixed rate, floating rate), delivered in percent.
-EXPOSURE_TABLE_TITLE = r"exposicion del principal de la deuda financiera"
+EXPOSURE_TABLE_TITLE = r"exposicion del principal de la deuda( financiera)?"
 EXPOSURE_CONCEPT = "debt_exposure"
 EXPOSURE_INVENTORY_NAME = "ExposicionDeuda"
-EXPOSURE_GROUPS = {"por moneda": "by_currency", "a tasa fija": "fixed_rate", "a tasa flotante": "floating_rate"}
+EXPOSURE_GROUPS = {"por moneda": "by_currency", "a tasa fija": "fixed_rate", "a tasa flotante": "floating_rate",
+                   "by currency": "by_currency", "at fixed rate": "fixed_rate", "at floating rate": "floating_rate"}  # 4T19 prints English headers
 EXPOSURE_ROWS = {
     "total": "total",
     "dolares de e.u.a.": "us_dollars",
+    "dolar de e.u.a.": "us_dollars",       # singular in the 2013 annexes
+    "peso mexicano": "mexican_pesos",
+    "euro": "euros",
+    "yen": "yen",
     "pesos mexicanos": "mexican_pesos",
     "euros": "euros",
     "francos": "francs",

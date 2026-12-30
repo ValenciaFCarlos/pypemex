@@ -236,7 +236,8 @@ def find_tables(cells: pd.DataFrame) -> pd.DataFrame:
         ].sort_values(["row", "column"])
         title_row = None
         for candidate in corner.itertuples(index=False):
-            if normalize_text(candidate.raw_value) not in _SKIP_TITLES:
+            # a cell with only spaces is no title (3T19 prints one above the real title)
+            if candidate.raw_value.strip() and normalize_text(candidate.raw_value) not in _SKIP_TITLES:
                 title_row = candidate
                 break
         first, last = sheet["row"].min(), sheet["row"].max()

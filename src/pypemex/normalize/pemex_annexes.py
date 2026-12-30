@@ -31,7 +31,7 @@ from pypemex.catalog.annexes import (
 )
 from pypemex.catalog.annex_tables import ANNEX_TABLES, AnnexTable
 from pypemex.extract.pemex_annexes import find_tables, normalize_text
-from pypemex.normalize.annex_units import fill_unknown_units, text_grid
+from pypemex.normalize.annex_units import fill_unknown_units, text_grid, unit_key
 from pypemex.schema import ATTRIBUTION_PEMEX, COLUMNS, make_frame
 
 VERSION_POLICIES = ("latest", "all")
@@ -41,6 +41,9 @@ _MONTHS = {
     "agosto": 8, "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12,
 }
 _MONTH = "(" + "|".join(_MONTHS) + ")"
+_MONTHS_EN = {"january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7, "august": 8,
+              "september": 9, "october": 10, "november": 11, "december": 12}
+_AS_OF = re.compile(r"^as of (" + "|".join(_MONTHS_EN) + r") (\d{1,2}),?(?: (\d{4}))?$")  # 4T23_D prints this table in English
 _RANGE = re.compile(rf"^del (\d{{1,2}}) de {_MONTH} al (\d{{1,2}}) de {_MONTH}(?: de (\d{{4}}))?$")
 _TO_DATE = re.compile(rf"^al (\d{{1,2}}) de {_MONTH}(?: de (\d{{4}}))?$")
 _YEAR = re.compile(r"^(\d{4})(?:\.0)?$")
@@ -87,6 +90,10 @@ def parse_span(label: str) -> Span | None:
     if match:
         year = int(match.group(3)) if match.group(3) else None
         return Span(None, _MONTHS[match.group(2)], int(match.group(1)), year)
+    match = _AS_OF.match(text.rstrip(","))
+    if match:
+        year = int(match.group(3)) if match.group(3) else None
+        return Span(None, _MONTHS_EN[match.group(1)], int(match.group(2)), year)
     return None
 
 
@@ -269,6 +276,12 @@ def _quarter_columns(document, grid, counter, allow_shifted=False):
             year = _year_of(grid.get((year_row, c)))
             labels[c] = ("annual", str(year), date(year, 12, 31))
     expected = _DOCUMENT_PERIOD.search(document)
+    # The annexes print 1T..4T over every year, also over the quarters that have not happened yet, and fill those columns
+    # with zeros: a quarter column after the last one that holds a figure other than zero is not data and is dropped.
+    nonzero = {c for (r, c), cell in grid.items() if r > year_row + 1 and cell[0] == "number" and float(cell[1]) != 0.0}
+    last = max((c for c, (t, _, _) in labels.items() if t == "quarter" and c in nonzero), default=None)
+    if last is not None:
+        labels = {c: label for c, label in labels.items() if label[0] != "quarter" or c <= last}
     quarters = [p for t, p, _ in labels.values() if t == "quarter"]
     if (expected and quarters and max(quarters) != f"{2000 + int(expected.group(2))}Q{expected.group(1)}"
             and not allow_shifted):
@@ -373,6 +386,15 @@ def maturity_bucket(label: str) -> str | None:
     return None
 
 
+def _document_quarter(document: str) -> tuple[int, int] | None:
+    """``(quarter, year)`` of an annex from its name: ``Anexos 4T25D.xls`` or the closing date of ``141231_anexos_e.xls``."""
+    named = _DOCUMENT_PERIOD.search(document)
+    if named:
+        return int(named.group(1)), 2000 + int(named.group(2))
+    dated = _DOCUMENT_DATE.match(document)
+    return ((int(dated.group(2)) - 1) // 3 + 1, 2000 + int(dated.group(1))) if dated else None
+
+
 def _label_text(cell) -> str | None:
     """A row label; a bare year printed as a number (``2020.0``) counts as text."""
     if cell is None:
@@ -391,20 +413,24 @@ def _maturity_rows(document, version, number, title, grid, counter) -> list[dict
     """
     from pypemex.extract.pemex_annexes import cell_name
 
-    document_period = _DOCUMENT_PERIOD.search(document)
+    document_period = _document_quarter(document)
     span = next((parse_span(v[1]) for (r, c), v in sorted(grid.items())
                  if r < _HEADER_ROWS and c >= 3 and v[0] == "text" and parse_span(v[1])), None)
     units = {}
     unit_row = None
     for (r, c), v in sorted(grid.items()):
-        match = _UNIT.match(normalize_text(v[1])) if r < _HEADER_ROWS and c >= 3 and v[0] == "text" else None
-        if match:
-            units[c] = match.group(1).upper()
+        if r >= _HEADER_ROWS or c < 3 or v[0] != "text":
+            continue
+        match = _UNIT.match(normalize_text(v[1]))
+        # the 2013 annexes print "(Ps. MM)" and "(U.S.$MM)"
+        legacy = unit_key(v[1]) if not match and re.match(r"^\s*\(.*\)\s*$", v[1]) else ""
+        if match or legacy.startswith("millions|"):
+            units[c] = match.group(1).upper() if match else legacy.split("|")[1].upper()
             unit_row = r if unit_row is None else unit_row
     if document_period is None or span is None or span.start_month is not None or not units:
         counter[0] += 1
         return []
-    quarter, year = int(document_period.group(1)), 2000 + int(document_period.group(2))
+    quarter, year = document_period
     if span.end_month != 3 * quarter or span.end_day != monthrange(year, span.end_month)[1]:
         counter[0] += 1
         return []
