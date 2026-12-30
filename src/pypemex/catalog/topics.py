@@ -25,18 +25,18 @@ TOPICS = {
 _RULES = (
     ("reserves", r"reservas"),
     ("trade", r"comercio exterior|exportacion|importacion|balanza de divisas|precio promedio del petroleo crudo exportado"),
-    ("debt", r"deuda|vencimientos|instrumentos financieros derivados|intereses a cargo|resultado integral de financiamiento|rendimiento \(costo\) financiero"),
+    ("debt", r"deuda|consolidated total financial debt|vencimientos|instrumentos financieros derivados|intereses a cargo|resultado integral de financiamiento|rendimiento \(costo\) financiero"),
     ("cash_flow", r"flujo de efectivo"),
     ("taxes_duties", r"impuestos y derechos|impuestos, derechos y aprovechamientos"),
     ("financial_position", r"situacion financiera|balance general|^patrimonio"),
     ("revenue", r"estado de resultados|ingresos por ventas|costos y gastos|reconciliacion de los ingresos|"
                 r"indicadores financieros|indicadores seleccionados|ebitda anual|otros resultados integrales|rendimiento \(perdida\) neto ajustado|"
                 r"informacion por segmentos|business segment|"
-                r"valor de (las )?ventas internas|valor de ventas internas|tipos de cambio y precios"),
+                r"valor de (las )?ventas internas|valor de ventas internas|tipos de cambio y precios|informacion de referencia"),
     ("production", r"produccion de (hidrocarburos|petroleo|gas natural|crudo)|principales estadisticas de produccion|"
                    r"produccion y distribucion de gas|distribucion de gas natural|pozos|equipos de perforacion|"
                    r"perforacion|sismica|estadisticas operativas|asignaciones seleccionadas|campos seleccionados|"
-                   r"produccion de gas|produccion de crudo|activo integral"),
+                   r"produccion de gas|produccion de crudo|activo integral|plataformas en operacion|operating offshore platforms"),
     ("refining_gasoline", r"productos petroliferos|proceso de (petroleo )?crudo|proceso de gas|capacidad de proceso|"
                           r"gasolina|estructura de precios|volumen de (las )?ventas|balance de gas|petroliferos|"
                           r"refiner|elaboracion de productos|estaciones de servicio|complejos procesadores|"

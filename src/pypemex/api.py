@@ -143,12 +143,19 @@ def _select_annexes(links: list[AnnexLink], names: list[str] | None) -> list[Ann
         if missing:
             raise ValueError(f"annex(es) {missing} are not listed on pemex.com")
         return [by_name[n] for n in names]
-    return [
+    chosen = [
         link for link in links
         if link.year is not None and link.suffix in (".xls", ".xlsx")
         and ((link.kind == "annual" and (DEFAULT_ANNUAL_FROM is None or link.year >= DEFAULT_ANNUAL_FROM))
              or (link.kind == "quarterly" and link.year >= DEFAULT_QUARTERLY_FROM))
     ]
+    # pemex.com lists "Anexos 4T24_D.xls" twice (annual and quarterly, two URLs, one file name): the cache holds one file
+    # per name, so it is read once. Only matters when DEFAULT_QUARTERLY_FROM reaches 2024.
+    by_name: dict[str, AnnexLink] = {}
+    for link in chosen:
+        if link.filename not in by_name or link.kind == "annual":   # the audited listing wins
+            by_name[link.filename] = link
+    return list(by_name.values())
 
 
 def _annex_files(annexes, cache_dir, refresh) -> tuple[list[Path], dict[str, str]]:

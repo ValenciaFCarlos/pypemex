@@ -368,6 +368,64 @@ Values as published, `version_policy="all"`, the same concept, period and period
 - `RSVREG` (F27): the raw layer gives the unit of its table ("millones de barriles de petróleo crudo equivalente") to its row `Reservas de gas seco (MMMpc)`, whose label prints another unit. **F29:** the mapped (homologated) layer now carries `MMMpc` for that row and the four regions under it; the raw and normalized layers (and every `cell_id`) are unchanged, so those cells still print the table's unit there. The same was found and corrected in the mapped layer for the rows under `Valor (MM$)`, `Valor (MMUS$)` and `Precios (US$/b)` of `MESTADOP`, `AEPSPMX1` and `DAESOPS` (docs/homologation_f29.md, section 1).
 - Both tables flag "mixed units" in `pm.pemex_bdi_coverage` because each column prints its own unit (`MMb`, `MMbpce`, `MMMpc`); every cell carries the unit of its column.
 
+## 11. Found in EXP-1 (annexes 2013T4-2024T4: which tables, how many cases; no figures)
+
+Method: the 57 workbooks of 2013T4-2024T4 that are in the repository cache (quarterly and annual annexes), read with `version_policy="all"`; a case is one concept with the same currency, unit, period type and period printed in two or more workbooks. A case counts as different when the figures differ by more than one millionth of their size. **29,285 cases were printed in two or more workbooks and 10,214 of them print different figures.** The figures are not copied here. The cause of each is **not verified**; the count includes restatements of earlier years, tables that print their years one behind (below), and rows whose label repeats inside a table (those concepts end in `|2`, `|3`). The full list by concept and period, with the size class of each gap but not the figures, was written outside the repository.
+
+By table family (`concept` before the first `|`), the families with 100 cases or more:
+
+| Table family ( prefix) | Cases | Concepts | Cases over 1 % | First period | Last period |
+|---|---:|---:|---:|---|---|
+| `cash_flow_statement` | 863 | 91 | 634 | 2012 | 2024 |
+| `petrochemicals_output` | 646 | 42 | 554 | 2014 | 2023Q3 |
+| `balance_sheet` | 619 | 50 | 376 | 2012 | 2024 |
+| `income_statement` | 590 | 65 | 415 | 2013 | 2024Q4 |
+| `operating_costs` | 521 | 17 | 315 | 2013 | 2024Q4 |
+| `natural_gas_production_by_asset` | 445 | 60 | 375 | 2009 | 2023Q3 |
+| `import_volume` | 327 | 9 | 109 | 2013 | 2023Q4 |
+| `export_volume` | 311 | 10 | 109 | 2013 | 2023Q4 |
+| `domestic_sales_volume` | 291 | 8 | 15 | 2013 | 2023Q3 |
+| `sales_revenue` | 283 | 19 | 82 | 2013 | 2024Q4 |
+| `derivative_instruments` | 278 | 76 | 278 | 2014 | 2023Q1 |
+| `ebitda_reconciliation` | 276 | 15 | 141 | 2013 | 2024Q4 |
+| `production_statistics` | 205 | 13 | 73 | 2013 | 2023Q3 |
+| `crude_oil_processing` | 189 | 5 | 29 | 2013 | 2023Q2 |
+| `financial_ratios` | 186 | 8 | 135 | 2013 | 2024Q4 |
+| `drilling_rigs` | 174 | 14 | 150 | 2013 | 2023Q2 |
+| `safety_and_environment` | 174 | 12 | 123 | 2013 | 2023Q4 |
+| `finance_costs_and_income` | 169 | 9 | 27 | 2013 | 2024Q4 |
+| `crude_production_by_asset` | 169 | 17 | 147 | 2009 | 2013Q1 |
+| `crude_production_by_block` | 168 | 29 | 140 | 2014 | 2023Q3 |
+| `wells_completed_and_operating` | 135 | 5 | 57 | 2014 | 2023Q3 |
+| `petroleum_products_output` | 135 | 6 | 52 | 2013 | 2023Q2 |
+| `segment_operating_income` | 124 | 22 | 102 | 2013 | 2024 |
+| `natural_gas_production_and_flaring` | 112 | 4 | 66 | 2014Q1 | 2023Q4 |
+| `taxes_and_duties` | 109 | 11 | 99 | 2015 | 2024Q4 |
+| 80 other families (fewer than 100 cases each) | 2,715 | 197 | 1,418 | | |
+
+Size of the gap over all 10,214 cases: up to 0.01 %, 1,112; from 0.01 % to 1 %, 3,081; from 1 % to 100 %, 5,737; more than 100 % (sign or order of magnitude), 284.
+
+What the new mappings add to this count: `crude_production_by_asset` 169 cases (147 over 1 %), `reference_information` 42, `ebitda_annual_history` 12 and `offshore_platforms` 5. The crude-by-asset cases have periods between 2009 and 2013Q1.
+
+### Tables that print their years one behind or a wrong quarter (not mapped, not corrected)
+
+Same rule as `1T26` and `3T26` (section 7): the last quarter that holds a figure is not the quarter of the workbook.
+
+| Workbook | Table | What the header prints |
+|---|---|---|
+| `Anexos 3T22.xls` | Producción de crudo por bloques | every year one behind its data |
+| `Anexo 1T24.xls` | Producción de crudo por bloques | every year one behind its data |
+| `Anexos 2T15.xls`, `Anexos 3T15.xls` | Producción de gas natural por activo integral | the quarter label over the last column is `4T` in both (it should be the quarter of the workbook) |
+
+### Other structure notes
+
+- `150430_anexos_e.xls` is named after 30 April 2015 and listed on pemex.com as 2015Q1; the library's own period for a name that is a closing date is the quarter of that date (2015Q2), so `document_rank` and the maturity table treat it as 2015Q2.
+- `Anexo_1T16.xls` is an xlsx (ZIP container) published under an `.xls` name; the downloader and the reader now go by the file signature.
+- `Anexos 4T24_D.xls` is listed twice on pemex.com (annual and quarterly, two URLs, one file name). The cache holds one file per name (the annual one); the default selection now reads it once. Whether the two URLs hold the same workbook was not compared.
+- `Anexo 4T25.xls`: the cell that should print the date of the debt-maturity table holds `0`, so the table is not mapped.
+- `Anexo 1T18.xls` and `150430_anexos_e.xls`: the debt-maturity table prints "Al 31 de diciembre de" in a first-quarter workbook, so the date it describes is not the quarter of the workbook; not mapped.
+- The 2013 annexes print their units as `(Ps. MM)` and `(U.S.$MM)` and the exchange rate as `Ps. / U.S.$`; the unit reader gives `millions` with MXN or USD to the first two and `ratio` to the rate.
+
 ## SEC EDGAR against the annexes (F34, recomputed in F37)
 
 F34 set the SEC `companyfacts` series against the audited annexes but did not keep the figures. F37 recomputed them independently, offline (no identity, no network): the SEC file is the cached `companyfacts_CIK0000932782.json` (SHA256 `bc2a7ce2…cfd21`), the annexes are the cached audited annual annexes 2016 (`161231_tablas_e`) and 4T17D to 4T25D, read with the library's own cell reader and filtered to MXN (the USD columns of the same sheets are other values). MXN millions. SEC annual figures: form 20-F, fiscal year 1 January to 31 December, the latest filing; debt: balance-sheet date 31 December. Annex figure: the latest annex that prints the year. The SEC values are reported in MXN units and divided by 1,000,000.

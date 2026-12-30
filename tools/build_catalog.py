@@ -6,6 +6,7 @@ Modes (run from the repository root)::
     python tools/build_catalog.py check       # exit 1 if README.md, docs/catalog.md or docs/catalog/ differ from what render would write
     python tools/build_catalog.py snapshot    # regenerate docs/catalog_snapshot.json from the library (needs the downloaded data)
     python tools/build_catalog.py snapshot --cache-dir .cache
+    python tools/build_catalog.py snapshot --annex-quarterly-from 2013 --output PATH   # wider annex range, written elsewhere
 
 ``render`` and ``check`` use only the standard library. ``snapshot`` reads the library with its public functions
 (``pm.coverage``, ``pm.coverage_by_topic``, ``pm.normalized_cells``, ``pm.homologation_controls``, ``pm.financials``,
@@ -452,7 +453,7 @@ def _year_range(values) -> tuple[int | None, int | None]:
     return (min(found), max(found)) if found else (None, None)
 
 
-def build_snapshot(cache_dir: str) -> dict:
+def build_snapshot(cache_dir: str, annex_quarterly_from: int | None = None) -> dict:
     import datetime
     import warnings
 
@@ -460,6 +461,10 @@ def build_snapshot(cache_dir: str) -> dict:
     import pandas as pd
 
     import pypemex as pm
+    from pypemex import api as pm_api
+
+    if annex_quarterly_from is not None:   # the library default is 2025; every workbook of the range must be in the cache
+        pm_api.DEFAULT_QUARTERLY_FROM = annex_quarterly_from
     from pypemex import calculations as calc
     from pypemex.catalog.annex_tables import ANNEX_TABLES  # noqa: F401  (the F27 annex concepts are told apart by the controls)
     from pypemex.catalog.shcp import SHCP_PEMEX_SERIES  # noqa: F401
@@ -516,12 +521,15 @@ def build_snapshot(cache_dir: str) -> dict:
     a["topic"] = a["table_title"].map(topic_of)
     mapped_unit = annex_rows.groupby("concept")["unit"].agg(_mode).to_dict()
     for (concept, unit, currency), g in a.groupby(["concept", "unit", "currency"], dropna=False):
-        if g["control"].nunique() > 1 or g["topic"].nunique() > 1:
-            raise SystemExit(f"annex series {concept} mixes controls or topics; the catalog cannot give it one")
+        if g["topic"].nunique() > 1:
+            raise SystemExit(f"annex series {concept} has cells in several topics ({sorted(set(g['topic']))}); the catalog cannot give it one")
         types, concept_rng = annex_period[concept]
-        rng = _year_range(g["period"]) if g["period"].astype(str).str.fullmatch(r"\d{4}").any() else concept_rng
-        add("pemex_annexes", concept, _mode(g["row_label"]), _mode(g["table_title"]), g["topic"].iloc[0],
-            unit or mapped_unit.get(concept, "") or "not stated", currency or "", types, rng, len(g), g["control"].iloc[0])
+        # A series whose cells have different controls (more annexes, more cross-checks for some periods than for others) is
+        # listed once per control, each with its own points, so the control split of coverage_by_topic still adds up.
+        for control, part in g.groupby("control"):
+            rng = _year_range(part["period"]) if part["period"].astype(str).str.fullmatch(r"\d{4}").any() else concept_rng
+            add("pemex_annexes", concept, _mode(part["row_label"]), _mode(part["table_title"]), part["topic"].iloc[0],
+                unit or mapped_unit.get(concept, "") or "not stated", currency or "", types, rng, len(part), control)
 
     # BDI: control per concept (the curated tables are strong; the rest by the controls of F27)
     cstat = _control_status(controls)
@@ -602,25 +610,29 @@ def build_snapshot(cache_dir: str) -> dict:
             "formulas": int(len(calc.list_formulas())), "sources": sources, "series": series}
 
 
-def write_snapshot(snapshot: dict) -> None:
+def write_snapshot(snapshot: dict, path: Path = SNAPSHOT) -> None:
     lines = ["{", f'"schema": {snapshot["schema"]},', f'"snapshot_date": {json.dumps(snapshot["snapshot_date"])},',
              f'"library_version": {json.dumps(snapshot["library_version"])},', f'"formulas": {snapshot["formulas"]},',
              '"sources": ' + json.dumps(snapshot["sources"], ensure_ascii=False, indent=1) + ",", '"series": [']
     lines += [json.dumps(s, ensure_ascii=False, separators=(",", ":")) + ("," if i < len(snapshot["series"]) - 1 else "")
               for i, s in enumerate(snapshot["series"])]
     lines += ["]", "}"]
-    SNAPSHOT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("mode", nargs="?", default="render", choices=("render", "check", "snapshot"))
     parser.add_argument("--cache-dir", default=".cache", help="cache folder of the downloaded data (snapshot mode)")
+    parser.add_argument("--annex-quarterly-from", type=int, default=None,
+                        help="first year of the quarterly annexes to read (library default 2025; snapshot mode)")
+    parser.add_argument("--output", default=None, help="write the snapshot here instead of docs/catalog_snapshot.json")
     args = parser.parse_args(argv)
     if args.mode == "snapshot":
-        snapshot = build_snapshot(args.cache_dir)
-        write_snapshot(snapshot)
-        print(f"wrote docs/catalog_snapshot.json: {len(snapshot['series'])} series; then run: {REGENERATE}")
+        snapshot = build_snapshot(args.cache_dir, args.annex_quarterly_from)
+        target = Path(args.output) if args.output else SNAPSHOT
+        write_snapshot(snapshot, target)
+        print(f"wrote {target.name}: {len(snapshot['series'])} series" + (f"; then run: {REGENERATE}" if target == SNAPSHOT else ""))
         return 0
     return cmd_render(check=args.mode == "check")
 

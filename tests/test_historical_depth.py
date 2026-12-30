@@ -31,6 +31,13 @@ def test_default_annual_annexes_have_no_lower_year():
     assert chosen == ["a09.xls", "a18.xls", "a25.xls", "q25.xls"]
 
 
+def test_a_file_name_listed_twice_is_selected_once(monkeypatch):
+    monkeypatch.setattr(api, "DEFAULT_QUARTERLY_FROM", 2024)
+    links = [link("q24_d.xls", "quarterly", 2024), link("a24.xls", "annual", 2024), link("q24_d.xls", "annual", 2024)]
+    assert [item.filename for item in api._select_annexes(links, None)] == ["q24_d.xls", "a24.xls"]
+    assert [item.kind for item in api._select_annexes(links, None)] == ["annual", "annual"]
+
+
 def test_the_annual_floor_is_only_a_parameter(monkeypatch):
     monkeypatch.setattr(api, "DEFAULT_ANNUAL_FROM", 2019)
     links = [link("a18.xls", "annual", 2018), link("a19.xls", "annual", 2019)]

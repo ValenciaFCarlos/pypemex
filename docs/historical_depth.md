@@ -77,6 +77,19 @@ A figure printed in an older annex and again in a later one is kept per document
 
 Tests: `tests/test_historical_depth.py` (selection and defaults offline; 4T18D complete and 2009 with cells but no mapped table, from the repository cache).
 
+### Quarterly annexes 2013T4-2024T4 (EXP-1)
+
+The 25 quarterly workbooks that were not in the cache (2019T1-2024T4 and `Anexo_1T16.xls`, 13.1 MB in all) were downloaded with the library's own downloader. With them the cache holds every quarterly annex from 2013T4 to 2024T4 (57 workbooks with the annual ones of those years). `Anexo_1T16.xls` is an xlsx published under an `.xls` name; the downloader and the reader now go by the file signature. Counted over those 57 workbooks (tables found by title, one sheet each):
+
+| | Tables | With rows, before EXP-1 | With rows, after | Title matched, no rows (before / after) | Title not matched (before / after) |
+|---|---:|---:|---:|---:|---:|
+| 2013T4-2018T4 (27 workbooks) | 910 | 828 | 906 | 10 / 4 | 72 / 0 |
+| 2019T1-2024T4 (30 workbooks) | 996 | 974 | 993 | 18 / 3 | 4 / 0 |
+
+What was added to the mapping: the production-by-asset table of 2013-2017 (`crude_production_by_asset`, its own key because its regions and assets are not the blocks of the later annexes), `offshore_platforms` (Spanish and English titles), `reference_information` (the 2013-2015 table of reference prices), `ebitda_annual_history` (4T17), the 2013 titles of the debt maturity, debt exposure and finance-result tables, the English headers of 4T19 and 2T19, and the quarter check: the annexes print `1T..4T` over every year and fill the quarters that have not happened with zeros, so a quarter column after the last one that holds a figure is no longer read (178 zero rows of the older workbooks, all after the quarter of their own workbook, are gone). What is still not mapped, by pattern, is in section 11 of [known_differences.md](known_differences.md): two production tables whose years are printed one behind, two with a wrong quarter label, two debt-maturity tables whose date is not the quarter of the workbook, one with a broken date cell, and the Deer Park table of 1T22 (its year starts on 20 January: not a calendar period).
+
+`DEFAULT_QUARTERLY_FROM` stays 2025. Loading the quarterly annexes from 2013 is a parameter (`pypemex.api.DEFAULT_QUARTERLY_FROM = 2013`; `python tools/build_catalog.py snapshot --annex-quarterly-from 2013`): `pm.financials(sources=["pemex_annexes"])` with the cache warm and no network took about 13 s (24 workbooks, 26,883 rows) from 2025 and about 52 s (72 workbooks, 63,802 rows) from 2013, on the machine of this run.
+
 ## 3. Audited PDFs 2003-2017
 
 Not new downloads: the 15 PDFs of 2003-2017 (53 MB with the later ones) are in the cache since the first network run of the PDF pilot, each with its SHA256 in the manifest. The sample read here: 2003, 2006, 2009, 2012, 2015 and 2017 (all opened with `pdfplumber`; no new request was made in F25).
