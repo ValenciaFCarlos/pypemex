@@ -1,0 +1,35 @@
+name: probe4
+
+on:
+  push:
+    branches: [readme-redesign]
+    paths: [".github/workflows/probe4.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  shcp-tls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the library (a regular install, to prove the certificate travels in the package)
+        run: python -m pip install ".[dev]"
+      - name: HEAD to the SHCP with the real library code (TLS verification on)
+        working-directory: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import ssl, time
+          import pypemex
+          from pypemex.sources import shcp
+          print("pypemex from", pypemex.__file__)
+          print("OpenSSL", ssl.OPENSSL_VERSION)
+          start = time.time()
+          status = shcp.remote_status()
+          print("HEAD ok", status["content_type"], status["size"], round(time.time() - start, 2), "s")
+          PY
+      - name: Offline tests (no network)
+        run: python -m pytest -q tests/test_shcp.py tests/test_shcp_tls.py
