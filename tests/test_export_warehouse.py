@@ -37,15 +37,25 @@ def test_the_manifest_entry_has_the_fields_and_the_newest_cutoff_date(tool, tmp_
     frame = schema.make_frame([_ROW, {**_ROW, "cutoff_date": "2026-12-20"}, {**_ROW, "cutoff_date": None}])
     path = tmp_path / "x.parquet"
     path.write_bytes(b"not parquet, only its size and hash are read")
-    entry = tool.describe(frame, path, 1.234, "2026-12-31T00:00:00+00:00")
+    entry = tool.describe(frame, path, "2026-12-31T00:00:00+00:00")
     assert entry["file"] == "x.parquet" and entry["rows"] == 3 and entry["bytes"] == path.stat().st_size
     assert len(entry["sha256"]) == 64 and entry["latest_cutoff_date"] == "2026-12-20" and entry["rows_without_cutoff_date"] == 1
-    assert {"schema_version", "generated_at", "pypemex_version", "seconds"} <= set(entry)
-    empty = tool.describe(schema.make_frame(), path, None, "2026-12-31T00:00:00+00:00")
-    assert empty["latest_cutoff_date"] is None and "seconds" not in empty
+    assert {"schema_version", "generated_at", "pypemex_version"} <= set(entry) and "seconds" not in entry
+    empty = tool.describe(schema.make_frame(), path, "2026-12-31T00:00:00+00:00")
+    assert empty["latest_cutoff_date"] is None
 
 
 def test_only_the_sources_with_a_version_policy_have_a_selection_function(tool):
     assert set(tool.POLICIES) == {"sec", "pemex_annexes"} and set(tool.POLICIES) < set(tool.SOURCES)
     rows = pd.concat([schema.make_frame([_ROW]), schema.make_frame([{**_ROW, "document": "e", "version": "w"}])], ignore_index=True)
     assert len(tool.POLICIES["sec"](rows, "all")) == 2
+
+
+def test_text_columns_are_converted_one_by_one_without_touching_other_dtypes_or_global_options(tool):
+    import pandas as pd
+    frame = pd.DataFrame({"a": pd.array(["x", None], dtype="string"), "n": [1.0, 2.0], "o": ["p", "q"]})
+    option = pd.options.mode.string_storage
+    converted, changed = tool.to_python_strings(frame)
+    assert pd.options.mode.string_storage == option
+    assert converted["a"].dtype == pd.StringDtype("python") and converted["o"].dtype == pd.StringDtype("python")
+    assert converted["n"].dtype == "float64" and "n" not in changed and converted["a"].isna().tolist() == [False, True]
