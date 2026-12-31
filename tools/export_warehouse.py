@@ -6,7 +6,14 @@ Run from the repository root (needs ``pyarrow``, which the library itself does n
     python tools/export_warehouse.py --out DIR --verify         # also: read it back and compare with what the library returns
     python tools/export_warehouse.py --out DIR --sources sec shcp --cache-dir .cache
 
-The tables are built from the cache only (the process refuses every network connection) and WITHOUT the
+The workflow ``warehouse.yml`` fills the cache and exports one source at a time, so that a source that hangs can be cut alone::
+
+    python tools/export_warehouse.py --out DIR --cache-dir C --sources shcp --allow-network --part   # download if missing; only shcp.parquet
+    python tools/export_warehouse.py --out DIR --sources sec shcp --assemble --check               # combined.parquet + manifest.json
+
+The tables are built from the cache only (the process refuses every network connection, unless ``--allow-network`` is given:
+then what the cache lacks is downloaded by the library, with its own rate limits and, for the SEC, ``PYPEMEX_NAME`` and
+``PYPEMEX_EMAIL``) and WITHOUT the
 ``version_policy="latest"`` filter: all presentations stay, with their ``version`` column. ``--out`` must be outside the
 repository: the Parquet files hold Pemex figures and are never committed. ``--verify`` writes ``verify.json`` next to them.
 
@@ -124,8 +131,8 @@ def describe(frame: pd.DataFrame, path: Path, generated: str) -> dict:
     return entry
 
 
-def export(out: Path, cache: Path, names: list[str], generated: str | None = None) -> tuple[dict, dict]:
-    """Write one Parquet per source and the combined one into ``out``; return the manifest and the frames written."""
+def export(out: Path, cache: Path, names: list[str], generated: str | None = None, combine: bool = True) -> tuple[dict, dict]:
+    """Write one Parquet per source and, with ``combine``, the combined one and the manifest into ``out``; return both."""
     out.mkdir(parents=True, exist_ok=True)
     generated = generated or datetime.now(timezone.utc).isoformat(timespec="seconds")
     frames, sources, seconds = {}, {}, {}
@@ -138,6 +145,20 @@ def export(out: Path, cache: Path, names: list[str], generated: str | None = Non
         sources[name] = describe(frame, path, generated)
         seconds[name] = round(time.perf_counter() - started, 1)
         print(f"{name}: {len(frame)} rows, {sources[name]['bytes']} bytes, {seconds[name]} s", flush=True)
+    timings = out / "timings.json"                 # apart from the manifest: it changes every run
+    if not combine:                                # one source at a time: keep the seconds of the others
+        previous = json.loads(timings.read_text(encoding="utf-8")) if timings.exists() else {}
+        timings.write_text(json.dumps({**previous, **seconds}, indent=2) + "\n", encoding="utf-8")
+        return {}, frames
+    manifest = write_combined(out, frames, generated, sources)
+    timings.write_text(json.dumps(seconds, indent=2) + "\n", encoding="utf-8")
+    return manifest, frames
+
+
+def write_combined(out: Path, frames: dict, generated: str, sources: dict | None = None) -> dict:
+    """``combined.parquet`` (the frames one after the other) and ``manifest.json``; the per-source files are already in ``out``."""
+    names = list(frames)
+    sources = sources or {n: describe(frames[n], out / f"{n}.parquet", generated) for n in names}
     combined = pd.concat([frames[n][list(COLUMNS)] for n in names], ignore_index=True)
     path = out / f"{COMBINED}.parquet"
     write_parquet(combined, path)
@@ -147,8 +168,37 @@ def export(out: Path, cache: Path, names: list[str], generated: str | None = Non
                 "columns": list(COLUMNS), "version_policy": "all (every presentation kept)",
                 "sources": sources}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (out / "timings.json").write_text(json.dumps(seconds, indent=2) + "\n", encoding="utf-8")   # apart: it changes every run
-    return manifest, frames
+    return manifest
+
+
+def assemble(out: Path, names: list[str], generated: str | None = None) -> list[str]:
+    """Build ``combined.parquet`` and ``manifest.json`` from the per-source files that exist in ``out`` (a source cut short is
+    absent); return the names found."""
+    generated = generated or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    present = [n for n in names if (out / f"{n}.parquet").exists()]
+    frames = {n: pd.read_parquet(out / f"{n}.parquet", engine="pyarrow") for n in present}
+    write_combined(out, frames, generated)
+    print(f"assembled: {', '.join(present)} (absent: {', '.join(n for n in names if n not in present) or 'none'})", flush=True)
+    return present
+
+
+def check_files(out: Path, names: list[str]) -> bool:
+    """``validate_frame`` on each Parquet (schema columns only: BDI carries an extra ``table`` column) and on the combined one.
+
+    Prints counts only. True when every file passes."""
+    ok = True
+    for name in [n for n in names if (out / f"{n}.parquet").exists()] + [COMBINED]:
+        path = out / f"{name}.parquet"
+        if not path.exists():
+            continue
+        frame = pd.read_parquet(path, engine="pyarrow")
+        try:
+            pm.validate_frame(frame[list(COLUMNS)])
+            print(f"validate_frame {name}: PASS ({len(frame)} rows)", flush=True)
+        except Exception as error:                   # SchemaError, or a missing column
+            ok = False
+            print(f"validate_frame {name}: FAIL ({type(error).__name__}: {str(error)[:200]})", flush=True)
+    return ok
 
 
 # --- verify ---------------------------------------------------------------------------------------------------------------
@@ -221,23 +271,40 @@ def main(argv: list[str] | None = None) -> int:
                         help="first year of the quarterly annexes (library default 2025); every workbook of the range must be cached")
     parser.add_argument("--generated-at", default=None, help="value of generated_at (default: now); fix it to get identical manifests")
     parser.add_argument("--verify", action="store_true", help="read the Parquet back and compare with the library")
+    parser.add_argument("--allow-network", action="store_true",
+                        help="let the library download what the cache lacks (default: cache only, every connection refused)")
+    parser.add_argument("--part", action="store_true", help="write only the per-source files (no combined.parquet, no manifest.json)")
+    parser.add_argument("--assemble", action="store_true",
+                        help="write only combined.parquet and manifest.json from the per-source files already in --out")
+    parser.add_argument("--check", action="store_true", help="run validate_frame on every file written (counts only)")
     args = parser.parse_args(argv)
     out = args.out.resolve()
     if ROOT in (out, *out.parents):
         parser.error("--out is inside the repository; the exported figures must not be committed")
-    for variable in ("PYPEMEX_NAME", "PYPEMEX_EMAIL"):
-        os.environ.pop(variable, None)           # the SEC file is read from the cache; no identity is needed or used
+    if args.part and args.assemble:
+        parser.error("--part and --assemble exclude each other")
+    names = [n for n in SOURCES if n in args.sources]
+    if args.assemble:
+        assemble(out, names, args.generated_at)
+        return 0 if not args.check or check_files(out, names) else 1
+    if not args.allow_network:
+        for variable in ("PYPEMEX_NAME", "PYPEMEX_EMAIL"):
+            os.environ.pop(variable, None)       # the SEC file is read from the cache; no identity is needed or used
     if args.annex_quarterly_from is not None:     # the same switch as build_catalog.py; the library default is not changed
         api.DEFAULT_QUARTERLY_FROM = args.annex_quarterly_from
-    block_network()
+    if not args.allow_network:
+        block_network()
     cache = resolve_cache(args.cache_dir)
-    names = [n for n in SOURCES if n in args.sources]
-    export(out, cache, names, args.generated_at)
+    if args.allow_network and "sec" in names:
+        pm.edgar_raw_facts(cache_dir=cache)       # downloads companyfacts only if missing; the identity comes from the environment
+    export(out, cache, names, args.generated_at, combine=not args.part)
     failed = False
     if args.verify:
         report = verify(out, cache, names)
         (out / "verify.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         failed = any(entry["identity"] != "PASS" for entry in report.values())
+    if args.check and not check_files(out, names):
+        failed = True
     print(f"network attempts: {len(NETWORK_ATTEMPTS)} {sorted(set(NETWORK_ATTEMPTS))}")
     return 1 if failed or NETWORK_ATTEMPTS else 0
 

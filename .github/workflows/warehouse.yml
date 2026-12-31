@@ -1,0 +1,151 @@
+name: warehouse
+
+# Builds the "super table" (one Parquet per source, combined.parquet, manifest.json with sha256 per file) on a GitHub
+# runner and leaves it as an ARTIFACT of the run (14 days). It publishes nothing: no Pages, no Release, no commit of data.
+# The Parquet files hold Pemex figures: they never enter the git history, and the log and the run summary show only counts.
+#
+# Triggers: workflow_dispatch (optionally a subset of sources), or a push that touches warehouse/TRIGGER and nothing else
+# (editing this file does NOT start a full download). The SEC identity comes from the repository secrets PYPEMEX_NAME and
+# PYPEMEX_EMAIL; they are passed as environment variables to the SEC export only and are never printed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Sources to export, space separated (default: all)"
+        required: false
+        default: "sec pemex_statements pemex_annexes shcp pemex_bdi"
+  push:
+    branches: [readme-redesign]
+    paths:
+      - "warehouse/TRIGGER"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warehouse
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install the library and pyarrow
+        run: python -m pip install -e . pyarrow
+      - name: Prepare folders
+        run: |
+          echo "OUT=$RUNNER_TEMP/warehouse" >> "$GITHUB_ENV"
+          echo "PYPEMEX_CACHE_DIR=$RUNNER_TEMP/pypemex-cache" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/warehouse"
+      - name: Export (one source at a time; BDI is cut after 25 minutes, alone)
+        env:
+          SOURCES: ${{ inputs.sources || 'sec pemex_statements pemex_annexes shcp pemex_bdi' }}
+          PYPEMEX_NAME: ${{ secrets.PYPEMEX_NAME }}
+          PYPEMEX_EMAIL: ${{ secrets.PYPEMEX_EMAIL }}
+        run: |
+          set -u
+          GENERATED="$(date -u +%Y-%m-%dT00:00:00+00:00)"     # one value for the whole run
+          : > "$OUT/status.txt"
+          export_source() {   # name, time limit in seconds
+            local name="$1" limit="$2" started rc
+            started=$(date +%s)
+            set +e
+            if [ "$name" = sec ]; then   # only the SEC export sees the identity
+              timeout -k 30 "$limit" python tools/export_warehouse.py --out "$OUT" --sources "$name" --allow-network --part \
+                --annex-quarterly-from 2013 --generated-at "$GENERATED"
+            else
+              timeout -k 30 "$limit" env -u PYPEMEX_NAME -u PYPEMEX_EMAIL python tools/export_warehouse.py --out "$OUT" \
+                --sources "$name" --allow-network --part --annex-quarterly-from 2013 --generated-at "$GENERATED"
+            fi
+            rc=$?
+            set -e
+            if [ "$rc" -ne 0 ]; then rm -f "$OUT/$name.parquet"; fi
+            echo "$name $rc $(( $(date +%s) - started ))" >> "$OUT/status.txt"
+            echo "== $name: exit $rc after $(( $(date +%s) - started )) s"
+          }
+          for name in $SOURCES; do
+            case "$name" in
+              sec|pemex_statements|pemex_annexes|shcp) export_source "$name" 4800 ;;
+              pemex_bdi) export_source "$name" 1500 ;;
+              *) echo "::error::unknown source: $name"; exit 1 ;;
+            esac
+          done
+          # the BDI cut is a warning; any other source that failed makes the job red (after the artifact is uploaded)
+          failed=0
+          while read -r name rc secs; do
+            if [ "$rc" -eq 0 ]; then continue; fi
+            if [ "$name" = pemex_bdi ]; then
+              echo "::warning title=BDI::pemex_bdi exited with $rc after $secs s (limit 1500 s; 124 = cut by the limit). The other sources are kept."
+            else
+              echo "::error title=$name::$name exited with $rc after $secs s"
+              failed=1
+            fi
+          done < "$OUT/status.txt"
+          python tools/export_warehouse.py --out "$OUT" --sources sec pemex_annexes pemex_bdi pemex_statements shcp \
+            --assemble --check --generated-at "$GENERATED" || failed=1
+          (cd "$OUT" && sha256sum ./*.parquet manifest.json > SHA256SUMS && cat SHA256SUMS)
+          exit "$failed"
+      - name: Check the files and write the run summary (counts only)
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          import pyarrow.parquet as pq
+
+          out = pathlib.Path(os.environ["OUT"])
+          manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+          status = {}
+          for line in (out / "status.txt").read_text().splitlines():
+              name, rc, secs = line.split()
+              status[name] = (int(rc), int(secs))
+          problems, lines = [], ["| file | rows | bytes | seconds | exit | sha256 |", "|---|---:|---:|---:|---:|---|"]
+          for name, entry in manifest["sources"].items():
+              path = out / entry["file"]
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              rows = pq.ParquetFile(path).metadata.num_rows
+              if digest != entry["sha256"]:
+                  problems.append(f"{name}: sha256 differs from the manifest")
+              if rows != entry["rows"] or path.stat().st_size != entry["bytes"]:
+                  problems.append(f"{name}: rows or bytes differ from the manifest")
+              rc, secs = status.get(name, (None, None))
+              lines.append(f"| {entry['file']} | {rows} | {path.stat().st_size} | {'' if secs is None else secs} | {'' if rc is None else rc} | `{digest}` |")
+              print(f"{entry['file']}: {rows} rows, {path.stat().st_size} bytes, sha256 {digest}")
+          parts = sum(e["rows"] for n, e in manifest["sources"].items() if n != "combined")
+          if parts != manifest["sources"]["combined"]["rows"]:
+              problems.append("the rows of the sources do not add up to the combined file")
+          print(f"sum of rows of the sources: {parts}; combined: {manifest['sources']['combined']['rows']}")
+          missing = [n for n, (rc, _) in status.items() if rc != 0]
+          summary = ["## warehouse", "", f"pypemex {manifest['pypemex_version']}, pandas {manifest['pandas']}, pyarrow {manifest['pyarrow']}, "
+                     f"generated_at {manifest['generated_at']}", ""] + lines
+          if missing:
+              summary += ["", "Sources without a file: " + ", ".join(f"{n} (exit {status[n][0]} after {status[n][1]} s)" for n in missing)]
+          summary += ["", "Counts only; the figures are in the artifact `warehouse`."]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+              handle.write("\n".join(summary) + "\n")
+          for problem in problems:
+              print(f"::error::{problem}")
+          raise SystemExit(1 if problems else 0)
+          PY
+      - name: Upload the Parquet files and the manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: warehouse
+          path: |
+            ${{ runner.temp }}/warehouse/*.parquet
+            ${{ runner.temp }}/warehouse/manifest.json
+            ${{ runner.temp }}/warehouse/timings.json
+            ${{ runner.temp }}/warehouse/status.txt
+            ${{ runner.temp }}/warehouse/SHA256SUMS
+          retention-days: 14
+          if-no-files-found: error

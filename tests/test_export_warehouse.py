@@ -59,3 +59,34 @@ def test_text_columns_are_converted_one_by_one_without_touching_other_dtypes_or_
     assert pd.options.mode.string_storage == option
     assert converted["a"].dtype == pd.StringDtype("python") and converted["o"].dtype == pd.StringDtype("python")
     assert converted["n"].dtype == "float64" and "n" not in changed and converted["a"].isna().tolist() == [False, True]
+
+
+def test_part_and_assemble_exclude_each_other_and_assemble_needs_no_cache(tool, tmp_path):
+    with pytest.raises(SystemExit) as stop:
+        tool.main(["--out", str(tmp_path), "--part", "--assemble"])
+    assert stop.value.code == 2
+
+
+def test_assemble_builds_the_combined_file_from_the_sources_present_and_check_validates_them(tool, tmp_path, capsys):
+    pytest.importorskip("pyarrow")
+    one = schema.make_frame([_ROW])
+    two = schema.make_frame([{**_ROW, "concept": "d"}, {**_ROW, "concept": "e"}])
+    tool.write_parquet(one, tmp_path / "sec.parquet")
+    tool.write_parquet(two, tmp_path / "shcp.parquet")          # pemex_bdi is absent: a source cut short
+    code = tool.main(["--out", str(tmp_path), "--assemble", "--check", "--sources", "sec", "pemex_bdi", "shcp",
+                      "--generated-at", "2026-12-31T00:00:00+00:00"])
+    assert code == 0
+    manifest = __import__("json").loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
+    assert set(manifest["sources"]) == {"sec", "shcp", "combined"}
+    assert [manifest["sources"][n]["rows"] for n in ("sec", "shcp", "combined")] == [1, 2, 3]
+    assert manifest["generated_at"] == "2026-12-31T00:00:00+00:00"
+    assert "absent: pemex_bdi" in capsys.readouterr().out
+
+
+def test_check_files_fails_on_a_file_that_breaks_the_schema_and_ignores_a_table_column(tool, tmp_path):
+    pytest.importorskip("pyarrow")
+    good = schema.make_frame([_ROW])
+    tool.write_parquet(good.assign(table="t"), tmp_path / "sec.parquet")      # BDI-style extra column: still valid
+    assert tool.check_files(tmp_path, ["sec"]) is True
+    tool.write_parquet(good.assign(period_type="decade"), tmp_path / "shcp.parquet")
+    assert tool.check_files(tmp_path, ["sec", "shcp"]) is False
