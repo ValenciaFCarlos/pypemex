@@ -332,7 +332,7 @@ def test_shcp_update_status_one_row(cache, monkeypatch):
     import importlib
     import urllib.request
 
-    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    monkeypatch.setattr(urllib.request, "urlopen", lambda request, timeout=None, context=None: fake(request, timeout))
     monkeypatch.setattr(importlib.import_module("pypemex.sources.shcp"), "_LIMITER", RateLimiter(clock=lambda: 0.0, sleep=lambda s: None))
     status = pm.shcp_update_status(cache_dir=cache)
     row = status.iloc[0]

@@ -12,11 +12,14 @@ from __future__ import annotations
 
 import hashlib
 import re
+import ssl
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from importlib import resources
 from pathlib import Path
 
 from pypemex.catalog.shcp import SHCP_PEMEX_SERIES
@@ -25,6 +28,11 @@ from pypemex.sources.manifest import ManifestEntry, append_manifest, read_manife
 from pypemex.sources.pemex_annexes import MANIFEST_NAME, AnnexDownloadError, resolve_cache, user_agent
 
 CSV_URL = "https://www.secciones.hacienda.gob.mx/work/models/estadisticas_oportunas/datos_abiertos_eopf/ingreso_gasto_finan.csv"
+SHCP_HOST = urllib.parse.urlsplit(CSV_URL).hostname
+# The SHCP server sends the wrong intermediate certificate (R10 instead of the Let's Encrypt YR2 that signed its
+# leaf), so a client cannot build the chain with the system certificates alone (docs: CHANGELOG, SHCP-CERT).
+# YR2 is public; it ships as package data and is trusted, in addition to the usual certificates, for this host only.
+INTERMEDIATE_PEM = "yr2.pem"
 SOURCE_DIR = "shcp"
 FILENAME = "ingreso_gasto_finan.csv"
 TIMEOUT_SECONDS = 120
@@ -57,6 +65,23 @@ class ShcpDownloadError(AnnexDownloadError):
     """The SHCP did not return the file as expected."""
 
 
+def shcp_ssl_context() -> ssl.SSLContext:
+    """The default TLS context (system certificates, verification on) plus the YR2 intermediate."""
+    context = ssl.create_default_context()
+    pem = resources.files("pypemex.sources").joinpath("certs", INTERMEDIATE_PEM).read_text(encoding="ascii")
+    context.load_verify_locations(cadata=pem)
+    return context
+
+
+def ssl_context_for(host: str | None) -> ssl.SSLContext:
+    """The SHCP context only for the SHCP host; every other host gets the plain default context."""
+    return shcp_ssl_context() if host == SHCP_HOST else ssl.create_default_context()
+
+
+def _open(request: urllib.request.Request, timeout: float):
+    return urllib.request.urlopen(request, timeout=timeout, context=ssl_context_for(request.host.split(":")[0]))
+
+
 def csv_path(cache_dir: str | Path) -> Path:
     return Path(cache_dir) / SOURCE_DIR / FILENAME
 
@@ -69,6 +94,12 @@ def _call(opener, method: str, limiter):
     except urllib.error.HTTPError as error:
         raise ShcpDownloadError(f"the SHCP returned HTTP {error.code} for {method} {CSV_URL}") from error
     except urllib.error.URLError as error:
+        if isinstance(error.reason, ssl.SSLCertVerificationError):
+            raise ShcpDownloadError(
+                f"TLS verification of the host {SHCP_HOST} failed ({error.reason}); the connection was NOT made "
+                "and verification is never turned off. Update pypemex (pip install -U pypemex): the certificate "
+                "it trusts for this host may be outdated."
+            ) from error
         raise ShcpDownloadError(f"could not reach the SHCP for {method} {CSV_URL}: {error.reason}") from error
 
 
@@ -87,7 +118,7 @@ def version_of(last_modified: str, size: int) -> str:
 
 def remote_status(opener: Callable | None = None, limiter: RateLimiter | None = None) -> dict:
     """One HEAD: ``last_modified`` (UTC, ISO), ``size`` (bytes), ``etag`` and ``content_type`` of the file now online."""
-    with _call(opener or urllib.request.urlopen, "HEAD", limiter or _LIMITER) as head:
+    with _call(opener or _open, "HEAD", limiter or _LIMITER) as head:
         kind = (head.headers.get("Content-Type", "") or "").split(";")[0].strip().lower()
         declared, modified = head.headers.get("Content-Length"), head.headers.get("Last-Modified")
         etag = head.headers.get("ETag", "") or ""
@@ -144,7 +175,7 @@ def fetch_shcp_csv(
     target = csv_path(cache)
     if target.exists() and not refresh:
         return target
-    opener = opener or urllib.request.urlopen
+    opener = opener or _open
     limiter = limiter or _LIMITER
     remote = remote_status(opener, limiter)
     target.parent.mkdir(parents=True, exist_ok=True)

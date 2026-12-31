@@ -45,6 +45,9 @@ pypemex = "pypemex.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"pypemex.sources" = ["certs/*.pem"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["network: real download from the SEC; runs only with PYPEMEX_RUN_NETWORK=1"]

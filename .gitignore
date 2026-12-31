@@ -28,6 +28,7 @@ secrets.*
 *.token
 *.secret
 *.pem
+!src/pypemex/sources/certs/yr2.pem
 *.key
 
 # Local working folders, ignored by git
