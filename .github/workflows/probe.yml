@@ -1,0 +1,47 @@
+name: probe
+
+# One-off probe: one request per source from a GitHub runner. Removed right after.
+
+on:
+  push:
+    branches: [readme-redesign]
+    paths: [.github/workflows/probe.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe
+        run: |
+          python3 - <<'PY'
+          import time
+          import urllib.request
+          import urllib.error
+          
+          UA = "pypemex/0.1.0"
+          TARGETS = [
+              ("annex", "HEAD", "https://www.pemex.com/ri/finanzas/Resultados%20anuales/Anexos%204T25D.xls"),
+              ("shcp", "HEAD", "https://www.secciones.hacienda.gob.mx/work/models/estadisticas_oportunas/datos_abiertos_eopf/ingreso_gasto_finan.csv"),
+              ("bdi", "GET", "https://ebdi.pemex.com/bdi/"),
+          ]
+          for i, (name, method, url) in enumerate(TARGETS):
+              if i:
+                  time.sleep(2)
+              request = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
+              start = time.monotonic()
+              try:
+                  with urllib.request.urlopen(request, timeout=60) as response:
+                      code, headers = response.status, response.headers
+                      body = len(response.read(2_000_000)) if method == "GET" else None
+              except urllib.error.HTTPError as error:
+                  code, headers, body = error.code, error.headers, None
+              except Exception as error:
+                  print(f"{name} {method} ERROR {type(error).__name__} {time.monotonic() - start:.2f}s")
+                  continue
+              size = headers.get("Content-Length") or (f"{body} (body read)" if body is not None else "n/a")
+              print(f"{name} {method} http={code} type={headers.get('Content-Type')} size={size} time={time.monotonic() - start:.2f}s")
+          PY
