@@ -3,7 +3,9 @@ import pandas as pd
 import pytest
 
 from pypemex import schema
-from pypemex.normalize.cutoff import annex_cutoff, last_iso_date, month_end, statement_cutoff
+from pypemex.normalize.cutoff import downloaded_on, iso_date, last_iso_date
+from pypemex.normalize.edgar import normalize_facts
+from pypemex.normalize.shcp import normalize_shcp
 
 _ROW = {
     "date": "2026-01-05", "period": "2026-01-05", "period_type": "day", "concept": "c", "original_label": "c",
@@ -39,17 +41,35 @@ def test_a_row_without_cutoff_date_gets_nat_and_a_frame_without_the_column_is_re
         schema.validate_frame(frame.drop(columns=["cutoff_date"]))
 
 
-def test_cutoff_rules_per_source_read_only_names_and_versions():
-    assert annex_cutoff("Anexos 4T25D.xls") == pd.Timestamp("2025-12-31")
-    assert annex_cutoff("Anexos_3T25.xls") == pd.Timestamp("2025-09-30")
-    assert annex_cutoff("101231_tablas_e.xls") == pd.Timestamp("2010-12-31")
-    assert pd.isna(annex_cutoff("unknown.xls"))
-    assert statement_cutoff("E.F. Consolidados 2025.pdf") == pd.Timestamp("2025-12-31")
-    assert statement_cutoff("x.pdf", "statements-2024-2026-04-27") == pd.Timestamp("2024-12-31")
-    assert pd.isna(statement_cutoff("x.pdf", ""))
+def test_cutoff_is_the_download_date_of_the_document_and_nat_when_unknown():
+    documents = pd.Series(["a.xls", "b.xls", "c.xls", "a.xls"])
+    result = downloaded_on(documents, {"a.xls": "2026-12-17", "b.xls": "not a date"})
+    assert result.dtype == "datetime64[ns]"
+    assert result.iloc[0] == result.iloc[3] == pd.Timestamp("2026-12-17") and result.iloc[1:3].isna().all()
+    assert downloaded_on(documents, None).isna().all() and downloaded_on(documents.iloc[:0], {}).empty
+    assert iso_date("2026-12-17") == pd.Timestamp("2026-12-17") and pd.isna(iso_date("")) and pd.isna(iso_date(None))
     assert last_iso_date("bdi-INDI08-2026-12-21") == pd.Timestamp("2026-12-21")
     assert pd.isna(last_iso_date("")) and pd.isna(last_iso_date(None))
-    assert month_end("2026-10") == pd.Timestamp("2026-10-31") and pd.isna(month_end("x"))
+
+
+def test_sec_rows_take_the_download_date_not_the_filing_date():
+    raw = pd.DataFrame([{"taxonomy": "us-gaap", "tag": "x", "unit": "USD", "start": None, "end": "2025-12-31", "val": 1,
+                         "accn": "0001", "fy": 2025, "fp": "FY", "form": "20-F", "filed": "2026-04-27"}])
+    assert normalize_facts(raw).empty                      # a tag outside the catalog gives no row; the rule is checked below
+    from pypemex.catalog.concepts import CONCEPTS, SOURCE_TAXONOMY
+    raw = raw.assign(taxonomy=SOURCE_TAXONOMY, tag=CONCEPTS[0].source_label)
+    kept = normalize_facts(raw, downloaded="2026-12-17")
+    assert len(kept) == 1 and kept["cutoff_date"].iloc[0] == pd.Timestamp("2026-12-17") and kept["version"].iloc[0] == "2026-04-27"
+    assert normalize_facts(raw)["cutoff_date"].isna().all()
+
+
+def test_shcp_rows_take_the_download_date_of_the_csv():
+    from pypemex.extract.shcp import ShcpCell
+    cell = ShcpCell(document="f.csv", line=1, key="K", label="l", sector="s", base="b", year=2026, month=10, value=1.0,
+                    unit="Miles de Pesos", period_end="2026-10")
+    frame = normalize_shcp([cell], {"f.csv": "v"}, {"f.csv": "2026-12-21"})
+    assert frame["cutoff_date"].iloc[0] == pd.Timestamp("2026-12-21")
+    assert normalize_shcp([cell], {"f.csv": "v"})["cutoff_date"].isna().all()
 
 
 def test_a_derived_row_takes_the_newest_cutoff_of_its_inputs_and_none_without_the_column():

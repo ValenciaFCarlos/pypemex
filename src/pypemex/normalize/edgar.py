@@ -6,7 +6,7 @@ from datetime import date
 import pandas as pd
 
 from pypemex.catalog.concepts import CONCEPTS, SOURCE_TAXONOMY
-from pypemex.normalize.cutoff import last_iso_date
+from pypemex.normalize.cutoff import iso_date
 from pypemex.schema import ATTRIBUTION_PEMEX, COLUMNS, make_frame
 
 VERSION_POLICIES = ("latest", "all")
@@ -49,17 +49,32 @@ def _currency_and_unit(edgar_unit: str) -> tuple[str | None, str]:
     return None, edgar_unit
 
 
-def normalize_facts(raw: pd.DataFrame, version_policy: str = "latest") -> pd.DataFrame:
+def select_versions(frame: pd.DataFrame, version_policy: str = "latest") -> pd.DataFrame:
+    """Apply ``version_policy`` to rows holding every presentation: ``"latest"`` keeps, per concept, period and currency,
+    the presentation filed most recently; ``"all"`` keeps them all. The result is sorted and its index reset."""
+    if version_policy not in VERSION_POLICIES:
+        raise ValueError(f"version_policy must be one of {VERSION_POLICIES}, got {version_policy!r}")
+    if version_policy == "latest" and not frame.empty:
+        newest = frame.groupby(_GROUP_KEYS, dropna=False)["version"].transform("max")
+        frame = frame[frame["version"] == newest]
+        frame = frame.drop_duplicates(subset=_GROUP_KEYS + ["document", "value"])
+    frame = frame.sort_values(_GROUP_KEYS + ["version", "document"]).reset_index(drop=True)
+    return frame[list(COLUMNS)]
+
+
+def normalize_facts(raw: pd.DataFrame, version_policy: str = "latest", downloaded: str | None = None) -> pd.DataFrame:
     """Map raw EDGAR facts of the catalog concepts to the unified long format.
 
     ``version_policy``: ``"all"`` keeps every presentation of every fact;
     ``"latest"`` keeps, per concept, period and currency, the presentation
     filed most recently. Facts whose duration fits no period type are left
-    out and counted in ``frame.attrs["unclassified_facts"]``.
+    out and counted in ``frame.attrs["unclassified_facts"]``. ``downloaded`` is the ISO date the companyfacts file was
+    downloaded: the ``cutoff_date`` of every row (NaT without it).
     """
     if version_policy not in VERSION_POLICIES:
         raise ValueError(f"version_policy must be one of {VERSION_POLICIES}, got {version_policy!r}")
     rows = []
+    cutoff = iso_date(downloaded)
     unclassified = 0
     mapped = raw[(raw["taxonomy"] == SOURCE_TAXONOMY) & raw["tag"].isin(_TAG_TO_CONCEPT)]
     for fact in mapped.itertuples(index=False):
@@ -86,15 +101,9 @@ def normalize_facts(raw: pd.DataFrame, version_policy: str = "latest") -> pd.Dat
                 "version": fact.filed,
                 "derived": False,
                 "attribution": ATTRIBUTION_PEMEX,
-                "cutoff_date": last_iso_date(fact.filed),
+                "cutoff_date": cutoff,
             }
         )
-    frame = make_frame(rows)
-    if version_policy == "latest" and not frame.empty:
-        newest = frame.groupby(_GROUP_KEYS, dropna=False)["version"].transform("max")
-        frame = frame[frame["version"] == newest]
-        frame = frame.drop_duplicates(subset=_GROUP_KEYS + ["document", "value"])
-    frame = frame.sort_values(_GROUP_KEYS + ["version", "document"]).reset_index(drop=True)
-    frame = frame[list(COLUMNS)]
+    frame = select_versions(make_frame(rows), version_policy)
     frame.attrs["unclassified_facts"] = unclassified
     return frame

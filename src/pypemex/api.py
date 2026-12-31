@@ -49,7 +49,7 @@ from pypemex.normalize.printed_units import UNIT_TO_CONFIRM_NOTE, printed_unit, 
 from pypemex.progress import reporter
 from pypemex.normalize.shcp import normalize_shcp
 from pypemex.schema import make_frame
-from pypemex.sources.edgar import companyfacts_path, fetch_companyfacts, load_companyfacts
+from pypemex.sources.edgar import COMPANYFACTS_URL, PEMEX_CIK, companyfacts_path, fetch_companyfacts, load_companyfacts
 from pypemex.sources.manifest import read_manifest
 from pypemex.sources.pemex_annexes import (
     MANIFEST_NAME,
@@ -114,6 +114,16 @@ def _check_sources(requested: list[str] | None) -> list[str]:
     return chosen
 
 
+def _sec_download_date(cache_dir: str | Path | None) -> str | None:
+    """ISO date the companyfacts JSON was downloaded: its manifest line, else the date of the cached file, else None."""
+    cache = resolve_cache(cache_dir)
+    day = _download_dates(cache).get(COMPANYFACTS_URL.format(cik=PEMEX_CIK))
+    if day:
+        return day
+    path = companyfacts_path(cache)
+    return date.fromtimestamp(path.stat().st_mtime).isoformat() if path.exists() else None
+
+
 def edgar_raw_facts(
     name: str | None = None,
     email: str | None = None,
@@ -158,14 +168,20 @@ def _select_annexes(links: list[AnnexLink], names: list[str] | None) -> list[Ann
     return list(by_name.values())
 
 
-def _annex_files(annexes, cache_dir, refresh) -> tuple[list[Path], dict[str, str]]:
-    """Download (or take from the cache) the chosen annexes: paths and manifest versions."""
+def _download_dates(cache: Path) -> dict[str, str]:
+    """``{url: download_date}`` of the last manifest line of every url."""
+    return {e.url: e.download_date for e in read_manifest(cache / MANIFEST_NAME)}
+
+
+def _annex_files(annexes, cache_dir, refresh) -> tuple[list[Path], dict[str, str], dict[str, str]]:
+    """Download (or take from the cache) the chosen annexes: paths, manifest versions and download dates (by file name)."""
     chosen = _select_annexes(list_annexes(cache_dir, refresh=refresh), annexes)
     paths = [fetch_annex(link, cache_dir, refresh=refresh) for link in chosen]
     cache = resolve_cache(cache_dir)
     by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
     versions = {link.filename: by_url[link.url] for link in chosen if link.url in by_url}
-    return paths, versions
+    days = _download_dates(cache)
+    return paths, versions, {link.filename: days[link.url] for link in chosen if link.url in days}
 
 
 def pemex_annexes_raw_cells(
@@ -180,7 +196,7 @@ def pemex_annexes_raw_cells(
     docs/historical_depth.md) and the quarterly ones from 2025.
     No setup or identity is needed.
     """
-    paths, _ = _annex_files(annexes, cache_dir, refresh)
+    paths = _annex_files(annexes, cache_dir, refresh)[0]
     return extract_annexes(paths)[0]
 
 
@@ -190,7 +206,7 @@ def pemex_annexes_tables(
     refresh: bool = False,
 ) -> pd.DataFrame:
     """Per workbook, the tables found by their title: sheet, range and detected title."""
-    paths, _ = _annex_files(annexes, cache_dir, refresh)
+    paths = _annex_files(annexes, cache_dir, refresh)[0]
     return extract_annexes(paths)[2]
 
 
@@ -200,15 +216,15 @@ def pemex_annexes_coverage_report(
     refresh: bool = False,
 ) -> pd.DataFrame:
     """Per workbook: sheets read, tables detected, mapped to the catalog, not mapped."""
-    paths, versions = _annex_files(annexes, cache_dir, refresh)
+    paths, versions, downloads = _annex_files(annexes, cache_dir, refresh)
     cells, sheets, tables = extract_annexes(paths)
-    return annexes_coverage(sheets, tables, normalize_annexes(cells, "all", versions))
+    return annexes_coverage(sheets, tables, normalize_annexes(cells, "all", versions, downloads))
 
 
 def _annexes_financials(annexes, version_policy, cache_dir, refresh) -> pd.DataFrame:
-    paths, versions = _annex_files(annexes, cache_dir, refresh)
+    paths, versions, downloads = _annex_files(annexes, cache_dir, refresh)
     cells = extract_annexes(paths)[0]
-    return normalize_annexes(cells, version_policy, versions)
+    return normalize_annexes(cells, version_policy, versions, downloads)
 
 
 def financials(
@@ -260,7 +276,7 @@ def financials(
             raw = edgar_raw_facts(
                 name=identity.name, email=identity.email, cache_dir=cache_dir, refresh=refresh
             )
-            parts.append(normalize_facts(raw, version_policy=version_policy))
+            parts.append(normalize_facts(raw, version_policy=version_policy, downloaded=_sec_download_date(cache_dir)))
     if "pemex_annexes" in chosen:
         parts.append(_annexes_financials(annexes, version_policy, cache_dir, refresh))
     if not parts:
@@ -310,7 +326,8 @@ def pemex_debt_maturity_horizon(
         raise ValueError(f"no audited statements listed on pemex.com for {missing}")
     cache = resolve_cache(cache_dir)
     by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
-    tables, versions = [], {}
+    days = _download_dates(cache)
+    tables, versions, downloads = [], {}, {}
     for year in wanted:
         link = links[year]
         path = fetch_statement(link, cache_dir, refresh=refresh)
@@ -322,7 +339,9 @@ def pemex_debt_maturity_horizon(
         tables.append(table)
         if link.url in by_url:
             versions[table.document] = by_url[link.url]
-    return normalize_horizon(tables, versions)
+        if link.url in days:
+            downloads[table.document] = days[link.url]
+    return normalize_horizon(tables, versions, downloads)
 
 
 def pemex_statement_tables(
@@ -353,7 +372,8 @@ def pemex_statement_tables(
         raise ValueError(f"no audited statements listed on pemex.com for {missing}")
     cache = resolve_cache(cache_dir)
     by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
-    cells, versions = [], {}
+    days = _download_dates(cache)
+    cells, versions, downloads = [], {}, {}
     for year in wanted:
         if year < MIN_YEAR:
             warnings.warn(f"{year}: the audited statements before {MIN_YEAR} have another format and are not read "
@@ -367,7 +387,9 @@ def pemex_statement_tables(
         cells += found
         if link.url in by_url:
             versions[link.filename] = by_url[link.url]
-    return normalize_cells(cells, versions)
+        if link.url in days:
+            downloads[link.filename] = days[link.url]
+    return normalize_cells(cells, versions, downloads)
 
 
 def _statement_raw_reads(years, cache_dir, refresh, progress):
@@ -728,7 +750,8 @@ def shcp_table(
     cache = resolve_cache(cache_dir)
     by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
     cells = extract_shcp(path, chosen, first_year, last_year)
-    frame = normalize_shcp(cells, {path.name: by_url.get(SHCP_CSV_URL, "")})
+    downloads = {path.name: day} if (day := _download_dates(cache).get(SHCP_CSV_URL)) else {}
+    frame = normalize_shcp(cells, {path.name: by_url.get(SHCP_CSV_URL, "")}, downloads)
     if frame.attrs["partial_periods"]:
         warnings.warn(f"{', '.join(frame.attrs['partial_periods'])} in the SHCP file holds only the months published "
                       f"so far (up to {data_through(path)}), not a full year", UserWarning, stacklevel=2)
@@ -766,7 +789,7 @@ def pemex_annexes_year_shifts(
     ``YEAR_SHIFT_NOTE`` in ``page_or_table``. The second rule compares against the other annexes chosen, so it needs
     the audited ones among them.
     """
-    paths, _ = _annex_files(annexes, cache_dir, refresh)
+    paths = _annex_files(annexes, cache_dir, refresh)[0]
     return year_shift_report(extract_annexes(paths)[0])
 
 
@@ -782,9 +805,9 @@ def _edgar_cached_or_downloaded(name, email, cache_dir, refresh) -> pd.DataFrame
 
 def _annex_inputs(cache_dir, refresh):
     """The raw cells of the default annexes, their tables and the rows the annex mappers deliver (all versions)."""
-    paths, versions = _annex_files(None, cache_dir, refresh)
+    paths, versions, downloads = _annex_files(None, cache_dir, refresh)
     cells, _, tables = extract_annexes(paths)
-    return cells, tables, normalize_annexes(cells, "all", versions)
+    return cells, tables, normalize_annexes(cells, "all", versions, downloads)
 
 
 def _bdi_mapped(codes, raw, cache_dir, refresh) -> pd.DataFrame:

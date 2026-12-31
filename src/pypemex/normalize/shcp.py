@@ -13,7 +13,7 @@ from collections.abc import Iterable
 import pandas as pd
 
 from pypemex.extract.shcp import ShcpCell
-from pypemex.normalize.cutoff import month_end
+from pypemex.normalize.cutoff import downloaded_on
 from pypemex.schema import make_frame
 
 SOURCE = "shcp"
@@ -38,8 +38,9 @@ def partial_years(cells: list[ShcpCell]) -> list[str]:
     return sorted(found)
 
 
-def normalize_shcp(cells: Iterable[ShcpCell], versions: dict[str, str] | None = None) -> pd.DataFrame:
-    """Long format; ``versions`` maps a document name to its manifest version."""
+def normalize_shcp(cells: Iterable[ShcpCell], versions: dict[str, str] | None = None,
+                   downloads: dict[str, str] | None = None) -> pd.DataFrame:
+    """Long format; ``versions`` maps a document name to its manifest version, ``downloads`` to its download date."""
     versions = versions or {}
     cells = list(cells)
     partial = set(partial_years(cells))
@@ -54,8 +55,8 @@ def normalize_shcp(cells: Iterable[ShcpCell], versions: dict[str, str] | None = 
             "page_or_table": f"line {cell.line}, sector '{cell.sector}', base '{cell.base}'"
                              + (f" [{PARTIAL_YEAR_NOTE}]" if year in partial else ""),
             "version": versions.get(cell.document, ""), "derived": False, "attribution": ATTRIBUTION_SHCP,
-            "cutoff_date": month_end(cell.period_end),
         })
     frame = make_frame(rows)
+    frame["cutoff_date"] = downloaded_on(frame["document"], downloads)
     frame.attrs["partial_periods"] = sorted(partial)
     return frame

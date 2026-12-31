@@ -27,8 +27,8 @@ ATTRIBUTION_PEMEX = (
 )
 
 # Unified long format: column name -> pandas dtype. Order matters.
-# ``cutoff_date`` is the date up to which the source of the row was published or downloaded ("data as of");
-# NaT when the source gives none (see pypemex.normalize.cutoff).
+# ``cutoff_date`` is the date pypemex downloaded the source document of the row (``download_date`` in the manifest);
+# NaT when none is recorded (see pypemex.normalize.cutoff).
 COLUMN_DTYPES = {
     "date": "datetime64[ns]",
     "period": "string",

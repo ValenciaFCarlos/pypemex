@@ -13,7 +13,7 @@ import pandas as pd
 
 from pypemex.extract.pemex_statement_tables import StatementCell
 from pypemex.extract.pemex_statements import DebtMaturityHorizon
-from pypemex.normalize.cutoff import statement_cutoff
+from pypemex.normalize.cutoff import downloaded_on
 from pypemex.schema import ATTRIBUTION_PEMEX, make_frame
 
 SOURCE = "pemex_statements"
@@ -28,8 +28,9 @@ def bucket_key(header: str) -> str:
     return f"{year}_onward" if rest else year
 
 
-def normalize_horizon(tables: Iterable[DebtMaturityHorizon], versions: dict[str, str] | None = None) -> pd.DataFrame:
-    """Long format; ``versions`` maps a PDF file name to its manifest version."""
+def normalize_horizon(tables: Iterable[DebtMaturityHorizon], versions: dict[str, str] | None = None,
+                      downloads: dict[str, str] | None = None) -> pd.DataFrame:
+    """Long format; ``versions`` maps a PDF file name to its manifest version, ``downloads`` to its download date."""
     versions = versions or {}
     rows = []
     for table in tables:
@@ -44,9 +45,10 @@ def normalize_horizon(tables: Iterable[DebtMaturityHorizon], versions: dict[str,
                 "page_or_table": f"page {table.page}: horizonte de vencimientos de la deuda | {header}",
                 "version": versions.get(table.document, ""), "derived": False,
                 "attribution": ATTRIBUTION_PEMEX,
-                "cutoff_date": statement_cutoff(table.document, versions.get(table.document, "")),
             })
-    return make_frame(rows)
+    frame = make_frame(rows)
+    frame["cutoff_date"] = downloaded_on(frame["document"], downloads)
+    return frame
 
 
 _TABLE_NAMES = {
@@ -61,7 +63,8 @@ _TABLE_NAMES = {
 }
 
 
-def normalize_cells(cells: Iterable[StatementCell], versions: dict[str, str] | None = None) -> pd.DataFrame:
+def normalize_cells(cells: Iterable[StatementCell], versions: dict[str, str] | None = None,
+                    downloads: dict[str, str] | None = None) -> pd.DataFrame:
     """Long format for the simple tables and note sentences: one row per printed figure and year.
 
     ``original_label`` is the wording as printed; the sign is the printed one. The same
@@ -78,6 +81,7 @@ def normalize_cells(cells: Iterable[StatementCell], versions: dict[str, str] | N
             "source": SOURCE, "document": cell.document,
             "page_or_table": f"page {cell.page}: {_TABLE_NAMES[table]}",
             "version": versions.get(cell.document, ""), "derived": False, "attribution": ATTRIBUTION_PEMEX,
-            "cutoff_date": statement_cutoff(cell.document, versions.get(cell.document, "")),
         })
-    return make_frame(rows)
+    frame = make_frame(rows)
+    frame["cutoff_date"] = downloaded_on(frame["document"], downloads)
+    return frame

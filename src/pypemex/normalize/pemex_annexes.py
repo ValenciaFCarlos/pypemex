@@ -32,7 +32,7 @@ from pypemex.catalog.annexes import (
 from pypemex.catalog.annex_tables import ANNEX_TABLES, AnnexTable
 from pypemex.extract.pemex_annexes import find_tables, normalize_text
 from pypemex.normalize.annex_units import fill_unknown_units, text_grid, unit_key
-from pypemex.normalize.cutoff import annex_cutoff
+from pypemex.normalize.cutoff import downloaded_on
 from pypemex.schema import ATTRIBUTION_PEMEX, COLUMNS, make_frame
 
 VERSION_POLICIES = ("latest", "all")
@@ -211,7 +211,7 @@ def _frame_row(document, version, sheet_number, title, cell, concept, label, per
         "concept": concept, "original_label": label, "unit": unit, "currency": currency,
         "value": float(value), "source": SOURCE_ANNEXES, "document": document,
         "page_or_table": f"sheet {sheet_number}: {title} | {cell}", "version": version,
-        "derived": False, "attribution": ATTRIBUTION_PEMEX, "cutoff_date": annex_cutoff(document),
+        "derived": False, "attribution": ATTRIBUTION_PEMEX,
     }
 
 
@@ -755,17 +755,35 @@ def year_shift_report(cells: pd.DataFrame, versions: dict[str, str] | None = Non
     return pd.DataFrame(out, columns=list(YEAR_SHIFT_COLUMNS))
 
 
+def select_versions(frame: pd.DataFrame, version_policy: str = "latest") -> pd.DataFrame:
+    """Apply ``version_policy`` to rows holding what every annex says: ``"latest"`` keeps, per concept, period and
+    currency, the most recently published annex (later period first, audited above unaudited). The result is sorted and
+    its index reset."""
+    if version_policy not in VERSION_POLICIES:
+        raise ValueError(f"version_policy must be one of {VERSION_POLICIES}, got {version_policy!r}")
+    if not frame.empty:
+        frame = frame.drop_duplicates(subset=_GROUP_KEYS + ["document"])
+        if version_policy == "latest":
+            rank = frame["document"].map(document_rank)
+            frame = frame[rank == rank.groupby([frame[k] for k in _GROUP_KEYS], dropna=False).transform("max")]
+    frame = frame.assign(_rank=frame["document"].map(document_rank).astype("int64"))
+    frame = frame.sort_values(_GROUP_KEYS + ["_rank", "document"]).drop(columns="_rank")
+    return frame.reset_index(drop=True)[list(COLUMNS)]
+
+
 def normalize_annexes(
     cells: pd.DataFrame,
     version_policy: str = "latest",
     versions: dict[str, str] | None = None,
+    downloads: dict[str, str] | None = None,
 ) -> pd.DataFrame:
     """Map the raw cells of the annexes to the unified long format.
 
     ``version_policy``: ``"all"`` keeps what every annex says; ``"latest"``
     keeps, per concept, period and currency, the most recently published annex
     (later period first, audited above unaudited). ``versions`` maps a document
-    name to its manifest version; default is the file name without extension.
+    name to its manifest version; default is the file name without extension. ``downloads`` maps it to its
+    manifest ``download_date`` (the ``cutoff_date`` of its rows; NaT without it).
     Column headers whose duration fits no period type are left out and counted
     in ``frame.attrs["unclassified_columns"]``. A row whose printed year is one
     off from its data (``YEAR_SHIFT_NOTE``) keeps its value and period and
@@ -777,14 +795,8 @@ def normalize_annexes(
     rows, unclassified = _annex_rows(cells, versions or {})
     shifted = _mark_year_shifts(rows)
     frame = make_frame(rows)
-    if not frame.empty:
-        frame = frame.drop_duplicates(subset=_GROUP_KEYS + ["document"])
-        if version_policy == "latest":
-            rank = frame["document"].map(document_rank)
-            frame = frame[rank == rank.groupby([frame[k] for k in _GROUP_KEYS], dropna=False).transform("max")]
-    frame = frame.assign(_rank=frame["document"].map(document_rank).astype("int64"))
-    frame = frame.sort_values(_GROUP_KEYS + ["_rank", "document"]).drop(columns="_rank")
-    frame = frame.reset_index(drop=True)[list(COLUMNS)]
+    frame["cutoff_date"] = downloaded_on(frame["document"], downloads)
+    frame = select_versions(frame, version_policy)
     frame.attrs["unclassified_columns"] = unclassified
     frame.attrs["year_shift_rows"] = shifted
     return frame
