@@ -49,14 +49,29 @@ def _currency_and_unit(edgar_unit: str) -> tuple[str | None, str]:
     return None, edgar_unit
 
 
+def accession_order(accession: str) -> int:
+    """Order of an accession number (``0001193125-18-350003``): year, then sequence; 0 if it does not have that shape.
+
+    Within one filing day a higher number is the filing sent later."""
+    parts = str(accession).split("-")
+    if len(parts) == 3 and parts[1].isdigit() and parts[2].isdigit():
+        return int(parts[1]) * 10**10 + int(parts[2])
+    return 0
+
+
 def select_versions(frame: pd.DataFrame, version_policy: str = "latest") -> pd.DataFrame:
     """Apply ``version_policy`` to rows holding every presentation: ``"latest"`` keeps, per concept, period and currency,
-    the presentation filed most recently; ``"all"`` keeps them all. The result is sorted and its index reset."""
+    the presentation filed most recently (when two documents were filed that day, the one with the highest accession
+    number, the last one sent; the form type does not matter); ``"all"`` keeps them all. The result is sorted and its
+    index reset."""
     if version_policy not in VERSION_POLICIES:
         raise ValueError(f"version_policy must be one of {VERSION_POLICIES}, got {version_policy!r}")
     if version_policy == "latest" and not frame.empty:
         newest = frame.groupby(_GROUP_KEYS, dropna=False)["version"].transform("max")
         frame = frame[frame["version"] == newest]
+        order = frame["document"].map(accession_order)
+        last = order.groupby([frame[k] for k in _GROUP_KEYS], dropna=False).transform("max")
+        frame = frame[order == last]
         frame = frame.drop_duplicates(subset=_GROUP_KEYS + ["document", "value"])
     frame = frame.sort_values(_GROUP_KEYS + ["version", "document"]).reset_index(drop=True)
     return frame[list(COLUMNS)]

@@ -426,6 +426,10 @@ Same rule as `1T26` and `3T26` (section 7): the last quarter that holds a figure
 - `Anexo 1T18.xls` and `150430_anexos_e.xls`: the debt-maturity table prints "Al 31 de diciembre de" in a first-quarter workbook, so the date it describes is not the quarter of the workbook; not mapped.
 - The 2013 annexes print their units as `(Ps. MM)` and `(U.S.$MM)` and the exchange rate as `Ps. / U.S.$`; the unit reader gives `millions` with MXN or USD to the first two and `ratio` to the rate.
 
+## 12. Found in WH-2c (SEC: documents filed the same day; counts only, no figures)
+
+Reading the cached companyfacts file with every version, 636 groups (concept, period type, period, date, currency, unit) exist; in 25 of them the most recent filing date holds two documents (a 6-K/A and a 6-K filed on the same day, fiscal year 2018, first half). In 2 of the 25 groups the two documents print different values. `version_policy="latest"` now keeps, among documents filed the same day, the one with the highest accession number (the last one sent), whatever its form type: one row per group (661 rows before, 636 after). The companyfacts file does not say which filing amends which (SIN EVIDENCIA); `version_policy="all"` keeps both.
+
 ## SEC EDGAR against the annexes (F34, recomputed in F37)
 
 F34 set the SEC `companyfacts` series against the audited annexes but did not keep the figures. F37 recomputed them independently, offline (no identity, no network): the SEC file is the cached `companyfacts_CIK0000932782.json` (SHA256 `bc2a7ce2…cfd21`), the annexes are the cached audited annual annexes 2016 (`161231_tablas_e`) and 4T17D to 4T25D, read with the library's own cell reader and filtered to MXN (the USD columns of the same sheets are other values). MXN millions. SEC annual figures: form 20-F, fiscal year 1 January to 31 December, the latest filing; debt: balance-sheet date 31 December. Annex figure: the latest annex that prints the year. The SEC values are reported in MXN units and divided by 1,000,000.
