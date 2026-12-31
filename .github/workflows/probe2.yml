@@ -1,0 +1,73 @@
+name: probe2
+
+# One-off probe (WH-3b): SHCP error detail and BDI page identity from a runner. Removed right after.
+
+on:
+  push:
+    branches: [readme-redesign]
+    paths: [.github/workflows/probe2.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import re
+          import socket
+          import time
+          import urllib.error
+          import urllib.request
+          
+          UA = "pypemex/0.1.0"
+          SHCP = "https://www.secciones.hacienda.gob.mx/work/models/estadisticas_oportunas/datos_abiertos_eopf/ingreso_gasto_finan.csv"
+          BDI = "https://ebdi.pemex.com/bdi/"
+          HOST = "www.secciones.hacienda.gob.mx"
+          
+          
+          def fail(name, error, start):
+              print(f"{name} ERROR class={type(error).__name__} errno={getattr(error, 'errno', None)} time={time.monotonic() - start:.2f}s")
+              print(f"{name} ERROR full={error!r} | str={error}")
+              reason = getattr(error, "reason", None)
+              if reason is not None:
+                  print(f"{name} ERROR reason_class={type(reason).__name__} reason_errno={getattr(reason, 'errno', None)} reason={reason!r}")
+          
+          
+          try:
+              print(f"shcp dns addresses={len({a[4][0] for a in socket.getaddrinfo(HOST, 443)})}")
+          except Exception as error:
+              print(f"shcp dns ERROR {type(error).__name__} {error}")
+          
+          for label, method, extra in (("shcp HEAD", "HEAD", {}), ("shcp GET-range", "GET", {"Range": "bytes=0-1023"})):
+              request = urllib.request.Request(SHCP, method=method, headers={"User-Agent": UA, **extra})
+              start = time.monotonic()
+              try:
+                  with urllib.request.urlopen(request, timeout=60) as response:
+                      body = len(response.read(2048)) if method == "GET" else None
+                      h = response.headers
+                      print(f"{label} http={response.status} type={h.get('Content-Type')} content-length={h.get('Content-Length')} content-range={h.get('Content-Range')} body_bytes={body} time={time.monotonic() - start:.2f}s")
+              except urllib.error.HTTPError as error:
+                  print(f"{label} http={error.code} type={error.headers.get('Content-Type')} time={time.monotonic() - start:.2f}s")
+              except Exception as error:
+                  fail(label, error, start)
+              time.sleep(2)
+          
+          request = urllib.request.Request(BDI, headers={"User-Agent": UA})
+          start = time.monotonic()
+          try:
+              with urllib.request.urlopen(request, timeout=60) as response:
+                  body = response.read()
+                  match = re.search(rb"<title[^>]*>(.*?)</title>", body, re.I | re.S)
+                  title = match.group(1).decode("utf-8", "replace").strip() if match else None
+                  print(f"bdi GET final_url={response.geturl()} http={response.status} bytes={len(body)} sha256={hashlib.sha256(body).hexdigest()} title={title!r} content-language={response.headers.get('Content-Language')}")
+          except urllib.error.HTTPError as error:
+              print(f"bdi GET http={error.code} time={time.monotonic() - start:.2f}s")
+          except Exception as error:
+              fail("bdi GET", error, start)
+          PY
