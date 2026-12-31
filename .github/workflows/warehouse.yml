@@ -47,7 +47,7 @@ jobs:
           echo "OUT=$RUNNER_TEMP/warehouse" >> "$GITHUB_ENV"
           echo "PYPEMEX_CACHE_DIR=$RUNNER_TEMP/pypemex-cache" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/warehouse"
-      - name: Export (one source at a time; BDI is cut after 25 minutes, alone)
+      - name: Export (one source at a time; BDI is cut after 40 minutes, alone)
         env:
           SOURCES: ${{ inputs.sources || 'sec pemex_statements pemex_annexes shcp pemex_bdi' }}
           PYPEMEX_NAME: ${{ secrets.PYPEMEX_NAME }}
@@ -76,7 +76,7 @@ jobs:
           for name in $SOURCES; do
             case "$name" in
               sec|pemex_statements|pemex_annexes|shcp) export_source "$name" 4800 ;;
-              pemex_bdi) export_source "$name" 1500 ;;
+              pemex_bdi) export_source "$name" 2400 ;;
               *) echo "::error::unknown source: $name"; exit 1 ;;
             esac
           done
@@ -85,7 +85,7 @@ jobs:
           while read -r name rc secs; do
             if [ "$rc" -eq 0 ]; then continue; fi
             if [ "$name" = pemex_bdi ]; then
-              echo "::warning title=BDI::pemex_bdi exited with $rc after $secs s (limit 1500 s; 124 = cut by the limit). The other sources are kept."
+              echo "::warning title=BDI::pemex_bdi exited with $rc after $secs s (limit 2400 s; 124 = cut by the limit). The other sources are kept."
             else
               echo "::error title=$name::$name exited with $rc after $secs s"
               failed=1
@@ -135,6 +135,21 @@ jobs:
           for problem in problems:
               print(f"::error::{problem}")
           raise SystemExit(1 if problems else 0)
+          PY
+      - name: Diagnostic - does pemex.com send Last-Modified on the statements PDFs? (yes/no only)
+        if: always()
+        run: |
+          python - <<'PY'
+          import urllib.request
+          from pypemex.sources.pemex_statements import list_statements
+          from pypemex.sources.pemex_annexes import _request
+
+          for link in list_statements(None)[:2]:
+              try:
+                  with urllib.request.urlopen(_request(link.url, "HEAD"), timeout=60) as head:
+                      print(f"statements {link.year}: HTTP {head.status}, Last-Modified present: {'yes' if head.headers.get('Last-Modified') else 'no'}")
+              except Exception as error:
+                  print(f"statements {link.year}: HEAD failed ({type(error).__name__})")
           PY
       - name: Upload the Parquet files and the manifest
         if: always()
