@@ -234,7 +234,7 @@ df = pm.financials(sources=["sec", "pemex_annexes"], name="Your Name", email="<y
 print(pm.coverage())
 ```
 
-The unified table has one row per datum: `date`, `period`, `period_type` (`month`, `quarter`, `cumulative`, `annual` or `instant`), `concept`, `original_label`, `unit`, `currency`, `value`, `source`, `document`, `page_or_table`, `version`, `derived`, `attribution`.
+The unified table has one row per datum: `date`, `period`, `period_type` (`month`, `quarter`, `cumulative`, `annual`, `instant` or `day`), `concept`, `original_label`, `unit`, `currency`, `value`, `source`, `document`, `page_or_table`, `version`, `derived`, `attribution`, `cutoff_date` (the date up to which the source of the row was published or downloaded; empty when the source gives none).
 
 For a larger example built only from pypemex, see [examples/replica_web](docs/replica_web.md): `examples/replica_web/build_data.py` builds the data of a dashboard page from `pm.financials` and `pypemex.calculations`. More functions (raw layers, normalized cells, the audited-PDF pilots, the BDI and SHCP tables) are listed in [docs/phase3_guide.md](docs/phase3_guide.md) and the guides next to it.
 

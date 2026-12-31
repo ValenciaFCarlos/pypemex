@@ -14,9 +14,9 @@ Plain-language map of the skeleton. Goal: you can explain and maintain every pie
 
 - `__init__.py`: what you get with `import pypemex as pm`: the version, the attribution text and the schema helpers. It does NOT import `calculations`.
 - `schema.py`: the heart of phase 1.
-  - `COLUMNS`: the 14 columns of the unified long format, each with a type.
+  - `COLUMNS`: the 15 columns of the unified long format, each with a type.
   - `make_frame(rows)`: builds a table with exactly those columns and types.
-  - `validate_frame(frame)`: raises `SchemaError` if a table breaks the format (missing column, wrong type, `period_type` not `quarter`/`cumulative`, a derived row without the `calc_` prefix).
+  - `validate_frame(frame)`: raises `SchemaError` if a table breaks the format (missing column, wrong type, `period_type` not one of `PERIOD_TYPES` (`month`, `quarter`, `cumulative`, `annual`, `instant`, `day`), a derived row without the `calc_` prefix).
   - `RAW_COLUMNS` and `make_raw_frame`: the raw layer, one row per cell as it appears in the document, with no interpretation.
   - `ATTRIBUTION_PEMEX`: the required attribution text.
 - `sources/manifest.py`: the source register. `ManifestEntry` has `url`, `download_date`, `sha256`, `version`. `sha256_file(path)` computes the file's fingerprint: if one byte changes, the fingerprint changes. That is how we prove which exact document we used.

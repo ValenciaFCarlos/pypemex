@@ -151,6 +151,7 @@ class _Series:
     concepts: set = field(default_factory=set)
     documents: set = field(default_factory=set)
     attributions: list = field(default_factory=list)
+    cutoffs: list = field(default_factory=list)
 
 
 def _concept_for(spec, period: str) -> str | None:
@@ -165,11 +166,16 @@ def _select(frame: pd.DataFrame, item: Input) -> pd.DataFrame:
     return rows
 
 
+def _cutoffs_of(rows: pd.DataFrame) -> list:
+    """The ``cutoff_date`` of the input rows (a frame built before the column existed has none)."""
+    return list(rows["cutoff_date"].dropna()) if "cutoff_date" in rows.columns else []
+
+
 def _assemble(frame: pd.DataFrame, item: Input) -> _Series:
     rows = _select(frame, item)
     if item.period_type == "month_sum":
         return _assemble_month_sum(rows, item)
-    out, dates, used, docs, attrs = {}, {}, set(), set(), []
+    out, dates, used, docs, attrs, cutoffs = {}, {}, set(), set(), [], []
     by_concept = {c: g for c, g in rows.groupby("concept")}
     periods = sorted(set(rows["period"]))
     for period in periods:
@@ -197,8 +203,9 @@ def _assemble(frame: pd.DataFrame, item: Input) -> _Series:
             used.add(concept)
             docs.update(d for d in found["document"] if d)
             attrs.extend(a for a in found["attribution"] if a)
+            cutoffs.extend(_cutoffs_of(found))
             break
-    return _Series(pd.Series(out, dtype="float64"), dates, used, docs, attrs)
+    return _Series(pd.Series(out, dtype="float64"), dates, used, docs, attrs, cutoffs)
 
 
 def _assemble_month_sum(rows: pd.DataFrame, item: Input) -> _Series:
@@ -220,7 +227,8 @@ def _assemble_month_sum(rows: pd.DataFrame, item: Input) -> _Series:
                       "(a partial year is never annualised)", UserWarning, stacklevel=4)
     docs = set(concept_rows["document"]) - {""}
     attrs = [a for a in concept_rows["attribution"] if a]
-    return _Series(pd.Series(out, dtype="float64"), dates, set(concept_rows["concept"]), docs, attrs)
+    return _Series(pd.Series(out, dtype="float64"), dates, set(concept_rows["concept"]), docs, attrs,
+                   _cutoffs_of(concept_rows))
 
 
 def _date_of(period: str, known: dict) -> pd.Timestamp:
@@ -266,6 +274,8 @@ def _rows(formula_: Formula, frame: pd.DataFrame, params: dict | None) -> tuple[
     used = {n: sorted(s.concepts) for n, s in assembled.items()}
     documents = sorted({d for s in assembled.values() for d in s.documents})
     attributions = " | ".join(dict.fromkeys(a for s in assembled.values() for a in s.attributions))
+    cutoffs = [c for s in assembled.values() for c in s.cutoffs]
+    cutoff = max(cutoffs) if cutoffs else pd.NaT      # a derived row is as recent as the newest input it used
     inputs_text = json.dumps({"concepts": used, "documents": documents,
                               "params": {k: v for k, v in (params or {}).items()
                                          if k in inspect.signature(formula_.function).parameters}},
@@ -277,7 +287,7 @@ def _rows(formula_: Formula, frame: pd.DataFrame, params: dict | None) -> tuple[
             "period_type": "annual", "concept": formula_.concept, "original_label": formula_.title,
             "unit": formula_.unit, "currency": formula_.currency, "value": float(value),
             "source": SOURCE, "document": "", "page_or_table": f"{formula_.name} v{formula_.version}",
-            "version": formula_.version, "derived": True, "attribution": attributions,
+            "version": formula_.version, "derived": True, "attribution": attributions, "cutoff_date": cutoff,
             "formula": formula_.definition, "formula_version": formula_.version,
             "formula_origin": formula_.author, "inputs": inputs_text, "pypemex_version": pypemex.__version__,
             "note": notes.get(period, ""),

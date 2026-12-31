@@ -32,6 +32,7 @@ from pypemex.catalog.annexes import (
 from pypemex.catalog.annex_tables import ANNEX_TABLES, AnnexTable
 from pypemex.extract.pemex_annexes import find_tables, normalize_text
 from pypemex.normalize.annex_units import fill_unknown_units, text_grid, unit_key
+from pypemex.normalize.cutoff import annex_cutoff
 from pypemex.schema import ATTRIBUTION_PEMEX, COLUMNS, make_frame
 
 VERSION_POLICIES = ("latest", "all")
@@ -210,7 +211,7 @@ def _frame_row(document, version, sheet_number, title, cell, concept, label, per
         "concept": concept, "original_label": label, "unit": unit, "currency": currency,
         "value": float(value), "source": SOURCE_ANNEXES, "document": document,
         "page_or_table": f"sheet {sheet_number}: {title} | {cell}", "version": version,
-        "derived": False, "attribution": ATTRIBUTION_PEMEX,
+        "derived": False, "attribution": ATTRIBUTION_PEMEX, "cutoff_date": annex_cutoff(document),
     }
 
 

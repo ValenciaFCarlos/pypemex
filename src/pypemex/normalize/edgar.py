@@ -6,6 +6,7 @@ from datetime import date
 import pandas as pd
 
 from pypemex.catalog.concepts import CONCEPTS, SOURCE_TAXONOMY
+from pypemex.normalize.cutoff import last_iso_date
 from pypemex.schema import ATTRIBUTION_PEMEX, COLUMNS, make_frame
 
 VERSION_POLICIES = ("latest", "all")
@@ -85,6 +86,7 @@ def normalize_facts(raw: pd.DataFrame, version_policy: str = "latest") -> pd.Dat
                 "version": fact.filed,
                 "derived": False,
                 "attribution": ATTRIBUTION_PEMEX,
+                "cutoff_date": last_iso_date(fact.filed),
             }
         )
     frame = make_frame(rows)

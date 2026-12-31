@@ -13,6 +13,7 @@ from collections.abc import Iterable
 import pandas as pd
 
 from pypemex.extract.shcp import ShcpCell
+from pypemex.normalize.cutoff import month_end
 from pypemex.schema import make_frame
 
 SOURCE = "shcp"
@@ -53,6 +54,7 @@ def normalize_shcp(cells: Iterable[ShcpCell], versions: dict[str, str] | None = 
             "page_or_table": f"line {cell.line}, sector '{cell.sector}', base '{cell.base}'"
                              + (f" [{PARTIAL_YEAR_NOTE}]" if year in partial else ""),
             "version": versions.get(cell.document, ""), "derived": False, "attribution": ATTRIBUTION_SHCP,
+            "cutoff_date": month_end(cell.period_end),
         })
     frame = make_frame(rows)
     frame.attrs["partial_periods"] = sorted(partial)

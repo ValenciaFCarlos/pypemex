@@ -7,7 +7,7 @@ from pypemex import schema
 EXPECTED_COLUMNS = [
     "date", "period", "period_type", "concept", "original_label", "unit",
     "currency", "value", "source", "document", "page_or_table", "version",
-    "derived", "attribution",
+    "derived", "attribution", "cutoff_date",
 ]
 
 
@@ -18,6 +18,7 @@ def _row(**overrides):
         "currency": "MXN", "value": 1.5, "source": "SEC EDGAR",
         "document": "20-F 2025", "page_or_table": "p. 1", "version": "1",
         "derived": False, "attribution": schema.ATTRIBUTION_PEMEX,
+        "cutoff_date": "2026-03-31",
     }
     row.update(overrides)
     return row
@@ -31,6 +32,7 @@ def test_unified_columns_and_order():
 def test_unified_types():
     frame = schema.make_frame([_row()])
     assert pd.api.types.is_datetime64_any_dtype(frame["date"])
+    assert pd.api.types.is_datetime64_any_dtype(frame["cutoff_date"])
     assert pd.api.types.is_float_dtype(frame["value"])
     assert pd.api.types.is_bool_dtype(frame["derived"])
     for column in ["period", "period_type", "concept", "original_label", "unit",

@@ -1,6 +1,6 @@
 # Design: debt maturities by currency, exposure in percent, income tax (F7)
 
-Proposal written before the implementation. Two table shapes are new: neither has a period header with a year, and one prints shares instead of amounts. The unified long format (14 columns) does not change; what changes is how a row says *which cell it is*.
+Proposal written before the implementation. Two table shapes are new: neither has a period header with a year, and one prints shares instead of amounts. The unified long format (15 columns since WH-2a; 14 when this was written) does not change; what changes is how a row says *which cell it is*.
 
 ## Rule that applies to all three
 

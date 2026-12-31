@@ -16,6 +16,7 @@ from collections.abc import Iterable
 import pandas as pd
 
 from pypemex.extract.pemex_bdi import BdiCell, slug
+from pypemex.normalize.cutoff import last_iso_date
 from pypemex.normalize.printed_units import UNIT_TO_CONFIRM_NOTE, printed_unit, unit_to_confirm
 from pypemex.schema import ATTRIBUTION_PEMEX, make_frame
 
@@ -52,6 +53,7 @@ def normalize_bdi(
             "page_or_table": f"cuadro {cell.cvecua} ({cell.title}), line {cell.line}, column I/{cell.year}"
                              + (f" [{PARTIAL_YEAR_NOTE}]" if cell.year == partial_year else ""),
             "version": versions.get(cell.document, ""), "derived": False, "attribution": ATTRIBUTION_PEMEX,
+            "cutoff_date": last_iso_date(versions.get(cell.document, "")),
         })
     frame = make_frame(rows)
     frame.attrs["partial_periods"] = [str(partial_year)] if partial_year in {c.year for c in cells_list} else []
@@ -119,6 +121,7 @@ def normalize_raw_path(raw: pd.DataFrame, partial_year: int | None = None, block
                              + (f" [{PARTIAL_YEAR_NOTE}]" if year == partial_year else "")
                              + (f" [{UNIT_TO_CONFIRM_NOTE}]" if confirm else ""),
             "version": cell.version, "derived": False, "attribution": ATTRIBUTION_PEMEX,
+            "cutoff_date": last_iso_date(cell.version),
         })
     frame = make_frame(rows)
     repeated = frame.duplicated(["concept", "period"], keep=False)

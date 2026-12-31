@@ -13,6 +13,7 @@ import pandas as pd
 
 from pypemex.extract.pemex_statement_tables import StatementCell
 from pypemex.extract.pemex_statements import DebtMaturityHorizon
+from pypemex.normalize.cutoff import statement_cutoff
 from pypemex.schema import ATTRIBUTION_PEMEX, make_frame
 
 SOURCE = "pemex_statements"
@@ -43,6 +44,7 @@ def normalize_horizon(tables: Iterable[DebtMaturityHorizon], versions: dict[str,
                 "page_or_table": f"page {table.page}: horizonte de vencimientos de la deuda | {header}",
                 "version": versions.get(table.document, ""), "derived": False,
                 "attribution": ATTRIBUTION_PEMEX,
+                "cutoff_date": statement_cutoff(table.document, versions.get(table.document, "")),
             })
     return make_frame(rows)
 
@@ -76,5 +78,6 @@ def normalize_cells(cells: Iterable[StatementCell], versions: dict[str, str] | N
             "source": SOURCE, "document": cell.document,
             "page_or_table": f"page {cell.page}: {_TABLE_NAMES[table]}",
             "version": versions.get(cell.document, ""), "derived": False, "attribution": ATTRIBUTION_PEMEX,
+            "cutoff_date": statement_cutoff(cell.document, versions.get(cell.document, "")),
         })
     return make_frame(rows)

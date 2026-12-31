@@ -15,7 +15,8 @@ import pandas as pd
 #   cumulative a flow accumulated since the start of the year (6 or 9 months)
 #   annual     a flow over about one year
 #   instant    a balance at a closing date (no start date in the source)
-PERIOD_TYPES = ("month", "quarter", "cumulative", "annual", "instant")
+#   day        a figure for one calendar day (daily series)
+PERIOD_TYPES = ("month", "quarter", "cumulative", "annual", "instant", "day")
 
 # Derived results (written only by pypemex.calculations) must use this prefix.
 DERIVED_PREFIX = "calc_"
@@ -26,6 +27,8 @@ ATTRIBUTION_PEMEX = (
 )
 
 # Unified long format: column name -> pandas dtype. Order matters.
+# ``cutoff_date`` is the date up to which the source of the row was published or downloaded ("data as of");
+# NaT when the source gives none (see pypemex.normalize.cutoff).
 COLUMN_DTYPES = {
     "date": "datetime64[ns]",
     "period": "string",
@@ -41,6 +44,7 @@ COLUMN_DTYPES = {
     "version": "string",
     "derived": "bool",
     "attribution": "string",
+    "cutoff_date": "datetime64[ns]",
 }
 COLUMNS = tuple(COLUMN_DTYPES)
 
