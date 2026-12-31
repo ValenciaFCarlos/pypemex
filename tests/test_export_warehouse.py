@@ -1,0 +1,51 @@
+"""WH-2b: structure of ``tools/export_warehouse.py`` (no Parquet is written, no network, no Pemex figure)."""
+import importlib.util
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from pypemex import schema
+
+TOOL = Path(__file__).resolve().parents[1] / "tools" / "export_warehouse.py"
+_ROW = {"date": "2026-01-31", "period": "2026-01", "period_type": "month", "concept": "c", "original_label": "c",
+        "unit": "u", "currency": "MXN", "value": 1.0, "source": "s", "document": "d", "page_or_table": "p",
+        "version": "v", "derived": False, "attribution": "", "cutoff_date": "2026-12-17"}
+
+
+@pytest.fixture(scope="module")
+def tool():
+    spec = importlib.util.spec_from_file_location("export_warehouse", TOOL)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["export_warehouse"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_an_output_folder_inside_the_repository_is_refused(tool):
+    with pytest.raises(SystemExit) as stop:
+        tool.main(["--out", str(TOOL.parents[1] / "somewhere")])
+    assert stop.value.code == 2 and not (TOOL.parents[1] / "somewhere").exists()
+
+
+def test_the_schema_version_names_the_column_count(tool):
+    assert tool.schema_version().startswith(f"unified-long-{len(schema.COLUMNS)}c-")
+
+
+def test_the_manifest_entry_has_the_fields_and_the_newest_cutoff_date(tool, tmp_path):
+    frame = schema.make_frame([_ROW, {**_ROW, "cutoff_date": "2026-12-20"}, {**_ROW, "cutoff_date": None}])
+    path = tmp_path / "x.parquet"
+    path.write_bytes(b"not parquet, only its size and hash are read")
+    entry = tool.describe(frame, path, 1.234, "2026-12-31T00:00:00+00:00")
+    assert entry["file"] == "x.parquet" and entry["rows"] == 3 and entry["bytes"] == path.stat().st_size
+    assert len(entry["sha256"]) == 64 and entry["latest_cutoff_date"] == "2026-12-20" and entry["rows_without_cutoff_date"] == 1
+    assert {"schema_version", "generated_at", "pypemex_version", "seconds"} <= set(entry)
+    empty = tool.describe(schema.make_frame(), path, None, "2026-12-31T00:00:00+00:00")
+    assert empty["latest_cutoff_date"] is None and "seconds" not in empty
+
+
+def test_only_the_sources_with_a_version_policy_have_a_selection_function(tool):
+    assert set(tool.POLICIES) == {"sec", "pemex_annexes"} and set(tool.POLICIES) < set(tool.SOURCES)
+    rows = pd.concat([schema.make_frame([_ROW]), schema.make_frame([{**_ROW, "document": "e", "version": "w"}])], ignore_index=True)
+    assert len(tool.POLICIES["sec"](rows, "all")) == 2
