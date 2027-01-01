@@ -325,12 +325,12 @@ def pemex_debt_maturity_horizon(
     if missing:
         raise ValueError(f"no audited statements listed on pemex.com for {missing}")
     cache = resolve_cache(cache_dir)
-    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
-    days = _download_dates(cache)
     tables, versions, downloads = [], {}, {}
     for year in wanted:
         link = links[year]
         path = fetch_statement(link, cache_dir, refresh=refresh)
+        by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}  # after the download: a cold cache has no line before it
+        days = _download_dates(cache)
         try:
             table = replace(find_debt_maturity_horizon(path), document=link.filename)  # the name as published
         except StatementFormatError as error:
@@ -400,7 +400,6 @@ def _statement_raw_reads(years, cache_dir, refresh, progress):
     if missing:
         raise ValueError(f"no audited statements listed on pemex.com for {missing}")
     cache = resolve_cache(cache_dir)
-    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
     reads, versions = [], {}
     readable = [y for y in wanted if y >= MIN_YEAR]
     for year in sorted(set(wanted) - set(readable)):
@@ -411,6 +410,7 @@ def _statement_raw_reads(years, cache_dir, refresh, progress):
         link = links[year]
         step(done, f"{year} {link.filename}: download or cache")
         path = fetch_statement(link, cache_dir, refresh=refresh)
+        by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}  # after the download: a cold cache has no line before it
 
         def page_step(page, total, done=done, year=year):
             if page % 25 == 0 or page == total:
