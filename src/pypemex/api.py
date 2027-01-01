@@ -371,8 +371,6 @@ def pemex_statement_tables(
     if missing:
         raise ValueError(f"no audited statements listed on pemex.com for {missing}")
     cache = resolve_cache(cache_dir)
-    by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}
-    days = _download_dates(cache)
     cells, versions, downloads = [], {}, {}
     for year in wanted:
         if year < MIN_YEAR:
@@ -381,6 +379,8 @@ def pemex_statement_tables(
             continue
         link = links[year]
         path = fetch_statement(link, cache_dir, refresh=refresh)
+        by_url = {e.url: e.version for e in read_manifest(cache / MANIFEST_NAME)}  # after the download: a cold cache has no line before it
+        days = _download_dates(cache)
         found, errors = extract_statement_tables(path, tables, document=link.filename)
         for name, why in errors.items():
             warnings.warn(f"{year} {name}: {why}", UserWarning, stacklevel=2)
